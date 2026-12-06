@@ -13,15 +13,15 @@
   ],
   "related_hypothesis_ids": [],
   "operational_definitions": {
-    "attention": "Predefined count or normalized index of public posts/search interest mentioning an asset, timestamped and deduplicated under a documented collection policy.",
+    "attention": "Keep separate measures: (a) aggregate search interest index (Google Trends; normalized, not absolute volume), (b) timestamped public post counts (platform-specific and subject to access/retention rules), and (c) sentiment score (only if independently validated and permitted). Do not combine these constructs into one measure without a prespecified measurement model.",
     "volatility": "Forward realized volatility calculated from fixed-interval returns over prespecified horizons.",
-    "attention_shock": "Within-asset standardized change relative to a trailing baseline, threshold to be selected using development data only."
+    "attention_shock": "Within-source, within-query standardized change relative to a trailing baseline; thresholds selected using development data only. Search-interest and post-count shocks remain separate features."
   },
   "universe": "To be defined before approval; begin with a survivorship-aware list of liquid crypto assets and explicitly record venue/instrument coverage.",
   "timeframe": "To be defined after source availability and timestamp quality review; do not assume historical social data completeness.",
   "evaluation_plan": {
     "primary_metric": "Out-of-sample incremental predictive performance for forward realized volatility versus a baseline using lagged volatility, returns, liquidity, and BTC market conditions.",
-    "baseline": "Asset-specific autoregressive volatility baseline plus market-wide volatility and liquidity controls.",
+    "baseline": "Asset-specific autoregressive realized-volatility baseline plus lagged returns, liquidity/volume, BTC/systemic volatility and market-regime controls. Run a reverse-direction diagnostic in which prior volatility predicts subsequent attention.",
     "out_of_sample_plan": "Chronological train/validation/test split with a final untouched period; point-in-time attention observations only; embargo overlapping forward labels where needed.",
     "minimum_sample_size": null
   },
@@ -31,7 +31,9 @@
     "Asset selection and survivorship bias can inflate apparent predictability.",
     "Cross-asset dependence and market regime shifts can invalidate naive significance tests.",
     "A predictive association would not establish causality or a tradable strategy.",
-    "Public social data collection must respect platform terms, privacy, and licensing."
+    "Public social data collection must respect platform terms, privacy, and licensing.",
+    "Reverse causality: published evidence in traditional asset classes reports volatility-to-sentiment spillovers stronger than the reverse in its sample; crypto transferability is unknown.",
+    "Search interest, post counts and sentiment are distinct constructs and cannot be treated as interchangeable."
   ],
   "reviewer": null,
   "decision_log": [
@@ -39,6 +41,11 @@
       "date_utc": "2026-12-06T00:00:00Z",
       "decision": "registered_as_proposed",
       "rationale": "Initial research question only. No social dataset, operational threshold, or empirical result has yet been validated."
+    },
+    {
+      "date_utc": "2026-12-06T00:00:00Z",
+      "decision": "measurement_and_reverse_causality_controls_added",
+      "rationale": "Official source review confirmed materially different access and measurement properties across platforms; a 2024 traditional-asset study highlights volatility-to-sentiment directionality."
     }
   ]
 }
