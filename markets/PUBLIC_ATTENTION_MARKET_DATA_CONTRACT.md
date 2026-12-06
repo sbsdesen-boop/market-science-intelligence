@@ -45,3 +45,10 @@ Market-side feasibility is **partially demonstrated** by the BTC smoke test but 
 
 ## Provenance
 reports/PHASE-0-3-MARKET-UNIVERSE-SMOKE-TEST-2026-12-06.md in this repository.
+
+
+## 2026-12-06 bounded overlap probe
+See markets/HISTORICAL_OHLCV_TRENDS_OVERLAP_PLAN_v0.1.md and reports/MARKET_DATA_COVERAGE_PROBE_2026-12-06.md.
+- Binance Spot BTCUSDT 1d UTC probes returned five rows in sample windows 2017-08-17, 2021-12-01 and 2026-12-01; 2016 sample returned empty.
+- Massive BTCUSD historical custom bars for 2016/2017/2018/2020 returned NOT_ENTITLED; 2024 returned RATE_LIMIT (inconclusive); 2026 sample returned rows. Grouped crypto daily 2016 NOT_ENTITLED, 2026-12-05 returned records.
+- Google Trends export and actual overlap remain unverified. No modeling is authorized.
