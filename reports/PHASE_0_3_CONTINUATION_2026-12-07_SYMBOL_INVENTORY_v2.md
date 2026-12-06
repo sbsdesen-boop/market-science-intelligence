@@ -63,3 +63,30 @@ The prior 70-row TinyFish dataset is exploratory only, not the authoritative mas
 4. Build separate USD-M and COIN-M 1d coverage tables, preserving exact contract identities and expiry/perpetual suffixes.
 5. Extract official Binance notice bodies through an accessible official endpoint or indexed copies; only then create exact alias/delist matches with UTC effective times.
 6. Keep payload checksums and raw OHLCV validation behind the rights HOLD.
+
+
+## S3 ListObjectsV2 pagination probe — Spot monthly A-Z (2026-12-07)
+
+A corrected ListObjectsV2 request was tested against the S3 regional endpoint with literal query separators (not percent-encoded ampersands). The JSON document-tree extractor returned the flattened response text. Across all 26 Spot monthly kline alphabet prefixes:
+
+- Prefixes queried: 26/26 (A-Z)
+- Sum of reported KeyCount values: 3,729
+- Each prefix reported MaxKeys=1000 and IsTruncated=false
+- No continuation token was indicated for these 26 responses (consistent with IsTruncated=false)
+- Largest per-prefix KeyCount: 395
+- No prefix approached the 1,000-key page limit
+
+This resolves the practical pagination concern for the **Spot monthly parent-folder listing**: every alphabet prefix returned a single non-truncated page, and the summed KeyCount is consistent with the 3,729 monthly folders in the existing inventory. However, the extractor still does not preserve byte-for-byte raw XML or explicit XML element boundaries; evidence is flattened text parsed from the S3 response. Therefore retain the original response text where available and describe this as a structured metadata probe, not a raw-XML archival capture. This does not validate daily prefixes, the 3,750-symbol union, per-symbol 1d child listings, or futures prefixes.
+
+Per-prefix KeyCount (A-Z): 395, 348, 185, 145, 186, 127, 126, 96, 91, 29, 67, 151, 187, 131, 115, 186, 34, 154, 329, 181, 110, 60, 103, 111, 25, 57.
+
+## Resource and continuity note
+
+A TinyFish low-balance notice supplied by the user reports USD 7 remaining and a USD 5 low-balance threshold as of 2026-12-06 22:08 UTC. No top-up was made. Do not spend down the remaining balance on broad 3,750-symbol expansion. Use existing/native web search and connected sources for news monitoring where available; keep the S3 scan bounded until a non-metered or already-authorized retrieval route is established. News research must continue independently of the TinyFish balance, but label source freshness and any coverage gaps.
+
+## Immediate next actions
+
+1. Spot monthly parent listing pagination probe is now **metadata-verified single-page/non-truncated A-Z**, but raw XML retention remains open.
+2. Continue a small, explicitly bounded Spot 1d key scan only if the call budget is acceptable; do not claim 3,750-symbol 1d coverage from the eight-symbol pilot.
+3. Search official Binance announcement pages through native web search / alternate official endpoints, recording notice publication date and effective UTC separately from archive first/last key dates.
+4. Keep COIN-M H/J/P/Q/Y unresolved; no change to the 272 lower-bound count.
