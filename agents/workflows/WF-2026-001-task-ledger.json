@@ -360,6 +360,105 @@
       "unresolved_questions": [
         "Who will provide independent protocol review?"
       ]
+    },
+    {
+      "task_id": "TASK-WF001-OHLCV-COVERAGE",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "market",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Probe bounded historical OHLCV availability and design exact overlap procedure with proposed Google Trends Bitcoin series.",
+      "scope": "Discover official Massive crypto OHLCV/reference endpoints; make bounded BTC sample calls to Massive and Binance Spot; record entitlements, timestamp semantics, source breaks and coverage limits. No bulk download or modeling.",
+      "allowed_source_classes": [
+        "Official Massive API documentation",
+        "Official Binance API documentation",
+        "Google Trends protocol",
+        "MSI repository records"
+      ],
+      "input_record_ids": [
+        "SRC-BINANCE-001",
+        "SRC-MASSIVE-001",
+        "SRC-GTRENDS-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [
+        "https://developers.binance.com/docs/binance-spot-api-docs",
+        "https://massive.com/docs/crypto/aggregates/custom-bars",
+        "https://massive.com/docs/crypto/aggregates/daily-market-summary",
+        "https://massive.com/docs/rest/crypto/tickers/all-tickers"
+      ],
+      "expected_artifact": "Bounded probe report and historical OHLCV/Trends overlap plan",
+      "acceptance_criteria": [
+        "Separate source and market segment identities",
+        "Record exact sample dates and API result states",
+        "Distinguish NOT_ENTITLED from RATE_LIMIT and EMPTY",
+        "Document provider timestamp conventions and volume fields",
+        "Do not claim continuous or full-market coverage",
+        "Specify lowest-common-frequency overlap procedure"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human approval before paid Massive plan upgrade or bulk acquisition"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "markets/HISTORICAL_OHLCV_TRENDS_OVERLAP_PLAN_v0.1.md",
+        "reports/MARKET_DATA_COVERAGE_PROBE_2026-12-06.md",
+        "markets/PUBLIC_ATTENTION_MARKET_DATA_CONTRACT.md"
+      ],
+      "limitations": [
+        "Bounded samples only; no continuous OHLCV download",
+        "Google Trends CSV not exported",
+        "Massive historical requests plan-gated in tested dates",
+        "No independent reviewer has approved the plan"
+      ],
+      "unresolved_questions": [
+        "What exact interval will the Google Trends UI export return?",
+        "Will Binance BTCUSDT daily bars be continuous over the actual overlap?",
+        "What source will cover pre-2021 and delisted assets for the separate 2016-2026 objective?"
+      ]
+    },
+    {
+      "task_id": "TASK-WF001-BTC-OVERLAP-PILOT",
+      "parent_task_id": "TASK-WF001-OHLCV-COVERAGE",
+      "project_id": "MSI",
+      "agent_role": "market",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Build and quality-check actual BTC OHLCV and Google Trends common sample after export gates pass.",
+      "scope": "Wait for approved Trends export and independent preflight; then retrieve bounded BTCUSDT window, validate completeness and compute exact common dates.",
+      "allowed_source_classes": [
+        "Approved Google Trends UI CSV export",
+        "Binance Spot BTCUSDT klines",
+        "Versioned MSI protocols"
+      ],
+      "input_record_ids": [
+        "SRC-BINANCE-001",
+        "SRC-GTRENDS-001",
+        "MSI-DATA-PROTOCOL-GTRENDS-001"
+      ],
+      "source_references": [],
+      "expected_artifact": "Raw immutable BTC market sample, Trends manifest, overlap audit",
+      "acceptance_criteria": [
+        "Terms and independent preflight passed",
+        "Raw exports and checksums retained",
+        "Actual interval and UTC convention verified",
+        "No missing market bars silently synthesized",
+        "Exact intersection and exclusions reported"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Google Trends terms review and human approval before reuse"
+      ],
+      "status": "blocked",
+      "output_artifact_ids": [],
+      "limitations": [
+        "No Trends CSV exists yet"
+      ],
+      "unresolved_questions": [
+        "Actual Trends export interval and first/last dates remain unknown"
+      ]
     }
   ]
 }
