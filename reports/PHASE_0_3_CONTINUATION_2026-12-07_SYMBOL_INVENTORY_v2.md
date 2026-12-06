@@ -300,3 +300,23 @@ https://www.binance.com/kk-KZ/support/announcement/detail/b9e985a8d2b24d0d8dfe80
 The sampled monthly Vision 1d keys for AAVEUPUSDT are 2020-11 through 2021-11 (13 monthly keys). Thus the observed archive sequence ends before the January 6 delisting announcement and before the February 17 effective delisting. The missing interval to inspect is 2021-12 through 2022-02 inclusive. The prior bounded Spot kline connector query for 2021-11-15 through 2021-12-05 returned an empty array and is inconclusive, not proof of no trading.
 
 **Updated classification:** leveraged-token listing/delisting lifecycle CONFIRMED; archive end before official notice/effective delisting CONFIRMED as metadata observation; reason for missing Dec-2021 to Feb-2022 monthly keys UNRESOLVED. Do not label the 2021-11 archive end as the actual delisting date.
+
+
+## AAVEUPUSDT — historical Spot kline boundary found (2026-12-07)
+
+A wider Binance Spot kline connector query materially narrows the prior archive anomaly:
+- 1d query for 2021-11-01 through 2022-02-20 returned 11 rows, dated 2021-11-01 through 2021-11-11.
+- The final 1d row opens 2021-11-11 00:00:00 UTC and closes 2021-11-11 02:59:59.999 UTC (partial UTC day).
+- A 1h query for 2021-11-10 00:00 through 2021-11-13 00:00 returned 27 hourly rows; the final row opens 2021-11-11 02:00 UTC and closes 02:59:59.999 UTC. No later hourly rows were returned in that query window.
+- The prior query from 2021-11-15 through 2021-12-05 returned an empty result.
+
+This supports a Binance Spot AAVEUPUSDT kline/trading-activity boundary at approximately 2021-11-11 03:00 UTC, well before the official 2022-01-06 announcement scheduling delisting/redemption cessation for 2022-02-17 03:00 UTC. The API response is not a raw trade tape or raw Vision ZIP payload. Absence of later klines can mean no trades or pair unavailability; it does not alone establish the administrative reason.
+
+A bounded official-announcement search did not identify an AAVEUP-specific notice explaining the November 11 boundary. Other leveraged-token pair cessation notices from November 2021 exist for different tokens, but must not be attributed to AAVEUP. Keep the exact reason UNRESOLVED pending a primary source or trade-level evidence.
+
+**Updated classification:**
+- AAVEUP/AAVEDOWN listing 2020-11-26 07:00 UTC: CONFIRMED by official Binance listing notice.
+- AAVEUPUSDT kline activity last observed through 2021-11-11 02:59:59.999 UTC: CORROBORATED by Binance Spot 1d and 1h connector responses.
+- AAVEUP/AAVEDOWN scheduled delisting and redemption cessation 2022-02-17 03:00 UTC: CONFIRMED by official Binance notice.
+- Reason for the gap between observed kline boundary and later scheduled delisting: UNRESOLVED.
+- Raw Vision ZIP contents/checksum and trade-by-trade continuity: NOT VERIFIED; rights remain HOLD.
