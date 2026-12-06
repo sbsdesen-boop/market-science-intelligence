@@ -1,0 +1,140 @@
+{
+  "workflow_id": "WF-2026-001",
+  "as_of_utc": "2026-12-06T00:00:00Z",
+  "execution_mode": "human_supervised_role_emulation",
+  "production_agents_running": false,
+  "tasks": [
+    {
+      "task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "research_orchestrator",
+      "requested_by": "MSI project owner",
+      "question": "Bound WF-2026-001 into a feasibility-first workflow and define source, rights, and validation gates.",
+      "scope": "Review the existing hypothesis and experiment records; assign Knowledge and Social Intelligence work; preserve non-causal framing and project boundaries.",
+      "allowed_source_classes": [
+        "MSI repository records"
+      ],
+      "input_record_ids": [
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [],
+      "expected_artifact": "WF-2026-001 task graph and acceptance criteria",
+      "acceptance_criteria": [
+        "Hypothesis and experiment IDs match",
+        "Collection and rights gates are explicit",
+        "No unsupported causal or profitability claim"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human approval before paid data access or account connection"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "WF-2026-001"
+      ],
+      "limitations": [],
+      "unresolved_questions": []
+    },
+    {
+      "task_id": "TASK-WF001-KNOWLEDGE",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "knowledge",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Verify official documentation, access constraints and a relevant primary research reference for X, Reddit and Google Trends.",
+      "scope": "Metadata/documentation review only; no API calls, account access, scraping, bulk download or full-text redistribution.",
+      "allowed_source_classes": [
+        "Official platform documentation",
+        "Publisher metadata",
+        "University repository metadata"
+      ],
+      "input_record_ids": [
+        "SRC-XAPI-001",
+        "SRC-REDDIT-RFR-001",
+        "SRC-GTRENDS-001",
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [
+        "https://docs.x.com/x-api/posts/search/introduction",
+        "https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program",
+        "https://developers.google.com/search/apis/trends",
+        "https://doi.org/10.1016/j.irfa.2024.103643"
+      ],
+      "expected_artifact": "Official source feasibility review and updated candidate source metadata",
+      "acceptance_criteria": [
+        "Separate documented capabilities from MSI entitlement",
+        "Record access and rights constraints",
+        "Identify reverse-causality evidence and limitations",
+        "Do not mark restricted sources approved"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human approval before account connection, application or paid access"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "PUBLIC_ATTENTION_DATA_FEASIBILITY.md",
+        "SRC-XAPI-001",
+        "SRC-REDDIT-RFR-001",
+        "SRC-GTRENDS-001"
+      ],
+      "limitations": [
+        "Documentation review only; no credentials or data access tested"
+      ],
+      "unresolved_questions": [
+        "Does MSI have an eligible academic sponsor for Reddit RFR?",
+        "Will MSI apply for X pay-per-use or Enterprise access, and at what cost?",
+        "Can Google Trends UI CSV queries be exported reproducibly at the required interval?"
+      ]
+    },
+    {
+      "task_id": "TASK-WF001-SOCIAL",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "social_intelligence",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Select an authorized historical and/or prospective attention source for the pilot and verify time resolution and retention conditions.",
+      "scope": "Do not collect data. Assess feasibility only from official documentation and current approvals.",
+      "allowed_source_classes": [
+        "Official platform documentation"
+      ],
+      "input_record_ids": [
+        "SRC-XAPI-001",
+        "SRC-REDDIT-RFR-001",
+        "SRC-GTRENDS-001"
+      ],
+      "source_references": [
+        "https://docs.x.com/x-api/posts/search/introduction",
+        "https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program",
+        "https://developers.google.com/search/apis/trends"
+      ],
+      "expected_artifact": "Source selection memo with GO/STOP decision",
+      "acceptance_criteria": [
+        "Data type and timestamp granularity distinguished",
+        "Access and retention constraints documented",
+        "No restricted access workaround proposed"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human approval before applying for access or starting collection"
+      ],
+      "status": "blocked",
+      "output_artifact_ids": [
+        "PUBLIC_ATTENTION_DATA_FEASIBILITY.md"
+      ],
+      "limitations": [
+        "No MSI access entitlement confirmed"
+      ],
+      "unresolved_questions": [
+        "Need a reproducible Trends export protocol or approved API access",
+        "Need to decide whether X historical access cost is acceptable",
+        "Reddit eligibility is unconfirmed"
+      ]
+    }
+  ]
+}
