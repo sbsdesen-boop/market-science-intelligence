@@ -1,0 +1,207 @@
+"""Minimal SQLite queue for MSI supervised agent tasks.
+
+Uses only Python's standard library. The queue stores the existing MSI task
+envelope as JSON and keeps runtime state/audit events in separate tables.
+This is a prototype, not a deployed worker service.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+STATUSES = {"queued", "in_progress", "blocked", "review_required", "completed", "rejected"}
+TERMINAL = {"completed", "rejected"}
+ALLOWED = {
+    "queued": {"in_progress", "blocked", "review_required", "rejected"},
+    "in_progress": {"queued", "blocked", "review_required", "completed", "rejected"},
+    "blocked": {"queued", "review_required", "rejected"},
+    "review_required": {"queued", "completed", "rejected", "blocked"},
+    "completed": set(),
+    "rejected": set(),
+}
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _parse_utc(value: str) -> datetime:
+    if not value.endswith("Z"):
+        raise ValueError("timestamps must be UTC ISO-8601 values ending in Z")
+    return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def connect(db_path: str | Path) -> sqlite3.Connection:
+    db = sqlite3.connect(str(db_path), timeout=30, isolation_level=None)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    db.execute("PRAGMA journal_mode = WAL")
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS tasks (
+        task_id TEXT PRIMARY KEY,
+        idempotency_key TEXT NOT NULL UNIQUE,
+        project_id TEXT NOT NULL,
+        agent_role TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN
+          ('queued','in_progress','blocked','review_required','completed','rejected')),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        lease_owner TEXT,
+        lease_expires_at TEXT,
+        attempt_count INTEGER NOT NULL DEFAULT 0 CHECK(attempt_count >= 0),
+        max_attempts INTEGER NOT NULL DEFAULT 2 CHECK(max_attempts >= 1),
+        last_error TEXT
+    );
+    CREATE TABLE IF NOT EXISTS task_events (
+        event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id TEXT NOT NULL REFERENCES tasks(task_id),
+        event_at TEXT NOT NULL,
+        actor TEXT NOT NULL,
+        from_status TEXT,
+        to_status TEXT NOT NULL,
+        detail TEXT NOT NULL DEFAULT '{}'
+    );
+    CREATE INDEX IF NOT EXISTS idx_tasks_queue ON tasks(status, created_at);
+    CREATE INDEX IF NOT EXISTS idx_events_task ON task_events(task_id, event_id);
+    CREATE TRIGGER IF NOT EXISTS task_events_no_update
+      BEFORE UPDATE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
+    CREATE TRIGGER IF NOT EXISTS task_events_no_delete
+      BEFORE DELETE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
+    """)
+    return db
+
+
+def enqueue(db: sqlite3.Connection, task: dict[str, Any], idempotency_key: str,
+            max_attempts: int = 2, actor: str = "orchestrator") -> dict[str, Any]:
+    required = ("task_id", "project_id", "agent_role", "question", "scope",
+                "expected_artifact", "acceptance_criteria", "as_of_utc", "status",
+                "approval_gates")
+    missing = [key for key in required if key not in task]
+    if missing:
+        raise ValueError(f"task envelope missing required fields: {', '.join(missing)}")
+    if task["status"] != "queued":
+        raise ValueError("new tasks must enter the queue with status='queued'")
+    if not idempotency_key.strip():
+        raise ValueError("idempotency_key must be non-empty")
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be >= 1")
+    _parse_utc(task["as_of_utc"])
+    now = utc_now()
+    payload = dict(task)
+    payload["status"] = "queued"
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        db.execute("""INSERT INTO tasks
+          (task_id,idempotency_key,project_id,agent_role,payload_json,status,
+           created_at,updated_at,max_attempts)
+          VALUES (?,?,?,?,?,'queued',?,?,?)""",
+          (task["task_id"], idempotency_key, task["project_id"], task["agent_role"],
+           json.dumps(payload, sort_keys=True), now, now, max_attempts))
+        db.execute("""INSERT INTO task_events
+          (task_id,event_at,actor,from_status,to_status,detail)
+          VALUES (?,?,?,NULL,'queued',?)""",
+          (task["task_id"], now, actor, json.dumps({"event":"enqueued"})))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return get_task(db, task["task_id"])
+
+
+def get_task(db: sqlite3.Connection, task_id: str) -> dict[str, Any] | None:
+    row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
+    payload = json.loads(payload_json)
+    deps = payload.get("depends_on", [])
+    if not deps:
+        return True
+    for dep in deps:
+        row = db.execute("SELECT status FROM tasks WHERE task_id=?", (dep,)).fetchone()
+        if row is None or row["status"] != "completed":
+            return False
+    return True
+
+
+def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300) -> dict[str, Any] | None:
+    if lease_seconds < 1:
+        raise ValueError("lease_seconds must be >= 1")
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
+    expiry = (now_dt + timedelta(seconds=lease_seconds)).isoformat(timespec="seconds").replace("+00:00", "Z")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        rows = db.execute("""SELECT * FROM tasks WHERE status='queued'
+          AND attempt_count < max_attempts ORDER BY created_at, task_id""").fetchall()
+        chosen = next((row for row in rows if _dependencies_ready(db, row["payload_json"])), None)
+        if chosen is None:
+            db.execute("COMMIT")
+            return None
+        old = chosen["status"]
+        db.execute("""UPDATE tasks SET status='in_progress',updated_at=?,
+          lease_owner=?,lease_expires_at=?,attempt_count=attempt_count+1
+          WHERE task_id=?""", (now, worker_id, expiry, chosen["task_id"]))
+        db.execute("""INSERT INTO task_events
+          (task_id,event_at,actor,from_status,to_status,detail)
+          VALUES (?,?,?,?,?,?)""",
+          (chosen["task_id"], now, worker_id, old, "in_progress",
+           json.dumps({"event":"claimed","lease_expires_at":expiry})))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return get_task(db, chosen["task_id"])
+
+
+def transition(db: sqlite3.Connection, task_id: str, new_status: str, actor: str,
+               detail: dict[str, Any] | None = None, error: str | None = None) -> dict[str, Any]:
+    if new_status not in STATUSES:
+        raise ValueError(f"unsupported status: {new_status}")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+        if row is None:
+            raise KeyError(task_id)
+        old = row["status"]
+        if new_status not in ALLOWED[old]:
+            raise ValueError(f"invalid transition: {old} -> {new_status}")
+        now = utc_now()
+        db.execute("""UPDATE tasks SET status=?,updated_at=?,lease_owner=NULL,
+          lease_expires_at=NULL,last_error=? WHERE task_id=?""",
+          (new_status, now, error, task_id))
+        db.execute("""INSERT INTO task_events
+          (task_id,event_at,actor,from_status,to_status,detail)
+          VALUES (?,?,?,?,?,?)""",
+          (task_id, now, actor, old, new_status, json.dumps(detail or {}, sort_keys=True)))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return get_task(db, task_id)
+
+
+def recover_expired_leases(db: sqlite3.Connection) -> int:
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
+    rows = db.execute("""SELECT task_id,attempt_count,max_attempts FROM tasks
+      WHERE status='in_progress' AND lease_expires_at IS NOT NULL
+      AND lease_expires_at <= ?""", (now,)).fetchall()
+    recovered = 0
+    for row in rows:
+        target = "queued" if row["attempt_count"] < row["max_attempts"] else "blocked"
+        transition(db, row["task_id"], target, "lease-reaper",
+                   {"event":"lease_expired","attempt_count":row["attempt_count"]},
+                   error="worker lease expired")
+        recovered += 1
+    return recovered
+
+
+def list_events(db: sqlite3.Connection, task_id: str) -> list[dict[str, Any]]:
+    return [dict(row) for row in db.execute(
+        "SELECT * FROM task_events WHERE task_id=? ORDER BY event_id", (task_id,))]
