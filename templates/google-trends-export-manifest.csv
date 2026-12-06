@@ -1,0 +1,2 @@
+protocol_id,protocol_version,workflow_id,series_id,vintage_id,asset_id,asset_label,query_object_type,selected_ui_label,query_url,geography,search_property,category,requested_period,actual_interval,retrieved_at_utc,browser_timezone,browser_locale,raw_filename,sha256,row_count,first_observation_date,last_observation_date,missing_or_suppressed_values,ui_warnings,terms_review_status,reviewer_status,notes
+MSI-DATA-PROTOCOL-GTRENDS-001,0.1,WF-2026-001,,,,,,,,Worldwide,Web Search,All categories,Past 5 years,,,,,,,,,,,,pending,pending,
