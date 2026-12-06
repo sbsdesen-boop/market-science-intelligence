@@ -248,3 +248,42 @@ Prioritize archive lifecycle edge cases rather than another batch of only large 
 For each, keep separate fields for exact archive folder, monthly/daily packaging presence, 1d child key range, official notice publication/update/effective times, and historical exchange kline evidence. Do not infer token delisting from pair removal or a missing archive key.
 
 Rights remain HOLD. No Binance Vision ZIP payloads or checksum objects were downloaded. No OKX CryptoScalp Pro changes.
+
+
+## Bounded lifecycle sample — legacy pairs, leveraged token, and new listing (2026-12-07)
+
+### AAVEUPUSDT — leveraged-token archive gap requires follow-up
+
+Official Binance notices:
+- AAVEUP/AAVEDOWN Spot leveraged tokens listed 2020-11-26 07:00 UTC: https://www.binance.com/en/support/announcement/detail/b9e985a8d2b24d0d8dfe80aee90ea7d7
+- AAVEUP/AAVEDOWN delisting and redemption cessation scheduled for 2022-02-17 03:00 UTC: https://www.binance.com/en/support/announcement/detail/83b0ed10abd646328bf104d871d03d70
+
+The inspected Vision monthly 1d key sample for AAVEUPUSDT runs 2020-11 through 2021-11 (13/13 monthly keys within that observed span). Therefore the archive key sequence ends about three months before the official delisting date. The gap from 2021-12 through the delisting month is not explained by the delisting date alone.
+
+A bounded historical Spot kline connector query for 2021-11-15 through 2021-12-05 returned an empty result. This is inconclusive: it may reflect historical endpoint/connector limitations or pair availability, and does not prove no trading occurred.
+
+**Assessment:** official listing and delisting schedule confirmed; archive end before official delisting is an unresolved archive/lifecycle anomaly. Keep separate from ordinary token delisting.
+
+### ADABIDR and ADAPAX — historical kline check inconclusive
+
+- ADABIDR monthly 1d key sample: 2021-06 through 2023-09 (28/28 observed month keys).
+- ADAPAX monthly 1d key sample: 2019-03 through 2020-04 (14/14 observed month keys).
+- Bounded Binance Spot kline connector requests near the last observed month returned empty results for both symbols.
+
+No official pair-removal notice with a reliable exact effective time was identified in this bounded search. The empty kline responses are not evidence of zero trades or a specific delisting date. Keep both cases as lifecycle-unresolved.
+
+A Binance 2023 announcement mentioning ADABIDR concerned disabling the Market Order - Total interface feature, not delisting; it must not be misclassified as a pair removal notice.
+
+### MONUSDT — recent listing explains why current history is short, not archive policy
+
+Official Binance listing notice states MON/USDT Spot trading opened 2026-12-02 10:00 UTC: https://www.binance.com/en/support/announcement/detail/05eeda9d94484204b67d2fb8dd7ebd38
+
+A bounded Binance Spot kline connector request returned daily candles for the first observed trading days from 2026-12-02 onward. The master inventory has MONUSDT in the daily packaging folder list but the earlier monthly 1d child-key query returned no ZIP keys. Because this is a newly listed market after the prior monthly sample snapshot, do not classify it as a delisting or missing-history event yet; recheck monthly packaging after the next archive publication cycle.
+
+### Evidence classification and next actions
+
+- AAVEUP listing/delisting schedule: CONFIRMED by official Binance notices.
+- AAVEUP archive ending 2021-11 before scheduled 2022-02-17 delisting: CONFIRMED as a key-list observation; cause UNRESOLVED.
+- ADABIDR/ADAPAX last-month lifecycle: UNRESOLVED; empty connector kline responses are inconclusive.
+- MONUSDT listing at 2026-12-02 10:00 UTC: CONFIRMED by official Binance notice; monthly archive availability pending recheck.
+- No raw Binance Vision ZIP payloads/checksums downloaded; rights remain HOLD.
