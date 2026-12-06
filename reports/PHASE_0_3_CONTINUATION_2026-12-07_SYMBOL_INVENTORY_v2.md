@@ -402,3 +402,24 @@ Do not infer ADAPAX delisting from other PAX pair removals. Continue searching h
 - ADAPAX final returned kline boundary 2020-04-03 12:00 UTC: CORROBORATED by Binance Spot 1h kline connector.
 - ADAPAX exact official pair delisting time/reason: UNRESOLVED; no direct ADA/PAX notice found in bounded search.
 - Raw Vision ZIP payload/checksum: NOT VERIFIED; Binance Vision rights remain HOLD.
+
+
+## ADAPAX — PAX/USDP rebrand assessed; April 2020 cessation still unresolved (2026-12-07)
+
+Binance officially completed the Paxos Standard (PAX) rebrand to Pax Dollar (USDP) on 2021-09-13. This is more than a year after the final ADAPAX hourly kline returned by the Binance connector (2020-04-03 11:00-11:59:59.999 UTC). Therefore the 2021 PAX-to-USDP rebrand cannot explain the April 2020 ADAPAX kline boundary. It may explain later quote-asset naming/history only; do not backdate the rebrand to 2020.
+
+Primary source: https://www.binance.com/en/support/announcement/detail/627ea984daa44ee4a5ac27fe658cc180
+
+A third-party historical market page (ChartExchange) labels ADAPAX inactive at 2020-04-02 20:00 EDT (= 2020-04-03 00:00 UTC), while its displayed daily data includes 2020-04-03. This timestamp conflicts with the Binance connector response, which returns hourly candles through 2020-04-03 11:59:59.999 UTC. Another third-party archive catalog (Crypto Archive) lists ADA/PAX as delisted and its minute/tick history ending 2020-04-03, but does not provide an authoritative Binance delisting timestamp in the surfaced listing. These are secondary corroborations of a delisted market and approximate last-data date, not proof of Binance's exact administrative action time.
+
+Official Binance notices located for PAX pair removals in 2019-09, 2019-11, 2019-12, 2020-02, and 2020-07 do not explicitly name ADA/PAX. No pair-specific ADA/PAX Binance notice was identified in this bounded search. The 2021 rebrand notice is not a pair-delisting notice.
+
+**Updated classification:**
+- PAX (Paxos Standard) rebrand to USDP completed on Binance 2021-09-13: CONFIRMED by official Binance notice.
+- ADAPAX market identity as ADA/PAX: SUPPORTED by third-party catalog and exchange symbol mapping; historical pair identity still should be preserved as an alias.
+- Last Binance connector hourly kline returned 2020-04-03 11:59:59.999 UTC: CORROBORATED API observation.
+- Third-party inactive timestamp 2020-04-03 00:00 UTC: SECONDARY / CONFLICTING; do not treat as authoritative.
+- Exact official Binance ADAPAX removal timestamp and cause: UNRESOLVED.
+- Raw Vision ZIP payload/checksum and trade-by-trade tape: NOT VERIFIED; Vision rights HOLD.
+
+Next evidence target: Binance archived symbol-status snapshots or a direct historical exchange listing record for ADA/PAX around 2020-04-03. Do not substitute the later PAX->USDP rebrand or removal of unrelated PAX pairs for an ADA/PAX delisting event.
