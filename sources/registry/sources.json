@@ -355,23 +355,23 @@
         "news_diffusion"
       ],
       "publication_date": null,
-      "coverage": "Recent search covers the last 7 days; full-archive search can cover posts back to 2006 subject to eligible access tier and developer approval.",
+      "coverage": "Official Search Posts docs state Recent Search covers the last 7 days and is available to all developers; Full-Archive Search reaches back to March 2006 and is available to pay-per-use and Enterprise customers.",
       "geographic_scope": "global_platform",
       "access_method": [
         "api"
       ],
       "license_or_terms": "Developer account, approved app, applicable developer agreement, policy, access tier, pricing and rate limits required. Review terms before collecting, storing or redistributing data.",
       "retrieval_timestamp_utc": null,
-      "reliability_assessment": "candidate; first-party platform source for posts available through granted API access, but not representative of all users or public opinion.",
+      "reliability_assessment": "official documentation metadata checked on 2026-12-06; actual MSI access/entitlement and use-specific rights not tested or approved.",
       "limitations": [
         "Historical full archive is access-tier restricted.",
         "API access and pricing may change.",
         "Posts are not a representative sample of the population.",
         "Deleted or protected content and policy changes affect retention and availability."
       ],
-      "review_state": "candidate_unreviewed",
+      "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
-      "notes": "Official documentation describes recent and full-archive search. No X API credentials or access entitlement has been tested for MSI."
+      "notes": "Official endpoint documentation checked 2026-12-06. Recent Search: up to 100 posts/request; Full-Archive: up to 500 posts/request. No MSI developer account, app credentials, entitlement or pricing has been tested. Historical collection must be point-in-time and policy-compliant."
     },
     {
       "source_id": "SRC-REDDIT-RFR-001",
@@ -385,23 +385,23 @@
         "attention"
       ],
       "publication_date": null,
-      "coverage": "Reddit provides a specific Reddit for Researchers program; standard Data API access is not automatically an authorized route for academic research.",
+      "coverage": "Reddit for Researchers is restricted to eligible sponsored academic researchers affiliated with accredited higher-education institutions. Its dataset describes a five-year historical window with a six-month delay, monthly updates and exclusions for deleted/private/restricted/spam content.",
       "geographic_scope": "global_platform",
       "access_method": [
         "application_required"
       ],
-      "license_or_terms": "Research access must follow Reddit for Researchers eligibility and approval. Data API terms, deletion obligations, privacy and use restrictions apply; no scraping or unauthorized API access.",
+      "license_or_terms": "Eligibility, institutional sponsorship, research ethics review/exemption and non-commercial project approval are required. No redistribution; offline copies only when strictly needed; deleted content and derivatives must be removed under program rules.",
       "retrieval_timestamp_utc": null,
-      "reliability_assessment": "candidate; official policy source for access rules, not a guarantee of data availability.",
+      "reliability_assessment": "official documentation metadata checked on 2026-12-06; actual MSI access/entitlement and use-specific rights not tested or approved.",
       "limitations": [
         "Researcher eligibility and approval required.",
         "Content deleted by users must be removed under platform requirements.",
         "Commercial use and AI model training have additional restrictions.",
         "Community populations are self-selected."
       ],
-      "review_state": "candidate_unreviewed",
+      "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
-      "notes": "Do not use ordinary Reddit developer API as a substitute for the official research program."
+      "notes": "Official RFR program rules checked 2026-12-06. MSI eligibility is not established; treat as blocked unless the owner independently meets and obtains approval. No ordinary API or scraping workaround."
     },
     {
       "source_id": "SRC-GTRENDS-001",
@@ -415,7 +415,7 @@
         "event_attention"
       ],
       "publication_date": null,
-      "coverage": "Search interest time series available through the Trends interface; an API alpha advertises up to five years of data and regular interval aggregation for accepted testers.",
+      "coverage": "Google Trends UI offers normalized search-interest exports; the API alpha advertises a rolling five-year window, daily/weekly/monthly/yearly aggregation and geography, with consistently scaled (not absolute search-volume) values.",
       "geographic_scope": "global_with_country_and_region_filters",
       "access_method": [
         "public_website",
@@ -424,15 +424,15 @@
       ],
       "license_or_terms": "Review Google Trends terms and current API alpha access conditions; exported values are normalized search-interest indices, not absolute search counts.",
       "retrieval_timestamp_utc": null,
-      "reliability_assessment": "candidate; useful proxy for search interest, not direct measurement of investor sentiment or social posting.",
+      "reliability_assessment": "official documentation metadata checked on 2026-12-06; actual MSI access/entitlement and use-specific rights not tested or approved.",
       "limitations": [
         "Interface data is normalized and sampling/methodology may affect comparisons.",
         "Programmatic API is alpha and access is restricted.",
         "Search interest does not identify user intent or trading behavior."
       ],
-      "review_state": "candidate_unreviewed",
+      "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
-      "notes": "CSV export documented by Google; API alpha application exists but access for MSI is unconfirmed."
+      "notes": "Official API alpha docs checked 2026-12-06. Access is limited to accepted alpha testers; no MSI application/entitlement tested. UI CSV is a query-relative normalized proxy and must not be treated as absolute search volume or direct investor sentiment."
     }
   ]
 }
