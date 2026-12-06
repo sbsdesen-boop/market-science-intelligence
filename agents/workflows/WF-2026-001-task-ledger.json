@@ -135,6 +135,136 @@
         "Need to decide whether X historical access cost is acceptable",
         "Reddit eligibility is unconfirmed"
       ]
+    },
+    {
+      "task_id": "TASK-WF001-SCIENCE",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "science",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Translate the source review into measurable constructs and falsifiable safeguards for the pilot.",
+      "scope": "Use the reviewed hypothesis and the 2024 cross-asset paper only as a mechanism and reverse-causality warning; do not infer crypto evidence.",
+      "allowed_source_classes": [
+        "Peer-reviewed research metadata and abstract",
+        "MSI hypothesis and experiment records"
+      ],
+      "input_record_ids": [
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [
+        "https://doi.org/10.1016/j.irfa.2024.103643"
+      ],
+      "expected_artifact": "Refined operational definitions and reverse-direction diagnostic",
+      "acceptance_criteria": [
+        "Separate search interest, post counts and sentiment",
+        "Preserve predictive not causal claim",
+        "Specify volatility-to-attention reverse-direction diagnostic"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [],
+      "status": "completed",
+      "output_artifact_ids": [
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "limitations": [
+        "Literature result concerns traditional asset classes, not crypto"
+      ],
+      "unresolved_questions": [
+        "Will the reverse-direction effect replicate in crypto data?"
+      ]
+    },
+    {
+      "task_id": "TASK-WF001-MARKET",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "market",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Define the minimum market-data contract and determine whether current MSI smoke-test evidence is enough for modeling.",
+      "scope": "Use the existing Phase 0.3 report only; no claim of full universe or historical OHLCV validation.",
+      "allowed_source_classes": [
+        "MSI market-data smoke-test report",
+        "Official provider documentation"
+      ],
+      "input_record_ids": [
+        "SRC-BINANCE-001",
+        "SRC-MASSIVE-001"
+      ],
+      "source_references": [
+        "https://developers.binance.com/docs/binance-spot-api-docs",
+        "https://massive.com/"
+      ],
+      "expected_artifact": "Market data contract and modeling readiness decision",
+      "acceptance_criteria": [
+        "Separate venues, instrument types and quote currencies",
+        "Specify UTC bar and OHLCV quality gates",
+        "State current sample limitations"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human approval before paid provider access or expanded data acquisition"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "markets/PUBLIC_ATTENTION_MARKET_DATA_CONTRACT.md",
+        "reports/PHASE-0-3-MARKET-UNIVERSE-SMOKE-TEST-2026-12-06.md"
+      ],
+      "limitations": [
+        "Only one asset and four completed daily bars were cross-checked in the existing smoke test"
+      ],
+      "unresolved_questions": [
+        "What is the survivorship-aware asset universe?",
+        "Can historical OHLCV overlap with a legally accessible attention dataset?"
+      ]
+    },
+    {
+      "task_id": "TASK-WF001-VALIDATION",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "validation",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Independently review the proposed source selection, measurement definitions and market-data contract.",
+      "scope": "Challenge the evidence, access gates, leakage controls and inference boundaries. Reviewer must be distinct from the hypothesis author.",
+      "allowed_source_classes": [
+        "Official source documentation",
+        "Primary research",
+        "Versioned MSI records"
+      ],
+      "input_record_ids": [
+        "HYP-2026-001",
+        "EXP-2026-001",
+        "SRC-XAPI-001",
+        "SRC-REDDIT-RFR-001",
+        "SRC-GTRENDS-001"
+      ],
+      "source_references": [
+        "https://docs.x.com/x-api/posts/search/introduction",
+        "https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program",
+        "https://developers.google.com/search/apis/trends",
+        "https://doi.org/10.1016/j.irfa.2024.103643"
+      ],
+      "expected_artifact": "Independent validation decision and challenge log",
+      "acceptance_criteria": [
+        "Reviewer is independent of hypothesis author",
+        "Verify all access and rights claims",
+        "Check measurement separation and reverse causality",
+        "Check market sample limitations",
+        "Issue supported/rejected/inconclusive recommendation"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [],
+      "status": "blocked",
+      "output_artifact_ids": [],
+      "limitations": [
+        "No separately deployed Validation Agent or independent reviewer is available in the current workflow"
+      ],
+      "unresolved_questions": [
+        "A distinct reviewer must inspect and sign off before this workflow can pass the independent validation gate."
+      ]
     }
   ]
 }
