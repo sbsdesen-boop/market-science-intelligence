@@ -265,6 +265,101 @@
       "unresolved_questions": [
         "A distinct reviewer must inspect and sign off before this workflow can pass the independent validation gate."
       ]
+    },
+    {
+      "task_id": "TASK-WF001-TRENDS-PROTOCOL",
+      "parent_task_id": "TASK-WF001-ORCH",
+      "project_id": "MSI",
+      "agent_role": "social_intelligence",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Design a reproducible, terms-aware Google Trends UI CSV measurement protocol without collecting data.",
+      "scope": "Define query semantics, fixed pilot scope, export provenance, UTC alignment, normalization/sampling caveats, revision checks and acceptance criteria. No scraping, API access or data collection.",
+      "allowed_source_classes": [
+        "Official Google Trends documentation",
+        "Versioned MSI research records"
+      ],
+      "input_record_ids": [
+        "SRC-GTRENDS-001",
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [
+        "https://support.google.com/trends/answer/4365533",
+        "https://support.google.com/trends/answer/4365538",
+        "https://support.google.com/trends/answer/4359550",
+        "https://support.google.com/trends/answer/4355000"
+      ],
+      "expected_artifact": "Versioned Google Trends UI CSV protocol, manifest template and preflight checklist",
+      "acceptance_criteria": [
+        "Distinguish Topics from language-specific Search terms",
+        "No cross-query raw index comparisons without a separately validated calibration method",
+        "Preserve raw export vintages, retrieval timestamps and SHA-256",
+        "Record UTC and interval behavior without interpolation",
+        "Document sampling, normalization, low-volume and noise limitations",
+        "No collection begins before terms review and human approval"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Human review of applicable Google Terms before first export"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "social-media-intelligence/GOOGLE_TRENDS_UI_CSV_PROTOCOL_v0.1.md",
+        "templates/google-trends-export-manifest.csv",
+        "templates/google-trends-export-preflight.md"
+      ],
+      "limitations": [
+        "Design only; no CSV export or access entitlement tested",
+        "No independent reviewer has approved the protocol"
+      ],
+      "unresolved_questions": [
+        "Does the Explore UI return daily data for the proposed Past 5 years query?",
+        "Can the same export be reproduced across three retrieval vintages?",
+        "What do applicable Google Terms permit for the intended storage and analysis?"
+      ]
+    },
+    {
+      "task_id": "TASK-WF001-TRENDS-PREFLIGHT",
+      "parent_task_id": "TASK-WF001-TRENDS-PROTOCOL",
+      "project_id": "MSI",
+      "agent_role": "validation",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Review the protocol preflight gates before any Google Trends export is collected.",
+      "scope": "Checklist is prepared, but actual independent review and terms review remain outstanding; do not self-certify.",
+      "allowed_source_classes": [
+        "Official Google Trends documentation",
+        "Versioned MSI protocol artifacts"
+      ],
+      "input_record_ids": [
+        "SRC-GTRENDS-001",
+        "HYP-2026-001",
+        "EXP-2026-001"
+      ],
+      "source_references": [
+        "https://support.google.com/trends/answer/4365533",
+        "https://support.google.com/trends/answer/4365538"
+      ],
+      "expected_artifact": "Independent preflight review decision",
+      "acceptance_criteria": [
+        "Reviewer is distinct from protocol author",
+        "Terms and attribution gates are checked",
+        "Query reproducibility and UTC interval handling are checked",
+        "No data collection or modeling is approved by default"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [],
+      "status": "blocked",
+      "output_artifact_ids": [
+        "templates/google-trends-export-preflight.md"
+      ],
+      "limitations": [
+        "No separate independent reviewer is currently assigned"
+      ],
+      "unresolved_questions": [
+        "Who will provide independent protocol review?"
+      ]
     }
   ]
 }
