@@ -342,6 +342,97 @@
       "review_state": "candidate_unreviewed",
       "last_checked_utc": "2026-12-06T00:00:00Z",
       "notes": "Connector endpoint discovery succeeded. A small X:BTCUSD daily aggregate request returned two bars for 2026-12-04 to 2026-12-06; smoke test only, not cross-validated."
+    },
+    {
+      "source_id": "SRC-XAPI-001",
+      "title": "X API v2 — Search Posts",
+      "publisher": "X Corp.",
+      "canonical_url": "https://docs.x.com/x-api/posts/search/introduction",
+      "source_type": "social_media_api",
+      "domains": [
+        "public_social_media",
+        "attention",
+        "news_diffusion"
+      ],
+      "publication_date": null,
+      "coverage": "Recent search covers the last 7 days; full-archive search can cover posts back to 2006 subject to eligible access tier and developer approval.",
+      "geographic_scope": "global_platform",
+      "access_method": [
+        "api"
+      ],
+      "license_or_terms": "Developer account, approved app, applicable developer agreement, policy, access tier, pricing and rate limits required. Review terms before collecting, storing or redistributing data.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate; first-party platform source for posts available through granted API access, but not representative of all users or public opinion.",
+      "limitations": [
+        "Historical full archive is access-tier restricted.",
+        "API access and pricing may change.",
+        "Posts are not a representative sample of the population.",
+        "Deleted or protected content and policy changes affect retention and availability."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "Official documentation describes recent and full-archive search. No X API credentials or access entitlement has been tested for MSI."
+    },
+    {
+      "source_id": "SRC-REDDIT-RFR-001",
+      "title": "Reddit for Researchers / Reddit Data Access",
+      "publisher": "Reddit",
+      "canonical_url": "https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data",
+      "source_type": "social_forum_research_access",
+      "domains": [
+        "public_social_media",
+        "community_behavior",
+        "attention"
+      ],
+      "publication_date": null,
+      "coverage": "Reddit provides a specific Reddit for Researchers program; standard Data API access is not automatically an authorized route for academic research.",
+      "geographic_scope": "global_platform",
+      "access_method": [
+        "application_required"
+      ],
+      "license_or_terms": "Research access must follow Reddit for Researchers eligibility and approval. Data API terms, deletion obligations, privacy and use restrictions apply; no scraping or unauthorized API access.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate; official policy source for access rules, not a guarantee of data availability.",
+      "limitations": [
+        "Researcher eligibility and approval required.",
+        "Content deleted by users must be removed under platform requirements.",
+        "Commercial use and AI model training have additional restrictions.",
+        "Community populations are self-selected."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "Do not use ordinary Reddit developer API as a substitute for the official research program."
+    },
+    {
+      "source_id": "SRC-GTRENDS-001",
+      "title": "Google Trends",
+      "publisher": "Google",
+      "canonical_url": "https://trends.google.com/",
+      "source_type": "search_interest_dataset",
+      "domains": [
+        "search_attention",
+        "public_interest",
+        "event_attention"
+      ],
+      "publication_date": null,
+      "coverage": "Search interest time series available through the Trends interface; an API alpha advertises up to five years of data and regular interval aggregation for accepted testers.",
+      "geographic_scope": "global_with_country_and_region_filters",
+      "access_method": [
+        "public_website",
+        "csv_export",
+        "api_alpha_application"
+      ],
+      "license_or_terms": "Review Google Trends terms and current API alpha access conditions; exported values are normalized search-interest indices, not absolute search counts.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate; useful proxy for search interest, not direct measurement of investor sentiment or social posting.",
+      "limitations": [
+        "Interface data is normalized and sampling/methodology may affect comparisons.",
+        "Programmatic API is alpha and access is restricted.",
+        "Search interest does not identify user intent or trading behavior."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "CSV export documented by Google; API alpha application exists but access for MSI is unconfirmed."
     }
   ]
 }
