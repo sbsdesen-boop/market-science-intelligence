@@ -56,6 +56,14 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
         max_attempts INTEGER NOT NULL DEFAULT 2 CHECK(max_attempts >= 1),
         last_error TEXT
     );
+    CREATE TABLE IF NOT EXISTS artifacts (
+        artifact_id TEXT PRIMARY KEY,
+        task_id TEXT NOT NULL REFERENCES tasks(task_id),
+        created_at TEXT NOT NULL,
+        content TEXT NOT NULL,
+        content_sha256 TEXT NOT NULL,
+        provenance_json TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS task_events (
         event_id INTEGER PRIMARY KEY AUTOINCREMENT,
         task_id TEXT NOT NULL REFERENCES tasks(task_id),
@@ -119,7 +127,9 @@ def get_task(db: sqlite3.Connection, task_id: str) -> dict[str, Any] | None:
 
 def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
     payload = json.loads(payload_json)
-    deps = payload.get("depends_on", [])
+    deps = list(payload.get("depends_on", []))
+    if payload.get("parent_task_id"):
+        deps.append(payload["parent_task_id"])
     if not deps:
         return True
     for dep in deps:
@@ -209,3 +219,49 @@ def recover_expired_leases(db: sqlite3.Connection) -> int:
 def list_events(db: sqlite3.Connection, task_id: str) -> list[dict[str, Any]]:
     return [dict(row) for row in db.execute(
         "SELECT * FROM task_events WHERE task_id=? ORDER BY event_id", (task_id,))]
+
+
+
+def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: str,
+                           content: str, provenance: list[str], actor: str) -> dict[str, Any]:
+    """Persist immutable output+provenance before allowing completed status."""
+    import hashlib
+    if not content.strip():
+        raise ValueError("artifact content must be non-empty")
+    if not provenance:
+        raise ValueError("at least one provenance reference is required")
+    row = db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+    if row is None:
+        raise KeyError(task_id)
+    if row["status"] != "in_progress":
+        raise ValueError("only an in_progress task can be completed")
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    now = utc_now()
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        db.execute("""INSERT INTO artifacts
+          (artifact_id,task_id,created_at,content,content_sha256,provenance_json)
+          VALUES (?,?,?,?,?,?)""",
+          (artifact_id, task_id, now, content, digest, json.dumps(provenance, sort_keys=True)))
+        task_row = db.execute("SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+        payload = json.loads(task_row["payload_json"])
+        payload.setdefault("output_artifact_ids", []).append(artifact_id)
+        payload["status"] = "completed"
+        db.execute("""UPDATE tasks SET status='completed',payload_json=?,updated_at=?,
+          lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
+          (json.dumps(payload, sort_keys=True), now, task_id))
+        db.execute("""INSERT INTO task_events
+          (task_id,event_at,actor,from_status,to_status,detail)
+          VALUES (?,?,?,'in_progress','completed',?)""",
+          (task_id, now, actor, json.dumps({"artifact_id":artifact_id,"sha256":digest,
+                                           "provenance":provenance}, sort_keys=True)))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return get_task(db, task_id)
+
+
+def get_artifact(db: sqlite3.Connection, artifact_id: str) -> dict[str, Any] | None:
+    row = db.execute("SELECT * FROM artifacts WHERE artifact_id=?", (artifact_id,)).fetchone()
+    return dict(row) if row else None
