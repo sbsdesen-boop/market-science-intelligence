@@ -516,3 +516,28 @@ A fresh Binance Spot connector request was made for each of the ten initial USDT
 5. Then formally activate Phase 1 analysis on the bounded cohort and incrementally expand coverage.
 
 No OKX CryptoScalp Pro changes. No independent reviewer sign-off has been fabricated.
+
+## Binance Vision rights decision — conditional local research approved (2026-12-07)
+
+Project-owner decision: use the expressly stated non-commercial research permissions in Binance Vision Terms and Conditions v1.0 (last updated 2026-08-26) as the operating basis. The project will not wait for an individual Binance response before conducting bounded local research.
+
+### Operational classification
+
+- `CONDITIONAL_NONCOMMERCIAL_LOCAL_RESEARCH`: private/local non-commercial research and personal non-production historical backtesting, provided the CC BY-NC-SA 4.0 licence and all applicable dataset terms are followed.
+- `HOLD_PUBLIC_REDISTRIBUTION`: do not publicly host or redistribute raw archives or derivative historical/real-time data feeds until the applicable licence obligations and scope have been separately reviewed.
+- `HOLD_COMMERCIAL_PRODUCTION`: no commercial use, live proprietary trading execution, commercial order generation, compensated signal distribution, or integration into commercial trading-bot/platform products without the required separate written licence.
+
+### Working controls
+
+1. Acquire only a bounded initial cohort needed for research; do not mirror the full archive.
+2. Keep raw ZIP/CSV payloads in the private local research environment; do not commit raw payloads to the public GitHub repository.
+3. Record the official dataset source, retrieval UTC, exact object key, sidecar checksum, local SHA-256, licence/version and any transformations.
+4. Attribute Binance Vision and preserve the applicable CC BY-NC-SA obligations for any permitted sharing of research outputs.
+5. Treat third-party data embedded in a dataset as potentially subject to separate terms.
+6. This is a documented operational interpretation for the stated non-commercial research use, not a legal opinion or blanket authorization for every downstream use.
+
+### Phase 0.3 next action
+
+Proceed with a small, bounded Binance Vision Spot 1d monthly ZIP sample for the frozen initial cohort, then run Gate 1: checksum verification, UTC timestamp interpretation, duplicate timestamps, daily interval gaps, OHLC consistency, nonnegative base/quote volume, trade-count validity, nulls and source lineage. Keep the result local/private. Update the coverage matrix only with observed evidence. Do not wait for full-market coverage or legacy-symbol resolution.
+
+No changes to OKX CryptoScalp Pro. The independent human-review gate remains separate and open.
