@@ -1,5 +1,8 @@
 import base64
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -45,7 +48,10 @@ class ReviewSignatureTests(unittest.TestCase):
     def envelope(self, payload=None):
         payload = payload or self.payload
         signature = self.private.sign(canonical_payload_bytes(payload))
-        return {"payload": payload, "signature_base64": base64.b64encode(signature).decode("ascii")}
+        return {
+            "payload": payload,
+            "signature_base64": base64.b64encode(signature).decode("ascii"),
+        }
 
     def test_valid_signature_and_artifact_binding(self):
         result = verify_review(
@@ -66,7 +72,10 @@ class ReviewSignatureTests(unittest.TestCase):
             verify_review(self.envelope(), self.registry, {"report-1": "b" * 64})
 
     def test_untrusted_or_provisional_key_rejected(self):
-        registry = {**self.registry, "keys": [{**self.registry["keys"][0], "status": "provisional"}]}
+        registry = {
+            **self.registry,
+            "keys": [{**self.registry["keys"][0], "status": "provisional"}],
+        }
         with self.assertRaises(ReviewVerificationError):
             verify_review(self.envelope(), registry, self.hashes)
 
@@ -87,6 +96,28 @@ class ReviewSignatureTests(unittest.TestCase):
     def test_float_payload_rejected(self):
         with self.assertRaises(ReviewVerificationError):
             canonical_payload_bytes({"metric": 0.25})
+
+    def test_file_artifact_hash_is_bound_to_signed_review(self):
+        artifact_bytes = b"Momentum Radar test review artifact\\n"
+        actual_hash = hashlib.sha256(artifact_bytes).hexdigest()
+        payload = {
+            **self.payload,
+            "artifacts": [{"artifact_id": "file-backed-report", "sha256": actual_hash}],
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            artifact_path = Path(temp_dir) / "review-artifact.txt"
+            artifact_path.write_bytes(artifact_bytes)
+            observed_hash = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+            self.assertEqual(observed_hash, actual_hash)
+            result = verify_review(
+                self.envelope(payload),
+                self.registry,
+                {"file-backed-report": observed_hash},
+                expected_reviewer_identity="reviewer-human-1",
+                author_identity="author-1",
+            )
+        self.assertEqual(result["cryptographic_signature"], "valid")
+        self.assertEqual(result["artifact_count"], 1)
 
 
 if __name__ == "__main__":
