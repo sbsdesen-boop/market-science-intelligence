@@ -33,19 +33,20 @@ MSI is not a trading bot and does not execute trades. Investment decisions remai
 MSI is independent of Momentum Radar and OKX CryptoScalp Pro. No bot code, parameters, thresholds, logs, or execution workflows are changed or automatically integrated through MSI.
 
 ## Repository map
-- `governance/` — charter, evidence, source, and agent-permission policies
-- `docs/` — architecture and research methods
-- `sources/` — source registry and source notes
-- `knowledge/` — curated multidisciplinary concepts
-- `people/` — critical case studies of researchers and practitioners
-- `human-performance/` — decision-making, learning, focus, and performance
-- `social-intelligence/`, `news-intelligence/`, `social-media-intelligence/` — social and event research
-- `markets/` — asset classes and macro research
-- `hypotheses/` — proposed and evaluated hypotheses
-- `experiments/` — reproducible research records
-- `agents/` — agent roles and constraints
-- `reports/` — durable research outputs
-- `tests/` — validation checks
+- governance/ — charter, evidence, source, archive-intake and agent-permission policies
+- docs/ — architecture, research methods, source acquisition and agent deployment plans
+- sources/ — canonical source registry, candidate inventory and source notes
+- knowledge/ — curated multidisciplinary concepts
+- people/ — critical case studies of researchers and practitioners
+- human-performance/ — decision-making, learning, focus, and performance
+- social-intelligence/, news-intelligence/, social-media-intelligence/ — social and event research
+- markets/ — asset classes and macro research
+- hypotheses/ — proposed and evaluated hypotheses
+- experiments/ — reproducible research records
+- agents/ — agent roles, task envelope and handoff protocol
+- templates/ — experiment, thinker case-study and advisory-brief templates
+- reports/ — durable research outputs and archive curation records
+- tests/ — validation checks
 
 ## Current status
-Foundation initialized. This repository does not imply that live agents, continuous feeds, or automated trading are running.
+Repository foundation, agent role contracts and deployment plan are documented. **The agents are not yet running as a production multi-agent system.** Persistent workers, task queue, continuous monitoring and live ingestion require a separately deployed and tested runtime. No automated trading is performed.
