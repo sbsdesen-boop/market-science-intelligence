@@ -8,6 +8,7 @@ on:
       - "schemas/**"
       - "agents/workflows/**"
       - "scripts/validate_task_ledger.py"
+      - "scripts/run_supervised_pilot.py"
       - "requirements-dev.txt"
       - ".github/workflows/msi-runtime-tests.yml"
   pull_request:
