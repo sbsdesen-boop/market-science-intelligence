@@ -8,15 +8,26 @@
       "publisher": "OurResearch",
       "canonical_url": "https://openalex.org/",
       "source_type": "scholarly_metadata_database",
-      "domains": ["science", "economics", "social_science", "computer_science"],
+      "domains": [
+        "science",
+        "economics",
+        "social_science",
+        "computer_science"
+      ],
       "publication_date": null,
       "coverage": "Scholarly works, authors, institutions, venues, and concepts; exact coverage varies by record and ingestion.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "api"],
+      "access_method": [
+        "public_website",
+        "api"
+      ],
       "license_or_terms": "Review current API and data terms before bulk retrieval or redistribution; not yet reviewed for MSI use.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; useful discovery and metadata index, not a substitute for checking the underlying publication.",
-      "limitations": ["Metadata and coverage may contain errors or omissions.", "Underlying full text rights are separate."],
+      "limitations": [
+        "Metadata and coverage may contain errors or omissions.",
+        "Underlying full text rights are separate."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Candidate discovery index. Verify API terms, rate limits, and record-level metadata before use."
@@ -27,15 +38,26 @@
       "publisher": "Crossref",
       "canonical_url": "https://www.crossref.org/",
       "source_type": "scholarly_metadata_registry",
-      "domains": ["science", "economics", "social_science", "computer_science"],
+      "domains": [
+        "science",
+        "economics",
+        "social_science",
+        "computer_science"
+      ],
       "publication_date": null,
       "coverage": "DOI registration metadata deposited by participating members.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "api"],
+      "access_method": [
+        "public_website",
+        "api"
+      ],
       "license_or_terms": "Review current REST API and metadata reuse terms before bulk retrieval; not yet reviewed for MSI use.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; authoritative for its registered DOI metadata, not a quality rating of the work.",
-      "limitations": ["Metadata completeness depends on member deposits.", "DOI registration does not imply peer-review quality."],
+      "limitations": [
+        "Metadata completeness depends on member deposits.",
+        "DOI registration does not imply peer-review quality."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Use to resolve bibliographic metadata and persistent identifiers."
@@ -46,15 +68,28 @@
       "publisher": "Federal Reserve Bank of St. Louis",
       "canonical_url": "https://fred.stlouisfed.org/",
       "source_type": "economic_data_portal",
-      "domains": ["macroeconomics", "rates", "employment", "inflation", "financial_conditions"],
+      "domains": [
+        "macroeconomics",
+        "rates",
+        "employment",
+        "inflation",
+        "financial_conditions"
+      ],
       "publication_date": null,
       "coverage": "Economic and financial time series from multiple providers; series-specific coverage and vintages apply.",
       "geographic_scope": "primarily_united_states_and_international_series",
-      "access_method": ["public_website", "api", "download"],
+      "access_method": [
+        "public_website",
+        "api",
+        "download"
+      ],
       "license_or_terms": "Review FRED API terms and the source-specific copyright/usage terms of each series before redistribution.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; inspect each series' source, units, frequency, seasonal adjustment, and revision policy.",
-      "limitations": ["Series may be revised.", "Different series have different source agencies, definitions, and licenses."],
+      "limitations": [
+        "Series may be revised.",
+        "Different series have different source agencies, definitions, and licenses."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "For point-in-time macro research, pair observations with ALFRED vintages where available."
@@ -65,15 +100,27 @@
       "publisher": "Federal Reserve Bank of St. Louis",
       "canonical_url": "https://alfred.stlouisfed.org/",
       "source_type": "historical_data_vintage_service",
-      "domains": ["macroeconomics", "rates", "employment", "inflation"],
+      "domains": [
+        "macroeconomics",
+        "rates",
+        "employment",
+        "inflation"
+      ],
       "publication_date": null,
       "coverage": "Historical vintages for supported FRED economic series.",
       "geographic_scope": "primarily_united_states_and_international_series",
-      "access_method": ["public_website", "api", "download"],
+      "access_method": [
+        "public_website",
+        "api",
+        "download"
+      ],
       "license_or_terms": "Review ALFRED/FRED API terms and series-specific source terms before use.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; valuable for reconstructing what data was available at a historical point in time.",
-      "limitations": ["Vintage coverage varies by series.", "Not every data source or revision history is necessarily represented."],
+      "limitations": [
+        "Vintage coverage varies by series.",
+        "Not every data source or revision history is necessarily represented."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Prefer vintages over latest revised values when evaluating historical decisions or forecasts."
@@ -84,15 +131,27 @@
       "publisher": "Bank for International Settlements",
       "canonical_url": "https://www.bis.org/",
       "source_type": "official_international_financial_institution",
-      "domains": ["monetary_policy", "banking", "financial_stability", "payments", "international_finance"],
+      "domains": [
+        "monetary_policy",
+        "banking",
+        "financial_stability",
+        "payments",
+        "international_finance"
+      ],
       "publication_date": null,
       "coverage": "Research, statistics, policy papers, and reports; each dataset/publication has its own scope.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "download"],
+      "access_method": [
+        "public_website",
+        "download"
+      ],
       "license_or_terms": "Review publication-specific copyright, data terms, and reuse permissions before storing or redistributing content.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; primary institutional source for its own publications and statistical releases.",
-      "limitations": ["Definitions and coverage vary by dataset.", "Institutional analysis should be distinguished from raw observations."],
+      "limitations": [
+        "Definitions and coverage vary by dataset.",
+        "Institutional analysis should be distinguished from raw observations."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Record individual dataset identifiers and methodology documents when used."
@@ -103,15 +162,27 @@
       "publisher": "International Monetary Fund",
       "canonical_url": "https://www.imf.org/",
       "source_type": "official_international_financial_institution",
-      "domains": ["macroeconomics", "global_trade", "sovereign_finance", "financial_stability"],
+      "domains": [
+        "macroeconomics",
+        "global_trade",
+        "sovereign_finance",
+        "financial_stability"
+      ],
       "publication_date": null,
       "coverage": "Country data, forecasts, working papers, reports, and policy publications.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "download", "api"],
+      "access_method": [
+        "public_website",
+        "download",
+        "api"
+      ],
       "license_or_terms": "Review IMF data/API and publication-specific reuse terms before bulk retrieval or redistribution.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; primary institutional source for its own data and publications.",
-      "limitations": ["Forecasts are estimates and subject to revision.", "Country coverage and definitions vary."],
+      "limitations": [
+        "Forecasts are estimates and subject to revision.",
+        "Country coverage and definitions vary."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Store forecast vintage and release date for point-in-time analysis."
@@ -122,15 +193,27 @@
       "publisher": "World Bank",
       "canonical_url": "https://data.worldbank.org/",
       "source_type": "international_development_data_portal",
-      "domains": ["macroeconomics", "development", "demographics", "global_trade"],
+      "domains": [
+        "macroeconomics",
+        "development",
+        "demographics",
+        "global_trade"
+      ],
       "publication_date": null,
       "coverage": "Country and regional indicators with indicator-specific definitions and time coverage.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "api", "download"],
+      "access_method": [
+        "public_website",
+        "api",
+        "download"
+      ],
       "license_or_terms": "Check the license and attribution requirements for each dataset; not all linked content necessarily shares one license.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; inspect indicator metadata, source agency, methodology, and update frequency.",
-      "limitations": ["Many indicators are annual or lagged.", "Country definitions and missingness vary."],
+      "limitations": [
+        "Many indicators are annual or lagged.",
+        "Country definitions and missingness vary."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Use indicator-level records rather than treating the portal as one homogeneous dataset."
@@ -141,15 +224,28 @@
       "publisher": "Organisation for Economic Co-operation and Development",
       "canonical_url": "https://www.oecd.org/en/data.html",
       "source_type": "international_economic_data_portal",
-      "domains": ["macroeconomics", "employment", "productivity", "trade", "public_policy"],
+      "domains": [
+        "macroeconomics",
+        "employment",
+        "productivity",
+        "trade",
+        "public_policy"
+      ],
       "publication_date": null,
       "coverage": "Member and partner economy statistics; coverage depends on indicator and dataset.",
       "geographic_scope": "international",
-      "access_method": ["public_website", "api", "download"],
+      "access_method": [
+        "public_website",
+        "api",
+        "download"
+      ],
       "license_or_terms": "Review current OECD data terms and dataset-specific conditions before reuse or redistribution.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; inspect indicator methodology, comparability, and country coverage.",
-      "limitations": ["Cross-country comparability may be affected by national statistical practices.", "Series may be revised."],
+      "limitations": [
+        "Cross-country comparability may be affected by national statistical practices.",
+        "Series may be revised."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Keep dataset identifiers and release/vintage information with extracted observations."
@@ -160,18 +256,92 @@
       "publisher": "U.S. Securities and Exchange Commission",
       "canonical_url": "https://www.sec.gov/edgar",
       "source_type": "regulatory_filings_database",
-      "domains": ["equities", "corporate_fundamentals", "regulation"],
+      "domains": [
+        "equities",
+        "corporate_fundamentals",
+        "regulation"
+      ],
       "publication_date": null,
       "coverage": "Filings submitted to the U.S. SEC; filing types and issuer coverage vary.",
       "geographic_scope": "united_states_regulated_issuers_and_filings",
-      "access_method": ["public_website", "api", "download"],
+      "access_method": [
+        "public_website",
+        "api",
+        "download"
+      ],
       "license_or_terms": "Review SEC developer guidance, fair-access policy, and applicable third-party content rights before automated collection.",
       "retrieval_timestamp_utc": null,
       "reliability_assessment": "candidate; primary source for filed documents, not a guarantee that issuer statements are accurate.",
-      "limitations": ["Filings can contain restatements, corrections, and forward-looking statements.", "Coverage is limited to SEC filing obligations."],
+      "limitations": [
+        "Filings can contain restatements, corrections, and forward-looking statements.",
+        "Coverage is limited to SEC filing obligations."
+      ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": null,
       "notes": "Preserve accession number, filing date, acceptance timestamp, and amendment relationships."
+    },
+    {
+      "source_id": "SRC-BINANCE-001",
+      "title": "Binance Spot and USDⓈ-M Futures Market Data",
+      "publisher": "Binance",
+      "canonical_url": "https://developers.binance.com/docs/binance-spot-api-docs",
+      "source_type": "exchange_market_data_api",
+      "domains": [
+        "crypto_spot",
+        "crypto_derivatives",
+        "market_microstructure"
+      ],
+      "publication_date": null,
+      "coverage": "Current exchange metadata, spot and USDⓈ-M futures tickers, klines, trades, order books, funding and open-interest endpoints; historical depth and availability vary by endpoint.",
+      "geographic_scope": "global_exchange_venue",
+      "access_method": [
+        "api"
+      ],
+      "license_or_terms": "Review current Binance API terms, rate limits, regional availability, and redistribution restrictions before production use; not yet reviewed for MSI use.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate; primary venue-level observations for Binance instruments only, not a consolidated global market record.",
+      "limitations": [
+        "24-hour ticker statistics are rolling windows and are not UTC daily close-to-close returns.",
+        "Spot and derivatives are separate markets and must remain separately classified.",
+        "Venue coverage excludes assets not listed on Binance.",
+        "Historical endpoint depth and contract lifecycle vary."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "Connector smoke test retrieved spot and USDⓈ-M futures 24h ticker datasets. This is not a validated daily +20% event scan; use UTC 1d klines and independent OHLCV checks."
+    },
+    {
+      "source_id": "SRC-MASSIVE-001",
+      "title": "Massive Market Data API",
+      "publisher": "Massive",
+      "canonical_url": "https://massive.com/",
+      "source_type": "multi_asset_market_data_api",
+      "domains": [
+        "equities",
+        "options",
+        "forex",
+        "crypto",
+        "futures",
+        "indices",
+        "economy"
+      ],
+      "publication_date": null,
+      "coverage": "API endpoint catalogue includes stocks, options, forex, crypto, futures, indices and selected U.S. economic series; endpoint-specific coverage and entitlements apply.",
+      "geographic_scope": "endpoint_specific",
+      "access_method": [
+        "api"
+      ],
+      "license_or_terms": "Review account plan, endpoint entitlements, data licensing, redistribution rights, and API limits before production use; not yet reviewed for MSI use.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate; structured market-data provider. Validate each endpoint's venue, instrument coverage, timestamp convention, and methodology before research use.",
+      "limitations": [
+        "Asset-class coverage is endpoint-specific and not necessarily globally exhaustive.",
+        "Crypto aggregates and stock aggregates use different timestamp/session conventions.",
+        "Some datasets may be plan-gated or delayed."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "Connector endpoint discovery succeeded. A small X:BTCUSD daily aggregate request returned two bars for 2026-12-04 to 2026-12-06; smoke test only, not cross-validated."
     }
   ]
 }
