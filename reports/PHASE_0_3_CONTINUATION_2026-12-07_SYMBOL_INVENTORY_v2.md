@@ -459,3 +459,27 @@ Once the minimum criteria above are met for a usable initial cohort, start Phase
 5. Move to Phase 1 as soon as the minimum exit criteria are satisfied, explicitly labeling coverage as an initial cohort rather than a full-market scan.
 
 This policy does not authorize changes to OKX CryptoScalp Pro, does not relax the independent human-review gate, and does not imply that Phase 1 has already started.
+
+
+## Initial Spot API access and schema probe — Phase 0.3 exit work (2026-12-07)
+
+### Official documentation review
+- Binance's official Spot API documentation identifies public market-data endpoints as unauthenticated (NONE) and directs public market-data requests to https://data-api.binance.vision.
+- The official market-data-only page lists GET /api/v3/klines among endpoints that do not require an API key.
+- Binance's official public-data README documents Spot kline fields: open time, OHLC, base-asset volume, close time, quote-asset volume, number of trades, taker-buy base volume, taker-buy quote volume and an unused field. It notes Spot timestamps from 2025-01-01 onward are in microseconds in Vision files; do not apply that archive-specific convention automatically to REST API responses.
+- Official references: https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md ; https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md ; https://github.com/binance/binance-public-data/blob/master/README.md
+
+### Connector smoke test (not a research dataset)
+- Current Spot exchangeInfo single-symbol query for BTCUSDT returned status=TRADING, baseAsset=BTC, quoteAsset=USDT, and timezone UTC.
+- Spot 1d kline query for BTCUSDT with limit=5 returned five chronological daily records with the documented 12-field structure.
+- A multi-symbol exchangeInfo request using a symbols array failed with HTTP 400 / Binance code -1101 ("Duplicate values for parameter 'symbols'") even though the submitted cohort list contained distinct symbols. A single-symbol request succeeded. Treat this as connector/request serialization behavior; do not infer duplicate instruments or exchange-side symbol duplication.
+- The five-row kline response was inspected only as a connectivity/schema smoke test. It has not been adopted into the research dataset, archived, or used for event classification.
+
+### Rights status — do not overstate
+- Public unauthenticated access is confirmed by official API documentation; this establishes technical accessibility, not a blanket licence for bulk extraction, retention, redistribution, publication or commercial use.
+- Binance Vision's separate dataset terms remain HOLD and must not be conflated with REST API endpoint documentation.
+- Applicable terms for the intended research use of public Spot REST market data have not yet been conclusively resolved in this project record. Keep this route TECHNICALLY_ACCESSIBLE_RIGHTS_REVIEW_REQUIRED; no bulk acquisition or persistent dataset build until reviewed.
+- References: https://developers.binance.com/en/docs/products/spot/rest-api ; https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md
+
+### Immediate next action
+Resolve the applicable terms for non-commercial historical research using public Spot REST klines. In parallel, prepare the cohort manifest and validation specification without copying or retaining market-data payloads. Once a permitted route is documented, acquire the bounded initial cohort and begin Phase 1. No OKX bot changes.
