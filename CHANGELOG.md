@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — SQLite task queue prototype
+- Added a standard-library SQLite task queue prototype aligned with the existing agent-task envelope and lowercase status vocabulary.
+- Added transactional task claiming, dependency checks, leases, bounded attempts, unique idempotency keys and append-only task event records.
+- Added unit tests and a queue contract document. Tests have not yet been executed in a controlled Python environment; no production worker/runtime is deployed.
+- Existing WF-2026-001 ledger and all approval/rights blockers remain unchanged. No social-data collection, bulk OHLCV download or OKX modification was performed.
+
 ## 2026-12-06 — Agent workflow foundation and archive curation
 - Added MSI agent operating model, role-specific prompt cards, task/handoff protocol and agent permission boundaries.
 - Added a machine-readable agent-task schema and first supervised workflow plan for public attention and crypto volatility feasibility.
