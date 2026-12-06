@@ -1,0 +1,44 @@
+{
+  "hypothesis_id": "HYP-2026-001",
+  "title": "Public social attention and subsequent crypto volatility expansion",
+  "question": "Does an increase in measurable public attention to a crypto asset precede a statistically and economically meaningful increase in realized volatility, after controlling for prior volatility, returns, liquidity, and broad-market conditions?",
+  "claim_type": "predictive",
+  "status": "proposed",
+  "evidence_level": "E0",
+  "created_at_utc": "2026-12-06T00:00:00Z",
+  "owner": "MSI Research Orchestrator",
+  "source_ids": [
+    "SRC-BINANCE-001",
+    "SRC-MASSIVE-001"
+  ],
+  "related_hypothesis_ids": [],
+  "operational_definitions": {
+    "attention": "Predefined count or normalized index of public posts/search interest mentioning an asset, timestamped and deduplicated under a documented collection policy.",
+    "volatility": "Forward realized volatility calculated from fixed-interval returns over prespecified horizons.",
+    "attention_shock": "Within-asset standardized change relative to a trailing baseline, threshold to be selected using development data only."
+  },
+  "universe": "To be defined before approval; begin with a survivorship-aware list of liquid crypto assets and explicitly record venue/instrument coverage.",
+  "timeframe": "To be defined after source availability and timestamp quality review; do not assume historical social data completeness.",
+  "evaluation_plan": {
+    "primary_metric": "Out-of-sample incremental predictive performance for forward realized volatility versus a baseline using lagged volatility, returns, liquidity, and BTC market conditions.",
+    "baseline": "Asset-specific autoregressive volatility baseline plus market-wide volatility and liquidity controls.",
+    "out_of_sample_plan": "Chronological train/validation/test split with a final untouched period; point-in-time attention observations only; embargo overlapping forward labels where needed.",
+    "minimum_sample_size": null
+  },
+  "known_risks": [
+    "Attention may react to price moves rather than precede them.",
+    "Bots, coordinated campaigns, spam, and platform API changes may distort counts.",
+    "Asset selection and survivorship bias can inflate apparent predictability.",
+    "Cross-asset dependence and market regime shifts can invalidate naive significance tests.",
+    "A predictive association would not establish causality or a tradable strategy.",
+    "Public social data collection must respect platform terms, privacy, and licensing."
+  ],
+  "reviewer": null,
+  "decision_log": [
+    {
+      "date_utc": "2026-12-06T00:00:00Z",
+      "decision": "registered_as_proposed",
+      "rationale": "Initial research question only. No social dataset, operational threshold, or empirical result has yet been validated."
+    }
+  ]
+}
