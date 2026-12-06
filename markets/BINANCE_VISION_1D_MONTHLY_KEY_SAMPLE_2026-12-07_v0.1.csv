@@ -1,0 +1,25 @@
+market,symbol,first_month,last_month,expected_months_in_span,monthly_1d_zip_keys_found,missing_months,notes
+Spot,BTCUSDT,2017-08,2026-10,111,111,,key-list sample
+Spot,ETHUSDT,2017-08,2026-10,111,111,,key-list sample
+Spot,ADAUSDT,2018-04,2026-10,103,103,,key-list sample
+Spot,AAVEUSDT,2020-10,2026-10,73,73,,key-list sample
+Spot,SHIBUSDT,2021-05,2026-10,66,66,,key-list sample
+Spot,ADABIDR,2021-06,2023-09,28,28,,key-list sample
+Spot,ADAPAX,2019-03,2020-04,14,14,,key-list sample
+Spot,AAVEUPUSDT,2020-11,2021-11,13,13,,key-list sample
+Spot,BNBUSDSOLD,,,0,0,,monthly symbol parent existed; no monthly 1d ZIP key in query
+Spot,OLDSKYBNB,,,0,0,,monthly symbol parent existed; no monthly 1d ZIP key in query
+Spot,SOLUSDT,2020-08,2026-10,75,75,,key-list sample
+Spot,XRPUSDT,2018-05,2026-10,102,102,,key-list sample
+Spot,DOGEUSDT,2019-07,2026-10,88,88,,key-list sample
+Spot,PEPEUSDT,2023-05,2026-10,42,42,,key-list sample
+Spot,SNTUSDT,2023-05,2025-04,24,24,,archive key end predates current date; lifecycle requires notice/market history check
+Spot,PARTIUSDT,2025-03,2026-10,20,20,,key-list sample
+Spot,PAXGUSDT,2020-08,2026-10,75,75,,key-list sample
+Spot,LUNAUSDT,2020-08,2026-10,75,75,,symbol identity/lifecycle ambiguity; not interchangeable with LUNC
+Spot,FTTUSDT,2019-12,2026-10,83,74,2022-12;2023-01;2023-02;2023-03;2023-04;2023-05;2023-06;2023-07;2023-08,key-list gap; absence of monthly archive key does not prove no daily trades
+Spot,MONUSDT,,,0,0,,folder exists in daily master but monthly 1d query returned no ZIP keys
+USD-M,BTCUSDT,2020-01,2026-11,83,83,,perpetual monthly 1d key listing
+USD-M,ETHUSDT,2020-01,2026-11,83,83,,perpetual monthly 1d key listing
+COIN-M,BTCUSD_PERP,2020-08,2026-11,76,76,,perpetual monthly 1d key listing
+COIN-M,ETHUSD_PERP,2020-08,2026-11,76,76,,perpetual monthly 1d key listing
