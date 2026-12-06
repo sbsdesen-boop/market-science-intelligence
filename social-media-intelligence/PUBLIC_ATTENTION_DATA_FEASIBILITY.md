@@ -41,3 +41,10 @@ Before any statistical experiment, confirm:
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
 - Google Trends export: https://support.google.com/trends/answer/4365538
 - Google Trends API alpha: https://developers.google.com/search/apis/trends
+
+
+## Official documentation re-check — 2026-12-06
+
+The current X Search Posts documentation explicitly states that Recent Search covers 7 days and Full-Archive Search reaches back to March 2006, with full archive access available to pay-per-use and Enterprise customers. MSI entitlement and cost remain untested. Reddit for Researchers eligibility is restricted to sponsored researchers affiliated with accredited universities, with ethics review/exemption and non-commercial research requirements; its dataset has a five-year historical window with a six-month delay and excludes deleted/private/restricted/spam content. MSI eligibility is unconfirmed. Google Trends API remains an alpha with limited tester access; it advertises a rolling five-year window and consistently scaled search-interest data, not absolute search counts. See `reports/PUBLIC_ATTENTION_SOURCE_REVIEW_2026-12-06.md` for detailed findings and references.
+
+A 2024 study by Yang et al. across stocks, bonds, FX and commodities reports stronger spillover from market volatility to social sentiment than the reverse in its sample. This is a reverse-causality warning, not evidence about crypto. The pilot must test both directions and must not assume attention leads volatility.
