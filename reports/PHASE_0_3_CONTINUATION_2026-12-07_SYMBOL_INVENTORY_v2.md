@@ -287,3 +287,16 @@ A bounded Binance Spot kline connector request returned daily candles for the fi
 - ADABIDR/ADAPAX last-month lifecycle: UNRESOLVED; empty connector kline responses are inconclusive.
 - MONUSDT listing at 2026-12-02 10:00 UTC: CONFIRMED by official Binance notice; monthly archive availability pending recheck.
 - No raw Binance Vision ZIP payloads/checksums downloaded; rights remain HOLD.
+
+
+## AAVEUPUSDT official lifecycle notice — date precision update (2026-12-07)
+
+The official Binance leveraged-token notice was published on 2022-01-06 06:54 UTC and updated on 2022-01-06. It schedules AAVEUP and AAVEDOWN delisting and cessation of redemption for 2022-02-17 03:00 UTC:
+https://www.binance.com/en/support/announcement/detail/83b0ed10abd646328bf104d871d03d70
+
+The official listing notice states AAVEUP/USDT and AAVEDOWN/USDT trading opened on 2020-11-26 07:00 UTC:
+https://www.binance.com/kk-KZ/support/announcement/detail/b9e985a8d2b24d0d8dfe80aee90ea7d7
+
+The sampled monthly Vision 1d keys for AAVEUPUSDT are 2020-11 through 2021-11 (13 monthly keys). Thus the observed archive sequence ends before the January 6 delisting announcement and before the February 17 effective delisting. The missing interval to inspect is 2021-12 through 2022-02 inclusive. The prior bounded Spot kline connector query for 2021-11-15 through 2021-12-05 returned an empty array and is inconclusive, not proof of no trading.
+
+**Updated classification:** leveraged-token listing/delisting lifecycle CONFIRMED; archive end before official notice/effective delisting CONFIRMED as metadata observation; reason for missing Dec-2021 to Feb-2022 monthly keys UNRESOLVED. Do not label the 2021-11 archive end as the actual delisting date.
