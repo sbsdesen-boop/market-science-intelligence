@@ -43,8 +43,9 @@ MSI is independent of Momentum Radar and OKX CryptoScalp Pro. No bot code, param
 - markets/ — asset classes and macro research
 - hypotheses/ — proposed and evaluated hypotheses
 - experiments/ — reproducible research records
-- agents/ — agent roles, task envelope and handoff protocol
+- agents/ — agent roles, role prompts, task envelope, handoff protocol and supervised workflows
 - templates/ — experiment, thinker case-study and advisory-brief templates
+- schemas/ — source, hypothesis, experiment and agent-task validation schemas
 - reports/ — durable research outputs and archive curation records
 - tests/ — validation checks
 
