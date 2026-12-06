@@ -1,0 +1,70 @@
+{
+  "experiment_id": "EXP-2026-001",
+  "hypothesis_id": "HYP-2026-001-social-attention-volatility",
+  "status": "planned",
+  "created_at_utc": "2026-12-06T00:00:00Z",
+  "completed_at_utc": null,
+  "data": {
+    "dataset_ids": [],
+    "source_ids": [
+      "SRC-BINANCE-001",
+      "SRC-MASSIVE-001",
+      "SRC-XAPI-001",
+      "SRC-REDDIT-RFR-001",
+      "SRC-GTRENDS-001"
+    ],
+    "retrieved_at_utc": "2026-12-06T00:00:00Z",
+    "version_or_checksum": null
+  },
+  "sample": {
+    "universe": "Not yet fixed. Candidate pilot: a survivorship-aware list of liquid crypto assets with stable identifiers and explicit exchange/instrument mapping.",
+    "start_utc": "Not yet fixed; determined by overlapping valid attention and market data availability.",
+    "end_utc": "Not yet fixed; only completed observations will be included.",
+    "exclusions": [
+      "Assets with insufficient liquidity or unreliable symbol mapping",
+      "Periods with missing or non-point-in-time attention observations",
+      "Observations with unresolved timezone or timestamp semantics",
+      "Deleted or restricted social content where retention is not permitted"
+    ]
+  },
+  "method": {
+    "description": "Preregistered feasibility-first observational study. Align point-in-time public attention measures with future realized volatility. Compare a baseline using lagged volatility, returns, liquidity and BTC market conditions against an augmented model adding lagged attention. Start with descriptive and predictive tests; no causal claim.",
+    "code_version": null,
+    "leakage_controls": [
+      "Use event-time timestamps and preserve retrieval timestamps separately.",
+      "Use only attention data available at prediction time.",
+      "Chronological train/validation/test split with final untouched test period.",
+      "Embargo overlapping forward-return/volatility labels.",
+      "Do not use revised or backfilled observations unless vintage is documented.",
+      "Define universe before final test and account for delisted assets.",
+      "Predefine primary horizon and metric before final test.",
+      "Correct for multiple comparisons across assets, horizons and query variants."
+    ]
+  },
+  "baselines": [
+    "Asset-level autoregressive realized-volatility baseline",
+    "Baseline plus lagged returns, volume/liquidity and BTC market volatility"
+  ],
+  "metrics": [
+    "Out-of-sample change in forecast loss versus baseline",
+    "Calibration and stability across market regimes",
+    "Confidence intervals using time-aware/block bootstrap where appropriate",
+    "Incremental explanatory/predictive contribution of attention features"
+  ],
+  "results": {},
+  "limitations": [
+    "No social attention dataset has yet been acquired or permission-checked.",
+    "X API historical access may be tier-restricted and paid.",
+    "Reddit research access requires its designated program and approval.",
+    "Google Trends API is alpha; UI exports are normalized indices.",
+    "Predictive association would not establish causality or profitability.",
+    "The experiment cannot begin until timestamp granularity and overlapping sample period are verified."
+  ],
+  "review": {
+    "reviewer": null,
+    "independent_review_complete": false,
+    "comments": [
+      "Planning record only; no observations analyzed and no results reported."
+    ]
+  }
+}
