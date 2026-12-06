@@ -13,12 +13,22 @@
       "role": "project_owner_human_acceptance_reviewer",
       "identity_binding_status": "provisional_not_independently_verified",
       "review_scope": "Human project-owner acceptance review only; not independent external validation.",
-      "status": "provisional_pending_identity_confirmation",
+      "status": "active",
+      "proof_of_possession": {
+        "scheme": "Ed25519",
+        "challenge": "MSI-REVIEWER-KEY-POSSESSION-v1|MomentumRadar|cc1ac3465595bca69c10336a1209806c008f623e71a02d3a9c131d4d630f740e",
+        "signature_base64": "m0CdhG4oTRhUKxfutgFKKmtfh7/bdR7aNVI+ZTHfsZ35Chubi6KOYI6WCS7OqdQuWRXe78cqVTWghV9HVVCfAQ==",
+        "verification": "passed",
+        "verified_on": "2026-12-07",
+        "meaning": "Proves control of the private key corresponding to this public key at verification time; does not establish real-world identity."
+      },
       "private_key_storage": "Reviewer-controlled local machine only; never commit or transmit.",
       "notes": [
         "The public key DER SHA-256 fingerprint was recomputed from the supplied PEM and matches the supplied fingerprint.",
-        "Possession of the public key does not prove the reviewer's real-world identity or control of the corresponding private key.",
-        "Key registration does not constitute a review or approval; each review must sign a payload bound to exact artifact hashes."
+        "A valid Ed25519 challenge signature was verified against the registered public key.",
+        "The key is active only for human project-owner acceptance review; it is not an independent external reviewer credential.",
+        "Identity binding remains provisional and has not been independently verified.",
+        "Key registration or proof of possession does not constitute review or approval; each review must sign a payload bound to exact artifact hashes."
       ]
     }
   ]
