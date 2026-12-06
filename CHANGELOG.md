@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 — Supervised queue dry run passed
+- GitHub Actions passed 12 unit tests and validated all 11 WF-2026-001 ledger records against the canonical Draft 2020-12 task schema.
+- Metadata-only pilot completed Knowledge and Market queue tasks with immutable artifact hashes and provenance; Validation stopped at `review_required` pending a distinct human reviewer.
+- No social or OHLCV collection, scientific hypothesis test, paid access or OKX change was performed.
+
 ## 2026-12-07 — SQLite task queue prototype
 - Added a standard-library SQLite task queue prototype aligned with the existing agent-task envelope and lowercase status vocabulary.
 - Added transactional task claiming, dependency checks, leases, bounded attempts, unique idempotency keys and append-only task event records.
