@@ -29,3 +29,10 @@
 - Updated market data contract, source registry notes and supervised task ledger.
 - Binance BTCUSDT sample windows returned rows in 2017, 2021 and 2026; 2016 sample was empty. Massive 2016/2017/2018/2020 custom bars were NOT_ENTITLED; 2024 was RATE_LIMIT; 2026 returned sample bars.
 - Google Trends data has not been exported. No continuous OHLCV panel or model was created.
+
+
+## 2026-12-06 — Binance Vision candidate source review
+- Reviewed the official Binance Public Data repository README and Vision Dataset Terms.
+- Registered Binance Vision as SRC-BINANCE-VISION-001 with metadata_checked status only.
+- Added archive checksum/correction handling, timestamp-unit caveats and strict non-commercial/live-trading restrictions to overlap plan v0.2.
+- No archive files were downloaded; project-specific terms approval remains a gate.
