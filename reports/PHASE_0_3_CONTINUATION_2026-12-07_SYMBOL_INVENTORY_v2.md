@@ -483,3 +483,36 @@ This policy does not authorize changes to OKX CryptoScalp Pro, does not relax th
 
 ### Immediate next action
 Resolve the applicable terms for non-commercial historical research using public Spot REST klines. In parallel, prepare the cohort manifest and validation specification without copying or retaining market-data payloads. Once a permitted route is documented, acquire the bounded initial cohort and begin Phase 1. No OKX bot changes.
+
+
+## Phase 1 definition work opened — bounded Spot cohort (2026-12-07)
+
+A first versioned feature-definition artifact has been created and read-back verified:
+- `research/PHASE_1_UNIFIED_SCIENCE_FEATURE_CATALOG_v0.1.md`
+- Commit: `c3ee1901942de364681627eef8a20520a70dcb3b`
+- Blob SHA: `4a95b8194f8460057a6dcc8253f8584ecb1bdba1`
+
+The draft contains 24 initial feature definitions across returns, volatility/range, relative activity, trend/momentum, compression/expansion, effort-versus-progress, market context and data-quality flags; ten initial falsifiable hypotheses; v2.1 lifecycle-label mapping; and leakage/robustness safeguards. It explicitly makes no predictive, profitability or causal claims and authorizes no trading or composite score.
+
+### Bounded API schema smoke test
+
+A fresh Binance Spot connector request was made for each of the ten initial USDT Spot cohort symbols (BTCUSDT, ETHUSDT, ADAUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, SHIBUSDT, AAVEUSDT, PEPEUSDT, PARTIUSDT), interval=1d, limit=3, UTC. All ten returned three chronological records with the documented 12-field kline structure. The returned open timestamps corresponded to 2026-12-04, 2026-12-05 and 2026-12-06 UTC. This is a bounded connectivity/schema observation only: the payloads were not committed as a research dataset, no historical completeness or OHLCV quality gate was run, and no persistent acquisition is authorized.
+
+### Phase status clarification
+
+- Phase 1 definition work: STARTED as a draft catalog artifact.
+- Formal Phase 0.3 exit: NOT PASSED.
+- Formal Phase 1 data-analysis execution: NOT STARTED; it remains dependent on the minimum Phase 0.3 exit criteria, especially a documented permitted historical OHLCV route and Gate 1 validation.
+- Binance public Spot REST: technically accessible; applicable terms for intended research use, retention and publication remain unresolved. Public endpoint access is not treated as a blanket data licence.
+- Binance Vision remains RIGHTS HOLD; no ZIP/CSV/checksum payload was downloaded.
+- The ten-symbol initial cohort is a bounded research cohort, not a full-market scan.
+
+### Next work order
+
+1. Resolve the terms applicable to non-commercial historical research, retention and publication using public Binance Spot REST klines.
+2. Prepare a frozen ten-symbol cohort manifest with a single UTC observation timestamp, trading status, base/quote identity and archive date-range observations.
+3. Once the route is documented as permitted, acquire a bounded sample and execute Gate 1 checks for timestamp uniqueness, gaps, OHLC consistency, nonnegative volume, quote/base volume semantics and source lineage.
+4. Complete a concise Phase 0.3 exit review. Do not wait for full-market or delisted-symbol completeness.
+5. Then formally activate Phase 1 analysis on the bounded cohort and incrementally expand coverage.
+
+No OKX CryptoScalp Pro changes. No independent reviewer sign-off has been fabricated.
