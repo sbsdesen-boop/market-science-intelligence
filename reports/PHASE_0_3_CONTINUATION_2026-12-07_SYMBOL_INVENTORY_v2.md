@@ -47,3 +47,19 @@ The prior 70-row TinyFish dataset is exploratory only, not the authoritative mas
 - CI remains frozen after successful Run #12.
 - No independent human review signature was fabricated or requested.
 - OKX CryptoScalp Pro remains untouched.
+
+
+## Follow-up work — retry and announcement discovery (2026-12-07)
+
+1. Retried COIN-M monthly kline prefixes H, J, P, Q and Y through the metadata fetch route. All five requests returned at the fetch layer, but extracted text contained only abbreviated prefix/limit/truncation markers and no contract folder names. No names were added. The earlier 272 parsed names remain a lower bound; retry status is INCONCLUSIVE, not empty.
+2. Searched Binance's official announcement domain for delisting and spot-pair removal notices. Search results surfaced candidate notices dated 2024-06-28, 2024-11-06, 2025-03-28 and 2026-04-23. Direct page extraction was blocked, so exact affected symbols/effective timestamps have not been independently extracted from notice bodies and no archive symbol has yet been lifecycle-matched.
+3. The next technical requirement is an XML-preserving/pagination-aware S3 ListObjectsV2 retrieval path. The current text extractor is not sufficient for a reliable prefix completeness claim.
+
+## Updated next priorities
+
+1. Continue the 3,750-symbol Spot monthly 1d key scan in bounded batches, recording first/last month, expected calendar months, observed ZIP keys, gaps and empty 1d children.
+2. Resolve S3 pagination and preserve per-prefix raw response evidence.
+3. Retry COIN-M H/J/P/Q/Y with raw XML or a method that exposes CommonPrefixes, KeyCount, IsTruncated and NextContinuationToken.
+4. Build separate USD-M and COIN-M 1d coverage tables, preserving exact contract identities and expiry/perpetual suffixes.
+5. Extract official Binance notice bodies through an accessible official endpoint or indexed copies; only then create exact alias/delist matches with UTC effective times.
+6. Keep payload checksums and raw OHLCV validation behind the rights HOLD.
