@@ -1,6 +1,6 @@
 {
   "experiment_id": "EXP-2026-001",
-  "hypothesis_id": "HYP-2026-001-social-attention-volatility",
+  "hypothesis_id": "HYP-2026-001",
   "status": "planned",
   "created_at_utc": "2026-12-06T00:00:00Z",
   "completed_at_utc": null,
@@ -13,13 +13,13 @@
       "SRC-REDDIT-RFR-001",
       "SRC-GTRENDS-001"
     ],
-    "retrieved_at_utc": "2026-12-06T00:00:00Z",
+    "retrieved_at_utc": null,
     "version_or_checksum": null
   },
   "sample": {
     "universe": "Not yet fixed. Candidate pilot: a survivorship-aware list of liquid crypto assets with stable identifiers and explicit exchange/instrument mapping.",
-    "start_utc": "Not yet fixed; determined by overlapping valid attention and market data availability.",
-    "end_utc": "Not yet fixed; only completed observations will be included.",
+    "start_utc": null,
+    "end_utc": null,
     "exclusions": [
       "Assets with insufficient liquidity or unreliable symbol mapping",
       "Periods with missing or non-point-in-time attention observations",
