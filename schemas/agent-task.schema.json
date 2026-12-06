@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sbsdesen-boop/market-science-intelligence/blob/main/schemas/agent-task.schema.json",
+  "title": "MSI Agent Task",
+  "description": "A bounded, auditable task routed to one MSI logical agent role.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "project_id",
+    "agent_role",
+    "question",
+    "scope",
+    "expected_artifact",
+    "acceptance_criteria",
+    "as_of_utc",
+    "status",
+    "approval_gates"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^TASK-[A-Z0-9-]+$" },
+    "parent_task_id": { "type": ["string", "null"], "pattern": "^TASK-[A-Z0-9-]+$" },
+    "project_id": { "const": "MSI" },
+    "agent_role": {
+      "enum": [
+        "research_orchestrator",
+        "knowledge",
+        "science",
+        "people_thinkers",
+        "social_intelligence",
+        "news_event",
+        "market",
+        "validation",
+        "advisor"
+      ]
+    },
+    "requested_by": { "type": ["string", "null"] },
+    "question": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "allowed_source_classes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "input_record_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "source_references": { "type": "array", "items": { "type": "string", "format": "uri-reference" } },
+    "expected_artifact": { "type": "string", "minLength": 1 },
+    "acceptance_criteria": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "as_of_utc": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "date_range_utc": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "end": { "type": "string", "format": "date-time", "pattern": "Z$" }
+      }
+    },
+    "approval_gates": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "status": {
+      "enum": ["queued", "in_progress", "blocked", "review_required", "completed", "rejected"]
+    },
+    "output_artifact_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "unresolved_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}
