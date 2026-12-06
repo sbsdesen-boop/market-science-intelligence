@@ -9,7 +9,10 @@
   "owner": "MSI Research Orchestrator",
   "source_ids": [
     "SRC-BINANCE-001",
-    "SRC-MASSIVE-001"
+    "SRC-MASSIVE-001",
+    "SRC-GTRENDS-001",
+    "SRC-XAPI-001",
+    "SRC-REDDIT-RFR-001"
   ],
   "related_hypothesis_ids": [],
   "operational_definitions": {
@@ -46,6 +49,11 @@
       "date_utc": "2026-12-06T00:00:00Z",
       "decision": "measurement_and_reverse_causality_controls_added",
       "rationale": "Official source review confirmed materially different access and measurement properties across platforms; a 2024 traditional-asset study highlights volatility-to-sentiment directionality."
+    },
+    {
+      "date_utc": "2026-12-06T00:00:00Z",
+      "decision": "google_trends_ui_protocol_drafted",
+      "rationale": "A design-only CSV protocol now defines query semantics, normalization and sampling caveats, UTC handling, retrieval vintages and preflight gates. No export has been collected; this does not change the hypothesis status or evidence level."
     }
   ]
 }
