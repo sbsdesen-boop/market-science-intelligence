@@ -370,3 +370,35 @@ Assessment: pair identity and quote asset are confirmed by current exchangeInfo;
 - Raw Vision ZIP contents, checksums and trade-by-trade tape: NOT VERIFIED; Vision rights remain HOLD.
 
 Do not label either pair officially delisted until a primary notice or authoritative historical exchange record establishes it. These timestamps are observed kline boundaries, not proven legal delisting times.
+
+
+## ADABIDR exact delisting confirmed; ADAPAX quote-pair review (2026-12-07)
+
+### ADABIDR — official delisting notice found
+
+Binance official announcement `Notice of Removal of Trading Pairs - 2023-09-08`, published 2023-09-06 05:00 UTC, explicitly lists ADA/BIDR among pairs to be removed at 2023-09-08 09:00 UTC. This exactly matches the last returned hourly kline boundary: final row opens 2023-09-08 08:00 UTC and closes 08:59:59.999 UTC. The previous daily kline result likewise ended at 08:59:59.999 UTC. This upgrades the classification from unresolved to `CONFIRMED_SPOT_PAIR_DELISTED`.
+
+The earlier May 2023 Binance notice concerning Market Order - Total feature suspension is a separate interface feature change, not the delisting event. Keep both events in the timeline but do not conflate them.
+
+Official primary source: https://www.binance.com/en/support/announcement/detail/90f2f17c043c43e7a75e01aacf911282
+
+### ADAPAX — no direct ADA/PAX delisting notice identified yet
+
+Bounded official Binance announcement searches for `ADAPAX`, `ADA/PAX`, and PAX quote-pair removals did not surface a notice explicitly naming ADA/PAX. Notices found include:
+- 2019-09-30 removal list includes ANKR/PAX, BCPT/PAX, DOGE/PAX, ERD/PAX, FTM/PAX, GTO/PAX, ONE/PAX, PHB/PAX, TFUEL/PAX and WAVES/PAX, but not ADA/PAX.
+- 2019-11-01 list includes ATOM/PAX and ETC/PAX, but not ADA/PAX.
+- 2020-02-20 list includes BAT/PAX and ONT/PAX, but not ADA/PAX.
+- 2020-07-31 list includes BTT/PAX, but not ADA/PAX.
+
+These notices establish that Binance removed multiple PAX-quoted pairs over time; they do NOT establish ADA/PAX removal. The `ADAPAX` archive alias and kline boundary remain consistent with an ADA/PAX pair, but exact official cessation time and administrative reason remain UNRESOLVED. Current exchangeInfo status BREAK is a present-day snapshot only.
+
+Do not infer ADAPAX delisting from other PAX pair removals. Continue searching historical pair-specific records and distinguish a pair delisting from PAX quote asset lifecycle changes.
+
+### Updated evidence classification
+- ADABIDR pair identity ADA/BIDR: CONFIRMED by Binance Spot exchangeInfo snapshot and exact official notice.
+- ADABIDR removal time 2023-09-08 09:00 UTC: CONFIRMED by Binance official announcement; hourly kline boundary matches to the millisecond.
+- ADABIDR May 2023 Market Order - Total suspension: CONFIRMED separate feature event, not pair removal.
+- ADAPAX ADA/PAX identity: SUPPORTED by symbol naming/current exchangeInfo base/quote fields, but historical alias mapping should remain separately tagged.
+- ADAPAX final returned kline boundary 2020-04-03 12:00 UTC: CORROBORATED by Binance Spot 1h kline connector.
+- ADAPAX exact official pair delisting time/reason: UNRESOLVED; no direct ADA/PAX notice found in bounded search.
+- Raw Vision ZIP payload/checksum: NOT VERIFIED; Binance Vision rights remain HOLD.
