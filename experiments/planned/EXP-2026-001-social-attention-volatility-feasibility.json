@@ -38,7 +38,9 @@
       "Do not use revised or backfilled observations unless vintage is documented.",
       "Define universe before final test and account for delisted assets.",
       "Predefine primary horizon and metric before final test.",
-      "Correct for multiple comparisons across assets, horizons and query variants."
+      "Correct for multiple comparisons across assets, horizons and query variants.",
+      "Run reverse-direction diagnostic: test whether lagged realized volatility predicts subsequent attention; report both directions without causal interpretation.",
+      "Do not pool Google Trends search-interest indices, platform post counts and sentiment scores; predefine and evaluate each construct separately."
     ]
   },
   "baselines": [
@@ -58,13 +60,16 @@
     "Reddit research access requires its designated program and approval.",
     "Google Trends API is alpha; UI exports are normalized indices.",
     "Predictive association would not establish causality or profitability.",
-    "The experiment cannot begin until timestamp granularity and overlapping sample period are verified."
+    "The experiment cannot begin until timestamp granularity and overlapping sample period are verified.",
+    "A 2024 study across stocks, bonds, FX and commodities reports stronger volatility-to-sentiment spillover in its sample; this is a reverse-causality warning, not crypto evidence.",
+    "The pilot cannot begin until an authorized attention source, repeatable timestamped data protocol and overlapping market sample are verified."
   ],
   "review": {
     "reviewer": null,
     "independent_review_complete": false,
     "comments": [
-      "Planning record only; no observations analyzed and no results reported."
+      "Planning record only; no observations analyzed and no results reported.",
+      "2026-12-06 source review: X full-archive search is documented for pay-per-use/Enterprise; Reddit RFR eligibility is restricted and MSI eligibility is unconfirmed; Google Trends API is alpha-limited and returns normalized search interest rather than absolute counts. See source-review report."
     ]
   }
 }
