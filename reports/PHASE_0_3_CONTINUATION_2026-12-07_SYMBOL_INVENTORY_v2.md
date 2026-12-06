@@ -90,3 +90,66 @@ A TinyFish low-balance notice supplied by the user reports USD 7 remaining and a
 2. Continue a small, explicitly bounded Spot 1d key scan only if the call budget is acceptable; do not claim 3,750-symbol 1d coverage from the eight-symbol pilot.
 3. Search official Binance announcement pages through native web search / alternate official endpoints, recording notice publication date and effective UTC separately from archive first/last key dates.
 4. Keep COIN-M H/J/P/Q/Y unresolved; no change to the 272 lower-bound count.
+
+
+## Bounded monthly 1d archive-key sample — 2026-12-07
+
+Following the project's evidence-first rule, a 24-instrument metadata-only sample was queried rather than attempting a costly full scan. No ZIP payloads or checksum objects were downloaded. The exact per-instrument table is committed at:
+
+- `markets/BINANCE_VISION_1D_MONTHLY_KEY_SAMPLE_2026-12-07_v0.1.csv`
+- 20 Spot symbols, 2 USD-M perpetuals, 2 COIN-M perpetuals; read-back verified.
+
+Spot sample results (first month → last month; expected months in inclusive span / ZIP keys found):
+- BTCUSDT 2017-08→2026-10: 111/111
+- ETHUSDT 2017-08→2026-10: 111/111
+- ADAUSDT 2018-04→2026-10: 103/103
+- AAVEUSDT 2020-10→2026-10: 73/73
+- SHIBUSDT 2021-05→2026-10: 66/66
+- ADABIDR 2021-06→2023-09: 28/28
+- ADAPAX 2019-03→2020-04: 14/14
+- AAVEUPUSDT 2020-11→2021-11: 13/13
+- SOLUSDT 2020-08→2026-10: 75/75
+- XRPUSDT 2018-05→2026-10: 102/102
+- DOGEUSDT 2019-07→2026-10: 88/88
+- PEPEUSDT 2023-05→2026-10: 42/42
+- PARTIUSDT 2025-03→2026-10: 20/20
+- PAXGUSDT 2020-08→2026-10: 75/75
+- LUNAUSDT 2020-08→2026-10: 75/75 (do not conflate with LUNC)
+- SNTUSDT 2023-05→2025-04: 24/24 (archive end predates current date; lifecycle unresolved)
+- FTTUSDT 2019-12→2026-10: 74/83; missing keys 2022-12 through 2023-08 inclusive
+- BNBUSDSOLD and OLDSKYBNB: parent folder existed in prior inventory but no monthly 1d ZIP key in this query
+- MONUSDT: present in daily folder master, no monthly 1d ZIP key returned
+
+All complete spans above mean only that every expected monthly ZIP filename was present between the first and last observed month. They do not prove daily candle completeness, data validity, or trading activity on every day. FTT's nine missing monthly ZIP keys are a real archive-key gap, not proof that there were no daily trades. Zero returned ZIP keys are not interpreted as zero historical market activity.
+
+Futures sample, kept separate by market family:
+- USD-M BTCUSDT perpetual: 2020-01→2026-11, 83/83 monthly 1d ZIP keys
+- USD-M ETHUSDT perpetual: 2020-01→2026-11, 83/83
+- COIN-M BTCUSD_PERP: 2020-08→2026-11, 76/76
+- COIN-M ETHUSD_PERP: 2020-08→2026-11, 76/76
+
+These are representative contract samples, not complete USD-M/COIN-M historical coverage. Current exchange-information metadata is a present-day contract snapshot and must not be substituted for the historical archive universe. COIN-M H/J/P/Q/Y prefix listing issue remains unresolved; the current exchange-info connector response did not provide a usable H/J/P/Q/Y symbol list, so the prior 272 COIN-M folder count remains a lower bound.
+
+## Official Binance announcement evidence — selected delisting examples
+
+Official Binance search results were accessible and provide publication and effective times separately. Examples captured:
+- Spot pair removals 2026-01-27: published 2026-01-26 07:30 UTC; effective 2026-01-27 08:00 UTC (announcement lists pair-level removals).
+- Spot pair removals 2026-07-03: published 2026-06-30 07:30 UTC; updated 2026-07-01 08:31 UTC; the updated notice advanced effective time to 2026-07-01 12:00 UTC. Treat the update as the governing timing record.
+- Spot pair removals 2026-05-22: published 2026-05-19 08:00 UTC; effective 2026-05-22 03:00 UTC.
+- Spot pair removals 2025-12-12: published 2025-12-10 03:00 UTC; effective 2025-12-12 03:00 UTC.
+
+These are selected notices, not a complete historical announcement corpus. Pair delisting is not equivalent to token delisting; the official 2026-01-27 notice explicitly says the token may remain available on other spot pairs. Pair lifecycle matching to archive symbol keys is pending. Do not infer archive first/last ZIP date from announcement date.
+
+Official source URLs:
+- https://www.binance.com/en/support/announcement/detail/9faa3bdf8c614aa6a1dac40e9f38acef
+- https://www.binance.com/en/support/announcement/detail/323b8b8ebe79436ca833cc1e870158af
+- https://www.binance.com/en/support/announcement/detail/5a086ab9b6844ebd89838fbc8e5ac266
+- https://www.binance.com/en/support/announcement/detail/4c79639f9d264dbfaa82f6b291d2e52a
+
+## Revised practical priorities
+
+1. Continue Spot 1d key scans in bounded batches, prioritizing the 3,750-symbol raw folder master by likely relevance and lifecycle diversity; keep every batch and coverage denominator explicit.
+2. Investigate FTTUSDT missing archive months and distinguish archive packaging gaps from venue trading/delisting history.
+3. Resolve symbol/pair delisting mapping for selected cases (SNT, FTT, LUNA/LUNC, old leveraged tokens) using exact official notices and effective UTC times.
+4. Sample more USD-M and COIN-M contract families only where useful; do not hold up Spot work for full derivatives completeness.
+5. Keep Binance Vision rights HOLD: metadata-only listings so far; no payload/checksum download or OHLCV validation.
