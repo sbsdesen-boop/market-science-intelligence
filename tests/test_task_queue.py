@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from runtime.task_queue import (
-    connect, enqueue, claim_next, transition, get_task, list_events
+    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact
 )
 
 
@@ -72,6 +72,29 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             transition(self.db, "TASK-TEST-001", "queued", "worker-a")
         self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
+
+
+    def test_completion_requires_artifact_and_provenance(self):
+        enqueue(self.db, task(), "idem-artifact")
+        claim_next(self.db, "worker-a")
+        with self.assertRaises(ValueError):
+            complete_with_artifact(self.db, "TASK-TEST-001", "ART-1", "result", [], "worker-a")
+        result = complete_with_artifact(
+            self.db, "TASK-TEST-001", "ART-1", "schema validation passed",
+            ["schema:agent-task.schema.json"], "worker-a"
+        )
+        self.assertEqual(result["status"], "completed")
+        artifact = get_artifact(self.db, "ART-1")
+        self.assertEqual(len(artifact["content_sha256"]), 64)
+
+    def test_parent_task_dependency(self):
+        parent = task("TASK-PARENT")
+        child = task("TASK-CHILD")
+        child["parent_task_id"] = "TASK-PARENT"
+        enqueue(self.db, parent, "parent-key")
+        enqueue(self.db, child, "child-key")
+        self.assertEqual(claim_next(self.db, "worker-a")["task_id"], "TASK-PARENT")
+        self.assertIsNone(claim_next(self.db, "worker-b"))
 
 
 if __name__ == "__main__":
