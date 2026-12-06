@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sbsdesen-boop/market-science-intelligence/blob/main/schemas/source.schema.json",
+  "title": "MSI Source Registry Record",
+  "description": "A source metadata record. Registration does not itself approve a source for every use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "title",
+    "publisher",
+    "canonical_url",
+    "source_type",
+    "domains",
+    "access_method",
+    "license_or_terms",
+    "reliability_assessment",
+    "limitations",
+    "review_state"
+  ],
+  "properties": {
+    "source_id": { "type": "string", "pattern": "^SRC-[A-Z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "publisher": { "type": ["string", "null"] },
+    "canonical_url": { "type": "string", "format": "uri" },
+    "source_type": { "type": "string", "minLength": 1 },
+    "domains": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "publication_date": { "type": ["string", "null"], "format": "date" },
+    "coverage": { "type": ["string", "null"] },
+    "geographic_scope": { "type": ["string", "null"] },
+    "access_method": {
+      "type": "array",
+      "items": { "enum": ["public_website", "api", "download", "licensed_feed", "user_provided", "other"] },
+      "uniqueItems": true
+    },
+    "license_or_terms": { "type": ["string", "null"] },
+    "retrieval_timestamp_utc": { "type": ["string", "null"], "format": "date-time" },
+    "reliability_assessment": { "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "review_state": {
+      "enum": ["candidate_unreviewed", "metadata_checked", "rights_reviewed", "approved_for_research", "restricted", "deprecated"]
+    },
+    "last_checked_utc": { "type": ["string", "null"], "format": "date-time" },
+    "notes": { "type": ["string", "null"] }
+  }
+}
