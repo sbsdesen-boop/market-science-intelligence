@@ -144,9 +144,11 @@ def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300)
             db.execute("COMMIT")
             return None
         old = chosen["status"]
-        db.execute("""UPDATE tasks SET status='in_progress',updated_at=?,
+        payload = json.loads(chosen["payload_json"])
+        payload["status"] = "in_progress"
+        db.execute("""UPDATE tasks SET status='in_progress',payload_json=?,updated_at=?,
           lease_owner=?,lease_expires_at=?,attempt_count=attempt_count+1
-          WHERE task_id=?""", (now, worker_id, expiry, chosen["task_id"]))
+          WHERE task_id=?""", (json.dumps(payload, sort_keys=True), now, worker_id, expiry, chosen["task_id"]))
         db.execute("""INSERT INTO task_events
           (task_id,event_at,actor,from_status,to_status,detail)
           VALUES (?,?,?,?,?,?)""",
@@ -172,9 +174,11 @@ def transition(db: sqlite3.Connection, task_id: str, new_status: str, actor: str
         if new_status not in ALLOWED[old]:
             raise ValueError(f"invalid transition: {old} -> {new_status}")
         now = utc_now()
-        db.execute("""UPDATE tasks SET status=?,updated_at=?,lease_owner=NULL,
+        payload = json.loads(row["payload_json"])
+        payload["status"] = new_status
+        db.execute("""UPDATE tasks SET status=?,payload_json=?,updated_at=?,lease_owner=NULL,
           lease_expires_at=NULL,last_error=? WHERE task_id=?""",
-          (new_status, now, error, task_id))
+          (new_status, json.dumps(payload, sort_keys=True), now, error, task_id))
         db.execute("""INSERT INTO task_events
           (task_id,event_at,actor,from_status,to_status,detail)
           VALUES (?,?,?,?,?,?)""",
