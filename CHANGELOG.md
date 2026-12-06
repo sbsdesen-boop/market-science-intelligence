@@ -21,3 +21,11 @@
 - Added a per-export manifest template and preflight checklist.
 - Added protocol design task to the supervised workflow ledger; independent preflight review remains blocked.
 - No Trends data was collected, no source terms were approved, and no predictive modeling was started.
+
+
+## 2026-12-06 — WF-2026-001 OHLCV/Trends overlap plan
+- Added bounded Binance Spot and Massive crypto historical OHLCV coverage probe.
+- Added BTC-only overlap plan with lowest-common-frequency alignment and explicit UTC, survivorship, entitlement and leakage gates.
+- Updated market data contract, source registry notes and supervised task ledger.
+- Binance BTCUSDT sample windows returned rows in 2017, 2021 and 2026; 2016 sample was empty. Massive 2016/2017/2018/2020 custom bars were NOT_ENTITLED; 2024 was RATE_LIMIT; 2026 returned sample bars.
+- Google Trends data has not been exported. No continuous OHLCV panel or model was created.
