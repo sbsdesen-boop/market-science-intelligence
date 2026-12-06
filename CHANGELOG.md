@@ -14,3 +14,10 @@
 - Established MSI repository purpose, scope, and separation boundaries.
 - Added baseline governance and evidence standards.
 - No complete market scan, live pipeline, or automated trading is claimed.
+
+
+## 2026-12-06 — WF-2026-001 Google Trends protocol draft
+- Added a design-only Google Trends UI CSV protocol with query semantics, UTC handling, sampling/normalization caveats, immutable retrieval vintages and acceptance gates.
+- Added a per-export manifest template and preflight checklist.
+- Added protocol design task to the supervised workflow ledger; independent preflight review remains blocked.
+- No Trends data was collected, no source terms were approved, and no predictive modeling was started.
