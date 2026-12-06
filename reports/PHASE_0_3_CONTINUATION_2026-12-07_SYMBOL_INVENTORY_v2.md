@@ -423,3 +423,39 @@ Official Binance notices located for PAX pair removals in 2019-09, 2019-11, 2019
 - Raw Vision ZIP payload/checksum and trade-by-trade tape: NOT VERIFIED; Vision rights HOLD.
 
 Next evidence target: Binance archived symbol-status snapshots or a direct historical exchange listing record for ADA/PAX around 2020-04-03. Do not substitute the later PAX->USDP rebrand or removal of unrelated PAX pairs for an ADA/PAX delisting event.
+
+
+## Phase 0.3 exit policy — prioritize usable data and begin Phase 1 (2026-12-07)
+
+Project-owner decision: Phase 0.3 must not become an open-ended historical-symbol/lifecycle investigation. Its purpose is to establish a sufficiently documented, rights-compliant dataset for the next research phase, not to achieve perfect historical instrument-universe coverage.
+
+### Scope decision
+
+- Stop spending research cycles on low-priority delisted/legacy symbol identity investigations (including ADABIDR, ADAPAX, BNBUSDSOLD and OLDSKYBNB). Preserve existing evidence and unresolved labels; do not delete records, but do not pursue them as blockers.
+- Prioritize active or otherwise practically usable instruments with meaningful available history, beginning with the existing BTCUSDT, ETHUSDT, ADAUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, SHIBUSDT, AAVEUSDT, PEPEUSDT and PARTIUSDT sample.
+- Keep Spot, USD-M and COIN-M separate. Derivatives remain a secondary extension and must not delay a useful Spot research dataset.
+- Continue only bounded metadata work that materially improves the selected usable dataset. Do not attempt exhaustive 3,750-symbol child-key coverage merely for completeness.
+- No Binance Vision payload/checksum download or reuse while the rights gate is HOLD. Use only sources and datasets whose access/use is permitted and documented.
+
+### Minimum Phase 0.3 exit criteria
+
+1. A clearly named initial instrument cohort with venue, market family, symbol/contract identity and quote/settlement conventions.
+2. Available date ranges and known gaps documented for the selected cohort; monthly key presence must not be represented as validated candle completeness.
+3. At least one permitted historical OHLCV acquisition route identified for the initial cohort, with its access, usage and retention constraints recorded.
+4. Source lineage, UTC timestamp convention, volume semantics, missing-candle behavior and known quality limitations documented.
+5. A practical validation plan for raw rows, duplicate timestamps, missing intervals, OHLC consistency, volume/trade-count fields and cross-source discrepancies.
+6. Explicit unresolved items and excluded instruments recorded without blocking Phase 1.
+
+### Phase 1 start rule
+
+Once the minimum criteria above are met for a usable initial cohort, start Phase 1 on that cohort: acquire/validate permitted OHLCV, establish UTC daily close-to-close calculations, and begin identifying candidate >=20% daily events. Intraday-only moves remain separately classified. Expand the cohort incrementally as permitted data becomes available; do not wait for complete market coverage.
+
+### Immediate work order
+
+1. Freeze low-priority legacy/delisted-symbol follow-up; retain current records as non-blocking evidence.
+2. Reassess the selected active cohort's data routes and rights. Binance Vision remains HOLD unless documented permission changes.
+3. Use an already-authorized source or public API route only after its applicable terms and intended research use are checked; do not infer that public accessibility grants every form of reuse.
+4. Produce the initial permitted OHLCV cohort and validation results.
+5. Move to Phase 1 as soon as the minimum exit criteria are satisfied, explicitly labeling coverage as an initial cohort rather than a full-market scan.
+
+This policy does not authorize changes to OKX CryptoScalp Pro, does not relax the independent human-review gate, and does not imply that Phase 1 has already started.
