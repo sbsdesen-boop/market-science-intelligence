@@ -320,3 +320,20 @@ A bounded official-announcement search did not identify an AAVEUP-specific notic
 - AAVEUP/AAVEDOWN scheduled delisting and redemption cessation 2022-02-17 03:00 UTC: CONFIRMED by official Binance notice.
 - Reason for the gap between observed kline boundary and later scheduled delisting: UNRESOLVED.
 - Raw Vision ZIP contents/checksum and trade-by-trade continuity: NOT VERIFIED; rights remain HOLD.
+
+
+## Legacy symbol identity leads — OLDSKY and USDSOLD (2026-12-07)
+
+### OLDSKYBNB — likely legacy Skycoin namespace, exact pair mapping still open
+
+Official Binance notice published 2021-10-29 states that Skycoin (ticker SKY) was delisted and trading ceased on 2021-11-05 09:00 UTC; the notice explicitly names SKY/BTC. A later official Binance announcement about the 2025 Maker-to-Sky ticker transition states that SKY had previously been used by Skycoin, which Binance delisted on 2021-11-05, and that the Skycoin ticker was changed to SKYCOIN to avoid collision with the new Maker/Sky ticker.
+
+The archive contains a parent folder named OLDSKYBNB, but the sampled monthly `1d/` child returned no ZIP keys. The official notice confirms the historical Skycoin ticker and delisting date, but does not establish that the archive alias OLDSKY maps specifically to the old Skycoin BNB pair; the cited notice explicitly lists SKY/BTC. Treat `OLDSKYBNB -> old Skycoin/BNB` as a plausible identity hypothesis, not a verified mapping.
+
+### BNBUSDSOLD — likely legacy StableUSD quote-pair namespace, exact archive alias not yet confirmed
+
+Official Binance notice published 2020-06-24 states that StableUSD (USDS) trading pairs were delisted at 2020-06-24 07:00 UTC and remaining USDS balances were to be swapped to BUSD at 1 USDS = 1 BUSD within three days. The archive parent folder `BNBUSDSOLD` is consistent with a legacy BNB/USDS pair namespace, but the official notice does not use the archive alias string `USDSOLD` or explicitly name BNBUSDSOLD. No monthly `1d/` ZIP keys were returned for this parent in the inspected query.
+
+**Classification:** Skycoin (SKY) Binance delisting effective 2021-11-05 09:00 UTC: CONFIRMED by official notice. Reuse of SKY ticker for later Maker/Sky asset and Binance's SKYCOIN alias for old Skycoin: CONFIRMED by official Binance announcement. `OLDSKYBNB` exact pair identity: HYPOTHESIS / UNVERIFIED. StableUSD (USDS) Binance pair delisting and 1:1 BUSD balance swap: CONFIRMED by official notice. `BNBUSDSOLD` exact archive alias mapping: HYPOTHESIS / UNVERIFIED. Both archive parents having no sampled monthly `1d` ZIP keys: CONFIRMED as a bounded key-list observation only; payloads and checksums not retrieved.
+
+Keep token identity, pair identity, archive alias, and quote-currency migration as separate fields. Do not merge either legacy alias into a current token's history without an explicit mapping source.
