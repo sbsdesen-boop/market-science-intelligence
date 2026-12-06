@@ -195,3 +195,56 @@ Current Binance Spot exchange-info snapshot returned SNTUSDT status=BREAK on 202
 - For FTT, next resolve the 2023-09 archive key reappearance against any official relisting/market-status evidence; do not assume it is a continuation of the original FTTUSDT market.
 - For SNT, next verify daily archive key/candle coverage around 2025-04-15/16 and compare against the exact 03:00 UTC effective time.
 - No ZIP payloads or checksum files were downloaded; Binance Vision rights gate remains HOLD.
+
+
+## Lifecycle verification update — FTTUSDT relisting and SNTUSDT final candle (2026-12-07)
+
+### FTTUSDT — relisting is now confirmed
+
+Official Binance notice:
+- Title: "Notice of Addition & Removal of Trading Pairs - 2023-09-22"
+- URL: https://www.binance.com/en/support/announcement/detail/fe93095a80944d31b42fa7eb2afdb12c
+- Published: 2023-09-21 04:30 UTC
+- FTT/USDT Spot trading opened: 2023-09-22 08:00 UTC.
+- FTT/BUSD was separately removed at 2023-09-29 03:00 UTC.
+
+This resolves the previously open question about the FTTUSDT monthly archive key reappearance in 2023-09. The September 22, 2023 UTC daily kline returned by the Binance Spot kline connector is consistent with the official 08:00 UTC relisting. The API candle is timestamped to the UTC day boundary (00:00), so the candle's timestamp must not be misread as the actual first trade time; the official notice supplies the 08:00 opening time.
+
+Combined with the official 2022-11-15 04:30 UTC removal notice for FTT/USDT and the 2023-09-22 08:00 UTC addition notice, the observed missing monthly 1d ZIP keys from 2022-12 through 2023-08 are strongly explained by the pair being unavailable on Binance Spot during that interval. This conclusion is specific to FTT/USDT on Binance Spot; FTT token availability and other FTT pairs are separate.
+
+### SNTUSDT — final daily candle boundary is now corroborated
+
+Official Binance notice:
+- URL: https://www.binance.com/en/support/announcement/detail/fac9c3e401da4cc8b604566fd261d70c
+- Published: 2025-04-08 06:00 UTC.
+- Spot trading for SNT and the other named tokens ceased: 2025-04-16 03:00 UTC.
+
+The historical Binance Spot kline connector returned the 2025-04-16 daily candle with:
+- Open timestamp: 2025-04-16 00:00:00 UTC.
+- Close timestamp: 2025-04-16 02:59:59.999 UTC.
+- This is a partial UTC daily candle ending exactly at the official 03:00 UTC cessation boundary.
+
+This is a strong timestamp-level corroboration of the official Spot trading cessation. The response is connector/API evidence, not a raw archived ZIP payload; raw archive candle rows and checksum remain unverified. The April monthly ZIP key is therefore consistent with the final partial daily candle.
+
+### Updated evidence classification
+
+- FTTUSDT 2022 removal: CONFIRMED by official Binance notice.
+- FTTUSDT 2023 addition/relisting: CONFIRMED by official Binance notice.
+- FTTUSDT monthly archive gap 2022-12..2023-08: CONFIRMED as missing monthly 1d ZIP keys in the inspected listing sample; strongly explained by pair unavailability.
+- SNTUSDT 2025 Spot delisting: CONFIRMED by official Binance notice.
+- SNTUSDT final daily kline boundary at 2025-04-16 03:00 UTC: CORROBORATED by Binance Spot kline connector response.
+- Raw Vision ZIP contents, checksum integrity, and complete intraday trade continuity: NOT VERIFIED.
+
+### Next bounded sample
+
+Prioritize archive lifecycle edge cases rather than another batch of only large active symbols:
+1. ADABIDR — historical quote-currency/pair lifecycle.
+2. ADAPAX — historical quote-currency/pair lifecycle.
+3. AAVEUPUSDT — leveraged-token lifecycle.
+4. BNBUSDSOLD — legacy/renamed symbol with parent folder but no monthly 1d ZIP key.
+5. OLDSKYBNB — legacy/renamed symbol with parent folder but no monthly 1d ZIP key.
+6. MONUSDT — present in daily folder master but no monthly 1d ZIP key returned.
+
+For each, keep separate fields for exact archive folder, monthly/daily packaging presence, 1d child key range, official notice publication/update/effective times, and historical exchange kline evidence. Do not infer token delisting from pair removal or a missing archive key.
+
+Rights remain HOLD. No Binance Vision ZIP payloads or checksum objects were downloaded. No OKX CryptoScalp Pro changes.
