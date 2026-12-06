@@ -12,7 +12,8 @@ Turn documented MSI roles into a controlled research workflow with traceable tas
 - [x] Establish evidence levels and project-separation rules.
 - [x] Establish archive intake and knowledge-curation policy.
 - [x] Define agent roles, permissions, task envelope and handoff protocol.
-- [ ] Validate schemas against representative source, hypothesis and experiment records.
+- [x] Add role prompt cards and a machine-readable agent-task schema.
+- [ ] Validate schemas against representative source, hypothesis, experiment and task records.
 - [ ] Add task templates and reviewer checklist.
 
 **Exit condition:** Every task has an owner, input, output, permissions, provenance and acceptance criteria.
