@@ -337,3 +337,36 @@ Official Binance notice published 2020-06-24 states that StableUSD (USDS) tradin
 **Classification:** Skycoin (SKY) Binance delisting effective 2021-11-05 09:00 UTC: CONFIRMED by official notice. Reuse of SKY ticker for later Maker/Sky asset and Binance's SKYCOIN alias for old Skycoin: CONFIRMED by official Binance announcement. `OLDSKYBNB` exact pair identity: HYPOTHESIS / UNVERIFIED. StableUSD (USDS) Binance pair delisting and 1:1 BUSD balance swap: CONFIRMED by official notice. `BNBUSDSOLD` exact archive alias mapping: HYPOTHESIS / UNVERIFIED. Both archive parents having no sampled monthly `1d` ZIP keys: CONFIRMED as a bounded key-list observation only; payloads and checksums not retrieved.
 
 Keep token identity, pair identity, archive alias, and quote-currency migration as separate fields. Do not merge either legacy alias into a current token's history without an explicit mapping source.
+
+
+## ADABIDR and ADAPAX — historical kline boundaries and present exchange status (2026-12-07)
+
+### ADABIDR
+- Vision monthly 1d key sample: 2021-06 through 2023-09 (28/28 month keys within observed span).
+- Binance Spot 1d query for 2023-08-01 through 2023-10-15 returned 39 rows; last row opens 2023-09-08 00:00 UTC and closes 08:59:59.999 UTC.
+- Binance Spot 1h query for 2023-09-06 through 2023-09-10 returned 57 rows; final row opens 2023-09-08 08:00 UTC and closes 08:59:59.999 UTC.
+- Official Binance notice published 2023-05-06, updated 2023-05-23, includes ADABIDR for suspension of the Market Order - Total interface feature. It says users may still place market orders using Market Order - Amount. This is NOT a pair delisting notice.
+- Current Binance Spot exchangeInfo returns ADABIDR with status BREAK, base ADA, quote BIDR, and isSpotTradingAllowed true. This is a current snapshot only.
+- A third-party historical market page labels ADABIDR inactive at 2023-09-08 00:00 UTC, conflicting with Binance connector klines extending to 09:00 UTC. Retain the discrepancy; do not adopt that third-party timestamp as the cessation time.
+
+Assessment: pair identity and quote asset are confirmed by current exchangeInfo; last returned Binance kline boundary is corroborated at 2023-09-08 09:00 UTC. Official delisting/cessation date and administrative cause remain UNRESOLVED.
+
+### ADAPAX
+- Vision monthly 1d key sample: 2019-03 through 2020-04 (14/14 month keys within observed span).
+- Binance Spot 1d query for 2020-03-01 through 2020-05-15 returned 34 rows; final row opens 2020-04-03 00:00 UTC and closes 11:59:59.999 UTC.
+- Binance Spot 1h query for 2020-04-01 through 2020-04-06 returned 60 rows; final row opens 2020-04-03 11:00 UTC and closes 11:59:59.999 UTC. The first returned hour had zero volume and zero trades, showing zero-trade intervals may appear in API output.
+- Current Binance Spot exchangeInfo returns ADAPAX with status BREAK, base ADA, quote PAX, and isSpotTradingAllowed true. This current snapshot does not reveal when or why the pair entered BREAK.
+- No official Binance announcement identifying an ADAPAX delisting or exact cessation time was found in this bounded search.
+
+Assessment: pair identity and quote asset are confirmed by current exchangeInfo; last returned Binance kline boundary is corroborated at 2020-04-03 12:00 UTC. Official delisting/cessation date and administrative cause remain UNRESOLVED.
+
+### Combined classification
+- ADABIDR final returned 1h kline close 2023-09-08 08:59:59.999 UTC: CORROBORATED by Binance Spot kline connector.
+- ADABIDR Market Order - Total feature suspension: CONFIRMED by official Binance notice, but NOT pair delisting.
+- ADABIDR current exchangeInfo status BREAK: CONFIRMED as current snapshot only.
+- ADAPAX final returned 1h kline close 2020-04-03 11:59:59.999 UTC: CORROBORATED by Binance Spot kline connector.
+- ADAPAX current exchangeInfo status BREAK: CONFIRMED as current snapshot only.
+- Exact historical pair delisting/cessation notices and administrative reasons: NOT FOUND / UNRESOLVED in bounded search.
+- Raw Vision ZIP contents, checksums and trade-by-trade tape: NOT VERIFIED; Vision rights remain HOLD.
+
+Do not label either pair officially delisted until a primary notice or authoritative historical exchange record establishes it. These timestamps are observed kline boundaries, not proven legal delisting times.
