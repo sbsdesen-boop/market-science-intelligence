@@ -3,11 +3,13 @@
 import json
 import tempfile
 from pathlib import Path
+import sys
 from jsonschema import Draft202012Validator, FormatChecker
-from runtime.task_queue import connect, enqueue, claim_next, complete_with_artifact, transition, list_events
-from runtime.role_contracts import require_role, require_independent_reviewer
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from runtime.task_queue import connect, enqueue, claim_next, complete_with_artifact, transition, list_events
+from runtime.role_contracts import require_role, require_independent_reviewer
 schema = json.loads((ROOT / "schemas/agent-task.schema.json").read_text(encoding="utf-8"))
 validator = Draft202012Validator(schema, format_checker=FormatChecker())
 
