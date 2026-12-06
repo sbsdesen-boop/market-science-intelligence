@@ -64,3 +64,12 @@ Massive Custom Bars uses aggregate-window start timestamp in t. Massive Grouped 
 **Not verified:** continuous five-year OHLCV, complete historical universe, delisted coverage, Trends CSV, actual common interval, full-market completeness, or suitability for predictive modeling.
 
 See markets/HISTORICAL_OHLCV_TRENDS_OVERLAP_PLAN_v0.1.md for the full protocol and next-step sequence.
+
+
+## Addendum — Binance Vision archive source discovery
+
+The official Binance Public Data repository documents Binance Vision as a public archive with daily/monthly market-data files, Spot/Futures separation, checksum sidecars, and an update archive for corrected files. The Spot kline schema is consistent with the fields returned by the Spot klines API. The README notes Spot archive timestamps from 2025-01-01 onward are microseconds, while the connector API sample returned milliseconds; raw values and source-specific timestamp units must be preserved.
+
+The official Vision Dataset Terms (version 1.0, last updated 2026-08-26) impose a CC BY-NC-SA 4.0 non-commercial framework plus supplemental restrictions. They prohibit commercial use without a separate written enterprise licence, live proprietary trading execution, commercial automated order generation, compensated signal distribution, and integration into commercial trading-bot platforms. Redistribution of derivative work requires attribution and the same licence. Rate limits and download protocols must be followed.
+
+**Decision:** register Binance Vision as a candidate source only. No bulk download or reuse has been approved. The project owner must review the current full terms and confirm the intended research use is compatible. This archive must remain separate from OKX CryptoScalp Pro and any live/commercial trading system.
