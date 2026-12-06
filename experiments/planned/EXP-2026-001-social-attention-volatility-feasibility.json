@@ -14,7 +14,10 @@
       "SRC-GTRENDS-001"
     ],
     "retrieved_at_utc": null,
-    "version_or_checksum": null
+    "version_or_checksum": null,
+    "protocol_ids": [
+      "MSI-DATA-PROTOCOL-GTRENDS-001"
+    ]
   },
   "sample": {
     "universe": "Not yet fixed. Candidate pilot: a survivorship-aware list of liquid crypto assets with stable identifiers and explicit exchange/instrument mapping.",
@@ -28,7 +31,7 @@
     ]
   },
   "method": {
-    "description": "Preregistered feasibility-first observational study. Align point-in-time public attention measures with future realized volatility. Compare a baseline using lagged volatility, returns, liquidity and BTC market conditions against an augmented model adding lagged attention. Start with descriptive and predictive tests; no causal claim.",
+    "description": "Preregistered feasibility-first observational study. Align point-in-time public attention measures with future realized volatility. Compare a baseline using lagged volatility, returns, liquidity and BTC market conditions against an augmented model adding lagged attention. Start with descriptive and predictive tests; no causal claim. The Google Trends component, if terms review and independent preflight pass, must follow MSI-DATA-PROTOCOL-GTRENDS-001 v0.1; the protocol is design-only and no attention observations have been collected.",
     "code_version": null,
     "leakage_controls": [
       "Use event-time timestamps and preserve retrieval timestamps separately.",
@@ -62,14 +65,16 @@
     "Predictive association would not establish causality or profitability.",
     "The experiment cannot begin until timestamp granularity and overlapping sample period are verified.",
     "A 2024 study across stocks, bonds, FX and commodities reports stronger volatility-to-sentiment spillover in its sample; this is a reverse-causality warning, not crypto evidence.",
-    "The pilot cannot begin until an authorized attention source, repeatable timestamped data protocol and overlapping market sample are verified."
+    "The pilot cannot begin until an authorized attention source, repeatable timestamped data protocol and overlapping market sample are verified.",
+    "Google Trends UI CSV protocol v0.1 is drafted but not independently reviewed; no export, query reproducibility test, or terms review has been completed."
   ],
   "review": {
     "reviewer": null,
     "independent_review_complete": false,
     "comments": [
       "Planning record only; no observations analyzed and no results reported.",
-      "2026-12-06 source review: X full-archive search is documented for pay-per-use/Enterprise; Reddit RFR eligibility is restricted and MSI eligibility is unconfirmed; Google Trends API is alpha-limited and returns normalized search interest rather than absolute counts. See source-review report."
+      "2026-12-06 source review: X full-archive search is documented for pay-per-use/Enterprise; Reddit RFR eligibility is restricted and MSI eligibility is unconfirmed; Google Trends API is alpha-limited and returns normalized search interest rather than absolute counts. See source-review report.",
+      "2026-12-06 protocol update: Google Trends UI CSV protocol MSI-DATA-PROTOCOL-GTRENDS-001 v0.1, manifest and preflight checklist added. This is design work only; data collection and modeling remain blocked."
     ]
   }
 }
