@@ -308,7 +308,7 @@
       ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": "2026-12-06T00:00:00Z",
-      "notes": "Connector smoke test retrieved spot and USDⓈ-M futures 24h ticker datasets. This is not a validated daily +20% event scan; use UTC 1d klines and independent OHLCV checks."
+      "notes": "Connector smoke test retrieved spot and USDⓈ-M futures 24h ticker datasets. This is not a validated daily +20% event scan; use UTC 1d klines and independent OHLCV checks. Bounded 2026-12-06 probe: BTCUSDT 1d klines returned 5 rows for sampled windows 2017-08-17, 2021-12-01 and 2026-12-01 with UTC timezone requested; 2016-01-01 sample returned empty. Continuous history and historical delisted universe not validated."
     },
     {
       "source_id": "SRC-MASSIVE-001",
@@ -341,7 +341,7 @@
       ],
       "review_state": "candidate_unreviewed",
       "last_checked_utc": "2026-12-06T00:00:00Z",
-      "notes": "Connector endpoint discovery succeeded. A small X:BTCUSD daily aggregate request returned two bars for 2026-12-04 to 2026-12-06; smoke test only, not cross-validated."
+      "notes": "Connector endpoint discovery succeeded. A small X:BTCUSD daily aggregate request returned two bars for 2026-12-04 to 2026-12-06; smoke test only, not cross-validated. Bounded 2026-12-06 probe: BTCUSD custom 1d requests for 2016/2017/2018/2020 returned NOT_ENTITLED; 2024 returned RATE_LIMIT (inconclusive); 2026 returned 5 bars. Grouped crypto daily 2016 NOT_ENTITLED, 2026-12-05 returned records. Do not claim full historical coverage."
     },
     {
       "source_id": "SRC-XAPI-001",
