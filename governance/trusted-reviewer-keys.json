@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "project": "Momentum Radar / Market Science Intelligence",
+  "keys": [
+    {
+      "key_id": "mr-reviewer-ed25519-cc1ac3465595",
+      "algorithm": "Ed25519",
+      "public_key_format": "SubjectPublicKeyInfo PEM",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAR58CiaBTX3DK+gH9UfcaImK/a8m02OCnV+uIkxwFI4s=\n-----END PUBLIC KEY-----\n",
+      "fingerprint_algorithm": "SHA-256",
+      "fingerprint_encoding": "lowercase-hex-of-DER-SPKI",
+      "fingerprint": "cc1ac3465595bca69c10336a1209806c008f623e71a02d3a9c131d4d630f740e",
+      "role": "project_owner_human_acceptance_reviewer",
+      "identity_binding_status": "provisional_not_independently_verified",
+      "review_scope": "Human project-owner acceptance review only; not independent external validation.",
+      "status": "provisional_pending_identity_confirmation",
+      "private_key_storage": "Reviewer-controlled local machine only; never commit or transmit.",
+      "notes": [
+        "The public key DER SHA-256 fingerprint was recomputed from the supplied PEM and matches the supplied fingerprint.",
+        "Possession of the public key does not prove the reviewer's real-world identity or control of the corresponding private key.",
+        "Key registration does not constitute a review or approval; each review must sign a payload bound to exact artifact hashes."
+      ]
+    }
+  ]
+}
