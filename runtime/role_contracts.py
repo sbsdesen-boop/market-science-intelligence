@@ -12,7 +12,7 @@ ROLE_CONTRACTS = {
     "knowledge": RoleContract(
         "knowledge",
         ("SOURCE_METADATA_REVIEW", "PROVENANCE_REGISTER", "SCHEMA_LEDGER_AUDIT"),
-        ("",),
+        (),
         ("DATA_COLLECTION", "PAID_ACCESS", "SOURCE_TERMS_APPROVAL", "TRADE_EXECUTION"),
     ),
     "market": RoleContract(
