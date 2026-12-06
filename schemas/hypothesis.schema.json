@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MSI Hypothesis Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hypothesis_id",
+    "title",
+    "question",
+    "claim_type",
+    "status",
+    "evidence_level",
+    "created_at_utc",
+    "owner",
+    "operational_definitions",
+    "evaluation_plan",
+    "known_risks"
+  ],
+  "properties": {
+    "hypothesis_id": {
+      "type": "string",
+      "pattern": "^HYP-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_type": {
+      "enum": [
+        "descriptive",
+        "predictive",
+        "causal",
+        "mechanistic"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved_for_testing",
+        "testing",
+        "supported",
+        "rejected",
+        "inconclusive",
+        "retired"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-[A-Z0-9-]+$"
+      }
+    },
+    "related_hypothesis_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HYP-[A-Z0-9-]+$"
+      }
+    },
+    "operational_definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "universe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timeframe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evaluation_plan": {
+      "type": "object",
+      "required": [
+        "primary_metric",
+        "baseline",
+        "out_of_sample_plan"
+      ],
+      "properties": {
+        "primary_metric": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "out_of_sample_plan": {
+          "type": "string"
+        },
+        "minimum_sample_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "known_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date_utc",
+          "decision",
+          "rationale"
+        ],
+        "properties": {
+          "date_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
