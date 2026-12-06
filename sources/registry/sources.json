@@ -433,6 +433,39 @@
       "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
       "notes": "Official API alpha docs checked 2026-12-06. Access is limited to accepted alpha testers; no MSI application/entitlement tested. UI CSV is a query-relative normalized proxy and must not be treated as absolute search volume or direct investor sentiment."
+    },
+    {
+      "source_id": "SRC-BINANCE-VISION-001",
+      "title": "Binance Vision Public Market Data Archive",
+      "publisher": "Binance",
+      "canonical_url": "https://data.binance.vision/",
+      "source_type": "exchange_historical_market_data_archive",
+      "domains": [
+        "crypto_spot",
+        "crypto_derivatives",
+        "historical_ohlcv",
+        "market_microstructure"
+      ],
+      "publication_date": null,
+      "coverage": "Public daily and monthly historical market datasets, including Spot, USD-M Futures and COIN-M Futures. Exact symbol/date availability and historical delisted-pair coverage require file-level verification.",
+      "geographic_scope": "global_exchange_venue",
+      "access_method": [
+        "public_website",
+        "download"
+      ],
+      "license_or_terms": "Binance Vision Dataset Terms v1.0 (last updated 2026-08-26) incorporate CC BY-NC-SA 4.0 and supplemental restrictions. Non-commercial use only under the stated terms; commercial licensing requires a separate written enterprise licence. Live proprietary trading, commercial automated order generation, compensated signal distribution and integration into commercial trading-bot platforms are prohibited. Full current terms review and project-specific approval required before retrieval/reuse.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "official archive documentation metadata checked; no archive file downloaded or independently checksum-verified for MSI yet.",
+      "limitations": [
+        "Exact per-symbol/date availability and delisted-pair coverage not established.",
+        "Spot, USD-M Futures and COIN-M Futures must remain separate datasets.",
+        "Spot archive timestamps from 2025-01-01 onward are documented as microseconds; earlier units and API timestamp units must be preserved and normalized source-specifically.",
+        "Archive files may be corrected; preserve retrieval vintage, checksum and update-file lineage.",
+        "Non-commercial licence and supplemental terms restrict use; no MSI rights approval recorded."
+      ],
+      "review_state": "metadata_checked",
+      "last_checked_utc": "2026-12-06T00:00:00Z",
+      "notes": "Official repository README and TERMS_AND_CONDITIONS.md reviewed on 2026-12-06. Candidate source only; no data downloaded. Must not be connected to OKX CryptoScalp Pro or live/commercial trading."
     }
   ]
 }
