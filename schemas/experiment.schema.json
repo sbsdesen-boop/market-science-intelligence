@@ -68,7 +68,10 @@
           }
         },
         "retrieved_at_utc": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date-time"
         },
         "version_or_checksum": {
@@ -92,11 +95,17 @@
           "type": "string"
         },
         "start_utc": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date-time"
         },
         "end_utc": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date-time"
         },
         "exclusions": {
