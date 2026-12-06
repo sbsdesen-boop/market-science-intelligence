@@ -459,6 +459,56 @@
       "unresolved_questions": [
         "Actual Trends export interval and first/last dates remain unknown"
       ]
+    },
+    {
+      "task_id": "TASK-WF001-BINANCE-VISION-REVIEW",
+      "parent_task_id": "TASK-WF001-OHLCV-COVERAGE",
+      "project_id": "MSI",
+      "agent_role": "knowledge",
+      "requested_by": "MSI Research Orchestrator",
+      "question": "Review official Binance Vision archive documentation and dataset terms as a candidate historical OHLCV source.",
+      "scope": "Documentation and terms metadata review only. No archive download, bulk collection, redistribution or integration.",
+      "allowed_source_classes": [
+        "Official Binance Public Data repository README",
+        "Official Binance Vision Dataset Terms",
+        "MSI market data contract"
+      ],
+      "input_record_ids": [
+        "SRC-BINANCE-VISION-001",
+        "SRC-BINANCE-001"
+      ],
+      "source_references": [
+        "https://github.com/binance/binance-public-data/blob/master/README.md",
+        "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+        "https://data.binance.vision/"
+      ],
+      "expected_artifact": "Candidate source registry record and versioned overlap-plan addendum",
+      "acceptance_criteria": [
+        "Document Spot and derivatives file separation",
+        "Record checksum and correction/update archive process",
+        "Record timestamp unit caveat",
+        "Summarize non-commercial and live/commercial-use restrictions",
+        "Do not mark source approved without project-specific terms review"
+      ],
+      "as_of_utc": "2026-12-06T00:00:00Z",
+      "date_range_utc": null,
+      "approval_gates": [
+        "Project owner review of full current terms and confirmation of compatible non-commercial use before any download or reuse"
+      ],
+      "status": "completed",
+      "output_artifact_ids": [
+        "SRC-BINANCE-VISION-001",
+        "markets/HISTORICAL_OHLCV_TRENDS_OVERLAP_PLAN_v0.2.md",
+        "reports/MARKET_DATA_COVERAGE_PROBE_2026-12-06.md"
+      ],
+      "limitations": [
+        "Documentation reviewed only; no file-level availability or checksum test",
+        "No legal determination made; source remains metadata_checked"
+      ],
+      "unresolved_questions": [
+        "Does MSI's intended storage and research distribution fit the current Vision Dataset Terms?",
+        "Which delisted symbols and exact pre-2020 daily files are available in the archive?"
+      ]
     }
   ]
 }
