@@ -153,3 +153,45 @@ Official source URLs:
 3. Resolve symbol/pair delisting mapping for selected cases (SNT, FTT, LUNA/LUNC, old leveraged tokens) using exact official notices and effective UTC times.
 4. Sample more USD-M and COIN-M contract families only where useful; do not hold up Spot work for full derivatives completeness.
 5. Keep Binance Vision rights HOLD: metadata-only listings so far; no payload/checksum download or OHLCV validation.
+
+
+## Lifecycle cross-check — FTTUSDT and SNTUSDT (2026-12-07)
+
+### FTTUSDT — confirmed pair-removal notice; archive reappearance unresolved
+
+Official Binance search-indexed notice:
+- Title: "Notice of Removal of Trading Pairs - 2022-11-15"
+- Announcement URL: https://www.binance.com/en/support/announcement/detail/47642955ae7f4a3688133df8067ac3c2
+- Search-indexed publication timestamp: 2022-11-15 13:33:27 UTC (index metadata; not independently verified from page body)
+- Effective time stated in the notice snippet: 2022-11-15 04:30 UTC
+- Spot pairs explicitly listed: FTT/BNB, FTT/BTC, FTT/ETH and FTT/USDT
+- Notice snippet says users could still trade the asset on FTT/BUSD.
+
+This aligns directionally with the Vision monthly 1d key gap starting 2022-12, but it does not fully explain the later FTTUSDT monthly 1d key reappearance in 2023-09. The same-day pair removal must not be treated as permanent token delisting. A separate Binance search result for the 2023-09-22 pair-removal notice says FTT/BUSD was among pairs removed effective 2023-09-29 03:00 UTC; this is not proof of FTTUSDT relisting. The present-day Binance Spot exchange-info response (2026-12-07) returned FTTUSDT status=TRADING, which is a current snapshot and cannot establish when/how it became available again.
+
+A Binance Spot kline connector request for FTTUSDT with a historical start/end window unexpectedly returned only ten candles dated 2023-09-22 through 2023-10-01, not the requested Dec-2022–Sep-2023 window. Treat this response as connector/request behavior anomaly; do not use it to infer historical trading continuity or daily candle counts.
+
+**Assessment:** the 2022-11 pair removal is confirmed by official indexed notice content; the archive gap 2022-12–2023-08 remains confirmed as missing monthly ZIP keys; the relationship is plausible but the subsequent archive reappearance and pair relisting timeline remain unresolved.
+
+### SNTUSDT — official Spot token delisting aligns with archive end month
+
+Official Binance search-indexed notice:
+- Title: "Binance Announced the First Batch of Vote to Delist Results and Will Delist BADGER, BAL, BETA, CREAM, CTXC, ELF, FIRO, HARD, NULS, PROS, SNT, TROY, UFT, VIDT on 2025-04-16"
+- Announcement URL: https://www.binance.com/en/support/announcement/detail/fac9c3e401da4cc8b604566fd261d70c
+- Search-indexed publication date: 2025-04-07 (index date; exact publication time not independently verified from page body)
+- Effective Spot removal time stated in search snippet: 2025-04-16 03:00 UTC
+- SNT is explicitly named among the Spot tokens/pairs being delisted.
+
+The Vision monthly 1d sample records SNTUSDT from 2023-05 through 2025-04, 24/24 expected monthly ZIP keys, with no missing month inside that observed span. Its last archive month therefore contains the official effective date. This is a strong lifecycle alignment, but monthly ZIP presence alone does not establish the final candle date/time or prove that trading continued until 03:00 UTC on April 16.
+
+Current Binance Spot exchange-info snapshot returned SNTUSDT status=BREAK on 2026-12-07. This is not a historical status record and does not override the 2025 official delisting notice. A historical Spot kline connector request for April–June 2025 returned candles only from 2025-04-01 through 2025-04-16 03:59 UTC (16 records, with the final record shorter than a full UTC day); this is suggestive of an endpoint/connector response boundary but should not be used as the authoritative final-trade timestamp without raw API verification.
+
+**Assessment:** official SNT Spot delisting effective time and archive final month are aligned. Exact last tradable candle remains unverified.
+
+### Evidence limitations and next actions
+
+- Direct retrieval of all three Binance announcement pages through the page-fetch route returned bot_blocked. Current details above come from official Binance search-indexed snippets/results; record them as official indexed evidence, not full page-body extraction.
+- Keep announcement publication date/time, update time, effective time, archive first/last month, and last actual candle as separate fields.
+- For FTT, next resolve the 2023-09 archive key reappearance against any official relisting/market-status evidence; do not assume it is a continuation of the original FTTUSDT market.
+- For SNT, next verify daily archive key/candle coverage around 2025-04-15/16 and compare against the exact 03:00 UTC effective time.
+- No ZIP payloads or checksum files were downloaded; Binance Vision rights gate remains HOLD.
