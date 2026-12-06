@@ -35,3 +35,18 @@ Verify that the common MSI task envelope can be validated, routed to Knowledge/M
 ## Stop condition
 
 The independent review gate remains open until a reviewer distinct from the author is assigned and records the review. A model/session cannot claim independence by switching role labels.
+
+
+## Execution result — 2026-12-06 CI run
+
+**Result:** PASS for the bounded queue plumbing dry run.
+
+- 12 unit tests passed.
+- All 11 existing WF-2026-001 ledger task records passed JSON Schema validation.
+- Knowledge task completed with a persisted artifact and provenance references.
+- Market task completed with a persisted artifact and provenance references; it explicitly records that no OHLCV data was collected or analyzed.
+- Validation task reached `review_required`.
+- Same-identity self-review was rejected by the independence guard.
+- The distinct human reviewer gate remains OPEN.
+
+This result validates queue plumbing and role boundaries only. It is not an independent scientific review, a data-rights approval, or a market hypothesis result.
