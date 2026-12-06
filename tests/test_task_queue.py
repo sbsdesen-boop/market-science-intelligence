@@ -1,0 +1,78 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from runtime.task_queue import (
+    connect, enqueue, claim_next, transition, get_task, list_events
+)
+
+
+def task(task_id="TASK-TEST-001", deps=None):
+    return {
+        "task_id": task_id,
+        "project_id": "MSI",
+        "agent_role": "knowledge",
+        "question": "Test task",
+        "scope": "Unit test only",
+        "expected_artifact": "test artifact",
+        "acceptance_criteria": ["task is auditable"],
+        "as_of_utc": "2026-12-07T00:00:00Z",
+        "status": "queued",
+        "approval_gates": [],
+        "depends_on": deps or []
+    }
+
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = connect(Path(self.tmp.name) / "queue.sqlite")
+
+    def tearDown(self):
+        self.db.close()
+        self.tmp.cleanup()
+
+    def test_enqueue_and_claim(self):
+        enqueue(self.db, task(), "idem-1")
+        claimed = claim_next(self.db, "worker-a")
+        self.assertEqual(claimed["status"], "in_progress")
+        self.assertEqual(claimed["attempt_count"], 1)
+        self.assertEqual(claimed["lease_owner"], "worker-a")
+
+    def test_idempotency_key_is_unique(self):
+        enqueue(self.db, task(), "same-key")
+        with self.assertRaises(Exception):
+            enqueue(self.db, task("TASK-TEST-002"), "same-key")
+
+    def test_dependencies_block_claim(self):
+        enqueue(self.db, task("TASK-PARENT"), "parent")
+        enqueue(self.db, task("TASK-CHILD", ["TASK-PARENT"]), "child")
+        claimed = claim_next(self.db, "worker-a")
+        self.assertEqual(claimed["task_id"], "TASK-PARENT")
+        self.assertIsNone(claim_next(self.db, "worker-b"))
+        transition(self.db, "TASK-PARENT", "completed", "worker-a")
+        claimed_child = claim_next(self.db, "worker-b")
+        self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
+
+    def test_invalid_transition_rejected(self):
+        enqueue(self.db, task(), "idem-1")
+        with self.assertRaises(ValueError):
+            transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+
+    def test_event_log_is_append_only(self):
+        enqueue(self.db, task(), "idem-1")
+        with self.assertRaises(Exception):
+            self.db.execute("DELETE FROM task_events")
+        self.assertEqual(len(list_events(self.db, "TASK-TEST-001")), 1)
+
+    def test_completed_task_is_terminal(self):
+        enqueue(self.db, task(), "idem-1")
+        claim_next(self.db, "worker-a")
+        transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+        with self.assertRaises(ValueError):
+            transition(self.db, "TASK-TEST-001", "queued", "worker-a")
+        self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
+
+
+if __name__ == "__main__":
+    unittest.main()
