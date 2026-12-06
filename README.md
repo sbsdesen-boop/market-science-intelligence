@@ -1,0 +1,51 @@
+# Market Science Intelligence (MSI)
+
+**Multidisciplinary Scientific Research and Market Intelligence**
+
+MSI is an evidence-led research and decision-support project spanning financial markets, macroeconomics, science, human decision-making, sociology, news, and public information flows.
+
+## Mission
+Build a traceable research system connecting primary sources, explicit hypotheses, reproducible experiments, independent validation, and market scenarios with documented uncertainty.
+
+MSI is not a trading bot and does not execute trades. Investment decisions remain with the user.
+
+## Research principles
+1. Separate verified findings, hypotheses, and unknowns.
+2. Preserve source provenance, timestamps, versions, and access conditions.
+3. Distinguish correlation, prediction, and causation.
+4. Control look-ahead bias, survivorship bias, leakage, overfitting, and hindsight bias.
+5. Record failed, null, and inconclusive results.
+6. Treat cross-disciplinary analogies as hypothesis generators, not proof.
+7. Respect licenses, privacy, platform terms, and data-provider restrictions.
+8. Never claim complete market coverage unless universe and coverage are documented.
+
+## Evidence levels
+| Level | Meaning |
+|---|---|
+| E0 | Idea or untested analogy |
+| E1 | Literature-supported concept |
+| E2 | Exploratory data analysis |
+| E3 | Controlled historical test with method, dataset, baselines, and limitations |
+| E4 | Independent robustness across periods, instruments, venues, or datasets |
+| E5 | Prospective, timestamped forward observation; not a guarantee |
+
+## Project boundaries
+MSI is independent of Momentum Radar and OKX CryptoScalp Pro. No bot code, parameters, thresholds, logs, or execution workflows are changed or automatically integrated through MSI.
+
+## Repository map
+- `governance/` — charter, evidence, source, and agent-permission policies
+- `docs/` — architecture and research methods
+- `sources/` — source registry and source notes
+- `knowledge/` — curated multidisciplinary concepts
+- `people/` — critical case studies of researchers and practitioners
+- `human-performance/` — decision-making, learning, focus, and performance
+- `social-intelligence/`, `news-intelligence/`, `social-media-intelligence/` — social and event research
+- `markets/` — asset classes and macro research
+- `hypotheses/` — proposed and evaluated hypotheses
+- `experiments/` — reproducible research records
+- `agents/` — agent roles and constraints
+- `reports/` — durable research outputs
+- `tests/` — validation checks
+
+## Current status
+Foundation initialized. This repository does not imply that live agents, continuous feeds, or automated trading are running.
