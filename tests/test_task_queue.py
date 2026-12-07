@@ -47,12 +47,12 @@ class QueueTests(unittest.TestCase):
     def test_dependencies_block_claim(self):
         enqueue(self.db, task("TASK-PARENT"), "parent")
         enqueue(self.db, task("TASK-CHILD", ["TASK-PARENT"]), "child")
-        claimed = claim_next(self.db, "worker-a")
+        claimed = claim_next(self.db, "worker-a", "knowledge")
         self.assertEqual(claimed["task_id"], "TASK-PARENT")
         self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
         complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "parent done", ["test"], "worker-a")
         accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "parent verified")
-        claimed_child = claim_next(self.db, "worker-b")
+        claimed_child = claim_next(self.db, "worker-b", "knowledge")
         self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
 
     def test_invalid_transition_rejected(self):
