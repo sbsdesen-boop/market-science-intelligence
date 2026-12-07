@@ -565,3 +565,45 @@ Kraken Support additionally states that BTC/USD data are available from the mark
 5. Run a bounded Kraken BTC/USD daily sample and quality checks (UTC boundary, duplicate timestamps, gaps, OHLC validity, nonnegative volume, row count and provenance) before using it as corroboration. Retain raw payloads privately; publish only permitted summaries/derived metrics.
 6. This rights clarification does not close Phase 0.3 by itself. The initial cohort, permitted acquisition route, lineage, gap semantics and Gate 1 quality validation still need to be documented. It does not change Binance Vision rights status or authorize any OKX CryptoScalp Pro integration.
 
+
+
+## Kraken OHLCVT archive completeness — official provider documentation cross-check (2026-12-07)
+
+Kraken Support's official downloadable OHLCVT article (last updated 2026-11-02) was reviewed:
+https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-close-volume-trades-data
+
+The current full-archive instructions explicitly enumerate five parts, .part00 through .part04, each approximately 2 GB. The documented Windows reassembly command includes all five parts in order. The article publishes the expected SHA-256 of the reassembled ZIP: bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7. The official page also links the per-part checksum manifest:
+https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt
+The manifest endpoint was not readable through the available web fetch route in this run; therefore individual published part hashes have not been compared.
+
+### Consequence for the existing local pilot
+
+The user previously reported only part00, part01, and part02 present, each 2,097,152,000 bytes, with local SHA-256 values recorded in the earlier continuation section. On the official five-part specification, part03 and part04 are missing from that reported set. The archive is therefore incomplete and must not be concatenated or extracted yet. The three reported hashes remain user-reported and have not been independently recomputed or compared with Kraken's per-part manifest.
+
+Kraken's article specifies:
+- OHLCVT rows: timestamp, open, high, low, close, volume, trades, no header.
+- Timestamps are Unix/POSIX epoch timestamps.
+- Available intervals include 1, 5, 15, 60, 240, 720 and 1440 minutes.
+- Volume is in base-asset units; trade count is the number of individual trades.
+- Only intervals with trades are included; missing intervals are not zero-filled.
+- The full archive covers market history through 2026-09-30.
+- Kraken REST OHLC is limited to the latest 720 candles for the requested interval.
+These are provider-documented semantics, not a validation of the local payload.
+
+### Phase 0.3 impact
+
+- Kraken BTC/USD is an eligible private research route under the user-supplied support clarification, subject to its stated personal-use restrictions; the email remains user-supplied and not independently authenticated.
+- Kraken's archive packaging and data semantics are now provider-documented.
+- Gate 1 remains NOT PASSED for Kraken archive payload integrity: two of five parts are missing from the reported local set, per-part checksums were not retrievable, and no merged archive/CSV rows were inspected.
+- This does not block all Phase 1 preparation, but it does block claiming Kraken raw archive validation.
+- Next action for the local machine: obtain part03 and part04, compare all five parts to Kraken's published manifest, concatenate in the documented order, then verify the assembled ZIP against the published full-archive SHA-256 before extraction. Do not overwrite or delete the existing parts.
+
+### Source and evidence classification
+
+- Five-part count/order and full ZIP SHA-256: CONFIRMED by Kraken's official support article.
+- OHLCVT schema, timestamp, volume, trades and missing-interval semantics: CONFIRMED by the same official article.
+- Existing three local files' actual integrity: UNRESOLVED (reported hashes only; no local file access in this agent environment).
+- Kraken individual part hashes: UNRESOLVED (linked manifest not readable in this run).
+- BTC/USD specific UTC daily alignment: supported by the user-supplied Kraken Support ticket response; do not generalize to other pairs or formats.
+
+No OKX CryptoScalp Pro changes. No public raw-data redistribution. Independent reviewer gate remains separate.
