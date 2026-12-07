@@ -20,7 +20,7 @@ ROLE_CONTRACTS = {
     ),
     "science": RoleContract(
         "science",
-        ("SCIENCE_EVIDENCE_SYNTHESIS",),
+        ("SCIENCE_EVIDENCE_SYNTHESIS", "TECHNICAL_LIFECYCLE_ANALYSIS"),
         (),
         ("UNSOURCED_CLAIM", "TRADE_EXECUTION", "SELF_VALIDATION"),
     ),
@@ -47,6 +47,12 @@ ROLE_CONTRACTS = {
         ("ADVISOR_SYNTHESIS",),
         (),
         ("UNVERIFIED_RECOMMENDATION", "TRADE_EXECUTION", "SELF_VALIDATION"),
+    ),
+    "case_autopsy": RoleContract(
+        "case_autopsy",
+        ("CASE_AUTOPSY_ARCHIVE",),
+        (),
+        ("UNSOURCED_CASE_FACT", "RAW_SOURCE_OVERWRITE", "TRADE_EXECUTION", "SELF_VALIDATION"),
     ),
     # Support roles
     "knowledge": RoleContract(
