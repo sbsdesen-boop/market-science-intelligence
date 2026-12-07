@@ -218,3 +218,40 @@ Interpretation and limitations:
 3. Implement/validate timestamp-safe lifecycle feature extraction (movement candidate, weakening/exit-risk, post-exit watch, fresh re-entry candidate) with no universal percentage threshold.
 4. For Kraken, complete official documentation checks and the narrowly scoped BTC/USD daily endpoint comparison; keep the user's local archive/hash claims labeled as user-reported unless independently inspectable.
 5. Keep PR #19 and #20 review/merge gates unchanged; do not touch the user's local Windows environment or OKX CryptoScalp Pro.
+
+
+## 11. Scope correction — Kraken historical archive is the primary research universe
+
+### Owner correction and binding decision
+The owner explicitly corrected the narrow ten-symbol Binance snapshot: the research must not stop at 10–15 assets. The target is a broad historical Kraken OHLCVT archive and the complete eligible instrument/pair universe that can be established from that archive and Kraken's historical listing lifecycle. Binance's ten-symbol sample is only a bounded cross-check, never the primary universe or a cap on coverage.
+
+### Source-document alignment
+Re-opened the uploaded Master Research Roadmap v2.1, Knowledge Center v1.2, Phase 0.3 coverage matrix v0.3 CSV and MSI Operating Pack v0.2. They establish:
+- Phase 0.3 remains OPEN; historical delist/alias coverage, complete OHLCV coverage, gap audit and access/terms record are not yet complete.
+- The universe must be tracked by venue × market type × date range × symbol/instrument × granularity × missing period × access constraint.
+- Spot, margin, swap and futures are separate; margin is a permission subset, not an extra asset universe. Contract identity and quote currency must be retained.
+- Current listings alone do not reconstruct the historical universe; delisted symbols, aliases, migrations and instrument lifecycle must be audited.
+- No bulk acquisition beyond the approved source scope; retain exact permission/terms evidence, provenance, retrieval timestamps, checksums and raw artifacts unchanged.
+- The ten-symbol Binance snapshot from this session is not suitable as a universe definition and must not drive sampling or claims of coverage.
+
+### Kraken archive handling status
+Prior project conversation records that the user assembled five archive parts and verified them against the manifest. That is user-reported local-environment evidence in this checkpoint; this assistant session did not access the user's Windows filesystem or independently inspect the archive bytes. The user's local archive must remain untouched until its exact manifest, extracted file inventory and hashes are captured in the user's controlled environment.
+The project must treat the Kraken archive as the primary historical OHLCVT candidate source, subject to its exact market/pair coverage and permission scope. Do not assume every Kraken instrument, every year, every interval or every delisted pair is present merely because the archive download/manifest completed.
+
+### Revised execution sequence
+1. **Archive inventory first:** in the user's controlled local workspace, list all archive members without altering originals; record file count, names, sizes, archive/member checksums, date ranges, intervals, pair identifiers and any duplicate/part anomalies. Preserve the original five parts and verified manifest.
+2. **Instrument universe reconstruction:** parse all pair/instrument identifiers from archive members; resolve Kraken pair aliases and historical symbol changes using official metadata/history where available. Build a dated instrument lifecycle table; separate spot pairs from derivatives and distinguish base asset from quote currency.
+3. **Coverage matrix:** for every pair × interval, record first/last UTC timestamp, row count, missing intervals, duplicates, malformed OHLC, zero/empty volume, timestamp units and volume semantics. Keep incomplete coverage explicit.
+4. **Daily event census:** from raw Kraken OHLCV, compute UTC close-to-close returns across the entire eligible pair archive, with the >=20% historical daily event label. Separately retain smaller movement/lifecycle observations and intraday-only events.
+5. **Broad candidate discovery:** generate a complete candidate index across the available archive, not a hand-picked 10–15 coin list. Keep liquidity/quote/market-type strata and delisted instruments visible; do not silently apply survivorship filters.
+6. **Cross-source validation:** compare only like-for-like instrument, quote currency, UTC boundaries and interval against Binance/other sources. Record basis differences and do not merge venue volume.
+7. **Lifecycle science:** calculate versioned features at 24h/6h/1h/15m/5m horizons where archive granularity permits; label UP_EARLY, UP_CONTINUATION, UP_DECAY, PROFIT_PROTECTION_RISK, DOWN_BREAKDOWN, PULLBACK, RE-ACCUMULATION_CANDIDATE, RE-ENTRY_CANDIDATE, FAILED_MOVE and INTRADAY_ONLY. No universal threshold or trade instruction.
+8. **Validation and archive:** run chronological replay, negative/false-positive and missed-event checks, walk-forward/held-out validation, then prepare the meaningful Phase 0.3/Phase 2A milestone outputs.
+
+### Immediate implementation priority
+Build a read-only Kraken archive inventory/coverage audit script and a stable CSV schema before any broad feature analysis. The script must never overwrite or delete the original archive, must emit deterministic inventories/checksums, and must be restartable. First inspect the existing repository for a compatible tool/schema before adding code. Keep the local Windows changes and OKX project untouched.
+
+### Evidence classification
+- **Confirmed from project documents:** broad historical universe, historical delist/alias reconstruction, coverage matrix and raw OHLCV quality audit are required; Phase 0.3 is not complete.
+- **Recorded from prior user-provided progress:** five archive parts were assembled and matched to the manifest; this is not independently re-verified in this session.
+- **Not yet verified here:** archive member inventory, all pair coverage, all interval/date coverage, historical Kraken delist universe, per-pair gaps, and complete daily event census.
