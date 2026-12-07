@@ -254,6 +254,7 @@ def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: st
         task_row = db.execute("SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
         payload = json.loads(task_row["payload_json"])
         payload.setdefault("output_artifact_ids", []).append(artifact_id)
+        payload["producer_id"] = actor
         payload["status"] = "review_required"
         db.execute("""UPDATE tasks SET status='review_required',payload_json=?,updated_at=?,
           lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
