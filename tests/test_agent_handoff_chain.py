@@ -93,65 +93,19 @@ class KnowledgeMarketValidationChainTests(unittest.TestCase):
             self.db_path, "validation-worker", "validation", handlers={},
         )
         self.assertEqual(knowledge_review["decision"], "PASS")
-        self.assertEqual(get_task(self.db, knowledge["task_id"])["status"], "completed")
+        self.assertEqual(get_task(self.db, knowledge["task_id"])["status"], "review_required")
+        self.assertEqual(get_task(self.db, "TASK-E2E-VALIDATE-KNOWLEDGE")["status"], "review_required")
 
-        market_criteria = [
-            "market contract declares UTC",
-            "volume semantics are explicit",
-            "no candle coverage or price claim is made",
-        ]
         market = envelope(
             "TASK-E2E-MARKET", "market", "MARKET_DATA_CONTRACT_REVIEW",
-            "Check a market-data contract without downloading candles",
-            market_criteria,
-            source_references=["contract:BINANCE-SPOT-ADAUSDT-1D"],
-            market_contract={
-                "venue": "Binance",
-                "market_type": "spot",
-                "symbol": "ADAUSDT",
-                "base": "ADA",
-                "quote": "USDT",
-                "interval": "1d",
-                "timezone": "UTC",
-                "volume_semantics": "base_asset",
-            },
+            "Must not start before signed review finalization",
+            ["market contract declares UTC"],
         )
-        created_market = enqueue_handoff(
-            self.db, knowledge["task_id"], market, "e2e-market-handoff",
-        )
-        market_result = run_once(
-            self.db_path, "market-worker", "market",
-            {"MARKET_DATA_CONTRACT_REVIEW": market_data_contract_review},
-        )
-        self.assertEqual(market_result["status"], "review_required")
-        market_row = get_task(self.db, market["task_id"])
-        market_artifact = json.loads(market_row["payload_json"])["output_artifact_ids"][0]
-        market_payload = json.loads(market_row["payload_json"])
-        self.assertEqual(market_payload["parent_task_id"], knowledge["task_id"])
-        self.assertEqual(market_payload["depends_on_task_ids"], [knowledge["task_id"]])
+        with self.assertRaises(ValueError):
+            enqueue_handoff(
+                self.db, knowledge["task_id"], market, "e2e-market-handoff",
+            )
 
-        self._validation_task(
-            "TASK-E2E-VALIDATE-MARKET", market["task_id"], market_artifact,
-            market_criteria,
-            [
-                {"criterion": market_criteria[0], "outcome": "PASS",
-                 "rationale": "The stored contract has timezone UTC.",
-                 "evidence_references": ["artifact:" + market_artifact]},
-                {"criterion": market_criteria[1], "outcome": "PASS",
-                 "rationale": "The stored contract names base_asset volume semantics.",
-                 "evidence_references": ["artifact:" + market_artifact]},
-                {"criterion": market_criteria[2], "outcome": "PASS",
-                 "rationale": "The handler output states zero rows downloaded and no price or coverage claim.",
-                 "evidence_references": ["artifact:" + market_artifact]},
-            ],
-        )
-        market_review = run_once(
-            self.db_path, "validation-worker", "validation", handlers={},
-        )
-        self.assertEqual(market_review["decision"], "PASS")
-        self.assertEqual(get_task(self.db, market["task_id"])["status"], "completed")
-        self.assertEqual(get_task(self.db, "TASK-E2E-VALIDATE-MARKET")["status"], "completed")
-        self.assertEqual(created_market["status"], "queued")
 
 
 if __name__ == "__main__":
