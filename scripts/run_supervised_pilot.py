@@ -55,21 +55,21 @@ def main():
             require_role("knowledge", "SCHEMA_LEDGER_AUDIT")
             require_role("market", "MARKET_DATA_CONTRACT_REVIEW")
 
-            k = claim_next(db, "knowledge-worker")
+            k = claim_next(db, "knowledge-worker", "knowledge")
             assert k["task_id"] == "TASK-MSI-PILOT-K"
             complete_with_artifact(db, k["task_id"], "ART-MSI-PILOT-K",
                 "Existing WF-2026-001 ledger: 11 task records passed Draft 2020-12 schema validation.",
                 ["schemas/agent-task.schema.json", "agents/workflows/WF-2026-001-task-ledger.json"],
                 "knowledge-worker")
 
-            m = claim_next(db, "market-worker")
+            m = claim_next(db, "market-worker", "market")
             assert m["task_id"] == "TASK-MSI-PILOT-M"
             complete_with_artifact(db, m["task_id"], "ART-MSI-PILOT-M",
                 "Metadata-only boundary confirmed. No OHLCV rows downloaded or analyzed; no market finding asserted.",
                 ["docs/SUPERVISED_PILOT_001.md", "markets/PUBLIC_ATTENTION_MARKET_DATA_CONTRACT.md"],
                 "market-worker")
 
-            v = claim_next(db, "validation-review-queue")
+            v = claim_next(db, "validation-review-queue", "validation")
             assert v["task_id"] == "TASK-MSI-PILOT-V"
             transition(db, v["task_id"], "review_required", "validation-review-queue",
                        {"reason":"Distinct human reviewer and signed review artifact required."})
