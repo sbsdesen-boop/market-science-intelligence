@@ -147,3 +147,19 @@ Important PRs:
 - Update this file only for durable decisions, verified milestones, important limitations, and next actions.
 - Never store credentials, private tokens, account identifiers, or other secrets here.
 - Preserve uncertainty labels and exact provenance.
+
+
+## 12. Verified update after this record was first committed
+
+- Added `tests/test_agent_handoff_chain.py` to exercise Knowledge -> Market -> Validation using the real SQLite queue and worker entry point.
+- The test covers: Knowledge metadata handler -> immutable artifact/provenance -> Validation PASS -> reviewed handoff to Market -> Market contract handler -> second Validation PASS. It checks both producer tasks reach `completed` only after Validation PASS.
+- GitHub Actions for code commit `1613d53ee315fa2bc5df646212242645747fe40e` completed successfully:
+  - MSI Runtime Tests run `47840895112`: success.
+  - MSI Runtime Contract Tests run `47840895032`: success.
+  - Job log confirms `test_knowledge_to_market_to_independent_validation ... ok`; full unit suite: **49 tests, OK**.
+  - Contract workflow also ran task-ledger validation and supervised pilot steps successfully.
+- A documentation-only continuity update followed at commit `25a247d398381ddb7c730652afff7ccdb311fbd9`; no code changed after the tested code commit.
+- PR #14 remains open/draft, not merged. Latest branch head is the documentation commit above.
+- Review scope remains bounded: the Validation worker checks artifact digest, declared acceptance-criteria coverage and evidence-reference presence. It explicitly does not authenticate external evidence or assert semantic truth. Do not call this full scientific independent replication.
+- Node runtime warning remains in CI: `actions/checkout@v4` and `actions/setup-python@v5` declare Node 20 and are forced to Node 24. Tests pass, but workflow maintenance should update to supported Node 24-compatible action versions after checking their compatibility.
+- Telegram token alert remains open until the owner confirms revocation/rotation. No secret value belongs in this repository.
