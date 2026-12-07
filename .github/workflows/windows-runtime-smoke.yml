@@ -1,0 +1,38 @@
+name: MSI Windows Runtime Smoke Test
+
+on:
+  push:
+    branches: ["runtime/**"]
+    paths:
+      - "runtime/**"
+      - "scripts/**"
+      - "schemas/**"
+      - "tests/**"
+      - "requirements-dev.txt"
+      - ".github/workflows/windows-runtime-smoke.yml"
+  pull_request:
+    paths:
+      - "runtime/**"
+      - "scripts/**"
+      - "schemas/**"
+      - "tests/**"
+      - "requirements-dev.txt"
+      - ".github/workflows/windows-runtime-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Bootstrap local supervised runtime
+        shell: pwsh
+        run: .\scripts\bootstrap_local_runtime.ps1
+      - name: Run Windows PowerShell role-chain smoke test
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe scripts\windows_runtime_smoke.py
