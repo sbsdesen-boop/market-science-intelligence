@@ -1,4 +1,7 @@
+import base64
 import unittest
+
+from cryptography.hazmat.primitives import serialization
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -34,8 +37,8 @@ class SigningOperatorTests(unittest.TestCase):
                 "key_id": "operator-key-1",
                 "algorithm": "Ed25519",
                 "public_key_pem": self.private.public_key().public_bytes(
-                    __import__("cryptography").hazmat.primitives.serialization.Encoding.PEM,
-                    __import__("cryptography").hazmat.primitives.serialization.PublicFormat.SubjectPublicKeyInfo,
+                    serialization.Encoding.PEM,
+                    serialization.PublicFormat.SubjectPublicKeyInfo,
                 ).decode("ascii"),
                 "fingerprint": self.fingerprint,
                 "status": "active",
@@ -55,7 +58,7 @@ class SigningOperatorTests(unittest.TestCase):
         self.assertEqual(result["cryptographic_signature"], "valid")
         self.assertEqual(
             self.private.public_key().verify(
-                __import__("base64").b64decode(envelope["signature_base64"]),
+                base64.b64decode(envelope["signature_base64"]),
                 canonical_payload_bytes(self.payload),
             ), None,
         )
