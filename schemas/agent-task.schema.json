@@ -42,7 +42,8 @@
         "news_event",
         "market",
         "validation",
-        "advisor"
+        "advisor",
+        "case_autopsy"
       ]
     },
     "requested_by": {
@@ -166,7 +167,14 @@
         "OHLCV_COVERAGE_ASSESSMENT",
         "INDEPENDENT_REVIEW",
         "EVIDENCE_AUDIT",
-        "KNOWLEDGE_LIBRARY_RETRIEVAL"
+        "KNOWLEDGE_LIBRARY_RETRIEVAL",
+        "SCIENCE_EVIDENCE_SYNTHESIS",
+        "NEWS_EVENT_REGISTER",
+        "SOCIAL_SIGNAL_ASSESSMENT",
+        "ADVISOR_SYNTHESIS",
+        "TECHNICAL_LIFECYCLE_ANALYSIS",
+        "BEHAVIORAL_HYPOTHESIS_REGISTER",
+        "CASE_AUTOPSY_ARCHIVE"
       ]
     },
     "source_query": {
@@ -345,6 +353,221 @@
       },
       "uniqueItems": true,
       "description": "Execution dependency edges. Distinct from parent_task_id lineage."
+    },
+    "evidence_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "source_reference"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "evidence_status": {
+            "enum": [
+              "CONFIRMED",
+              "HYPOTHESIS",
+              "UNVERIFIED"
+            ]
+          },
+          "validation_status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_TESTED"
+            ]
+          }
+        }
+      }
+    },
+    "collection_authorized": {
+      "type": "boolean"
+    },
+    "source_terms_confirmed": {
+      "type": "boolean"
+    },
+    "lifecycle_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "observed_at_utc",
+          "features",
+          "source_reference"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "WATCH",
+              "MOVEMENT_CANDIDATE",
+              "HYPOTHETICAL_IN_POSITION",
+              "WEAKENING_OR_EXIT_RISK",
+              "WATCH_AFTER_EXIT",
+              "REENTRY_CANDIDATE"
+            ]
+          },
+          "observed_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "timeframe": {
+            "type": "string"
+          },
+          "features": {
+            "type": "object"
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis_id",
+          "mechanism",
+          "measurable_proxy",
+          "expected_direction",
+          "boundary_conditions",
+          "alternative_explanations",
+          "disconfirmation_test",
+          "source_reference"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurable_proxy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_direction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "boundary_conditions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternative_explanations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "disconfirmation_test": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "case_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "instrument_id",
+        "event_class",
+        "event_at_utc",
+        "price_source_quality",
+        "pre_event_windows",
+        "post_event_outcomes",
+        "lifecycle_transitions"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_class": {
+          "enum": [
+            "DAILY_CLOSE_GE_20PCT",
+            "INTRADAY_ONLY",
+            "OTHER_OR_UNCLASSIFIED"
+          ]
+        },
+        "event_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "price_source_quality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pre_event_windows": {
+          "type": "object"
+        },
+        "post_event_outcomes": {
+          "type": "object"
+        },
+        "lifecycle_transitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "observed_at_utc",
+              "source_reference"
+            ],
+            "properties": {
+              "observed_at_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "source_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -433,6 +656,101 @@
       "then": {
         "required": [
           "market_contract",
+          "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "enum": [
+              "SCIENCE_EVIDENCE_SYNTHESIS",
+              "NEWS_EVENT_REGISTER",
+              "SOCIAL_SIGNAL_ASSESSMENT",
+              "ADVISOR_SYNTHESIS"
+            ]
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence_records",
+          "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "SOCIAL_SIGNAL_ASSESSMENT"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "collection_authorized",
+          "source_terms_confirmed"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "TECHNICAL_LIFECYCLE_ANALYSIS"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "lifecycle_observations",
+          "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "BEHAVIORAL_HYPOTHESIS_REGISTER"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "hypotheses",
+          "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "CASE_AUTOPSY_ARCHIVE"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "case_record",
           "source_references"
         ]
       }
