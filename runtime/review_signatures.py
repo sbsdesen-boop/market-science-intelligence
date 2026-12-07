@@ -87,19 +87,48 @@ def verify_review(
     author_identity: str | None = None,
     require_active_key: bool = True,
 ) -> dict:
-    """Verify signature, trusted-key status, reviewer identity and artifact hashes.
+    """Verify the complete MSI signed-review envelope and its artifact bindings.
 
-    Envelope shape: {"payload": {...}, "signature_base64": "..."}.
-    Each payload artifact is {"artifact_id": "...", "sha256": "..."}.
+    The protocol requires exactly two distinct artifact records: target output
+    and independent Validation report. Task-specific ownership is checked by
+    finalize_signed_review() inside its database transaction.
     """
     if not isinstance(envelope, dict) or not isinstance(envelope.get("payload"), dict):
         raise ReviewVerificationError("envelope must contain a payload object")
     payload = envelope["payload"]
-    key_id = payload.get("key_id")
-    if not key_id:
-        raise ReviewVerificationError("payload is missing key_id")
+    required = {
+        "protocol_version", "review_id", "reviewer_identity", "key_id",
+        "key_fingerprint", "decision", "review_task_id", "target_task_id",
+        "target_artifact_id", "artifacts",
+    }
+    missing = required - set(payload)
+    if missing:
+        raise ReviewVerificationError(
+            "payload missing required fields: " + ", ".join(sorted(missing))
+        )
+    if payload["protocol_version"] != "1.0":
+        raise ReviewVerificationError("unsupported signed-review protocol_version")
+    if payload["decision"] not in {"PASS", "FAIL", "NOT_TESTED"}:
+        raise ReviewVerificationError("decision must be PASS, FAIL, or NOT_TESTED")
+    for field in (
+        "review_id", "reviewer_identity", "key_id", "key_fingerprint",
+        "review_task_id", "target_task_id", "target_artifact_id",
+    ):
+        value = payload[field]
+        if not isinstance(value, str) or not value.strip():
+            raise ReviewVerificationError(field + " must be a non-empty string")
+    if author_identity is not None and (
+        not isinstance(author_identity, str) or not author_identity.strip()
+    ):
+        raise ReviewVerificationError("author_identity must be a non-empty string when supplied")
 
-    entries = [item for item in registry.get("keys", []) if item.get("key_id") == key_id]
+    if not isinstance(registry, Mapping) or not isinstance(registry.get("keys"), list):
+        raise ReviewVerificationError("trusted registry keys must be an array")
+    key_id = payload["key_id"]
+    entries = [
+        item for item in registry["keys"]
+        if isinstance(item, Mapping) and item.get("key_id") == key_id
+    ]
     if len(entries) != 1:
         raise ReviewVerificationError("key_id is missing or duplicated in trusted registry")
     entry = entries[0]
@@ -110,30 +139,36 @@ def verify_review(
 
     public_key = load_public_key(entry.get("public_key_pem", ""))
     fingerprint = public_key_fingerprint(public_key)
-    if fingerprint != entry.get("fingerprint") or payload.get("key_fingerprint") != fingerprint:
+    if fingerprint != entry.get("fingerprint") or payload["key_fingerprint"] != fingerprint:
         raise ReviewVerificationError("public-key fingerprint mismatch")
 
-    reviewer_identity = payload.get("reviewer_identity")
-    if not reviewer_identity:
-        raise ReviewVerificationError("payload is missing reviewer_identity")
+    reviewer_identity = payload["reviewer_identity"]
     if expected_reviewer_identity and reviewer_identity != expected_reviewer_identity:
         raise ReviewVerificationError("reviewer identity does not match assigned identity")
+    if entry.get("reviewer_identity") and entry["reviewer_identity"] != reviewer_identity:
+        raise ReviewVerificationError("reviewer identity does not match trusted-key registry")
+    if entry.get("reviewer_role") and entry["reviewer_role"] != "human_reviewer":
+        raise ReviewVerificationError("trusted key is not authorized for human review")
     if author_identity and reviewer_identity == author_identity:
         raise ReviewVerificationError("self-review is prohibited")
 
-    artifacts = payload.get("artifacts")
-    if not isinstance(artifacts, list) or not artifacts:
-        raise ReviewVerificationError("payload must bind at least one artifact hash")
+    artifacts = payload["artifacts"]
+    if not isinstance(artifacts, list) or len(artifacts) != 2:
+        raise ReviewVerificationError("payload must bind exactly two artifacts")
     seen = set()
     for artifact in artifacts:
-        if not isinstance(artifact, dict):
-            raise ReviewVerificationError("invalid artifact entry")
-        artifact_id, digest = artifact.get("artifact_id"), artifact.get("sha256")
-        if not artifact_id or artifact_id in seen:
+        if not isinstance(artifact, dict) or set(artifact) != {"artifact_id", "sha256"}:
+            raise ReviewVerificationError("each artifact must contain artifact_id and sha256 only")
+        artifact_id, digest = artifact["artifact_id"], artifact["sha256"]
+        if not isinstance(artifact_id, str) or not artifact_id.strip() or artifact_id in seen:
             raise ReviewVerificationError("missing or duplicate artifact_id")
+        if not isinstance(digest, str) or len(digest) != 64 or any(
+            char not in "0123456789abcdef" for char in digest
+        ):
+            raise ReviewVerificationError("artifact sha256 must be 64 lowercase hexadecimal characters")
         seen.add(artifact_id)
         if expected_artifact_hashes.get(artifact_id) != digest:
-            raise ReviewVerificationError(f"artifact hash mismatch: {artifact_id}")
+            raise ReviewVerificationError("artifact hash mismatch: " + artifact_id)
 
     signature_text = envelope.get("signature_base64")
     if not isinstance(signature_text, str):
@@ -148,7 +183,7 @@ def verify_review(
         "cryptographic_signature": "valid",
         "key_trust": entry.get("status"),
         "reviewer_identity": reviewer_identity,
-        "review_decision": payload.get("decision"),
+        "review_decision": payload["decision"],
         "artifact_count": len(artifacts),
         "acceptance": "not_accepted" if entry.get("status") != "active" else "requires_policy_review",
     }
