@@ -418,6 +418,16 @@ def finalize_signed_review(
         assigned = review_payload.get("assigned_reviewer_identity")
         if not assigned:
             raise PermissionError("review task has no assigned human reviewer identity")
+        registry_entries = [
+            item for item in trusted_registry.get("keys", [])
+            if item.get("key_id") == payload.get("key_id")
+        ]
+        if len(registry_entries) != 1:
+            raise PermissionError("signing key is not uniquely registered")
+        if registry_entries[0].get("reviewer_identity") != assigned:
+            raise PermissionError("trusted key is not provisioned for the assigned reviewer")
+        if registry_entries[0].get("reviewer_role") != "human_reviewer":
+            raise PermissionError("signing key is not authorized for human review finalization")
         if payload.get("review_task_id") != review_task_id:
             raise ValueError("signed payload review_task_id mismatch")
         if payload.get("target_task_id") != target_task_id:
@@ -444,6 +454,8 @@ def finalize_signed_review(
             raise ValueError("review artifact target_task_id mismatch")
         if report.get("target_artifact_id") != target_artifact_id:
             raise ValueError("review artifact target_artifact_id mismatch")
+        if report.get("target_artifact_sha256") != target_artifact["content_sha256"]:
+            raise ValueError("review artifact target SHA-256 mismatch")
         if report.get("decision") != payload["decision"]:
             raise ValueError("signed decision does not match Validation report")
 
