@@ -176,3 +176,56 @@ Important PRs:
   - Runtime unit-test run `47841036294` on `479b6460f3c7ee5bfeb99dc73ffcf7a3ce10a50c`: success.
 - Latest PR #14 head at this check: `313237335bfa487926fc06cb3b651d3a5d3c0dde`; PR remains open and draft.
 - The validation improvement strengthens referential integrity only. It does not verify that an external URL is truthful, authoritative, current, or accurately interpreted. That requires a later independent source-retrieval/evidence audit capability.
+
+
+## 14. Verified PR stack and Node 24 CI update
+
+- Dependency stack is explicit and must be merged bottom-up:
+  - PR #12 Validation: base `runtime/allowlisted-research-handlers-v0.1`, head `runtime/validation-review-v0.1`, head `28ba4a642d656c81b5e9a679c9c5a3c9e41ae8a5`.
+  - PR #13 Knowledge Library: base `runtime/validation-review-v0.1`, head `runtime/source-library-retrieval-v0.1`, head `c4b181125194bdcf9972b074f6254acfdd74c63b`.
+  - PR #14 controlled handoffs: base `runtime/source-library-retrieval-v0.1`, head `runtime/controlled-handoffs-v0.1`, head `102eb56a01231ede2f7fab8055d59cf8478c4af2`.
+- All three PRs remain open/draft and report mergeable=true. No submitted PR reviews or inline review threads were present at this check.
+- PR #12 and #13 have successful CI on their current head commits. PR #14 has successful latest CI after workflow action upgrades:
+  - `actions/checkout@v6`, `actions/setup-python@v7`.
+  - Runtime Tests run `47841162269`: success.
+  - Contract Tests run `47841170672`: success, including unit tests, task-ledger validation and supervised pilot.
+  - The contract job shows both action versions ran successfully.
+- Web documentation checked: checkout v6 documents credential-handling improvements; setup-python v7 is the Node 24 generation. Keep action versions pinned to supported majors and monitor upstream releases.
+- Do not mark PRs ready or merge automatically. Review and merge in dependency order: #12 -> #13 -> #14, after diff review and owner approval.
+
+## 15. External evidence validation and Windows smoke-test backlog
+
+Created:
+- Issue #15: https://github.com/sbsdesen-boop/market-science-intelligence/issues/15 — external evidence retrieval and source-authenticity validation.
+- Issue #16: https://github.com/sbsdesen-boop/market-science-intelligence/issues/16 — Windows-native supervised runtime smoke test.
+
+The current Validation role remains structural integrity/evidence linkage only. Issue #15 must add allowlisted registered-source retrieval, redirect/host restrictions, content hashing, UTC retrieval provenance, exact locators and hostile-response tests without changing existing PASS semantics. Issue #16 must execute PowerShell bootstrap and all three roles on a real Windows runner; current CI has only Ubuntu runtime tests and source-level script checks.
+
+## 16. New literature seeds
+
+Added three source records to `sources/registry/sources.json`, all still `candidate_unreviewed`:
+- `SRC-SCHWENKLER-CRYPTO-DATA-QUALITY-2025-001`: Schwenkler, Shah and Yang, *Aggregate Confusion In Crypto Market Data* (2025-10-26), SEC-hosted PDF. Useful for identifier instability, provider discrepancies and measurement-error discipline.
+- `SRC-PINDZA-CRYPTO-MICROSTRUCTURE-2026-001`: Edson Pindza, *Microstructure alpha: hierarchical learning and cross-asset transfer in cryptocurrency markets* (Frontiers in Blockchain, 2026-06-11). Abstract/sample details reviewed; full replication and supplemental materials remain pending.
+- `SRC-NEFEDOV-CRYPTO-FACTOR-OVERFITTING-2026-001`: Sergey Nefedov, *How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies* (SSRN posted 2026-08-27). Metadata/abstract checked; full paper unavailable in this review session.
+- Source records are discovery/research leads only; none are promoted to approved_for_research.
+
+## 17. New bounded empirical case — 2025-03-02
+
+Added report:
+`research/2025-03-02_BINANCE_MASSIVE_DAILY_CROSSCHECK_AND_1H_AUDIT.md`
+
+- Binance Spot 1d UTC and 1h UTC candles were fetched for BTCUSDT, ADAUSDT, SOLUSDT and XRPUSDT.
+- Massive Crypto 1d aggregates were fetched for X:BTCUSD, X:ADAUSD, X:SOLUSD and X:XRPUSD. This is a different USD aggregate data product, not the same venue/quote/volume series as Binance Spot USDT.
+- Binance daily UTC close-to-close on 2025-03-02: ADA +72.1523%, SOL +24.3979%, XRP +34.1303%, BTC +9.5341%. Massive returns: ADA +72.3740%, SOL +24.4655%, XRP +34.1701%, BTC +9.5871%. Largest difference 0.2217 percentage points (ADA).
+- Binance 1h candles show a shared impulse beginning 15:00 UTC; 15:00 base volume relative to the immediately preceding hour was 63.12x ADA, 18.83x SOL, 21.87x XRP, 5.42x BTC. These are one-hour-over-one-hour ratios, not time-of-day-adjusted RVOL or validated thresholds.
+- Binance daily close to next day close shows ADA -24.4229%, SOL -20.4521%, XRP -18.7883%, BTC -8.5387%; both Binance and Massive reproduce the reversal direction and similar magnitudes.
+- Contemporary news reports Trump’s U.S. Crypto Strategic Reserve posts naming ADA/SOL/XRP and later BTC/ETH. Timing makes this a plausible catalyst candidate, not proof of causality.
+- No 5m/15m pre-event replay, time-of-day-adjusted RVOL, order-book cost model, or chronological exit/re-entry backtest has yet been done.
+- This is a four-symbol event cluster, not a full-market scan.
+
+## 18. Gmail notification audit follow-up
+
+- Fresh Gmail query `from:notifications@github.com newer_than:1d` returned 37+ matching threads, but opening representative failure threads showed messages dated 2026-12-07 14:12–14:14 UTC for older commits `2863db3`, `b549f69`, and `a1af632`.
+- These notifications refer to superseded failed workflow runs (`47839102342`, `47839492495`, `47839138456`), not the latest PR #14 head `102eb56`.
+- Current head's Runtime and Contract CI are green. Do not count these old notifications as current unresolved failures; continue to inspect exact head SHA when Gmail reports a failure.
+- Telegram Bot Token secret-scanning alert remains unresolved until owner confirms rotation. Do not store or reproduce any token.
