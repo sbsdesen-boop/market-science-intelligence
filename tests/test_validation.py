@@ -36,6 +36,16 @@ class IndependentValidationTests(unittest.TestCase):
         criteria = ["source references are present", "artifact digest is intact"]
         target = envelope("TASK-RESEARCH-001", "knowledge", "Prepare source audit", criteria)
         target["task_type"] = "SOURCE_METADATA_REVIEW"
+        target["source_references"] = ["https://example.org/source"]
+        target["source_metadata"] = {
+            "source_id": "SRC-1",
+            "provider": "Validation test fixture",
+            "dataset": "Metadata-only fixture",
+            "retrieved_at_utc": "2026-12-07T00:00:00Z",
+            "version_or_terms": "fixture-v1",
+            "rights_status": "UNRESOLVED",
+            "storage_classification": "TEST_ONLY",
+        }
         enqueue(self.db, target, "target-idem")
         claim_next(self.db, "knowledge-worker", "knowledge")
         complete_with_artifact(
