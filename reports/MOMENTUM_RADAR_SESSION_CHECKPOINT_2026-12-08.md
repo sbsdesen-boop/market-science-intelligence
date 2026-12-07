@@ -130,3 +130,37 @@ These results validate the tested code at that exact head for the configured CI 
 2. Align PR #20 executable role IDs and task schema to the ten-role architecture; add separate technical/lifecycle, behavioral, and case-autopsy handlers with strict evidence-only boundaries.
 3. Add per-role positive, negative, missing-data, malformed-input, permission and handoff tests; rerun CI on the updated PR #20 head.
 4. Do not merge either draft PR without current CI and independent review. Preserve the local Windows working copy and OKX project untouched.
+
+
+## 9. PR #20 — first executable ten-role expansion
+
+**Branch:** `agents/six-role-evidence-pipeline-2026-12-08`  
+**Latest observed head:** `c5851c969c1649b8eb26eef385613ac07f15d9c7`  
+**PR:** #20, open/draft/unmerged; no independent review submissions.
+
+### Implemented in this increment
+- Expanded `runtime/role_contracts.py` with the distinct `case_autopsy` role and its bounded `CASE_AUTOPSY_ARCHIVE` task permission. Existing `science` role now also permits `TECHNICAL_LIFECYCLE_ANALYSIS`; `people_thinkers` retains `BEHAVIORAL_HYPOTHESIS_REGISTER`. The ten registered role IDs are: market, science, news_event, social_intelligence, validation, advisor, case_autopsy, knowledge, research_orchestrator, people_thinkers.
+- Added deterministic `TECHNICAL_LIFECYCLE_ANALYSIS` handler. It accepts supplied lifecycle observations and feature objects, validates allowed lifecycle states, UTC timestamps and source references, and explicitly does not calculate indicators, predict moves or set universal thresholds.
+- Added deterministic `BEHAVIORAL_HYPOTHESIS_REGISTER` handler. Each hypothesis must state mechanism, measurable proxy, expected direction, boundary conditions, alternative explanations, disconfirmation test and source reference. Output remains NOT_TESTED and does not assert causality.
+- Added deterministic `CASE_AUTOPSY_ARCHIVE` handler. It preserves supplied event class, UTC event time, pre-event windows, post-event outcomes, source-quality label and source-linked lifecycle transitions. It does not calculate missing values or retrieve price data.
+- Extended `schemas/agent-task.schema.json` with the new task types, case-autopsy role ID and bounded payload shapes.
+- Added positive/negative handler tests and role-permission tests.
+- Updated `agents/ROLE_PROMPTS.md` earlier in this branch to define the permanent ten roles with distinct scopes.
+
+### CI evidence
+- Push workflow run `47930118479` — MSI Runtime Contract Tests — SUCCESS on exact head `c5851c969c1649b8eb26eef385613ac07f15d9c7`.
+- Job `contract-tests` completed successfully, including `python -m unittest discover -s tests -v`, task-ledger validation and supervised pilot script.
+- This is CI evidence for the configured contract-test workflow, not proof of production deployment or independent human review.
+
+### Boundaries and remaining work
+- This is now a ten-role contract/handler prototype, not ten independently deployed autonomous agents. No LLM runtime, scheduler expansion, live exchange ingestion, live news/social collection or trading authority was added.
+- The existing role IDs `science` and `people_thinkers` are retained for compatibility; their canonical responsibilities are documented as Technical & Lifecycle Science and Behavioral & Cross-Disciplinary Science. A future schema migration may standardize identifiers, but should be versioned and backward-compatible.
+- The handlers normalize supplied evidence only. Technical indicators still require a separately permissioned raw OHLCV adapter and reproducible calculation pipeline. Case outcome figures remain unverified until independently reproduced from raw data.
+- PR #20 remains stacked on PR #19. Do not merge it before PR #19 has current checks and independent review. PR #20 itself still needs independent review and broader end-to-end tests.
+
+### Next
+1. Run Windows runtime smoke and any other required CI suites against this updated PR #20 head; current run above covered the contract workflow only.
+2. Add schema-validation tests for all new task payloads and worker-dispatch tests proving each new handler is reachable only by its authorized role.
+3. Add negative tests for case record event-class confusion, source-reference mismatch, malformed transitions, and incomplete pre/post windows; keep missing values explicit.
+4. Continue signed-review adversarial tests in PR #19 and maintain the no-merge gate.
+5. Only after the security/runtime base is independently accepted, begin the bounded Kraken raw OHLCV adapter pilot.
