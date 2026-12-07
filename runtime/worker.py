@@ -8,19 +8,13 @@ from __future__ import annotations
 import argparse
 import json
 import uuid
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from runtime.models import WorkerOutput
 from runtime.role_contracts import require_role
 from runtime.task_queue import connect, claim_next, complete_with_artifact, transition
 from runtime.validation import run_independent_review
-
-
-@dataclass(frozen=True)
-class WorkerOutput:
-    content: str
-    provenance: tuple[str, ...]
 
 
 Handler = Callable[[dict], WorkerOutput]
