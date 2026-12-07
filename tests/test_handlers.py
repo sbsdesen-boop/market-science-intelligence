@@ -98,5 +98,42 @@ class HandlerTests(unittest.TestCase):
                 db.close()
 
 
+    def test_science_agent_preserves_evidence_categories(self):
+        from runtime.handlers import science_evidence_synthesis
+        out = science_evidence_synthesis({"source_references":["paper:1"],"evidence_records":[
+            {"claim":"A supplied claim","source_reference":"paper:1","evidence_status":"HYPOTHESIS"}]})
+        result=json.loads(out.content)
+        self.assertEqual(result["findings"][0]["evidence_status"],"HYPOTHESIS")
+        self.assertFalse(result["causality_established"])
+
+    def test_news_agent_requires_utc_event_time_and_does_not_claim_causality(self):
+        from runtime.handlers import news_event_register
+        base={"source_references":["news:1"],"evidence_records":[
+            {"claim":"Exchange listing announced","source_reference":"news:1","observed_at_utc":"2026-12-08T10:00:00Z"}]}
+        result=json.loads(news_event_register(base).content)
+        self.assertEqual(result["events"][0]["price_causality"],"NOT_ESTABLISHED")
+        base["evidence_records"][0]["observed_at_utc"]="2026-12-08 10:00"
+        with self.assertRaises(ValueError):
+            news_event_register(base)
+
+    def test_social_agent_fails_closed_without_permission_and_never_collects(self):
+        from runtime.handlers import social_signal_assessment
+        base={"source_references":["social:1"],"evidence_records":[
+            {"claim":"Public post count increased","source_reference":"social:1"}]}
+        with self.assertRaises(PermissionError):
+            social_signal_assessment(base)
+        base.update({"collection_authorized":True,"source_terms_confirmed":True})
+        result=json.loads(social_signal_assessment(base).content)
+        self.assertFalse(result["collection_performed"])
+
+    def test_advisor_only_promotes_pass_reviewed_records(self):
+        from runtime.handlers import advisor_synthesis
+        result=json.loads(advisor_synthesis({"source_references":["artifact:1"],"evidence_records":[
+            {"claim":"Validated result","source_reference":"artifact:1","validation_status":"PASS"},
+            {"claim":"Unreviewed result","source_reference":"artifact:1","validation_status":"NOT_TESTED"}]}).content)
+        self.assertEqual(len(result["verified_findings"]),1)
+        self.assertEqual(len(result["unresolved_or_rejected"]),1)
+
+
 if __name__ == "__main__":
     unittest.main()
