@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — ADA/SOL/XRP 2025-03-02 event cluster initial audit
+- Confirmed three Binance Spot UTC daily close-to-close >=20% symbol-day candidates on 2025-03-02: ADA +72.1523%, SOL +24.3979%, XRP +34.1303%.
+- Retrieved 1h and 15m intraday bars; all three had 24 hourly and 96 quarter-hour bars on the event day, with synchronized 15m high timestamps at 16:30 UTC.
+- All three returned negative next-day close-to-close moves; retained as post-event giveback observations, not causal explanations.
+- Added initial event-cluster report. Kraken cross-venue verification and Binance Vision archive-vs-REST checks remain active next tasks, not blocked pending rights.
+- Kraken support permission is recorded for private research use; Binance Vision is restricted to personal non-production/non-commercial use. Raw Vision archives and derivative historical feeds are not uploaded to this public repository.
+- No OKX CryptoScalp Pro changes or integrations.
+
 ## 2026-12-07 — Phase 1 Milestone 1: Binance Spot daily OHLCV matrix
 - Queried current Spot exchange metadata for the ten-symbol candidate cohort; all ten returned TRADING with Spot trading enabled.
 - Retrieved up to 1,000 UTC daily klines per symbol through Binance Spot REST; excluded the incomplete 2026-12-07 candle from completed-candle checks.
