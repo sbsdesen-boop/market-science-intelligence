@@ -266,3 +266,35 @@ Build a read-only Kraken archive inventory/coverage audit script and a stable CS
 - The script intentionally does not extract or modify source files, infer missing candles, reconstruct delisted universe, or normalize OHLCV. Those steps require inspection of the real archive schema first.
 - PR #21 is open/draft/unmerged. No workflow runs were returned for this PR head at the time of checkpointing; therefore syntax/integration tests and CI are still pending. Independent review is also pending.
 - No access to the user's local Windows archive occurred; the inventory script has not yet been run against the user's real archive. Do not mark Kraken archive coverage as audited.
+
+
+## 12. Owner instruction — three independent Kraken archive proofs and local execution handoff
+
+The owner reaffirmed that the research objective is broad historical discovery across the actual Kraken archive universe, not a hand-picked list of coins. The scientific target includes when movement begins, weakens, pulls back and regains strength. The historical UTC daily close-to-close >=20% label remains a separate event class; it is not a minimum threshold for early movement monitoring.
+
+The next local handoff is explicitly gated on PR #21 validation:
+1. Finish PR #21's source review, syntax checks and synthetic tests before asking the owner to run it on the real archive.
+2. In the owner's Windows environment, run the validated inventory tool against the already assembled Kraken archive. The original archive and five original parts must remain unchanged.
+3. Preserve three separate evidence packages:
+   - **Manifest match:** existing five-part assembly/manifest verification evidence. Prior verification is recorded as user-reported until the actual manifest and command output are reviewed in this session.
+   - **File inventory:** deterministic archive/member list, sizes and SHA-256 hashes.
+   - **OHLCVT coverage:** actual parsed candle coverage by pair/instrument and interval, including row counts, UTC first/last timestamps, gaps, duplicates and malformed records. An archive member listing alone is not OHLCVT coverage proof.
+4. Only after schema inspection and inventory review should the next parser/coverage audit be designed. Do not assume the R0 inventory script already proves candle completeness.
+
+The assistant cannot access the owner's Windows filesystem. The owner will run the approved command locally and share the resulting report files or console output. Do not request the entire large archive if the inventory/coverage reports are sufficient.
+
+PR #21 status at this checkpoint:
+- URL: https://github.com/sbsdesen-boop/market-science-intelligence/pull/21
+- Branch: `research/kraken-archive-inventory-r0-2026-12-08`
+- Head: `b80d70616cf0c803cbd65ace1956dd3a2fd60f0d`
+- Open, draft, unmerged; 1 changed file, 189 additions; mergeability reported false at inspection. No completed test evidence is asserted here. The code must be reviewed and tested before real-archive execution.
+
+Owner handoff instructions to provide in chat:
+- Wait for an explicit “PR #21 testleri geçti, çalıştırmaya hazır” confirmation from the assistant before running against the real archive.
+- Keep the original ZIP and all five parts in place; do not extract over, rename, delete, or rewrite them.
+- Use a new, empty output folder outside the source archive/folder.
+- Run the exact command supplied by the assistant after PR validation, from the user's Windows PowerShell session.
+- Return the full console output plus the generated JSON/CSV inventory reports. Redact nothing from technical diagnostics except private credentials (which must never be included).
+- The assistant will inspect those outputs, then issue a separate, schema-specific OHLCVT coverage-audit command. Do not conflate the inventory run with the later candle audit.
+
+No claim is made that the manifest, file inventory or OHLCVT coverage has been newly re-verified by the assistant in this session. The local run is pending PR #21 validation.
