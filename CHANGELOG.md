@@ -1,3 +1,10 @@
+## 2026-12-07 — Broad-universe scope and GitHub durable-memory contract
+- Owner decision recorded: the ten-symbol cohort is a bounded pilot, not the research universe; inventory and scan all accessible historical instruments, quote pairs, venues and periods where rights and technical access permit.
+- Added archive inventory requirements, historical/delisted instrument retention, regime coverage, separate quote/volume semantics and multi-timeframe coverage rules.
+- Established GitHub as canonical durable project memory: substantive work units must update the relevant artifact, task ledger and CHANGELOG; handoffs must be reproducible without chat recollection.
+- Added MR-P1-015 through MR-P1-018 for archive inventory, broad cross-sectional discovery, negative/control cases and durable handoff enforcement.
+- Clarified that issues/ledger form a supervised auditable work queue; they do not by themselves start persistent autonomous agents or background workers.
+
 ## 2026-12-07 — Broad cross-sectional historical scan
 - Added Massive Crypto Grouped Daily Aggregate scan for 2025-03-01/02, matching 456 USD-quoted tickers across both dates.
 - Observed 24 close-to-close >=20% candidates and 65 intraday-high >=20% candidates vs prior close; kept labels separate.
