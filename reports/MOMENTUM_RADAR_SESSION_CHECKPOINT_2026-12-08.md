@@ -377,3 +377,13 @@ After the run, inspect the console result and both reports. The R0 inventory is 
 - Job steps completed successfully: dependency installation, `python -m unittest discover -s tests -v`, task-ledger validation, and supervised pilot.
 - PR #22 remains open/draft and has no independent review submission yet. Mergeability is currently reported false by GitHub; do not infer a merge or approval from the successful CI run.
 - The next gate is independent human review of the exact PR #22 head. After approval and required checks are stable, merge and then provide the single-pass local command.
+
+
+### PR #22 merged and merge-commit CI verified
+- Independent approval received from `oyunvsserkan-png` (APPROVED; comment: "güzel devam et ok").
+- PR #22 merged: https://github.com/sbsdesen-boop/market-science-intelligence/pull/22
+- Merge commit: `99a88c102b4577049cae27de1456cd6bd5e1bf6c`.
+- PR head workflow `47935892238` SUCCESS; merge-commit workflow `47936370010` SUCCESS. All job steps completed, including unit tests, task-ledger validation, and supervised pilot.
+- The merged R0 now validates each ZIP member's CRC during the same decompression stream used to calculate that member's SHA-256; separate `ZipFile.testzip()` pass removed. Regression test confirms no separate pass.
+- Ready to run the approved tool once against the user's local ZIP, subject to local path checks. Assistant has not accessed or modified the local archive.
+- Expected outputs remain `kraken_archive_inventory.json` and `kraken_archive_members.csv`. R0 still inventories structure/checksums only; it does not establish candle completeness, timestamp gaps, or delisted-market universe completeness. A separate schema-aware OHLCVT coverage audit follows from these reports.
