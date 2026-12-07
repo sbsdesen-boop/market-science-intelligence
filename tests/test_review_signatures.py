@@ -97,6 +97,54 @@ class ReviewSignatureTests(unittest.TestCase):
         with self.assertRaises(ReviewVerificationError):
             canonical_payload_bytes({"metric": 0.25})
 
+
+    def test_duplicate_key_id_rejected(self):
+        registry = {
+            **self.registry,
+            "keys": [self.registry["keys"][0], self.registry["keys"][0]],
+        }
+        with self.assertRaisesRegex(ReviewVerificationError, "missing or duplicated"):
+            verify_review(self.envelope(), registry, self.hashes)
+
+    def test_inactive_key_rejected(self):
+        registry = {
+            **self.registry,
+            "keys": [{**self.registry["keys"][0], "status": "revoked"}],
+        }
+        with self.assertRaisesRegex(ReviewVerificationError, "not active"):
+            verify_review(self.envelope(), registry, self.hashes)
+
+    def test_signature_from_different_key_rejected(self):
+        other = Ed25519PrivateKey.generate()
+        envelope = {
+            "payload": self.payload,
+            "signature_base64": base64.b64encode(
+                other.sign(canonical_payload_bytes(self.payload))
+            ).decode("ascii"),
+        }
+        with self.assertRaisesRegex(ReviewVerificationError, "verification failed"):
+            verify_review(envelope, self.registry, self.hashes)
+
+    def test_duplicate_artifact_id_rejected(self):
+        payload = {
+            **self.payload,
+            "artifacts": [
+                {"artifact_id": "report-1", "sha256": "a" * 64},
+                {"artifact_id": "report-1", "sha256": "a" * 64},
+            ],
+        }
+        with self.assertRaisesRegex(ReviewVerificationError, "duplicate"):
+            verify_review(self.envelope(payload), self.registry, self.hashes)
+
+    def test_missing_signature_rejected(self):
+        envelope = {"payload": self.payload}
+        with self.assertRaisesRegex(ReviewVerificationError, "missing detached signature"):
+            verify_review(envelope, self.registry, self.hashes)
+
+    def test_non_string_object_key_rejected(self):
+        with self.assertRaisesRegex(ReviewVerificationError, "keys must be strings"):
+            canonical_payload_bytes({"outer": {1: "invalid"}})
+
     def test_file_artifact_hash_is_bound_to_signed_review(self):
         artifact_bytes = b"Momentum Radar test review artifact\\n"
         actual_hash = hashlib.sha256(artifact_bytes).hexdigest()
