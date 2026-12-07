@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Scope matrix v0.4 and continuation package
+- Added a versioned Phase 0.3 scope matrix retaining the six original provider/market rows and appending the bounded Kraken BTC/ETH structural pilot, September cross-provider comparison, limited Binance API route, pending Vision rights and Phase 1 scope decision.
+- Added a continuation package recording the decision, evidence boundaries, outstanding rights reviews and the next Phase 1 milestone.
+- Existing Phase 1 supervised agent task ledger remains queued; no production autonomous runtime is claimed.
+
 ## 2026-12-07 — Momentum Radar Phase 0.3 bounded closure and Phase 1 entry
 - Recorded a bounded Phase 0.3 closure with limitations and authorized Phase 1 entry; no full-market coverage or archive-wide certification is claimed.
 - Captured user-reported Kraken BTC/ETH daily-file structure checks and September 2026 Kraken/Binance 30-day cross-provider comparison metrics.
