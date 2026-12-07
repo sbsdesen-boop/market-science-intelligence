@@ -229,3 +229,35 @@ Added report:
 - These notifications refer to superseded failed workflow runs (`47839102342`, `47839492495`, `47839138456`), not the latest PR #14 head `102eb56`.
 - Current head's Runtime and Contract CI are green. Do not count these old notifications as current unresolved failures; continue to inspect exact head SHA when Gmail reports a failure.
 - Telegram Bot Token secret-scanning alert remains unresolved until owner confirms rotation. Do not store or reproduce any token.
+
+
+## 19. 5m event replay extension — 2025-03-02
+
+The empirical report now includes a bounded Binance Spot 5m pull for 2025-03-01 00:00 through 2025-03-03 00:00 UTC (577 rows per symbol including the inclusive boundary candle).
+
+- First +1% cumulative close crossings versus the prior UTC daily close: SOL 00:45, XRP 01:55, ADA 02:05, BTC 15:30 UTC.
+- First +5% crossings: ADA 15:25 (+12.04%), SOL 15:25 (+5.72%), XRP 15:25 (+8.82%), BTC 16:35 (+6.45%).
+- First +20% crossings: ADA 15:30 (+22.86%), XRP 15:40 (+21.48%), SOL 16:35 (+24.71%); BTC did not reach +20%.
+- ADA and SOL's early +1% crossings gave back 2.79% and 3.20% respectively by the 14:00 UTC hourly close; XRP retained +0.51%. These are early-candidate/possible false-positive observations, not a universal signal threshold.
+- At the first +5% crossing, base volume relative to the median of the preceding twelve 5m bars was ADA 187.10x, SOL 85.12x, XRP 57.94x, BTC 2.68x. This is a rolling 60-minute comparison, not time-of-day-adjusted RVOL.
+- The first 15:00 UTC 5m bar itself did not show the later altcoin volume explosion; the shared large expansion becomes visible around 15:25 UTC.
+- The report explicitly labels this descriptive, not a validated signal or entry/exit result.
+
+## 20. Queue-boundary schema validation hardening
+
+- Found that CLI enqueue scripts validated the JSON Schema but direct calls to `runtime.task_queue.enqueue()` could bypass full envelope validation.
+- Added schema validation at the queue API boundary and role/task-type authorization at enqueue.
+- Added `requirements.txt` with the runtime `jsonschema` dependency; `requirements-dev.txt` now includes runtime dependencies.
+- Added tests for malformed envelope rejection and role/task-type mismatch. The role mismatch test itself must use a schema-valid review task so it tests authorization rather than failing earlier at schema validation.
+- Updated Validation test fixtures with required source metadata and references.
+- On commit `2ccfdf5bcf8461dccd74c68fc2b2e239a0304bee`, Runtime Tests and Contract Tests passed; contract run `47842695468` and runtime run `47842686249`. The suite count is 52 tests.
+- Latest script-only Windows diagnostics commit: `04cabe77ba8f89a36e34b3619a26ef617c74ec31`. Do not call Windows smoke green until the latest Windows runner completes successfully.
+
+## 21. Windows smoke test debugging history
+
+- Added `scripts/windows_runtime_smoke.py` and `.github/workflows/windows-runtime-smoke.yml` using Windows latest, checkout v6 and setup-python v7.
+- Bootstrap succeeds on Windows runner and creates the local venv/config.
+- Initial smoke failure #1: premature handoff rejection was checked for the wrong message. The parent was still queued, so queue correctly rejected because parent was not yet completed. Assertion now accepts the expected early-stage rejection and prints diagnostic output otherwise.
+- Initial smoke failure #2: Knowledge task produced no artifact in a subsequent run. The smoke script now checks task state/last_error and captures worker stdout so the exact handler/worker cause is visible. This is diagnostic instrumentation, not a pass.
+- Several old workflow failures in the notification inbox refer to intermediate commits and are superseded. Track only the latest head SHA and current run result.
+- The Windows smoke test uses three distinct logical worker IDs in one hosted OS account. It does not prove OS-level identity isolation; the script reports that limitation explicitly.
