@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.0.0",
-  "updated_at_utc": "2026-12-06T00:00:00Z",
+  "registry_version": "1.1.0",
+  "updated_at_utc": "2026-12-07T00:00:00Z",
   "records": [
     {
       "source_id": "SRC-OPENALEX-001",
@@ -466,6 +466,267 @@
       "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
       "notes": "Official repository README and TERMS_AND_CONDITIONS.md reviewed on 2026-12-06. Candidate source only; no data downloaded. Must not be connected to OKX CryptoScalp Pro or live/commercial trading."
+    },
+    {
+      "source_id": "SRC-SIMONS-TESTIMONY-001",
+      "title": "James Simons testimony on hedge funds",
+      "publisher": "U.S. House Committee on Oversight and Government Reform",
+      "canonical_url": "https://oversightdemocrats.house.gov/imo/media/doc/migrated/20081113120509.pdf",
+      "source_type": "congressional_testimony",
+      "domains": [
+        "quantitative_research",
+        "hedge_funds",
+        "research_culture"
+      ],
+      "publication_date": "2008-11-13",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-001. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-MIT-SIMONS-001",
+      "title": "Quant Pioneer James Simons: Math, Money and Philanthropy",
+      "publisher": "MIT Sloan",
+      "canonical_url": "https://mitsloan.mit.edu/ideas-made-to-matter/quant-pioneer-james-simons-math-money-and-philanthropy",
+      "source_type": "practitioner_interview",
+      "domains": [
+        "quantitative_research",
+        "research_culture",
+        "mathematics"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-002. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-SIMONS-FOUNDATION-001",
+      "title": "Jim Simons career interview and history",
+      "publisher": "Simons Foundation",
+      "canonical_url": "https://www.simonsfoundation.org/news/simons-foundation-chair-jim-simons-on-his-career-in-mathematics/",
+      "source_type": "institutional_profile_interview",
+      "domains": [
+        "quantitative_research",
+        "research_culture",
+        "mathematics"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-003. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-BAILEY-POBO-001",
+      "title": "The Probability of Backtest Overfitting",
+      "publisher": "David H. Bailey et al.; eScholarship",
+      "canonical_url": "https://escholarship.org/uc/item/4w1110bb",
+      "source_type": "academic_working_paper",
+      "domains": [
+        "backtest_overfitting",
+        "multiple_testing",
+        "quantitative_finance"
+      ],
+      "publication_date": "2017-01-01",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-004. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-BAILEY-BOF-001",
+      "title": "Backtest Overfitting in Financial Markets",
+      "publisher": "David H. Bailey et al.; eScholarship",
+      "canonical_url": "https://escholarship.org/uc/item/4hn4t174",
+      "source_type": "academic_working_paper",
+      "domains": [
+        "backtest_overfitting",
+        "multiple_testing",
+        "quantitative_finance"
+      ],
+      "publication_date": "2016-01-01",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-005. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-LOPEZDEPRADO-BOOK-001",
+      "title": "Advances in Financial Machine Learning",
+      "publisher": "Marcos López de Prado; Wiley",
+      "canonical_url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "financial_machine_learning",
+        "backtesting",
+        "feature_engineering"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-006. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-HARRIS-BOOK-001",
+      "title": "Trading and Exchanges: Market Microstructure for Practitioners",
+      "publisher": "Larry Harris; Oxford University Press",
+      "canonical_url": "https://global.oup.com/academic/product/trading-and-exchanges-9780195144705",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "market_microstructure",
+        "liquidity",
+        "execution_costs"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-007. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-CHAN-BOOK-001",
+      "title": "Algorithmic Trading: Winning Strategies and Their Rationale",
+      "publisher": "Ernest P. Chan; Wiley",
+      "canonical_url": "https://www.wiley.com/en-us/Algorithmic+Trading-p-9781118460146",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "algorithmic_trading",
+        "strategy_research",
+        "backtesting"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-008. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-ZUCKERMAN-BOOK-001",
+      "title": "The Man Who Solved the Market",
+      "publisher": "Gregory Zuckerman; Penguin Random House",
+      "canonical_url": "https://gregoryzuckerman.com/",
+      "source_type": "copyrighted_reported_biography",
+      "domains": [
+        "quantitative_research",
+        "Renaissance_history",
+        "research_culture"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-009. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
     }
   ]
 }
