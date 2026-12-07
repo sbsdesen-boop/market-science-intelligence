@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Phase 1 Milestone 1: Binance Spot daily OHLCV matrix
+- Queried current Spot exchange metadata for the ten-symbol candidate cohort; all ten returned TRADING with Spot trading enabled.
+- Retrieved up to 1,000 UTC daily klines per symbol through Binance Spot REST; excluded the incomplete 2026-12-07 candle from completed-candle checks.
+- Recorded 9,613 closed daily observations across ten symbols, with no duplicate timestamps, internal daily gaps or basic OHLCV invariant failures in the returned windows.
+- Flagged 38 symbol-days with UTC close-to-close returns >=20% within the bounded recent sample; these are candidates, not independently validated case records.
+- Added the CSV quality matrix and milestone report. Raw response payloads and SHA-256 hashes were not persisted in this run; full 2016-2026 coverage is not claimed.
+- Kraken archive reuse and Binance Vision bulk rights remain pending. No OKX CryptoScalp Pro changes or integrations were made.
+
 ## 2026-12-07 — Scope matrix v0.4 and continuation package
 - Added a versioned Phase 0.3 scope matrix retaining the six original provider/market rows and appending the bounded Kraken BTC/ETH structural pilot, September cross-provider comparison, limited Binance API route, pending Vision rights and Phase 1 scope decision.
 - Added a continuation package recording the decision, evidence boundaries, outstanding rights reviews and the next Phase 1 milestone.
