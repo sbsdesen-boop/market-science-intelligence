@@ -1,0 +1,149 @@
+# Momentum Radar / MSI — Durable Project Continuity Record
+
+**Updated:** 2026-12-07 UTC  
+**Purpose:** Persistent handoff for future ChatGPT sessions and MSI agents. Treat this file as a project memory index, not as evidence that agents are deployed or that market claims have been independently validated.
+
+## 1. Owner intent and working relationship
+
+- The project owner sets the research architecture and strategic direction; the assistant is expected to manage sequencing, implementation, auditability, and continuity without routine task-tracking questions.
+- Keep all work moving in parallel where safe. A blocked GitHub check must not stop independent research, source-library curation, or data-quality work.
+- Be direct, candid, evidence-first, and transparent. Never fabricate data, CI results, source permissions, or operational capabilities.
+- Do not repeatedly reopen settled Kraken/archive permission discussions. Do not repeat the same context unless a new decision depends on it.
+- The owner is not building for social-media attention and is not asking to abandon the assistant after agents are operational; agents scale execution under the owner's architecture.
+- Do not call the user by name unless asked. Turkish conversational tone is welcome.
+- Do not claim persistent autonomous agents are running until a deployed, supervised service actually exists and has passed operational tests.
+
+## 2. Research purpose and scientific rules
+
+Momentum Radar studies crypto-market movement, historical cases, early detection, weakening, exit-risk and re-entry behavior across 2016–2026.
+
+- All timestamps are UTC.
+- Historical large-move label: daily UTC close-to-close return >=20%. Keep intraday-only moves in a separate class.
+- The >=20% label is NOT a movement-detection floor. A +1% move may be informative or noise depending on asset, timeframe, volatility, liquidity and volume context. Do not create a universal fixed entry threshold.
+- Model a continuous lifecycle: WATCH -> MOVEMENT_CANDIDATE -> HYPOTHETICAL_IN_POSITION -> WEAKENING_OR_EXIT_RISK -> WATCH_AFTER_EXIT -> REENTRY_CANDIDATE.
+- Entry and exit hypotheses are separate. A pullback is not automatic re-entry. Re-entry needs fresh evidence.
+- Analyze 1d, 4h, 1h, 15m and 5m where data permits. Retain raw percentage returns and volatility-normalized measures; evaluate relative volume, range expansion, EMA/momentum structure, BTC/broad-market context, and liquidity/spread where available.
+- Use chronological replay, held-out/walk-forward tests, negative/ordinary controls and false-positive analysis. Do not tune and score on the same dates.
+- Measure false alarms, missed moves, detection delay, premature/late exits, post-exit continuation, re-entry churn, and fees/spread/slippage/latency where evidence supports them.
+- Keep confirmed observations, hypotheses, inferences and unknowns separate. News timing does not prove causality.
+- Do not claim full-market coverage without a full scan. Preserve provider, venue, instrument, quote asset, interval and volume semantics.
+- No live trading, investment instructions or automated orders in Momentum Radar.
+- OKX CryptoScalp Pro is a separate project: never modify its code, parameters, thresholds, logs, tests or integrate Momentum Radar findings automatically.
+
+## 3. Owner's illustrative lifecycle example (not a verified market event)
+
+- Detect an early movement, potentially around +1%.
+- If weakening/exit-risk appears around an illustrative +9.72% move, close the hypothetical position and return to WATCH.
+- If price retreats to an illustrative +2.11% and a fresh movement candidate appears, evaluate a new entry independently.
+- Exit again when fresh weakening evidence appears; continue observing.
+- +9.72% and +2.11% are illustrative only; no asset, venue, timestamp or OHLCV evidence was supplied.
+
+## 4. Research phase and current empirical footing
+
+- Phase 0.3 was closed with bounded limitations; Phase 1 began. Do not reopen Phase 0.3 or demand full-market coverage as a precondition.
+- Existing bounded Binance Spot cohort: 10 symbols, 9,613 completed daily observations in rolling windows, 38 symbol-days meeting the historical >=20% daily label. Not a full-market scan; no predictive edge established.
+- Phase 1 exploratory work includes 2025-03-02 ADA/SOL/XRP/BTC and 2024-11-10 DOGE/SHIB/BTC intraday observations. Findings support researching early movement and post-peak weakening, not fixed signal thresholds.
+- Current evidence gaps: systematic multi-timeframe candidate-vs-control replay, time-of-day-adjusted RVOL, independent cross-venue reproduction for intraday samples, spread/order-book and cost-aware replay, held-out testing, broader negative controls.
+- Historical archive local check reported 4,731 daily rows from 2013-10-06 through 2026-09-30, zero duplicate timestamps and 11 non-24h interval anomalies. These anomalies must remain visible; do not imply every interval is clean.
+- Kraken/Binance comparable-day sample reported 30 days; examples included BTC daily return differences of only a few hundredths of a percentage point. Do not generalize this small comparison to all assets or dates.
+- 28 Nov 2026 prior research note reported PORTAL and ACE >20% daily close-to-close candidates from Binance daily candles; PORTAL then gave back materially. Treat the note as previously reported evidence, not newly revalidated in this handoff.
+- The 2025-03-02 ADA/SOL/XRP comparison utility PR #3 exists as a local-input-only utility; no actual Kraken rows for those pairs were supplied in that task, so do not claim cross-venue result.
+
+## 5. Runtime architecture and enabled roles
+
+Only three executable roles are enabled:
+- Knowledge: source registry, source metadata and provenance, bounded source retrieval.
+- Market: market-data contract and bounded market data tasks.
+- Validation: independent artifact integrity/evidence-linkage review.
+
+Do not add more role names or agents before the three-role runtime is reliable. Research Orchestrator / Science / Case work can be assigned within existing role architecture until evidence justifies a change.
+
+Current supervised SQLite runtime includes:
+- Role-filtered task claiming, operator-configured local worker identity, one task per worker invocation.
+- Task envelope validation, UTC task timestamp, idempotency key, lease expiry/recovery, append-only event log.
+- Artifact content + SHA-256 + provenance persisted before review.
+- Direct transition to completed is blocked.
+- Validation decisions PASS / FAIL / NOT_TESTED; producer cannot review own artifact; PASS is limited to the declared review scope.
+- parent_task_id is lineage; depends_on_task_ids is execution dependency. Legacy depends_on remains read alias.
+- enqueue_handoff only creates a child after parent task has artifact and latest independent PASS review.
+- Knowledge source registry retrieval is metadata-only and preserves source IDs, URLs, rights/terms and review state. Candidate sources are never silently promoted.
+- No arbitrary web fetch, full-text book ingestion, unrestricted data downloads, model adapter, scheduler/daemon, kill switch, secrets manager, production isolation, or trading.
+
+Important limitation: worker role is sourced from an operator-controlled local config, but there is not yet cryptographic worker authentication or OS/container isolation. Structural Validation does not independently authenticate external evidence or establish semantic truth.
+
+## 6. GitHub repository and active work
+
+Private repo: https://github.com/sbsdesen-boop/market-science-intelligence
+
+Relevant issues:
+- #4 archive inventory
+- #5 broad multi-regime discovery
+- #6 matched positive/negative/ordinary controls
+- #7 durable memory and handoff enforcement
+- #8 supervised worker runtime
+- #9 knowledge library
+
+Important PRs:
+- PR #3: Kraken/Binance local cross-check utility; no actual data comparison claimed.
+- PR #10: supervised role-scoped worker runtime and Wikimedia source policy.
+- PR #11: allowlisted deterministic research handlers.
+- PR #12: independent Validation agent.
+- PR #13: Knowledge Library connection.
+- PR #14: reviewed role-to-role task handoffs, branch runtime/controlled-handoffs-v0.1.
+
+### PR #14 current status at 2026-12-07
+
+- URL: https://github.com/sbsdesen-boop/market-science-intelligence/pull/14
+- Head branch: runtime/controlled-handoffs-v0.1
+- Head commit: 18d9677b6fda9036a47e4411399a06350863461c
+- Open, draft, not merged.
+- Latest commit CI confirmed successful:
+  - Push run 47840133850 — MSI Runtime Tests — success.
+  - Push run 47840133944 — MSI Runtime Contract Tests — success.
+  - Pull-request run 47840147240 — MSI Runtime Contract Tests — success.
+- The combined commit status endpoint returned no status records; rely on the explicit workflow-run conclusions above.
+- PR #14 adds reviewed handoffs, separate parent/dependency fields, role restrictions, tests, Windows bootstrap and one-task local runner scripts.
+- Do not equate green CI with full operational readiness or independent semantic validation.
+
+## 7. Immediate engineering sequence
+
+1. Add and run a single end-to-end integration test for Knowledge -> Market -> Validation using the real queue, handlers, artifacts, evidence checks and handoff. Ensure both Knowledge and Market artifacts reach review_required, Validation produces review artifacts, and parent tasks only complete after PASS.
+2. Fix defects found by that test and re-run full CI on PR #14.
+3. Verify evidence chain and role identity assumptions; distinguish structural evidence-linkage review from semantic/source authenticity review.
+4. Verify PR #13 and stacked PR dependencies; avoid merging a stack out of order.
+5. After the role chain is stable, move to Windows local supervised runtime and runbook execution.
+6. In parallel, continue source library expansion (Jim Simons primary interviews/testimony, academic work on backtest overfitting, market microstructure, time series, volatility/momentum, event studies and causal inference) and existing-data research.
+7. Only after supervised local execution and acceptance tests are stable consider scheduler/daemon, model adapters, kill switch, secrets manager and isolation.
+8. Archive meaningful milestones only; update this file and CHANGELOG when substantive decisions or verified state changes occur.
+
+## 8. Source-library policy
+
+- Practitioner interviews and stories are context, not proof of proprietary methodology.
+- Seed records for AIP Jim Simons oral history and Journal of Investment Consulting / SSRN interview remain metadata_checked_content_unreviewed; legacy Simons sources remain candidate_unreviewed.
+- Rights/access and content review are distinct. All rights reserved records must not be redistributed or quoted extensively.
+- Every literature-derived claim needs source ID and page/timecode/section locator. Separate source statement, assistant inference, project hypothesis and empirical evidence.
+- Keep raw restricted exchange archives outside GitHub; repository should contain schemas, methodology and permitted aggregate outputs.
+
+## 9. Open security item — Telegram token alert
+
+- GitHub secret-scanning alert was found in separate repository sbsdesen-boop/borsa-bot, file bot.py line 9, commit d89c5b6d.
+- Alert identified a Telegram Bot Token. Treat as potentially compromised; do not copy or store the token in this repository or project memory.
+- Owner action: revoke/rotate through Telegram BotFather if still valid; place replacement only in environment variables or a secrets manager, never source code.
+- Alert URL: https://github.com/sbsdesen-boop/borsa-bot/security/secret-scanning/1
+- No changes to borsa-bot were made by the assistant. Do not claim public exposure unless repository visibility is checked.
+- Keep this alert open in the project risk register until owner confirms rotation.
+
+## 10. Other operational notes
+
+- A Binance Spot Testnet OAuth notice was previously seen: read-only access to publicly available information. If owner authorized it, expected; otherwise revoke in GitHub Applications and review account security.
+- GitHub contact email verification notice was informational, not a CI or vulnerability event.
+- Older Node 20 deprecation warnings in Actions need maintenance. GitHub's Node 20 removal date was 2026-09-23; actions that declare Node 20 are run on Node 24 and may continue to pass, but should be upgraded to Node 24-compatible major versions after checking compatibility. Reference: https://blog.github.com/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/
+- Do not treat old notification counts as current; search fresh notifications when asked.
+
+## 11. How future assistants should use this record
+
+- Read this file before taking project actions.
+- Then check live GitHub PR/CI/issue state rather than assuming this snapshot remains current.
+- Update this file only for durable decisions, verified milestones, important limitations, and next actions.
+- Never store credentials, private tokens, account identifiers, or other secrets here.
+- Preserve uncertainty labels and exact provenance.
