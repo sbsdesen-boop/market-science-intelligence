@@ -60,10 +60,11 @@ def enqueue(db: Path, payload: dict, key: str) -> None:
              "--idempotency-key", key])
 
 
-def worker(worker_id: str, db: Path) -> None:
-    run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-         str(RUN_WORKER), "-WorkerId", worker_id, "-Database", str(db),
-         "-Config", str(CONFIG)])
+def worker(worker_id: str, db: Path) -> str:
+    result = run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                  str(RUN_WORKER), "-WorkerId", worker_id, "-Database", str(db),
+                  "-Config", str(CONFIG)])
+    return result.stdout.strip()
 
 
 def read_task(db_path: Path, task_id: str) -> dict:
@@ -182,7 +183,14 @@ def main() -> int:
                     "Premature handoff failed for an unexpected reason: " + premature_output
                 )
 
-        worker("knowledge-worker", db)
+        knowledge_worker_output = worker("knowledge-worker", db)
+        knowledge_row = read_task(db, knowledge["task_id"])
+        if knowledge_row["status"] != "review_required":
+            raise AssertionError(
+                "Knowledge worker failed to create a reviewable artifact; "
+                f"status={knowledge_row['status']}, last_error={knowledge_row.get('last_error')}, "
+                f"stdout={knowledge_worker_output}"
+            )
         knowledge_artifact = artifact_for(db, knowledge["task_id"])
         k_review = validation_task(
             "TASK-WINSMOKE-VALIDATE-KNOWLEDGE", knowledge["task_id"],
@@ -191,7 +199,9 @@ def main() -> int:
              "The artifact records rights_decision=NOT_PERFORMED."],
         )
         enqueue(db, k_review, "WINSMOKE-VALIDATE-KNOWLEDGE")
-        worker("validation-worker", db)
+        knowledge_validation_output = worker("validation-worker", db)
+        if read_task(db, k_review["task_id"])["status"] != "completed":
+            raise AssertionError("Knowledge Validation worker failed: " + knowledge_validation_output)
         if read_task(db, knowledge["task_id"])["status"] != "completed":
             raise AssertionError("Knowledge parent did not complete after Validation PASS")
 
@@ -202,7 +212,14 @@ def main() -> int:
                  "--parent-task-id", knowledge["task_id"],
                  "--child-task", str(child_path),
                  "--idempotency-key", "WINSMOKE-MARKET-HANDOFF"])
-        worker("market-worker", db)
+        market_worker_output = worker("market-worker", db)
+        market_row = read_task(db, market["task_id"])
+        if market_row["status"] != "review_required":
+            raise AssertionError(
+                "Market worker failed to create a reviewable artifact; "
+                f"status={market_row['status']}, last_error={market_row.get('last_error')}, "
+                f"stdout={market_worker_output}"
+            )
         market_artifact = artifact_for(db, market["task_id"])
         m_review = validation_task(
             "TASK-WINSMOKE-VALIDATE-MARKET", market["task_id"],
@@ -212,7 +229,9 @@ def main() -> int:
              "The artifact states zero rows downloaded and no price/coverage claim."],
         )
         enqueue(db, m_review, "WINSMOKE-VALIDATE-MARKET")
-        worker("validation-worker", db)
+        market_validation_output = worker("validation-worker", db)
+        if read_task(db, m_review["task_id"])["status"] != "completed":
+            raise AssertionError("Market Validation worker failed: " + market_validation_output)
 
         for task_id in (knowledge["task_id"], k_review["task_id"],
                         market["task_id"], m_review["task_id"]):
