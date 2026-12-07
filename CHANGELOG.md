@@ -114,3 +114,12 @@
 - Registered Binance Vision as SRC-BINANCE-VISION-001 with metadata_checked status only.
 - Added archive checksum/correction handling, timestamp-unit caveats and strict non-commercial/live-trading restrictions to overlap plan v0.2.
 - No archive files were downloaded; project-specific terms approval remains a gate.
+
+
+## 2026-12-07 — Source-grounded knowledge library and runtime priority
+- Added a design plan coupling the supervised role-worker runtime with a citation-first research knowledge library.
+- Seeded the reference roadmap with Jim Simons primary interviews/testimony and Bailey et al. research on backtest overfitting; practitioner accounts are hypothesis generators, not proof of transferable edge.
+- Opened MR-P1-019 (issue #8) as the top engineering priority for role-authorized worker runtime, handoffs and independent validation.
+- Opened MR-P1-020 (issue #9) for source registry, literature extraction, citations and hypothesis linkage.
+- Recorded copyright/source-rights limits and explicit no-OKX/no-automated-orders boundaries.
+- Design and issue creation are complete; no persistent autonomous agents are claimed to be deployed.
