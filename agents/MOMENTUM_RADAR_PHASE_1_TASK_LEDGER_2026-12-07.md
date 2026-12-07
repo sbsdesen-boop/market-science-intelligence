@@ -144,3 +144,38 @@ Build and test a continuous, multi-timeframe movement-detection research process
 Orchestrator → Knowledge → Market → Independent Validation → Science → (News / Social when event and access gates permit) → Case Archive → Advisor.
 
 No role may self-certify its own work as independent validation.
+
+
+## 2026-12-07 — Broad-universe and durable-memory operating decision
+
+### Owner decision
+The project owner explicitly directed that research must not be confined to three to five assets. The historical archive is to be treated as a broad cross-sectional research universe: all accessible instruments, quote pairs, venues, time periods and timeframes should be inventoried and screened where permitted and technically available. The 10-symbol Binance cohort is a bounded pilot only, not the project universe.
+
+### Scope expansion rules
+- Inventory all locally available historical archives before selecting a narrow sample: provider, venue, market type, instrument/pair, quote asset, first/last timestamp, timeframe, row/file counts, gaps, file size, checksum, archive version, rights status and local path identifier (do not commit private filesystem paths or credentials).
+- Build a universe manifest first, then a coverage matrix. Preserve delisted/inactive instruments where historical data exists; do not apply current-listing filters to historical universes.
+- Keep quote pairs, venues, spot/derivative markets, base-volume units and quote-volume units distinct. Cross-source matching requires explicit instrument mapping and timestamp alignment.
+- Scan across bull, bear, sideways, transition and shock regimes, not only hand-picked event dates.
+- Detect and retain early movement, large daily close-to-close cases, intraday excursions, failed breakouts, negative moves, ordinary/noisy controls and post-exit re-entry candidates.
+- Historical UTC daily close-to-close >=20% remains a case label only; never use it to exclude early movement from discovery.
+- Apply 1d/4h/1h/15m/5m where source coverage permits. Record missing timeframes rather than silently substituting another interval.
+- Sampling/expansion must be staged and rate/rights-aware. Do not describe a provider's grouped endpoint snapshot as all-market coverage.
+
+### Durable GitHub memory / write-through rule
+- GitHub repository is the canonical durable project memory for decisions, methodology, source/rights constraints, schemas, task state, validated findings, negative findings, limitations and handoffs.
+- Before ending a substantive work unit, write its durable result to the relevant canonical file and update CHANGELOG. For a multi-step research unit, record intermediate task status and evidence references; do not wait until the end of a long conversation.
+- Every research artifact must include: date, task ID, source/provider, endpoint/archive, venue/market, instrument universe, quote currency, timeframe, UTC range, retrieval time, transformation/calculation definition, coverage, validation, evidence class, limitations, rights classification and next action.
+- Never commit restricted raw data or prohibited derivative historical feeds. Store only permitted methodology and appropriately aggregated summaries; retain raw data locally with checksums/manifests where terms require.
+- Never mark a task complete merely because it was documented. Status must distinguish queued, active, blocked, completed, completed_with_limits and review_required. Completion requires a durable artifact and acceptance evidence.
+- At every handoff, the next role/task must be discoverable from GitHub without relying on chat recollection. Update the ledger and CHANGELOG in the same work unit.
+- Do not create a separate file for every trivial tool call; append related observations to the relevant report/ledger and create milestone artifacts only when coherent.
+
+### Runtime truth
+GitHub issues and the task ledger now serve as an executable work queue for supervised execution and auditable handoffs. This does not itself launch persistent independent agents, scheduled workers or background execution. No such runtime is claimed until deployed, tested and shown to execute tasks. Role ownership is a workflow responsibility, not proof that an independent agent instance is running.
+
+### Newly opened work packages
+- MR-P1-015: historical archive inventory and full instrument/quote-pair universe manifest.
+- MR-P1-016: cross-sectional multi-regime candidate discovery, including delisted/inactive instruments where archives exist.
+- MR-P1-017: matched positive/negative/ordinary controls and failed-move case construction.
+- MR-P1-018: durable artifact, evidence and handoff enforcement across every research work unit.
+
