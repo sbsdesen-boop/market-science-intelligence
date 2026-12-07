@@ -131,7 +131,7 @@ class HandlerTests(unittest.TestCase):
         result=json.loads(advisor_synthesis({"source_references":["artifact:1"],"evidence_records":[
             {"claim":"Validated result","source_reference":"artifact:1","validation_status":"PASS"},
             {"claim":"Unreviewed result","source_reference":"artifact:1","validation_status":"NOT_TESTED"}]}).content)
-        self.assertEqual(len(result["verified_findings"]),1)
+        self.assertEqual(len(result["records_marked_pass_by_input"]),1)
         self.assertEqual(len(result["unresolved_or_rejected"]),1)
 
 
