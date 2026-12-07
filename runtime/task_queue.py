@@ -139,7 +139,13 @@ def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
     return True
 
 
-def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300) -> dict[str, Any] | None:
+def claim_next(db: sqlite3.Connection, worker_id: str, worker_role: str, lease_seconds: int = 300) -> dict[str, Any] | None:
+    """Claim only tasks assigned to this registered role."""
+    if not worker_id.strip() or not worker_role.strip():
+        raise ValueError("worker_id and worker_role are required")
+    from runtime.role_contracts import ROLE_CONTRACTS
+    if worker_role not in ROLE_CONTRACTS:
+        raise PermissionError(f"unregistered worker role: {worker_role}")
     if lease_seconds < 1:
         raise ValueError("lease_seconds must be >= 1")
     now_dt = datetime.now(timezone.utc)
@@ -147,8 +153,8 @@ def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300)
     expiry = (now_dt + timedelta(seconds=lease_seconds)).isoformat(timespec="seconds").replace("+00:00", "Z")
     db.execute("BEGIN IMMEDIATE")
     try:
-        rows = db.execute("""SELECT * FROM tasks WHERE status='queued'
-          AND attempt_count < max_attempts ORDER BY created_at, task_id""").fetchall()
+        rows = db.execute("""SELECT * FROM tasks WHERE status='queued' AND agent_role=?
+          AND attempt_count < max_attempts ORDER BY created_at, task_id""", (worker_role,)).fetchall()
         chosen = next((row for row in rows if _dependencies_ready(db, row["payload_json"])), None)
         if chosen is None:
             db.execute("COMMIT")
@@ -181,6 +187,8 @@ def transition(db: sqlite3.Connection, task_id: str, new_status: str, actor: str
         if row is None:
             raise KeyError(task_id)
         old = row["status"]
+        if new_status == "completed":
+            raise ValueError("completed requires artifact submission and independent validation")
         if new_status not in ALLOWED[old]:
             raise ValueError(f"invalid transition: {old} -> {new_status}")
         now = utc_now()
@@ -246,13 +254,14 @@ def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: st
         task_row = db.execute("SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
         payload = json.loads(task_row["payload_json"])
         payload.setdefault("output_artifact_ids", []).append(artifact_id)
-        payload["status"] = "completed"
-        db.execute("""UPDATE tasks SET status='completed',payload_json=?,updated_at=?,
+        payload["producer_id"] = actor
+        payload["status"] = "review_required"
+        db.execute("""UPDATE tasks SET status='review_required',payload_json=?,updated_at=?,
           lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
           (json.dumps(payload, sort_keys=True), now, task_id))
         db.execute("""INSERT INTO task_events
           (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,'in_progress','completed',?)""",
+          VALUES (?,?,?,'in_progress','review_required',?)""",
           (task_id, now, actor, json.dumps({"artifact_id":artifact_id,"sha256":digest,
                                            "provenance":provenance}, sort_keys=True)))
         db.execute("COMMIT")
@@ -265,3 +274,48 @@ def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: st
 def get_artifact(db: sqlite3.Connection, artifact_id: str) -> dict[str, Any] | None:
     row = db.execute("SELECT * FROM artifacts WHERE artifact_id=?", (artifact_id,)).fetchone()
     return dict(row) if row else None
+
+
+def accept_review(db: sqlite3.Connection, task_id: str, artifact_id: str,
+                  reviewer_id: str, reviewer_role: str, decision: str,
+                  evidence: str) -> dict[str, Any]:
+    """Independent validation gate for artifacts awaiting review."""
+    if reviewer_role != "validation":
+        raise PermissionError("only validation role may accept a research artifact")
+    if decision not in {"PASS", "FAIL", "NOT_TESTED"}:
+        raise ValueError("decision must be PASS, FAIL, or NOT_TESTED")
+    if not reviewer_id.strip() or not evidence.strip():
+        raise ValueError("reviewer identity and evidence are required")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+        if row is None:
+            raise KeyError(task_id)
+        if row["status"] != "review_required":
+            raise ValueError("task is not awaiting review")
+        artifact = db.execute("SELECT * FROM artifacts WHERE artifact_id=? AND task_id=?",
+                              (artifact_id, task_id)).fetchone()
+        if artifact is None:
+            raise ValueError("review artifact does not belong to this task")
+        payload = json.loads(row["payload_json"])
+        producer = payload.get("producer_id")
+        if producer and producer == reviewer_id:
+            raise PermissionError("producer cannot independently review its own artifact")
+        target = "completed" if decision == "PASS" else ("blocked" if decision == "NOT_TESTED" else "rejected")
+        now = utc_now()
+        payload["status"] = target
+        payload.setdefault("review", []).append({
+            "artifact_id": artifact_id, "reviewer_id": reviewer_id,
+            "reviewer_role": reviewer_role, "decision": decision,
+            "evidence": evidence, "reviewed_at_utc": now})
+        db.execute("UPDATE tasks SET status=?,payload_json=?,updated_at=?,last_error=NULL WHERE task_id=?",
+                   (target, json.dumps(payload, sort_keys=True), now, task_id))
+        db.execute("INSERT INTO task_events (task_id,event_at,actor,from_status,to_status,detail) VALUES (?,?,?,?,?,?)",
+                   (task_id, now, reviewer_id, "review_required", target,
+                    json.dumps({"event":"independent_review","artifact_id":artifact_id,
+                                "decision":decision,"evidence":evidence}, sort_keys=True)))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return get_task(db, task_id)

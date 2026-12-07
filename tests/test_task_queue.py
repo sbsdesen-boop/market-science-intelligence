@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from runtime.task_queue import (
-    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact
+    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact, accept_review
 )
 
 
@@ -34,7 +34,7 @@ class QueueTests(unittest.TestCase):
 
     def test_enqueue_and_claim(self):
         enqueue(self.db, task(), "idem-1")
-        claimed = claim_next(self.db, "worker-a")
+        claimed = claim_next(self.db, "worker-a", "knowledge")
         self.assertEqual(claimed["status"], "in_progress")
         self.assertEqual(claimed["attempt_count"], 1)
         self.assertEqual(claimed["lease_owner"], "worker-a")
@@ -47,11 +47,12 @@ class QueueTests(unittest.TestCase):
     def test_dependencies_block_claim(self):
         enqueue(self.db, task("TASK-PARENT"), "parent")
         enqueue(self.db, task("TASK-CHILD", ["TASK-PARENT"]), "child")
-        claimed = claim_next(self.db, "worker-a")
+        claimed = claim_next(self.db, "worker-a", "knowledge")
         self.assertEqual(claimed["task_id"], "TASK-PARENT")
-        self.assertIsNone(claim_next(self.db, "worker-b"))
-        transition(self.db, "TASK-PARENT", "completed", "worker-a")
-        claimed_child = claim_next(self.db, "worker-b")
+        self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
+        complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "parent done", ["test"], "worker-a")
+        accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "parent verified")
+        claimed_child = claim_next(self.db, "worker-b", "knowledge")
         self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
 
     def test_invalid_transition_rejected(self):
@@ -67,8 +68,9 @@ class QueueTests(unittest.TestCase):
 
     def test_completed_task_is_terminal(self):
         enqueue(self.db, task(), "idem-1")
-        claim_next(self.db, "worker-a")
-        transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+        claim_next(self.db, "worker-a", "knowledge")
+        complete_with_artifact(self.db, "TASK-TEST-001", "ART-TERM", "done", ["test"], "worker-a")
+        accept_review(self.db, "TASK-TEST-001", "ART-TERM", "validator", "validation", "PASS", "verified")
         with self.assertRaises(ValueError):
             transition(self.db, "TASK-TEST-001", "queued", "worker-a")
         self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
@@ -76,14 +78,18 @@ class QueueTests(unittest.TestCase):
 
     def test_completion_requires_artifact_and_provenance(self):
         enqueue(self.db, task(), "idem-artifact")
-        claim_next(self.db, "worker-a")
+        claim_next(self.db, "worker-a", "knowledge")
         with self.assertRaises(ValueError):
             complete_with_artifact(self.db, "TASK-TEST-001", "ART-1", "result", [], "worker-a")
         result = complete_with_artifact(
             self.db, "TASK-TEST-001", "ART-1", "schema validation passed",
             ["schema:agent-task.schema.json"], "worker-a"
         )
-        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["status"], "review_required")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-TEST-001", "ART-1", "worker-a", "validation", "PASS", "self review")
+        accepted = accept_review(self.db, "TASK-TEST-001", "ART-1", "validator-b", "validation", "PASS", "independent check")
+        self.assertEqual(accepted["status"], "completed")
         artifact = get_artifact(self.db, "ART-1")
         self.assertEqual(len(artifact["content_sha256"]), 64)
 
@@ -93,8 +99,8 @@ class QueueTests(unittest.TestCase):
         child["parent_task_id"] = "TASK-PARENT"
         enqueue(self.db, parent, "parent-key")
         enqueue(self.db, child, "child-key")
-        self.assertEqual(claim_next(self.db, "worker-a")["task_id"], "TASK-PARENT")
-        self.assertIsNone(claim_next(self.db, "worker-b"))
+        self.assertEqual(claim_next(self.db, "worker-a", "knowledge")["task_id"], "TASK-PARENT")
+        self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
 
 
 if __name__ == "__main__":

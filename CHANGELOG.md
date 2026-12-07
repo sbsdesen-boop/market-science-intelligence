@@ -123,3 +123,10 @@
 - Opened MR-P1-020 (issue #9) for source registry, literature extraction, citations and hypothesis linkage.
 - Recorded copyright/source-rights limits and explicit no-OKX/no-automated-orders boundaries.
 - Design and issue creation are complete; no persistent autonomous agents are claimed to be deployed.
+
+
+## 2026-12-07 — Supervised worker runtime prototype PR
+- Opened draft PR #10 with role-scoped task claiming, artifact-to-review lifecycle, separate validation gate, worker execution interface, operator notes and CI test workflow.
+- CI run was not yet visible/returned at the time of this entry; implementation is not marked tested or deployed.
+- Added Wikipedia/Wikimedia source policy: useful for discovery and bibliography, not a substitute for verifying critical claims against underlying sources; Commons licenses are file-specific.
+- No persistent autonomous workers, model adapter, production scheduler, cryptographic worker identity or trading execution are claimed.
