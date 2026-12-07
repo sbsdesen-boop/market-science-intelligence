@@ -1,3 +1,10 @@
+## 2026-12-07 — Broad cross-sectional historical scan
+- Added Massive Crypto Grouped Daily Aggregate scan for 2025-03-01/02, matching 456 USD-quoted tickers across both dates.
+- Observed 24 close-to-close >=20% candidates and 65 intraday-high >=20% candidates vs prior close; kept labels separate.
+- Identified ABT, AIR, AURORA and ALGO as intraday excursion candidates despite sub-20% closes.
+- Compared ADA/SOL/XRP across Massive and Binance Spot; magnitudes broadly agree but source values remain distinct.
+- This is provider-returned coverage, not a full-market census; intraday paths, controls and more regimes remain outstanding.
+
 ## 2026-12-07 — Early movement and weakening pilot
 - Added Binance Spot 15m observations for the 2025-03-02 ADA/SOL/XRP/BTC cluster and the 2024-11-10 DOGE/SHIB/BTC comparison.
 - Compared first +1%/+3%/+5% daily-open closes with prior-24h median 15m quote volume; the volume context varies materially, so no universal +1% or RVOL trigger is adopted.
