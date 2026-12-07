@@ -88,6 +88,21 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
         to_status TEXT NOT NULL,
         detail TEXT NOT NULL DEFAULT '{}'
     );
+    CREATE TABLE IF NOT EXISTS signed_reviews (
+        review_id TEXT PRIMARY KEY,
+        signature_sha256 TEXT NOT NULL UNIQUE,
+        target_task_id TEXT NOT NULL REFERENCES tasks(task_id),
+        target_artifact_id TEXT NOT NULL REFERENCES artifacts(artifact_id),
+        review_task_id TEXT NOT NULL REFERENCES tasks(task_id),
+        review_artifact_id TEXT NOT NULL REFERENCES artifacts(artifact_id),
+        decision TEXT NOT NULL CHECK(decision IN ('PASS','FAIL','NOT_TESTED')),
+        reviewer_identity TEXT NOT NULL,
+        key_id TEXT NOT NULL,
+        finalized_at TEXT NOT NULL,
+        envelope_json TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_signed_reviews_target
+      ON signed_reviews(target_task_id, finalized_at);
     CREATE INDEX IF NOT EXISTS idx_tasks_queue ON tasks(status, created_at);
     CREATE INDEX IF NOT EXISTS idx_events_task ON task_events(task_id, event_id);
     CREATE TRIGGER IF NOT EXISTS task_events_no_update
@@ -329,10 +344,13 @@ def enqueue_handoff(db: sqlite3.Connection, parent_task_id: str,
         raise KeyError(parent_task_id)
     if parent["status"] != "completed":
         raise ValueError("handoff requires a completed parent task")
+    signed_review = db.execute(
+        "SELECT decision FROM signed_reviews WHERE target_task_id=? ORDER BY finalized_at DESC LIMIT 1",
+        (parent_task_id,),
+    ).fetchone()
+    if signed_review is None or signed_review["decision"] != "PASS":
+        raise ValueError("handoff requires a verified, non-replayed signed PASS review")
     parent_payload = json.loads(parent["payload_json"])
-    reviews = parent_payload.get("review", [])
-    if not reviews or reviews[-1].get("decision") != "PASS":
-        raise ValueError("handoff requires a latest independent PASS review")
     if not parent_payload.get("output_artifact_ids"):
         raise ValueError("handoff requires a parent output artifact")
     child = dict(child_task)
@@ -350,3 +368,139 @@ def enqueue_handoff(db: sqlite3.Connection, parent_task_id: str,
     child["depends_on_task_ids"] = dependencies
     child["status"] = "queued"
     return enqueue(db, child, idempotency_key, actor=actor)
+
+
+def finalize_signed_review(
+    db: sqlite3.Connection,
+    review_task_id: str,
+    target_task_id: str,
+    target_artifact_id: str,
+    review_artifact_id: str,
+    envelope: dict[str, Any],
+    trusted_registry: dict[str, Any],
+) -> dict[str, Any]:
+    """Atomically verify, consume and apply a human Ed25519 review receipt."""
+    import base64
+    import hashlib
+    from runtime.review_signatures import verify_review, canonical_payload_bytes
+
+    if not isinstance(envelope, dict) or not isinstance(envelope.get("payload"), dict):
+        raise ValueError("signed review envelope is malformed")
+    payload = envelope["payload"]
+    required = {
+        "protocol_version", "review_id", "reviewer_identity", "key_id",
+        "key_fingerprint", "decision", "review_task_id", "target_task_id",
+        "target_artifact_id", "artifacts",
+    }
+    if not required.issubset(payload):
+        raise ValueError("signed review payload is missing required binding fields")
+    if payload["protocol_version"] != "1.0":
+        raise ValueError("unsupported signed review protocol_version")
+    if payload["decision"] not in {"PASS", "FAIL", "NOT_TESTED"}:
+        raise ValueError("signed review decision must be PASS, FAIL, or NOT_TESTED")
+
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        target = db.execute("SELECT * FROM tasks WHERE task_id=?", (target_task_id,)).fetchone()
+        review_task = db.execute("SELECT * FROM tasks WHERE task_id=?", (review_task_id,)).fetchone()
+        if target is None or review_task is None:
+            raise KeyError("target task or review task does not exist")
+        if target["status"] != "review_required" or review_task["status"] != "review_required":
+            raise ValueError("target and review tasks must both be review_required")
+        target_payload = json.loads(target["payload_json"])
+        review_payload = json.loads(review_task["payload_json"])
+        if review_payload.get("agent_role") != "validation":
+            raise PermissionError("only a Validation review task can be finalized")
+        if review_payload.get("target_task_id") != target_task_id:
+            raise ValueError("review task is not bound to the target task")
+        if review_payload.get("target_artifact_id") != target_artifact_id:
+            raise ValueError("review task is not bound to the target artifact")
+        assigned = review_payload.get("assigned_reviewer_identity")
+        if not assigned:
+            raise PermissionError("review task has no assigned human reviewer identity")
+        if payload.get("review_task_id") != review_task_id:
+            raise ValueError("signed payload review_task_id mismatch")
+        if payload.get("target_task_id") != target_task_id:
+            raise ValueError("signed payload target_task_id mismatch")
+        if payload.get("target_artifact_id") != target_artifact_id:
+            raise ValueError("signed payload target_artifact_id mismatch")
+
+        target_artifact = db.execute(
+            "SELECT * FROM artifacts WHERE artifact_id=? AND task_id=?",
+            (target_artifact_id, target_task_id),
+        ).fetchone()
+        review_artifact = db.execute(
+            "SELECT * FROM artifacts WHERE artifact_id=? AND task_id=?",
+            (review_artifact_id, review_task_id),
+        ).fetchone()
+        if target_artifact is None or review_artifact is None:
+            raise ValueError("target/review artifact does not belong to its declared task")
+        for artifact in (target_artifact, review_artifact):
+            observed = hashlib.sha256(artifact["content"].encode("utf-8")).hexdigest()
+            if observed != artifact["content_sha256"]:
+                raise ValueError("artifact SHA-256 integrity check failed")
+        report = json.loads(review_artifact["content"])
+        if report.get("target_task_id") != target_task_id:
+            raise ValueError("review artifact target_task_id mismatch")
+        if report.get("target_artifact_id") != target_artifact_id:
+            raise ValueError("review artifact target_artifact_id mismatch")
+        if report.get("decision") != payload["decision"]:
+            raise ValueError("signed decision does not match Validation report")
+
+        expected_hashes = {
+            target_artifact_id: target_artifact["content_sha256"],
+            review_artifact_id: review_artifact["content_sha256"],
+        }
+        result = verify_review(
+            envelope, trusted_registry, expected_hashes,
+            expected_reviewer_identity=assigned,
+            author_identity=target_payload.get("producer_id"),
+        )
+        signed_artifacts = payload["artifacts"]
+        if len(signed_artifacts) != 2 or {
+            item.get("artifact_id") for item in signed_artifacts if isinstance(item, dict)
+        } != {target_artifact_id, review_artifact_id}:
+            raise ValueError("signed payload must bind exactly the target and review artifacts")
+        signature = base64.b64decode(envelope["signature_base64"], validate=True)
+        signature_digest = hashlib.sha256(signature).hexdigest()
+        now = utc_now()
+        db.execute("""INSERT INTO signed_reviews
+          (review_id,signature_sha256,target_task_id,target_artifact_id,review_task_id,
+           review_artifact_id,decision,reviewer_identity,key_id,finalized_at,envelope_json)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+          (payload["review_id"], signature_digest, target_task_id, target_artifact_id,
+           review_task_id, review_artifact_id, payload["decision"],
+           payload["reviewer_identity"], payload["key_id"], now,
+           json.dumps(envelope, sort_keys=True)))
+        target_status = {"PASS": "completed", "FAIL": "rejected", "NOT_TESTED": "blocked"}[payload["decision"]]
+        for task_id, old_status, new_status, actor, detail in (
+            (target_task_id, "review_required", target_status, payload["reviewer_identity"],
+             {"event":"signed_review_finalized","review_id":payload["review_id"],
+              "decision":payload["decision"],"review_artifact_id":review_artifact_id}),
+            (review_task_id, "review_required", "completed", payload["reviewer_identity"],
+             {"event":"signed_review_receipt_consumed","review_id":payload["review_id"],
+              "decision":payload["decision"],"target_task_id":target_task_id}),
+        ):
+            row = db.execute("SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+            task_payload = json.loads(row["payload_json"])
+            task_payload["status"] = new_status
+            db.execute("""UPDATE tasks SET status=?,payload_json=?,updated_at=?,
+              lease_owner=NULL,lease_expires_at=NULL WHERE task_id=?""",
+              (new_status, json.dumps(task_payload, sort_keys=True), now, task_id))
+            db.execute("""INSERT INTO task_events
+              (task_id,event_at,actor,from_status,to_status,detail)
+              VALUES (?,?,?,?,?,?)""",
+              (task_id, now, actor, old_status, new_status, json.dumps(detail, sort_keys=True)))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    return {
+        "review_id": payload["review_id"],
+        "decision": payload["decision"],
+        "target_task_id": target_task_id,
+        "target_status": target_status,
+        "review_task_status": "completed",
+        "cryptographic_signature": result["cryptographic_signature"],
+        "replay_protection": "consumed",
+    }
