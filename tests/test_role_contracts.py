@@ -31,6 +31,17 @@ class RoleContractTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             require_role("advisor", "TRADE_EXECUTION")
 
+    def test_case_autopsy_role_is_separate_and_bounded(self):
+        require_role("case_autopsy", "CASE_AUTOPSY_ARCHIVE")
+        with self.assertRaises(PermissionError):
+            require_role("case_autopsy", "TRADE_EXECUTION")
+
+    def test_science_and_behavioral_roles_have_distinct_authority(self):
+        require_role("science", "TECHNICAL_LIFECYCLE_ANALYSIS")
+        require_role("people_thinkers", "BEHAVIORAL_HYPOTHESIS_REGISTER")
+        with self.assertRaises(PermissionError):
+            require_role("science", "BEHAVIORAL_HYPOTHESIS_REGISTER")
+
     def test_validation_must_be_distinct(self):
         with self.assertRaises(PermissionError):
             require_independent_reviewer("market", "validation", "same", "same")
