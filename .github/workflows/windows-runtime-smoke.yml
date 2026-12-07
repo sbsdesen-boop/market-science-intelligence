@@ -1,6 +1,16 @@
 name: MSI Windows Runtime Smoke Test
 
 on:
+  push:
+    branches: ["runtime/**"]
+    paths:
+      - "runtime/**"
+      - "scripts/**"
+      - "schemas/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "requirements-dev.txt"
+      - ".github/workflows/windows-runtime-smoke.yml"
   pull_request:
     branches: ["runtime/source-library-retrieval-v0.1"]
     types: [opened, synchronize, reopened]
@@ -14,7 +24,7 @@ on:
       - ".github/workflows/windows-runtime-smoke.yml"
 
 concurrency:
-  group: msi-windows-smoke-pr-${{ github.event.pull_request.number }}
+  group: msi-windows-smoke-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -30,7 +40,7 @@ jobs:
           python-version: "3.12"
       - name: Bootstrap local supervised runtime
         shell: pwsh
-        run: .\\scripts\\bootstrap_local_runtime.ps1
+        run: .\scripts\bootstrap_local_runtime.ps1
       - name: Run Windows PowerShell role-chain smoke test
         shell: pwsh
-        run: .\\.venv\\Scripts\\python.exe scripts\\windows_runtime_smoke.py
+        run: .\.venv\Scripts\python.exe scripts\windows_runtime_smoke.py
