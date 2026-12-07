@@ -34,7 +34,7 @@ MSI is independent of Momentum Radar and OKX CryptoScalp Pro. No bot code, param
 
 ## Repository map
 - governance/ — charter, evidence, source, archive-intake and agent-permission policies
-- docs/ — architecture, research methods, source acquisition and agent deployment plans
+- docs/ — architecture, research methods, source acquisition, agent deployment and architecture reviews
 - sources/ — canonical source registry, candidate inventory and source notes
 - knowledge/ — curated multidisciplinary concepts
 - people/ — critical case studies of researchers and practitioners
@@ -48,6 +48,9 @@ MSI is independent of Momentum Radar and OKX CryptoScalp Pro. No bot code, param
 - schemas/ — source, hypothesis, experiment and agent-task validation schemas
 - reports/ — durable research outputs and archive curation records
 - tests/ — validation checks
+
+## Architecture review
+See [Architecture Gap Review and Implementation Priorities v0.1](docs/ARCHITECTURE_GAP_REVIEW_AND_IMPLEMENTATION_PRIORITIES_v0.1.md) for the 2026-12-07 review of runtime enforcement gaps, review integrity, task dependencies, approval gates and the recommended implementation sequence. The review is a backlog, not a claim that those safeguards are already implemented.
 
 ## Current status
 Repository foundation, agent role contracts and deployment plan are documented. **The agents are not yet running as a production multi-agent system.** Persistent workers, task queue, continuous monitoring and live ingestion require a separately deployed and tested runtime. No automated trading is performed.

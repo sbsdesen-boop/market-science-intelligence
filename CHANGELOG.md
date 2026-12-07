@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — MSI architecture gap review
+- Added a source-backed review of the agent architecture, governance, JSON Schemas, SQLite queue, role contracts, review-signature verifier, supervised pilot and CI records.
+- Identified priority enforcement gaps: task schema validation at queue ingress, role-aware worker authorization, completion/review bypass paths, parent-vs-dependency semantics and typed approval gates.
+- Added a phased backlog for immutable artifact/review binding, provenance manifests, reproducibility, security, observability and adversarial regression tests.
+- No runtime code, research data, credentials, project settings, Momentum Radar or OKX CryptoScalp Pro files were changed. Recommendations are not represented as implemented capabilities.
+
 ## 2026-12-07 — Bounded BTC daily cross-provider check
 - Added a three-date completed UTC daily close comparison for Binance Spot, USDⓈ-M, COIN-M and Massive X:BTCUSD.
 - BTC close-to-close moves were below +20% in the two observed intervals; this is BTC-only and not a market-wide event scan.
