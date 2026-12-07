@@ -1,13 +1,12 @@
 """Supervised single-task worker engine.
 
-This module deliberately does not call a model or execute arbitrary task code.
-A deployment supplies reviewed handlers and worker identity configuration.
+Only explicitly reviewed deterministic handlers are executable. No model calls,
+network access, arbitrary task code, or trading capability are provided here.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,9 +82,13 @@ def main() -> int:
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
     role = load_worker_identity(args.config, args.worker_id)
-    # No generic/default handler is installed: task types must be explicitly
-    # registered by the deployment after review. This prevents arbitrary execution.
-    result = run_once(args.db, args.worker_id, role, handlers={})
+    # Import after WorkerOutput is defined; the handler module imports this type.
+    from runtime.handlers import HANDLERS
+    allowed = {
+        task_type: handler for task_type, handler in HANDLERS.items()
+        if task_type in __import__("runtime.role_contracts", fromlist=["ROLE_CONTRACTS"]).ROLE_CONTRACTS[role].may_execute
+    }
+    result = run_once(args.db, args.worker_id, role, handlers=allowed)
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     return 0
 
