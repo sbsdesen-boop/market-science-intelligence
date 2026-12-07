@@ -41,6 +41,14 @@ class QueueTests(unittest.TestCase):
     def test_enqueue_rejects_task_type_outside_role_contract(self):
         invalid = task()
         invalid["task_type"] = "INDEPENDENT_REVIEW"
+        invalid["target_task_id"] = "TASK-RESEARCH-001"
+        invalid["target_artifact_id"] = "ART-RESEARCH-001"
+        invalid["criteria_checks"] = [{
+            "criterion": "task is auditable",
+            "outcome": "PASS",
+            "rationale": "Schema-valid review fixture for role authorization.",
+            "evidence_references": ["artifact:ART-RESEARCH-001"],
+        }]
         with self.assertRaises(PermissionError):
             enqueue(self.db, invalid, "wrong-role-task-type")
 
