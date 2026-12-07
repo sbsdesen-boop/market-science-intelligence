@@ -76,25 +76,27 @@ class IndependentValidationTests(unittest.TestCase):
         enqueue(self.db, review, "review-idem")
         return target, review
 
-    def test_validation_worker_reviews_and_completes_both_tasks(self):
+    def test_validation_worker_emits_report_without_finalizing_tasks(self):
         target, review = self._seed_target_and_review_task()
         result = run_once(self.db_path, "validation-worker", "validation", handlers={})
         self.assertEqual(result["decision"], "PASS")
-        self.assertEqual(result["status"], "completed")
-        self.assertEqual(get_task(self.db, target["task_id"])["status"], "completed")
-        self.assertEqual(get_task(self.db, review["task_id"])["status"], "completed")
+        self.assertEqual(result["status"], "review_required")
+        self.assertEqual(result["finalization"], "PENDING_SIGNED_HUMAN_REVIEW")
+        self.assertEqual(get_task(self.db, target["task_id"])["status"], "review_required")
+        self.assertEqual(get_task(self.db, review["task_id"])["status"], "review_required")
         review_artifact = get_artifact(self.db, result["artifact_id"])
         self.assertIsNotNone(review_artifact)
         report = json.loads(review_artifact["content"])
         self.assertFalse(report["semantic_truth_claim"])
         self.assertEqual(report["review_scope"], "STRUCTURAL_INTEGRITY_AND_EVIDENCE_LINKAGE_ONLY")
 
-    def test_failed_criterion_rejects_target_but_completes_review_task(self):
+    def test_failed_criterion_is_reported_without_finalizing_target(self):
         target, review = self._seed_target_and_review_task(outcome="FAIL")
         result = run_once(self.db_path, "validation-worker", "validation", handlers={})
         self.assertEqual(result["decision"], "FAIL")
-        self.assertEqual(get_task(self.db, target["task_id"])["status"], "rejected")
-        self.assertEqual(get_task(self.db, review["task_id"])["status"], "completed")
+        self.assertEqual(result["status"], "review_required")
+        self.assertEqual(get_task(self.db, target["task_id"])["status"], "review_required")
+        self.assertEqual(get_task(self.db, review["task_id"])["status"], "review_required")
 
     def test_fabricated_evidence_reference_blocks_review(self):
         target, review = self._seed_target_and_review_task()
