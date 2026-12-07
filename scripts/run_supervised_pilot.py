@@ -84,8 +84,8 @@ def main():
 
             statuses = {task_id: db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()["status"]
                         for task_id in ("TASK-MSI-PILOT-K", "TASK-MSI-PILOT-M", "TASK-MSI-PILOT-V")}
-            assert len(list_events(db, "TASK-MSI-PILOT-K")) == 3
-            assert len(list_events(db, "TASK-MSI-PILOT-M")) == 3
+            assert len(list_events(db, "TASK-MSI-PILOT-K")) == 4
+            assert len(list_events(db, "TASK-MSI-PILOT-M")) == 4
             assert len(list_events(db, "TASK-MSI-PILOT-V")) == 3
             print(json.dumps({
                 "pilot": "MSI-SUPERVISED-PILOT-001",
