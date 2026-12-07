@@ -92,3 +92,12 @@ For future sessions, append or create a new dated checkpoint only when there is 
 - operational limitations and next actions.
 
 This file is a dated checkpoint, not a claim that pending PR work is complete.
+
+
+## 7. Post-checkpoint CI update
+After the initial archive commit, the latest CI runs for PR #19 head `24a5e5996f560355f876709cd2cd6b2ed1099ff5` completed successfully:
+- MSI Runtime Tests — SUCCESS (run 47928344667)
+- MSI Runtime Contract Tests — SUCCESS (run 47928344655; duplicate contract run 47928360244 also SUCCESS)
+- MSI Windows Runtime Smoke Test — SUCCESS (run 47928344656; duplicate smoke run 47928360190 also SUCCESS)
+
+These results validate the tested code at that exact head for the configured CI suites. They do not replace independent human review, trusted human reviewer-key provisioning, key custody/identity verification, or broader production-readiness checks. PR #19 remains draft and unmerged; no independent review was present at last inspection.
