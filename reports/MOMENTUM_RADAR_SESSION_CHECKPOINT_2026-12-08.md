@@ -164,3 +164,57 @@ These results validate the tested code at that exact head for the configured CI 
 3. Add negative tests for case record event-class confusion, source-reference mismatch, malformed transitions, and incomplete pre/post windows; keep missing values explicit.
 4. Continue signed-review adversarial tests in PR #19 and maintain the no-merge gate.
 5. Only after the security/runtime base is independently accepted, begin the bounded Kraken raw OHLCV adapter pilot.
+
+
+## 10. 2026-12-08 — supervised research run and bounded live market snapshot
+
+### User decision reaffirmed
+The project owner explicitly reaffirmed that **+20% is the historical large-move classification, not the minimum threshold for early movement detection**. Research must retain smaller movement observations and separately study weakening, hypothetical exit, continued observation after exit, pullbacks and fresh re-entry candidates. The illustrative +9.72% to +2.11% sequence remains an example, not a universal threshold or verified market case.
+
+### Agent/automation execution
+- Triggered the existing daily Momentum Radar research automation for an immediate run. The runner returned an inline execution prompt in this conversation; the work was carried out as a bounded read-only snapshot below.
+- Triggered the existing Kraken BTC/USD verification automation. It returned its specialist research prompt for execution; no claim is made here that the full Kraken archive or local files were independently inspected.
+- Reviewed the repository README, the Phase 0.3 continuation package, the Phase 0.3 closure/Phase 1 entry record and the continuous movement/lifecycle protocol before market work.
+- The README continues to state that production multi-agent workers are not deployed. Existing MSI role contracts/handlers remain a supervised prototype; triggering a scheduled task does not turn them into ten autonomous production agents.
+
+### Binance Spot bounded snapshot
+Source: connected Binance Spot market-data actions; instruments are the ten-symbol initial candidate cohort already recorded in the Phase 1 entry document. Retrieval was performed during this 2026-12-08 session. Market-data response timestamps are Unix milliseconds; UTC normalization is used below.
+
+- Retrieved individual rolling 24-hour ticker statistics and the latest three UTC 1d klines for each of BTCUSDT, ETHUSDT, ADAUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, SHIBUSDT, AAVEUSDT, PEPEUSDT and PARTIUSDT.
+- The 24h ticker is a rolling window, not a UTC daily close-to-close return. The last returned daily kline opens at 2026-12-07 00:00 UTC and was still forming at retrieval; it is not treated as a completed daily close.
+- The latest completed daily candle in this small response window opens 2026-12-06 00:00 UTC and closes at 2026-12-06 23:59:59.999 UTC. Its close-to-close return is computed against the preceding completed candle close. These are one-day sample observations, not a historical event scan.
+
+| Spot symbol | Rolling 24h change | Latest completed UTC daily close-to-close return |
+|---|---:|---:|
+| BTCUSDT | +3.264% | +7.77% |
+| ETHUSDT | +1.261% | +7.68% |
+| ADAUSDT | +1.793% | +5.65% |
+| SOLUSDT | -3.258% | +8.07% |
+| XRPUSDT | +2.583% | +4.31% |
+| DOGEUSDT | +0.266% | +10.05% |
+| SHIBUSDT | +3.416% | +7.67% |
+| AAVEUSDT | -0.234% | +11.55% |
+| PEPEUSDT | +4.558% | +16.56% |
+| PARTIUSDT | -1.942% | +5.08% |
+
+Interpretation and limitations:
+- None of these ten latest completed UTC daily candles met the historical >=20% close-to-close label.
+- The largest completed daily move in this snapshot was PEPEUSDT (+16.56%); this is below the historical event threshold and does not establish an early predictive signal.
+- Rolling 24h leaders and completed UTC daily leaders differ; keep these classes separate.
+- No full-market scan was run. This was a bounded ten-symbol Binance Spot snapshot only; no SWAP/FUTURES data were included.
+- Three daily candles per symbol are insufficient to calculate reliable RVOL baselines, EMA/RSI/MACD regimes, volatility compression, lifecycle transitions, false-positive rates, or MFE/MAE. No pre-breakout candidate is claimed because no timestamped rule-trigger and subsequent outcome replay was established.
+- Raw values were returned by the connected data tool; this checkpoint records the summary, not a complete raw response archive. Re-fetch raw OHLCV and preserve response hashes before promoting any row into the formal case database.
+
+### Confirmed / hypothesis / unresolved
+**Confirmed within this retrieval:** the individual Binance Spot ticker responses and short UTC 1d kline windows returned for the ten named symbols; the reported percentages above are calculated from those returned values.
+
+**Hypothesis:** a continuous lifecycle detector may provide earlier and more useful observation than a single large-daily-candle label. It still requires chronological replay, negative examples and out-of-sample evaluation.
+
+**Unresolved:** finer 4h/1h/15m/5m pre-event behavior, historical depth beyond the three-candle sample, market-wide coverage, derivative-market state, order book/order flow, news/social catalyst chronology, and net-of-cost hypothetical entry/exit performance.
+
+### Immediate next work
+1. Preserve raw OHLCV responses with endpoint, retrieval timestamp, instrument identity, UTC candle boundaries and response hash.
+2. Extend the ten-symbol sample backward in bounded increments and calculate UTC close-to-close events separately from intraday/rolling-24h moves.
+3. Implement/validate timestamp-safe lifecycle feature extraction (movement candidate, weakening/exit-risk, post-exit watch, fresh re-entry candidate) with no universal percentage threshold.
+4. For Kraken, complete official documentation checks and the narrowly scoped BTC/USD daily endpoint comparison; keep the user's local archive/hash claims labeled as user-reported unless independently inspectable.
+5. Keep PR #19 and #20 review/merge gates unchanged; do not touch the user's local Windows environment or OKX CryptoScalp Pro.
