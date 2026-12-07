@@ -68,8 +68,9 @@ class QueueTests(unittest.TestCase):
 
     def test_completed_task_is_terminal(self):
         enqueue(self.db, task(), "idem-1")
-        claim_next(self.db, "worker-a")
-        transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+        claim_next(self.db, "worker-a", "knowledge")
+        complete_with_artifact(self.db, "TASK-TEST-001", "ART-TERM", "done", ["test"], "worker-a")
+        accept_review(self.db, "TASK-TEST-001", "ART-TERM", "validator", "validation", "PASS", "verified")
         with self.assertRaises(ValueError):
             transition(self.db, "TASK-TEST-001", "queued", "worker-a")
         self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
@@ -98,8 +99,8 @@ class QueueTests(unittest.TestCase):
         child["parent_task_id"] = "TASK-PARENT"
         enqueue(self.db, parent, "parent-key")
         enqueue(self.db, child, "child-key")
-        self.assertEqual(claim_next(self.db, "worker-a")["task_id"], "TASK-PARENT")
-        self.assertIsNone(claim_next(self.db, "worker-b"))
+        self.assertEqual(claim_next(self.db, "worker-a", "knowledge")["task_id"], "TASK-PARENT")
+        self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
 
 
 if __name__ == "__main__":
