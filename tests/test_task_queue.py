@@ -78,7 +78,7 @@ class QueueTests(unittest.TestCase):
 
     def test_completion_requires_artifact_and_provenance(self):
         enqueue(self.db, task(), "idem-artifact")
-        claim_next(self.db, "worker-a")
+        claim_next(self.db, "worker-a", "knowledge")
         with self.assertRaises(ValueError):
             complete_with_artifact(self.db, "TASK-TEST-001", "ART-1", "result", [], "worker-a")
         result = complete_with_artifact(
