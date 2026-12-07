@@ -46,6 +46,9 @@ def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: st
     criteria = target_payload.get("acceptance_criteria")
     if not isinstance(criteria, list) or not criteria:
         raise ValueError("target task has no acceptance criteria")
+    allowed_evidence_refs = set(provenance)
+    allowed_evidence_refs.add(f"artifact:{target_artifact_id}")
+    allowed_evidence_refs.add(f"artifact-sha256:{digest}")
     by_criterion = {}
     for item in checks:
         if not isinstance(item, dict):
@@ -62,6 +65,12 @@ def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: st
             not isinstance(ref, str) or not ref.strip() for ref in refs
         ):
             raise ValueError("each check requires rationale and evidence_references")
+        unknown_refs = sorted(set(refs) - allowed_evidence_refs)
+        if unknown_refs:
+            raise ValueError(
+                "evidence references are not linked to the target artifact provenance: "
+                + ", ".join(unknown_refs)
+            )
         by_criterion[criterion] = {
             "criterion": criterion, "outcome": outcome,
             "rationale": rationale, "evidence_references": refs,
@@ -89,7 +98,7 @@ def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: st
         "criteria_checks": ordered,
         "limitations": [
             "No independent external source retrieval was performed.",
-            "Evidence references were checked for presence, not independently authenticated.",
+            "Evidence references were required to match the target artifact provenance or its artifact ID/digest; external sources were not independently authenticated.",
             "PASS is limited to the declared structural/evidence-linkage scope.",
         ],
     }
