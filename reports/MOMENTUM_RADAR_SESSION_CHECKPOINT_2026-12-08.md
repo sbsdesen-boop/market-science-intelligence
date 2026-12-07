@@ -335,3 +335,26 @@ Validation truth at checkpoint:
 - No PR review submissions were present.
 - Synthetic ZIP/directory, CRC failure, source/output path safety, non-empty output, hashing and CSV parsing tests have not yet been completed. Do not describe the tool as tested or ready for the real archive.
 - Recommended independent approval sequence: finish automated/synthetic tests first; then the owner uses the separate GitHub account for an independent review/approval; only after review and required checks pass should the tool be run against the real Kraken archive. A preliminary read-only review may happen earlier, but final approval should be based on the tested head.
+
+
+## 15. 2026-12-08 — PR #21 independently approved, CI-passed and merged
+
+- PR #21: https://github.com/sbsdesen-boop/market-science-intelligence/pull/21
+- Independent GitHub review: APPROVED by `oyunvsserkan-png` at 2026-12-07T22:32:13Z (review body: “kullanılabilir ok”).
+- PR was marked ready for review and merged with squash.
+- Final PR head: `3a3599e607d3ea43aedf2b5b600a241047f2a9b3`
+- Merge commit on main: `cdcdd206d29e783471d9a5825dc35875e3a98ac7`
+- GitHub Actions run `47934707452`: MSI Runtime Contract Tests — SUCCESS. The job completed unittest discovery, task-ledger validation and supervised pilot steps successfully.
+- Nine synthetic tests were added in `tests/test_kraken_archive_inventory.py`, covering ZIP and extracted-directory inventories, archive/member hashes, comma/semicolon/tab delimiter detection, corrupt ZIP CRC, invalid source, output path inside/equal to source, non-empty output and output path that is a file.
+- Script improvement: output directory is created only after source inspection and CRC validation succeeds, so invalid/CRC-failing inputs do not leave an empty report directory.
+- Main-branch script verified at `scripts/kraken_archive_inventory.py`, blob SHA `ed943445d8fbfbbcea5debf7f36b304a51a89b9d`.
+- The tool is approved and CI-tested for synthetic inputs. It has NOT been run against the owner's actual Kraken archive. No local Windows files were accessed.
+
+### Next local execution handoff
+The previously reported archive location is `E:\Kripto_Projeleri\Momentum_Radar\KrakenPilot\Kraken_OHLCVT_Full.zip`; confirm existence before execution. The existing MSI local working copy may contain uncommitted changes, so do not switch branches, reset, stash, clean, overwrite or delete anything there. Obtain the merged script in a separate clean working directory or otherwise preserve the current local worktree unchanged. Run the inventory with a new empty output directory outside the archive source, for example:
+`E:\Kripto_Projeleri\Momentum_Radar\KrakenPilot\Inventory_R0_2026-12-08`.
+Expected outputs:
+- `kraken_archive_inventory.json`
+- `kraken_archive_members.csv`
+
+After the run, inspect the console result and both reports. The R0 inventory is not the OHLCVT candle coverage audit. Design that second-stage parser only after the CSV schema samples and actual member layout have been reviewed. Preserve three separate proofs: five-part manifest match, file/member inventory, and parsed OHLCVT pair × interval coverage. Do not rerun archive inventory unless the source archive changes or a concrete anomaly requires it.
