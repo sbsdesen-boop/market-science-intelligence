@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime.task_queue import connect, enqueue, claim_next, complete_with_artifact, transition, list_events
+from runtime.task_queue import connect, enqueue, claim_next, complete_with_artifact, transition, list_events, accept_review
 from runtime.role_contracts import require_role, require_independent_reviewer
 schema = json.loads((ROOT / "schemas/agent-task.schema.json").read_text(encoding="utf-8"))
 validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -61,6 +61,7 @@ def main():
                 "Existing WF-2026-001 ledger: 11 task records passed Draft 2020-12 schema validation.",
                 ["schemas/agent-task.schema.json", "agents/workflows/WF-2026-001-task-ledger.json"],
                 "knowledge-worker")
+            accept_review(db, k["task_id"], "ART-MSI-PILOT-K", "validation-reviewer", "validation", "PASS", "Schema and ledger evidence inspected.")
 
             m = claim_next(db, "market-worker", "market")
             assert m["task_id"] == "TASK-MSI-PILOT-M"
@@ -68,6 +69,7 @@ def main():
                 "Metadata-only boundary confirmed. No OHLCV rows downloaded or analyzed; no market finding asserted.",
                 ["docs/SUPERVISED_PILOT_001.md", "markets/PUBLIC_ATTENTION_MARKET_DATA_CONTRACT.md"],
                 "market-worker")
+            accept_review(db, m["task_id"], "ART-MSI-PILOT-M", "validation-reviewer", "validation", "PASS", "Metadata-only scope and provenance inspected.")
 
             v = claim_next(db, "validation-review-queue", "validation")
             assert v["task_id"] == "TASK-MSI-PILOT-V"
@@ -80,11 +82,8 @@ def main():
             else:
                 raise AssertionError("independence guard failed to reject self-review")
 
-            statuses = {row["task_id"]: row["status"] for row in
-                        [k, m, v]}
-            statuses["TASK-MSI-PILOT-K"] = "completed"
-            statuses["TASK-MSI-PILOT-M"] = "completed"
-            statuses["TASK-MSI-PILOT-V"] = "review_required"
+            statuses = {task_id: db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()["status"]
+                        for task_id in ("TASK-MSI-PILOT-K", "TASK-MSI-PILOT-M", "TASK-MSI-PILOT-V")}
             assert len(list_events(db, "TASK-MSI-PILOT-K")) == 3
             assert len(list_events(db, "TASK-MSI-PILOT-M")) == 3
             assert len(list_events(db, "TASK-MSI-PILOT-V")) == 3
