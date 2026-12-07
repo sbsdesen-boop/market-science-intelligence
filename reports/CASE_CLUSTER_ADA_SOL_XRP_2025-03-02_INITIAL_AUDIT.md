@@ -79,7 +79,7 @@ Binance Vision Dataset Terms v1.0 (26 Aug 2026) permit individual personal non-p
 
 ## Next work
 
-1. Retrieve the corresponding Kraken XBT/USD? No: use the exact ADA/USD, SOL/USD and XRP/USD 1440-minute and intraday files from the already downloaded local archive, preserving USD quote identity; verify file availability and gaps.
+1. Retrieve the corresponding Kraken ADA/USD, SOL/USD and XRP/USD 1440-minute and intraday files from the already downloaded local archive, preserving USD quote identity; verify file availability and gaps.
 2. Compare the 2025-03-01 to 2025-03-03 Kraken UTC closes and intraday ranges with Binance USDT observations without mixing quote instruments.
 3. For Binance Vision, download only the matching Spot klines for ADAUSDT, SOLUSDT and XRPUSDT into the private local workspace, retain archive checksum and terms version, then compare archive rows against REST.
 4. Acquire 15m/1h pre-event baselines and compute RVOL, EMA, RSI, MACD and ATR using strictly pre-event data.
