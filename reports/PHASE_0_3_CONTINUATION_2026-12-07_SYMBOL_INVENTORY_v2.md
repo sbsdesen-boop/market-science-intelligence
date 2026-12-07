@@ -607,3 +607,50 @@ These are provider-documented semantics, not a validation of the local payload.
 - BTC/USD specific UTC daily alignment: supported by the user-supplied Kraken Support ticket response; do not generalize to other pairs or formats.
 
 No OKX CryptoScalp Pro changes. No public raw-data redistribution. Independent reviewer gate remains separate.
+
+
+## Execution checkpoint — Kraken recovery and Phase 0.3 exit decision (2026-12-07)
+
+### Kraken archive: provider facts rechecked
+The official Kraken OHLCVT article was reopened on 2026-12-07:
+https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-close-volume-trades-data
+
+Confirmed provider instructions:
+- Full archive consists of exactly five ordered parts: .part00 through .part04, each approximately 2 GB.
+- Official Windows reassembly order is .part00 + .part01 + .part02 + .part03 + .part04.
+- Expected assembled ZIP SHA-256: bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7.
+- Official per-part manifest URL: https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt
+- The manifest URL returned an access error through the available retrieval route in this run. No per-part official hashes were obtained.
+- The user's previously reported local set still contains only .part00–.part02. This environment cannot inspect the user's Windows E: drive, so no claim is made that .part03/.part04 have been downloaded or that any local hash has been recomputed.
+- Do not concatenate, extract, overwrite, or delete until all five local parts match the official per-part manifest and the assembled ZIP matches the expected full checksum.
+
+Provider data semantics re-confirmed:
+- CSV fields: timestamp, open, high, low, close, volume, trades; no header.
+- Timestamp is Unix/POSIX epoch.
+- Volume is base-asset quantity; trades is individual trade count.
+- Only intervals containing trades are included; missing intervals are not zero-filled.
+- 1440-minute candles are available; REST OHLC is limited to the latest 720 candles.
+- The user-supplied Kraken Support ticket statement about BTC/USD UTC alignment remains pair-specific user evidence, not independently authenticated and not generalized to other pairs.
+
+### Kraken scheduled verification agent
+The existing automation was read back and is enabled:
+- Title: Kraken BTC Veri Doğrulama
+- Schedule: daily, DTSTART 2026-12-08 08:00 Europe/Istanbul (flexible recurring schedule; not a guaranteed exact execution minute)
+- Next run reported: 2026-12-08 08:00 +03:00
+- An immediate run was requested on 2026-12-07 and accepted for execution in the current conversation. Acceptance is not a completed research result.
+This is scheduled automation, not a continuously running worker.
+
+### Phase 0.3 / Phase 1 decision
+Phase 0.3 is NOT CLOSED. The minimum exit gate is not yet evidenced because:
+1. Binance Vision payload retrieval remains behind the recorded rights HOLD.
+2. No bounded raw OHLCV payload for the ten-symbol initial cohort has yet passed content-level Gate 1 checks in the available record.
+3. Kraken's local multipart archive is incomplete in the last user-reported state and per-part checksums remain unresolved.
+
+Do not hold Phase 1 design/preparation hostage to Kraken's full-market archive. The Phase 1 feature catalog exists as a draft, but it explicitly does not authorize bulk acquisition or claim Phase 0.3 passed. A Phase 1 data-validation pilot may begin only after selecting a permitted bounded acquisition route and recording a raw sample with reproducible provenance. Current 10-symbol candidate cohort remains BTCUSDT, ETHUSDT, ADAUSDT, SOLUSDT, XRPUSDT, DOGEUSDT, SHIBUSDT, AAVEUSDT, PEPEUSDT, PARTIUSDT (Binance Spot, USDT quote); membership/status must be snapshotted at acquisition time.
+
+### Next executable gate
+A. On the user's Windows machine: retrieve .part03 and .part04 from Kraken's official links, verify all five part hashes against the published manifest, concatenate in order, verify the full ZIP SHA-256, then inspect BTC/USD 1440-minute rows. No local action has been performed by this assistant.
+B. In the research environment: resolve an explicitly permitted source route for a small ten-symbol 1d raw sample; run timestamp/UTC, duplicate, missing-interval, OHLC, volume, trade-count, null and lineage checks. Keep source/market/quote semantics separate.
+C. Only after A or an independently sufficient alternative source route and B are evidenced, close Phase 0.3 with a signed-off bounded-scope decision and formally open Phase 1.
+
+No OKX CryptoScalp Pro changes or integration. No raw data redistribution.
