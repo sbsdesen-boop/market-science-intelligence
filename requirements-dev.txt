@@ -1,2 +1,2 @@
-jsonschema>=4.20,<5
+-r requirements.txt
 cryptography>=42,<51

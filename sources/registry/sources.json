@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.0.0",
-  "updated_at_utc": "2026-12-06T00:00:00Z",
+  "registry_version": "1.2.0",
+  "updated_at_utc": "2026-12-07T00:00:00Z",
   "records": [
     {
       "source_id": "SRC-OPENALEX-001",
@@ -466,6 +466,423 @@
       "review_state": "metadata_checked",
       "last_checked_utc": "2026-12-06T00:00:00Z",
       "notes": "Official repository README and TERMS_AND_CONDITIONS.md reviewed on 2026-12-06. Candidate source only; no data downloaded. Must not be connected to OKX CryptoScalp Pro or live/commercial trading."
+    },
+    {
+      "source_id": "SRC-SIMONS-TESTIMONY-001",
+      "title": "James Simons testimony on hedge funds",
+      "publisher": "U.S. House Committee on Oversight and Government Reform",
+      "canonical_url": "https://oversightdemocrats.house.gov/imo/media/doc/migrated/20081113120509.pdf",
+      "source_type": "congressional_testimony",
+      "domains": [
+        "quantitative_research",
+        "hedge_funds",
+        "research_culture"
+      ],
+      "publication_date": "2008-11-13",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-001. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-MIT-SIMONS-001",
+      "title": "Quant Pioneer James Simons: Math, Money and Philanthropy",
+      "publisher": "MIT Sloan",
+      "canonical_url": "https://mitsloan.mit.edu/ideas-made-to-matter/quant-pioneer-james-simons-math-money-and-philanthropy",
+      "source_type": "practitioner_interview",
+      "domains": [
+        "quantitative_research",
+        "research_culture",
+        "mathematics"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-002. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-SIMONS-FOUNDATION-001",
+      "title": "Jim Simons career interview and history",
+      "publisher": "Simons Foundation",
+      "canonical_url": "https://www.simonsfoundation.org/news/simons-foundation-chair-jim-simons-on-his-career-in-mathematics/",
+      "source_type": "institutional_profile_interview",
+      "domains": [
+        "quantitative_research",
+        "research_culture",
+        "mathematics"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-003. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-BAILEY-POBO-001",
+      "title": "The Probability of Backtest Overfitting",
+      "publisher": "David H. Bailey et al.; eScholarship",
+      "canonical_url": "https://escholarship.org/uc/item/4w1110bb",
+      "source_type": "academic_working_paper",
+      "domains": [
+        "backtest_overfitting",
+        "multiple_testing",
+        "quantitative_finance"
+      ],
+      "publication_date": "2017-01-01",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-004. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-BAILEY-BOF-001",
+      "title": "Backtest Overfitting in Financial Markets",
+      "publisher": "David H. Bailey et al.; eScholarship",
+      "canonical_url": "https://escholarship.org/uc/item/4hn4t174",
+      "source_type": "academic_working_paper",
+      "domains": [
+        "backtest_overfitting",
+        "multiple_testing",
+        "quantitative_finance"
+      ],
+      "publication_date": "2016-01-01",
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-005. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-LOPEZDEPRADO-BOOK-001",
+      "title": "Advances in Financial Machine Learning",
+      "publisher": "Marcos López de Prado; Wiley",
+      "canonical_url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "financial_machine_learning",
+        "backtesting",
+        "feature_engineering"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-006. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-HARRIS-BOOK-001",
+      "title": "Trading and Exchanges: Market Microstructure for Practitioners",
+      "publisher": "Larry Harris; Oxford University Press",
+      "canonical_url": "https://global.oup.com/academic/product/trading-and-exchanges-9780195144705",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "market_microstructure",
+        "liquidity",
+        "execution_costs"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-007. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-CHAN-BOOK-001",
+      "title": "Algorithmic Trading: Winning Strategies and Their Rationale",
+      "publisher": "Ernest P. Chan; Wiley",
+      "canonical_url": "https://www.wiley.com/en-us/Algorithmic+Trading-p-9781118460146",
+      "source_type": "copyrighted_technical_book",
+      "domains": [
+        "algorithmic_trading",
+        "strategy_research",
+        "backtesting"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-008. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-ZUCKERMAN-BOOK-001",
+      "title": "The Man Who Solved the Market",
+      "publisher": "Gregory Zuckerman; Penguin Random House",
+      "canonical_url": "https://gregoryzuckerman.com/",
+      "source_type": "copyrighted_reported_biography",
+      "domains": [
+        "quantitative_research",
+        "Renaissance_history",
+        "research_culture"
+      ],
+      "publication_date": null,
+      "coverage": "Candidate seed source. Exact relevant passage, date/version, and locator must be checked before extraction.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_website"
+      ],
+      "license_or_terms": "Copyright and reuse terms not independently reviewed. Store metadata, lawful short notes and links only; do not ingest or redistribute full copyrighted content.",
+      "retrieval_timestamp_utc": null,
+      "reliability_assessment": "candidate_unreviewed; source type and primary/secondary status must be checked for the intended claim.",
+      "limitations": [
+        "Source identity and URL are carried forward from the project seed register and have not yet been independently reviewed in this record.",
+        "A source's prestige or publication does not establish the validity of any Momentum Radar hypothesis.",
+        "No full-text ingestion or redistribution is authorized by this record."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": null,
+      "notes": "Seed register crosswalk: MSI-KNOW-009. Candidate discovery record only; verify exact bibliographic metadata, primary/secondary status, access terms, and page/section locator before citing as evidence."
+    },
+    {
+      "source_id": "SRC-AIP-SIMONS-ORAL-HISTORY-001",
+      "title": "Oral history interview with Jim Simons, 2020 December 3, 18, 22",
+      "publisher": "American Institute of Physics, Niels Bohr Library & Archives",
+      "canonical_url": "https://history.aip.org/catalog/icos/45111.html",
+      "source_type": "archival_oral_history_catalog",
+      "domains": [
+        "quantitative_investing_history",
+        "research_career",
+        "mathematics",
+        "research_culture"
+      ],
+      "publication_date": "2020-12-03",
+      "coverage": "AIP catalog describes a three-session oral history covering Simons' mathematics career, financial investing, and foundation work.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_catalog"
+      ],
+      "license_or_terms": "Catalog metadata only. Interview recording/transcript reuse terms and access conditions must be checked separately.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "institutional_archive_catalog_metadata_checked; underlying recording not yet reviewed",
+      "limitations": [
+        "Catalog description is not a substitute for reviewing the interview itself.",
+        "No exact transcript passage or timecode has yet been extracted.",
+        "No claims about Momentum Radar signal efficacy can be inferred from this source."
+      ],
+      "review_state": "metadata_checked_content_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Search-verified AIP catalog title, interviewer David Zierler, and three interview dates. Review session-specific recording/transcript and rights before quotation or extraction."
+    },
+    {
+      "source_id": "SRC-SIMONS-JIC-INTERVIEW-2023-001",
+      "title": "James H. Simons, PhD: Using Mathematics to Make Money",
+      "publisher": "Journal of Investment Consulting; SSRN",
+      "canonical_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4668072",
+      "source_type": "published_practitioner_interview_article",
+      "domains": [
+        "quantitative_investing",
+        "model_testing",
+        "research_team_design",
+        "research_culture"
+      ],
+      "publication_date": "2023-01-01",
+      "coverage": "SSRN metadata describes an interview in September 2022 about model building and continuous testing, hiring scientific talent, collaboration, and quantitative investing.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_abstract",
+        "download_link"
+      ],
+      "license_or_terms": "SSRN page states all rights reserved and no reuse without permission. Do not redistribute full text or reproduce substantial excerpts.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "bibliographic_metadata_checked; article full text not yet reviewed",
+      "limitations": [
+        "Publication metadata and abstract are not independent evidence of trading performance.",
+        "Full text and exact page locators have not been reviewed.",
+        "Interview statements are practitioner testimony, not validated crypto-market findings."
+      ],
+      "review_state": "metadata_checked_content_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "SSRN record gives journal, volume 22 issue 1, pages 4-9, 2023, and posted date 2023-12-19. Exact issue publication date should be verified from journal copy before final citation."
+    },
+    {
+      "source_id": "SRC-SCHWENKLER-CRYPTO-DATA-QUALITY-2025-001",
+      "title": "Aggregate Confusion In Crypto Market Data",
+      "publisher": "G. Schwenkler, A. Shah, D. Yang; SEC-hosted research paper",
+      "canonical_url": "https://www.sec.gov/files/cryptodata-sec-102525.pdf",
+      "source_type": "academic_research_paper",
+      "domains": [
+        "crypto_market_data_quality",
+        "cross_provider_validation",
+        "asset_identifier_integrity",
+        "measurement_error"
+      ],
+      "publication_date": "2025-10-26",
+      "coverage": "Audits eight crypto data providers over November 2018–October 2024. Reports identifier instability, cross-provider price/volume discrepancies, and measurement errors; proposes clustered provider aggregation and median-based filtering.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_pdf"
+      ],
+      "license_or_terms": "Publicly accessible SEC-hosted PDF. Copyright and reuse terms have not been independently reviewed; retain metadata, links and concise notes only.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "candidate_unreviewed; selected abstract/introduction/findings passages inspected, full methodology and data replication not yet reviewed.",
+      "limitations": [
+        "Provider-level aggregate comparisons are not equivalent to exchange-level raw OHLCV cross-checks.",
+        "Eight providers are not the full crypto data vendor universe.",
+        "Model-based explanations in the paper are not direct proof of any one vendor's internal process.",
+        "No empirical result from this paper establishes Momentum Radar signal efficacy."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Research relevance: reinforces the need to preserve venue, quote currency, identifier, and volume semantics; do not pool provider aggregates as if they were identical."
+    },
+    {
+      "source_id": "SRC-PINDZA-CRYPTO-MICROSTRUCTURE-2026-001",
+      "title": "Microstructure alpha: hierarchical learning and cross-asset transfer in cryptocurrency markets",
+      "publisher": "Edson Pindza; Frontiers in Blockchain",
+      "canonical_url": "https://doi.org/10.3389/fbloc.2026.1811716",
+      "source_type": "peer_reviewed_original_research_article",
+      "domains": [
+        "crypto_market_microstructure",
+        "short_horizon_returns",
+        "cross_asset_transfer",
+        "transaction_costs",
+        "walk_forward_validation"
+      ],
+      "publication_date": "2026-06-11",
+      "coverage": "Uses 3,417,972 minute-level observations from six cryptocurrencies across Binance spot and perpetual futures, August 2025–February 2026. Abstract reports stable minute-frequency features but severe gradient-boosted overfitting under leakage controls, no strategy surviving realistic exchange fees, and limited transfer across assets.",
+      "geographic_scope": "international",
+      "access_method": [
+        "open_access_article"
+      ],
+      "license_or_terms": "Open-access article hosted by Frontiers. Verify the article's exact reuse licence before copying figures, tables, or substantial text; store concise notes and citations.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "peer_reviewed_original_research; article identity, date, abstract and introductory sample description checked; detailed replication and supplementary data review pending.",
+      "limitations": [
+        "Sample covers approximately 6.5 months and the 2025–2026 expansion phase only.",
+        "Six major cryptocurrencies and Binance only; results may not generalize to all assets or venues.",
+        "Authors report cost assumptions that omit some real execution frictions.",
+        "Not evidence of a profitable early-movement or exit signal."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Methodological relevance: asset-specific calibration, purged walk-forward evaluation, and explicit transaction-cost accounting. Treat as a research lead, not a transferable trading rule."
+    },
+    {
+      "source_id": "SRC-NEFEDOV-CRYPTO-FACTOR-OVERFITTING-2026-001",
+      "title": "How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies",
+      "publisher": "Sergey Nefedov; SSRN",
+      "canonical_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7350238",
+      "source_type": "working_paper",
+      "domains": [
+        "crypto_backtest_overfitting",
+        "multiple_testing",
+        "deflated_sharpe_ratio",
+        "walk_forward_validation",
+        "transaction_costs"
+      ],
+      "publication_date": "2026-08-27",
+      "coverage": "SSRN abstract describes a comparison of naive and nested walk-forward protocols for six factors across 137 Binance USDT perpetual contracts during 2020–2024, with explicit transaction costs and a pre-committed 24-configuration grid.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_abstract"
+      ],
+      "license_or_terms": "SSRN record states CC BY-NC-ND 4.0. Full-text reuse and redistribution restricted by the stated licence; do not reproduce or adapt substantial content.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "working-paper metadata and abstract checked; full paper, code, data and robustness analysis not independently reviewed.",
+      "limitations": [
+        "Working paper, not yet independently replicated in MSI.",
+        "Abstract-level findings are not a substitute for examining definitions, costs, sample construction and robustness.",
+        "Perpetual futures results do not directly transfer to spot-market movement detection.",
+        "No result establishes a Momentum Radar signal threshold."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Discovery lead for recording experiment counts, pre-committing parameter grids, nested walk-forward testing and explicit costs. Full text is not accessible in this review session."
     }
   ]
 }

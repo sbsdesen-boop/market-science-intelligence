@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from runtime.worker import WorkerOutput
+from runtime.models import WorkerOutput
 
 
 def _refs(payload: dict[str, Any]) -> tuple[str, ...]:
@@ -91,3 +91,22 @@ HANDLERS = {
     "PROVENANCE_REGISTER": provenance_register,
     "MARKET_DATA_CONTRACT_REVIEW": market_data_contract_review,
 }
+
+
+def knowledge_library_retrieval(payload: dict[str, Any]) -> WorkerOutput:
+    """Retrieve source metadata from the canonical local MSI registry."""
+    from runtime.source_library import search_registry
+    result = search_registry(payload)
+    refs = tuple(
+        item["canonical_url"] for item in result["results"]
+        if item.get("canonical_url")
+    )
+    if not refs:
+        refs = ("registry:sources/registry/sources.json",)
+    return WorkerOutput(
+        json.dumps(result, ensure_ascii=False, sort_keys=True),
+        refs,
+    )
+
+
+HANDLERS["KNOWLEDGE_LIBRARY_RETRIEVAL"] = knowledge_library_retrieval
