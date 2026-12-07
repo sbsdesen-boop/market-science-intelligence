@@ -255,3 +255,14 @@ Build a read-only Kraken archive inventory/coverage audit script and a stable CS
 - **Confirmed from project documents:** broad historical universe, historical delist/alias reconstruction, coverage matrix and raw OHLCV quality audit are required; Phase 0.3 is not complete.
 - **Recorded from prior user-provided progress:** five archive parts were assembled and matched to the manifest; this is not independently re-verified in this session.
 - **Not yet verified here:** archive member inventory, all pair coverage, all interval/date coverage, historical Kraken delist universe, per-pair gaps, and complete daily event census.
+
+
+### Kraken archive inventory implementation started
+- Inspected repository root and scripts/; no existing Kraken archive inventory utility was present on the default branch.
+- Created draft PR #21: https://github.com/sbsdesen-boop/market-science-intelligence/pull/21
+- Branch: research/kraken-archive-inventory-r0-2026-12-08
+- Head: b80d70616cf0c803cbd65ace1956dd3a2fd60f0d
+- Added scripts/kraken_archive_inventory.py (R0): read-only inventory of a ZIP archive or extracted directory; hashes source archive and individual members/files; ZIP CRC test; records member names/sizes and small CSV structure samples; writes JSON/CSV only to a separate output directory; refuses non-empty output directories and output paths inside the source.
+- The script intentionally does not extract or modify source files, infer missing candles, reconstruct delisted universe, or normalize OHLCV. Those steps require inspection of the real archive schema first.
+- PR #21 is open/draft/unmerged. No workflow runs were returned for this PR head at the time of checkpointing; therefore syntax/integration tests and CI are still pending. Independent review is also pending.
+- No access to the user's local Windows archive occurred; the inventory script has not yet been run against the user's real archive. Do not mark Kraken archive coverage as audited.
