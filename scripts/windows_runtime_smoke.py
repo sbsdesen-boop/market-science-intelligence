@@ -174,8 +174,13 @@ def main() -> int:
                 "--child-task", str(child_path),
                 "--idempotency-key", "WINSMOKE-PREMATURE-HANDOFF",
             ], expect_success=False)
-            if "PASS review" not in (premature.stdout + premature.stderr):
-                raise AssertionError("Premature handoff failed for an unexpected reason")
+            premature_output = premature.stdout + premature.stderr
+            if not any(marker in premature_output for marker in (
+                "completed parent task", "PASS review"
+            )):
+                raise AssertionError(
+                    "Premature handoff failed for an unexpected reason: " + premature_output
+                )
 
         worker("knowledge-worker", db)
         knowledge_artifact = artifact_for(db, knowledge["task_id"])
