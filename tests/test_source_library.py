@@ -67,6 +67,17 @@ class SourceLibraryTests(unittest.TestCase):
             finally:
                 db.close()
 
+
+    def test_simons_seed_sources_are_discoverable_but_remain_candidates(self):
+        result = search_registry({"source_query": "Simons", "limit": 20})
+        ids = {item["source_id"] for item in result["results"]}
+        self.assertIn("SRC-SIMONS-TESTIMONY-001", ids)
+        self.assertIn("SRC-MIT-SIMONS-001", ids)
+        self.assertTrue(all(
+            item["review_state"] == "candidate_unreviewed"
+            for item in result["results"]
+        ))
+
     def test_invalid_limit_and_empty_query_are_rejected(self):
         with self.assertRaises(ValueError):
             search_registry({"source_query": "crypto", "limit": 0})
