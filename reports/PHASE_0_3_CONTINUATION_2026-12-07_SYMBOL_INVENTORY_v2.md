@@ -541,3 +541,27 @@ Project-owner decision: use the expressly stated non-commercial research permiss
 Proceed with a small, bounded Binance Vision Spot 1d monthly ZIP sample for the frozen initial cohort, then run Gate 1: checksum verification, UTC timestamp interpretation, duplicate timestamps, daily interval gaps, OHLC consistency, nonnegative base/quote volume, trade-count validity, nulls and source lineage. Keep the result local/private. Update the coverage matrix only with observed evidence. Do not wait for full-market coverage or legacy-symbol resolution.
 
 No changes to OKX CryptoScalp Pro. The independent human-review gate remains separate and open.
+
+
+## Kraken market-data rights clarification — support ticket #23755644 (2026-12-07)
+
+The project owner supplied a written response from Kraken Support (Larry, Kraken Market Data Team), dated 2026-12-06 16:39 GMT-8. The response states that programmatic collection, storage and analysis of Kraken market data are permitted for personal use, provided the underlying data are not sold, redistributed, sublicensed, published as a data service, or otherwise made available to third parties. It states there is no data-retention/deletion policy restriction for this personal-use scope, derived metrics may be used freely, and AI/ML use is permitted. Use remains subject to Kraken's applicable Terms of Service, API documentation, rate limits and law. If the use case changes to a customer-facing product, third-party access, publication/distribution, or other commercial use, Kraken asks to be contacted before proceeding.
+
+Kraken Support additionally states that BTC/USD data are available from the market's beginning, are UTC-aligned, and therefore match UTC days for 1440-minute candles; no licence, written approval or fee is required for this stated personal-use scope.
+
+### Operational classification
+
+- `KRAKEN_PRIVATE_PERSONAL_RESEARCH_ALLOWED`: written provider support clarification permits private programmatic collection, storage, analysis and AI/ML use for the stated personal-use scope.
+- `HOLD_THIRD_PARTY_DISTRIBUTION_AND_COMMERCIAL_PRODUCT`: no raw-data redistribution, sublicensing, data-service publication, third-party access, or commercial/customer-facing use under this clarification.
+- Preserve the support ticket number, sender/team, message date, original-language email if available, and applicable terms/API version in the private provenance record. The email is user-supplied evidence; it has not been independently authenticated by this assistant.
+- Do not generalize the BTC/USD 1440-minute UTC statement to every Kraken pair, market family, interval or archive format without checking the relevant product documentation.
+
+### Research consequence and next actions
+
+1. Kraken BTC/USD becomes an eligible private historical comparison source for the initial BTC daily-close validation, subject to API/archive semantics and rate limits.
+2. Resume the existing Kraken OHLCVT archive pilot only as a bounded, private data-integrity task. The three existing multipart files are not a complete archive until the provider's expected part count/size and final archive checksum are established; do not merge or extract an incomplete set.
+3. For the BTC cross-provider study, compare identical UTC dates and daily boundaries. Keep Kraken BTC/USD spot separate from Binance Spot BTCUSDT, Binance USDⓈ-M perpetual, Binance COIN-M perpetual and Massive X:BTCUSD. Do not compare volume as if units/market scope were equivalent.
+4. Record Kraken OHLCVT base-volume semantics and omitted no-trade intervals; absence of a row must not be converted into a zero-volume candle without an explicit normalization rule.
+5. Run a bounded Kraken BTC/USD daily sample and quality checks (UTC boundary, duplicate timestamps, gaps, OHLC validity, nonnegative volume, row count and provenance) before using it as corroboration. Retain raw payloads privately; publish only permitted summaries/derived metrics.
+6. This rights clarification does not close Phase 0.3 by itself. The initial cohort, permitted acquisition route, lineage, gap semantics and Gate 1 quality validation still need to be documented. It does not change Binance Vision rights status or authorize any OKX CryptoScalp Pro integration.
+
