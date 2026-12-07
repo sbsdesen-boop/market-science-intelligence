@@ -1,9 +1,15 @@
 import tempfile
 import unittest
+import base64
+import hashlib
+import json
 from pathlib import Path
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from runtime.review_signatures import canonical_payload_bytes, public_key_fingerprint
 
 from runtime.task_queue import (
-    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact, accept_review, enqueue_handoff
+    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact, accept_review, enqueue_handoff, finalize_signed_review
 )
 
 
@@ -153,6 +159,98 @@ class QueueTests(unittest.TestCase):
         child["question"] = "Assess market data contract"
         with self.assertRaises(ValueError):
             enqueue_handoff(self.db, "TASK-PARENT", child, "handoff-key")
+
+
+    def test_signed_review_finalization_is_atomic_bound_and_non_replayable(self):
+        target = task("TASK-SIGNED-TARGET")
+        enqueue(self.db, target, "signed-target")
+        claim_next(self.db, "knowledge-worker", "knowledge")
+        complete_with_artifact(
+            self.db, target["task_id"], "ART-SIGNED-TARGET",
+            "target artifact body", ["source:fixture"], "knowledge-worker",
+        )
+        target_artifact = get_artifact(self.db, "ART-SIGNED-TARGET")
+
+        review = task("TASK-SIGNED-REVIEW")
+        review["agent_role"] = "validation"
+        review["task_type"] = "INDEPENDENT_REVIEW"
+        review["target_task_id"] = target["task_id"]
+        review["target_artifact_id"] = "ART-SIGNED-TARGET"
+        review["assigned_reviewer_identity"] = "human-reviewer-1"
+        review["criteria_checks"] = [{
+            "criterion": "task is auditable",
+            "outcome": "PASS",
+            "rationale": "Artifact and provenance are structurally present.",
+            "evidence_references": ["artifact:ART-SIGNED-TARGET"],
+        }]
+        enqueue(self.db, review, "signed-review")
+        claim_next(self.db, "validation-worker", "validation")
+        report = {
+            "target_task_id": target["task_id"],
+            "target_artifact_id": "ART-SIGNED-TARGET",
+            "decision": "PASS",
+        }
+        complete_with_artifact(
+            self.db, review["task_id"], "ART-SIGNED-REVIEW",
+            json.dumps(report, sort_keys=True), ["source:fixture"], "validation-worker",
+        )
+        review_artifact = get_artifact(self.db, "ART-SIGNED-REVIEW")
+
+        private = Ed25519PrivateKey.generate()
+        public = private.public_key()
+        pem = public.public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).decode("ascii")
+        fingerprint = public_key_fingerprint(public)
+        payload = {
+            "protocol_version": "1.0",
+            "review_id": "REVIEW-UNIQUE-001",
+            "reviewer_identity": "human-reviewer-1",
+            "key_id": "human-key-1",
+            "key_fingerprint": fingerprint,
+            "decision": "PASS",
+            "review_task_id": review["task_id"],
+            "target_task_id": target["task_id"],
+            "target_artifact_id": "ART-SIGNED-TARGET",
+            "artifacts": [
+                {"artifact_id": "ART-SIGNED-TARGET", "sha256": target_artifact["content_sha256"]},
+                {"artifact_id": "ART-SIGNED-REVIEW", "sha256": review_artifact["content_sha256"]},
+            ],
+        }
+        envelope = {
+            "payload": payload,
+            "signature_base64": base64.b64encode(
+                private.sign(canonical_payload_bytes(payload))
+            ).decode("ascii"),
+        }
+        registry = {
+            "schema_version": "1.0",
+            "keys": [{
+                "key_id": "human-key-1",
+                "algorithm": "Ed25519",
+                "public_key_pem": pem,
+                "fingerprint": fingerprint,
+                "status": "active",
+            }],
+        }
+        result = finalize_signed_review(
+            self.db, review["task_id"], target["task_id"],
+            "ART-SIGNED-TARGET", "ART-SIGNED-REVIEW", envelope, registry,
+        )
+        self.assertEqual(result["target_status"], "completed")
+        self.assertEqual(get_task(self.db, target["task_id"])["status"], "completed")
+        self.assertEqual(get_task(self.db, review["task_id"])["status"], "completed")
+        receipt = self.db.execute(
+            "SELECT decision,signature_sha256 FROM signed_reviews WHERE review_id=?",
+            ("REVIEW-UNIQUE-001",),
+        ).fetchone()
+        self.assertEqual(receipt["decision"], "PASS")
+        with self.assertRaisesRegex(ValueError, "must both be review_required"):
+            finalize_signed_review(
+                self.db, review["task_id"], target["task_id"],
+                "ART-SIGNED-TARGET", "ART-SIGNED-REVIEW", envelope, registry,
+            )
 
     def test_handoff_rejected_before_parent_pass_review(self):
         parent = task("TASK-PARENT")
