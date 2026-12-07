@@ -72,6 +72,14 @@ class TaskSchemaTests(unittest.TestCase):
         task["market_contract"]["timezone"] = "local"
         self.assertTrue(list(VALIDATOR.iter_errors(task)))
 
+
+    def test_dependency_edges_are_distinct_from_parent_lineage(self):
+        task = base_task("KNOWLEDGE_LIBRARY_RETRIEVAL", "knowledge")
+        task["source_query"] = "crypto"
+        task["parent_task_id"] = "TASK-PARENT-001"
+        task["depends_on_task_ids"] = ["TASK-PARENT-001"]
+        self.assert_valid(task)
+
     def test_existing_task_ledger_still_conforms(self):
         ledger = json.loads((ROOT / "agents/workflows/WF-2026-001-task-ledger.json").read_text(encoding="utf-8"))
         for task in ledger.get("tasks", []):

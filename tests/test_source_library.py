@@ -73,10 +73,24 @@ class SourceLibraryTests(unittest.TestCase):
         ids = {item["source_id"] for item in result["results"]}
         self.assertIn("SRC-SIMONS-TESTIMONY-001", ids)
         self.assertIn("SRC-MIT-SIMONS-001", ids)
-        self.assertTrue(all(
-            item["review_state"] == "candidate_unreviewed"
-            for item in result["results"]
-        ))
+        states = {item["source_id"]: item["review_state"] for item in result["results"]}
+        self.assertEqual(states["SRC-SIMONS-TESTIMONY-001"], "candidate_unreviewed")
+        self.assertEqual(states["SRC-MIT-SIMONS-001"], "candidate_unreviewed")
+        self.assertEqual(states["SRC-SIMONS-FOUNDATION-001"], "candidate_unreviewed")
+        self.assertEqual(states["SRC-AIP-SIMONS-ORAL-HISTORY-001"], "metadata_checked_content_unreviewed")
+        self.assertEqual(states["SRC-SIMONS-JIC-INTERVIEW-2023-001"], "metadata_checked_content_unreviewed")
+
+
+    def test_archival_and_practitioner_interviews_are_searchable_with_explicit_review_state(self):
+        aip = search_registry({"source_ids": ["SRC-AIP-SIMONS-ORAL-HISTORY-001"]})
+        ssrn = search_registry({"source_ids": ["SRC-SIMONS-JIC-INTERVIEW-2023-001"]})
+        self.assertEqual(aip["results_count"], 1)
+        self.assertEqual(ssrn["results_count"], 1)
+        self.assertEqual(aip["results"][0]["review_state"], "metadata_checked_content_unreviewed")
+        self.assertEqual(ssrn["results"][0]["review_state"], "metadata_checked_content_unreviewed")
+        self.assertIn("reuse terms", aip["results"][0]["license_or_terms"].lower())
+        self.assertIn("access conditions", aip["results"][0]["license_or_terms"].lower())
+        self.assertIn("all rights reserved", ssrn["results"][0]["license_or_terms"].lower())
 
     def test_invalid_limit_and_empty_query_are_rejected(self):
         with self.assertRaises(ValueError):

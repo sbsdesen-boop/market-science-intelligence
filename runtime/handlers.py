@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from runtime.worker import WorkerOutput
+from runtime.models import WorkerOutput
 
 
 def _refs(payload: dict[str, Any]) -> tuple[str, ...]:

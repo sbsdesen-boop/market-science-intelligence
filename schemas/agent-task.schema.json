@@ -331,6 +331,15 @@
           }
         }
       }
+    },
+    "depends_on_task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[A-Z0-9-]+$"
+      },
+      "uniqueItems": true,
+      "description": "Execution dependency edges. Distinct from parent_task_id lineage."
     }
   },
   "allOf": [

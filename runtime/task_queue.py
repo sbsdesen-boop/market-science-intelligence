@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 STATUSES = {"queued", "in_progress", "blocked", "review_required", "completed", "rejected"}
 TERMINAL = {"completed", "rejected"}
 ALLOWED = {
@@ -32,6 +34,19 @@ def _parse_utc(value: str) -> datetime:
     if not value.endswith("Z"):
         raise ValueError("timestamps must be UTC ISO-8601 values ending in Z")
     return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def _validate_task_schema(task: dict[str, Any]) -> None:
+    schema_path = Path(__file__).resolve().parents[1] / "schemas" / "agent-task.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    errors = list(
+        Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(task)
+    )
+    if errors:
+        details = "; ".join(
+            f"{list(error.absolute_path)}: {error.message}" for error in errors
+        )
+        raise ValueError("task envelope schema validation failed: " + details)
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
@@ -91,6 +106,15 @@ def enqueue(db: sqlite3.Connection, task: dict[str, Any], idempotency_key: str,
     missing = [key for key in required if key not in task]
     if missing:
         raise ValueError(f"task envelope missing required fields: {', '.join(missing)}")
+    from runtime.role_contracts import ROLE_CONTRACTS
+    if task["agent_role"] not in ROLE_CONTRACTS:
+        raise PermissionError("task role is not enabled in this runtime: " + str(task["agent_role"]))
+    _validate_task_schema(task)
+    task_type = task.get("task_type")
+    if task_type and task_type not in ROLE_CONTRACTS[task["agent_role"]].may_execute:
+        raise PermissionError(
+            f"{task['agent_role']} may not execute {task_type}"
+        )
     if task["status"] != "queued":
         raise ValueError("new tasks must enter the queue with status='queued'")
     if not idempotency_key.strip():
@@ -127,9 +151,9 @@ def get_task(db: sqlite3.Connection, task_id: str) -> dict[str, Any] | None:
 
 def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
     payload = json.loads(payload_json)
-    deps = list(payload.get("depends_on", []))
-    if payload.get("parent_task_id"):
-        deps.append(payload["parent_task_id"])
+    # Parentage is lineage only. Execution dependencies are explicit edges.
+    # "depends_on" remains a read-only legacy alias for older task records.
+    deps = list(payload.get("depends_on_task_ids", payload.get("depends_on", [])))
     if not deps:
         return True
     for dep in deps:
@@ -400,3 +424,35 @@ def complete_validation_review(db: sqlite3.Connection, review_task_id: str,
         db.execute("ROLLBACK")
         raise
     return get_task(db, review_task_id)
+
+
+def enqueue_handoff(db: sqlite3.Connection, parent_task_id: str,
+                    child_task: dict[str, Any], idempotency_key: str,
+                    actor: str = "orchestrator") -> dict[str, Any]:
+    """Create a role-to-role child task only after a reviewed PASS parent artifact."""
+    parent = get_task(db, parent_task_id)
+    if parent is None:
+        raise KeyError(parent_task_id)
+    if parent["status"] != "completed":
+        raise ValueError("handoff requires a completed parent task")
+    parent_payload = json.loads(parent["payload_json"])
+    reviews = parent_payload.get("review", [])
+    if not reviews or reviews[-1].get("decision") != "PASS":
+        raise ValueError("handoff requires a latest independent PASS review")
+    if not parent_payload.get("output_artifact_ids"):
+        raise ValueError("handoff requires a parent output artifact")
+    child = dict(child_task)
+    if child.get("agent_role") == parent["agent_role"]:
+        raise ValueError("handoff must route to a different logical role")
+    if child.get("agent_role") not in {"knowledge", "market", "validation"}:
+        raise PermissionError("handoff target role is not enabled in this runtime")
+    existing_parent = child.get("parent_task_id")
+    if existing_parent not in (None, parent_task_id):
+        raise ValueError("child task already has a different parent_task_id")
+    child["parent_task_id"] = parent_task_id
+    dependencies = list(child.get("depends_on_task_ids", []))
+    if parent_task_id not in dependencies:
+        dependencies.append(parent_task_id)
+    child["depends_on_task_ids"] = dependencies
+    child["status"] = "queued"
+    return enqueue(db, child, idempotency_key, actor=actor)
