@@ -147,6 +147,20 @@ class ReviewSignatureTests(unittest.TestCase):
         with self.assertRaisesRegex(ReviewVerificationError, "missing detached signature"):
             verify_review(envelope, self.registry, self.hashes)
 
+    def test_non_protocol_decision_rejected_even_with_valid_signature(self):
+        payload = {**self.payload, "decision": "supported"}
+        with self.assertRaisesRegex(ReviewVerificationError, "decision must be"):
+            verify_review(self.envelope(payload), self.registry, self.hashes)
+
+    def test_single_artifact_envelope_rejected(self):
+        payload = {**self.payload, "artifacts": self.payload["artifacts"][:1]}
+        with self.assertRaisesRegex(ReviewVerificationError, "exactly two artifacts"):
+            verify_review(self.envelope(payload), self.registry, self.hashes)
+
+    def test_malformed_registry_shape_fails_closed(self):
+        with self.assertRaisesRegex(ReviewVerificationError, "keys must be an array"):
+            verify_review(self.envelope(), {"schema_version": "1.0", "keys": {}}, self.hashes)
+
     def test_non_string_object_key_rejected(self):
         with self.assertRaisesRegex(ReviewVerificationError, "keys must be strings"):
             canonical_payload_bytes({"outer": {1: "invalid"}})
