@@ -101,3 +101,32 @@ After the initial archive commit, the latest CI runs for PR #19 head `24a5e5996f
 - MSI Windows Runtime Smoke Test — SUCCESS (run 47928344656; duplicate smoke run 47928360190 also SUCCESS)
 
 These results validate the tested code at that exact head for the configured CI suites. They do not replace independent human review, trusted human reviewer-key provisioning, key custody/identity verification, or broader production-readiness checks. PR #19 remains draft and unmerged; no independent review was present at last inspection.
+
+
+## 8. Continued work — ten-role prompt architecture and security re-audit
+
+**Latest review timestamp:** 2026-12-08 (GitHub repository state).
+
+### PR #19 re-audit
+- Re-queried PR #19: still open, draft, unmerged; head remains `24a5e5996f560355f876709cd2cd6b2ed1099ff5`; no independent review submissions.
+- Re-queried exact-head CI: Runtime Contract Tests run `47928360244` SUCCESS and Windows Runtime Smoke Test run `47928360190` SUCCESS. The previously recorded Runtime Tests run `47928344667` SUCCESS remains part of the exact-head evidence set from the prior check.
+- Inspected `runtime/review_signatures.py`, `scripts/sign_review_envelope.py`, `scripts/finalize_signed_review.py`, `runtime/task_queue.py`, and `tests/test_task_queue.py`.
+- The finalization path performs its state and ownership checks within `BEGIN IMMEDIATE`; binds the review task to the target task and target artifact; requires an assigned reviewer identity and a trusted key provisioned for that identity with `human_reviewer` role; verifies that target and review artifacts belong to their declared tasks; recomputes artifact hashes; checks the Validation report's target IDs/hash/decision; verifies the signed envelope against the two exact artifact hashes; and commits receipt plus task transitions atomically.
+- The trusted reviewer registry remains intentionally unprovisioned for real human review. No independent review was found. PR #19 remains draft and must not be merged yet.
+- Remaining adversarial-test opportunities include explicit tampering cases for artifact ownership/report binding, missing or malformed producer identity, key rotation/revocation lifecycle, and transaction rollback under injected database failures. Passing CI does not establish human identity or key custody.
+
+### PR #20 ten-role prompt update
+- Updated `agents/ROLE_PROMPTS.md` on branch `agents/six-role-evidence-pipeline-2026-12-08`.
+- New commit: `4b1e015076a1ec8a3ca4f6eff055994e7a0938a2`.
+- The prompt document now defines all ten permanent roles distinctly: Research Orchestrator; Knowledge & Data Provenance; Market Universe & OHLCV; Technical & Lifecycle Science; News & Catalyst Intelligence; Social & Attention Intelligence; Behavioral & Cross-Disciplinary Science; Case Autopsy & Archive Curator; Independent Validation; Research Advisor.
+- Strengthened the Technical & Lifecycle Science prompt to distinguish the historical UTC daily >=20% event label from early movement monitoring and to preserve watch/candidate/weakening/exit/re-entry states without universal fixed thresholds.
+- Added explicit Behavioral & Cross-Disciplinary Science falsifiability requirements and Case Autopsy archival requirements, including pre-event windows, post-event horizons, false positives, missed events and source lineage.
+- Verified the committed file contains all ten numbered role headings.
+- PR #20 remains open/draft/unmerged, now at the new commit above. No independent review is present. No workflow run was returned for the new head at the time of this checkpoint update; the prior successful contract run `47926159844` applies to the earlier head `9e10f227c33b0257f7545b49b7726144d34e0c91`, not this new prompt commit.
+- Important distinction: this updates the durable role operating prompts only. The executable task contracts and handlers are still a transitional six-specialist prototype plus support contracts; the ten live agents are not deployed. Next implementation step is to align canonical role IDs, permissions, task schema, executable handlers and tests to the ten-role model.
+
+### Next actions
+1. Continue PR #19 adversarial tests for artifact/task/report tampering, reviewer/producer identity binding, revocation and transaction rollback; keep the real trusted-key registry empty until an authorized reviewer provisions it.
+2. Align PR #20 executable role IDs and task schema to the ten-role architecture; add separate technical/lifecycle, behavioral, and case-autopsy handlers with strict evidence-only boundaries.
+3. Add per-role positive, negative, missing-data, malformed-input, permission and handoff tests; rerun CI on the updated PR #20 head.
+4. Do not merge either draft PR without current CI and independent review. Preserve the local Windows working copy and OKX project untouched.
