@@ -86,6 +86,20 @@ class IndependentValidationTests(unittest.TestCase):
         self.assertEqual(get_task(self.db, target["task_id"])["status"], "rejected")
         self.assertEqual(get_task(self.db, review["task_id"])["status"], "completed")
 
+    def test_fabricated_evidence_reference_blocks_review(self):
+        target, review = self._seed_target_and_review_task()
+        payload = json.loads(get_task(self.db, review["task_id"])["payload_json"])
+        payload["criteria_checks"][0]["evidence_references"] = [
+            "https://fabricated.example/not-in-provenance"
+        ]
+        self.db.execute(
+            "UPDATE tasks SET payload_json=? WHERE task_id=?",
+            (json.dumps(payload), review["task_id"]),
+        )
+        result = run_once(self.db_path, "validation-worker", "validation", handlers={})
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(get_task(self.db, target["task_id"])["status"], "review_required")
+
     def test_validation_worker_cannot_review_own_artifact(self):
         target, review = self._seed_target_and_review_task()
         # Re-assign the target producer to the reviewer identity to simulate a bad queue record.
