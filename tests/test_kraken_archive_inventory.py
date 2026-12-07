@@ -49,6 +49,15 @@ class KrakenArchiveInventoryTests(unittest.TestCase):
         self.assertEqual(csv_member["csv_header_or_sample"]["delimiter"], ",")
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), before)
 
+    def test_zip_crc_is_checked_during_hashing_without_separate_testzip_pass(self):
+        source = self.make_zip(self.root / "sample.zip")
+        out = self.root / "reports"
+        with patch.object(zipfile.ZipFile, "testzip", side_effect=AssertionError("second archive pass")):
+            code, output = self.run_cli(source, out)
+        self.assertEqual(code, 0)
+        report = json.loads((out / "kraken_archive_inventory.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["zip_crc_test"], "PASS")
+
     def test_directory_inventory_hashes_nested_files(self):
         source = self.root / "extracted"
         (source / "PAIR").mkdir(parents=True)
