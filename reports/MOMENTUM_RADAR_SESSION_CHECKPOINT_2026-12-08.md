@@ -358,3 +358,15 @@ Expected outputs:
 - `kraken_archive_members.csv`
 
 After the run, inspect the console result and both reports. The R0 inventory is not the OHLCVT candle coverage audit. Design that second-stage parser only after the CSV schema samples and actual member layout have been reviewed. Preserve three separate proofs: five-part manifest match, file/member inventory, and parsed OHLCVT pair × interval coverage. Do not rerun archive inventory unless the source archive changes or a concrete anomaly requires it.
+
+
+## 16. 2026-12-08 — Kraken inventory single-pass refinement (PR #22)
+
+- Reconfirmed PR #21 is closed/merged. Independent review by `oyunvsserkan-png` is APPROVED; merge commit `cdcdd206d29e783471d9a5825dc35875e3a98ac7`.
+- Confirmed PR #21 head `3a3599e607d3ea43aedf2b5b600a241047f2a9b3` has GitHub Actions run `47934707452` SUCCESS; nine synthetic tests are included.
+- Code review of the merged inventory found that ZIP members were fully decompressed once by `ZipFile.testzip()` and then fully streamed again for SHA-256. This is unnecessary for the owner's large archive and conflicts with the intended single-pass inventory.
+- Opened draft PR #22: https://github.com/sbsdesen-boop/market-science-intelligence/pull/22
+- Branch: `research/kraken-inventory-single-pass-r01-2026-12-08`; head: `54a82ad64c80bbafdf202237c0beda3528e4b585`.
+- PR #22 removes the separate `testzip()` pass and relies on `ZipExtFile` CRC verification while each member is streamed to EOF for SHA-256; CRC errors are wrapped with the member name. Added a regression test that fails if a separate `testzip()` pass is invoked.
+- At checkpoint update time, no workflow run was yet returned for PR #22 head. Therefore PR #22 is NOT yet CI-validated, independently reviewed, or merged. Do not run the real archive with PR #22 until those gates pass.
+- The actual Kraken ZIP and the user's local Windows machine remain inaccessible to the assistant and have not been modified. Once PR #22 passes CI and independent review, provide a single local execution command; preserve the archive and five source parts unchanged. The R0 report still does not replace the subsequent OHLCVT candle coverage audit.
