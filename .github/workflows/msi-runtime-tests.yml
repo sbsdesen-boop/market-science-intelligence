@@ -9,6 +9,8 @@ on:
       - "agents/workflows/**"
       - "scripts/validate_task_ledger.py"
       - "scripts/run_supervised_pilot.py"
+      - "scripts/sign_review_envelope.py"
+      - "scripts/finalize_signed_review.py"
       - "requirements-dev.txt"
       - ".github/workflows/msi-runtime-tests.yml"
   pull_request:
