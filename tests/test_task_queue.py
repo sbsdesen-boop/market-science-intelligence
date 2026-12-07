@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from runtime.task_queue import (
-    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact
+    connect, enqueue, claim_next, transition, get_task, list_events, complete_with_artifact, get_artifact, accept_review
 )
 
 
@@ -34,7 +34,7 @@ class QueueTests(unittest.TestCase):
 
     def test_enqueue_and_claim(self):
         enqueue(self.db, task(), "idem-1")
-        claimed = claim_next(self.db, "worker-a")
+        claimed = claim_next(self.db, "worker-a", "knowledge")
         self.assertEqual(claimed["status"], "in_progress")
         self.assertEqual(claimed["attempt_count"], 1)
         self.assertEqual(claimed["lease_owner"], "worker-a")
@@ -49,8 +49,9 @@ class QueueTests(unittest.TestCase):
         enqueue(self.db, task("TASK-CHILD", ["TASK-PARENT"]), "child")
         claimed = claim_next(self.db, "worker-a")
         self.assertEqual(claimed["task_id"], "TASK-PARENT")
-        self.assertIsNone(claim_next(self.db, "worker-b"))
-        transition(self.db, "TASK-PARENT", "completed", "worker-a")
+        self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
+        complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "parent done", ["test"], "worker-a")
+        accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "parent verified")
         claimed_child = claim_next(self.db, "worker-b")
         self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
 
@@ -83,7 +84,11 @@ class QueueTests(unittest.TestCase):
             self.db, "TASK-TEST-001", "ART-1", "schema validation passed",
             ["schema:agent-task.schema.json"], "worker-a"
         )
-        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["status"], "review_required")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-TEST-001", "ART-1", "worker-a", "validation", "PASS", "self review")
+        accepted = accept_review(self.db, "TASK-TEST-001", "ART-1", "validator-b", "validation", "PASS", "independent check")
+        self.assertEqual(accepted["status"], "completed")
         artifact = get_artifact(self.db, "ART-1")
         self.assertEqual(len(artifact["content_sha256"]), 64)
 
