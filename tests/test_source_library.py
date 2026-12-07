@@ -88,7 +88,8 @@ class SourceLibraryTests(unittest.TestCase):
         self.assertEqual(ssrn["results_count"], 1)
         self.assertEqual(aip["results"][0]["review_state"], "metadata_checked_content_unreviewed")
         self.assertEqual(ssrn["results"][0]["review_state"], "metadata_checked_content_unreviewed")
-        self.assertIn("rights", aip["results"][0]["license_or_terms"].lower())
+        self.assertIn("reuse terms", aip["results"][0]["license_or_terms"].lower())
+        self.assertIn("access conditions", aip["results"][0]["license_or_terms"].lower())
         self.assertIn("all rights reserved", ssrn["results"][0]["license_or_terms"].lower())
 
     def test_invalid_limit_and_empty_query_are_rejected(self):
