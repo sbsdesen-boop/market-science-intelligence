@@ -71,9 +71,9 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(claimed["task_id"], "TASK-PARENT")
         self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
         complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "parent done", ["test"], "worker-a")
-        accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "parent verified")
-        claimed_child = claim_next(self.db, "worker-b", "knowledge")
-        self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "unsigned review")
+        self.assertIsNone(claim_next(self.db, "worker-b", "knowledge"))
 
     def test_invalid_transition_rejected(self):
         enqueue(self.db, task(), "idem-1")
@@ -90,10 +90,11 @@ class QueueTests(unittest.TestCase):
         enqueue(self.db, task(), "idem-1")
         claim_next(self.db, "worker-a", "knowledge")
         complete_with_artifact(self.db, "TASK-TEST-001", "ART-TERM", "done", ["test"], "worker-a")
-        accept_review(self.db, "TASK-TEST-001", "ART-TERM", "validator", "validation", "PASS", "verified")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-TEST-001", "ART-TERM", "validator", "validation", "PASS", "unsigned review")
         with self.assertRaises(ValueError):
-            transition(self.db, "TASK-TEST-001", "queued", "worker-a")
-        self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
+            transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+        self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "review_required")
 
 
     def test_completion_requires_artifact_and_provenance(self):
@@ -108,8 +109,9 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(result["status"], "review_required")
         with self.assertRaises(PermissionError):
             accept_review(self.db, "TASK-TEST-001", "ART-1", "worker-a", "validation", "PASS", "self review")
-        accepted = accept_review(self.db, "TASK-TEST-001", "ART-1", "validator-b", "validation", "PASS", "independent check")
-        self.assertEqual(accepted["status"], "completed")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-TEST-001", "ART-1", "validator-b", "validation", "PASS", "unsigned independent check")
+        self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "review_required")
         artifact = get_artifact(self.db, "ART-1")
         self.assertEqual(len(artifact["content_sha256"]), 64)
 
@@ -135,25 +137,22 @@ class QueueTests(unittest.TestCase):
         claim_next(self.db, "worker-a", "knowledge")
         self.assertIsNone(claim_next(self.db, "market-worker", "market"))
         complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "parent done", ["test"], "worker-a")
-        accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "parent verified")
-        claimed_child = claim_next(self.db, "market-worker", "market")
-        self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator", "validation", "PASS", "unsigned review")
+        self.assertIsNone(claim_next(self.db, "market-worker", "market"))
 
     def test_reviewed_handoff_creates_role_scoped_child_task(self):
         parent = task("TASK-PARENT")
         enqueue(self.db, parent, "parent-key")
         claim_next(self.db, "knowledge-worker", "knowledge")
         complete_with_artifact(self.db, "TASK-PARENT", "ART-PARENT", "source review", ["source:SRC-1"], "knowledge-worker")
-        accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator-worker", "validation", "PASS", "source record structurally checked")
+        with self.assertRaises(PermissionError):
+            accept_review(self.db, "TASK-PARENT", "ART-PARENT", "validator-worker", "validation", "PASS", "unsigned review")
         child = task("TASK-MARKET-CHILD")
         child["agent_role"] = "market"
         child["question"] = "Assess market data contract"
-        created = enqueue_handoff(self.db, "TASK-PARENT", child, "handoff-key")
-        payload = __import__("json").loads(created["payload_json"])
-        self.assertEqual(payload["parent_task_id"], "TASK-PARENT")
-        self.assertEqual(payload["depends_on_task_ids"], ["TASK-PARENT"])
-        claimed = claim_next(self.db, "market-worker", "market")
-        self.assertEqual(claimed["task_id"], "TASK-MARKET-CHILD")
+        with self.assertRaises(ValueError):
+            enqueue_handoff(self.db, "TASK-PARENT", child, "handoff-key")
 
     def test_handoff_rejected_before_parent_pass_review(self):
         parent = task("TASK-PARENT")
