@@ -17,7 +17,9 @@ def configure_logging(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("msi.supervisor")
     logger.setLevel(logging.INFO)
-    logger.handlers.clear()
+    for old_handler in logger.handlers[:]:
+        logger.removeHandler(old_handler)
+        old_handler.close()
     handler = RotatingFileHandler(path, maxBytes=5_000_000, backupCount=5, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)sZ %(levelname)s %(message)s"))
     logger.addHandler(handler)
@@ -87,6 +89,10 @@ def run_service(db_path, config_path, state_dir, poll_seconds=5.0, once=False):
         status["stopped_at_utc"] = utc_now()
         write_status(status_path, status)
         logger.info("service_stopped tasks_processed=%s", status["tasks_processed"])
+        for active_handler in logger.handlers[:]:
+            active_handler.flush()
+            logger.removeHandler(active_handler)
+            active_handler.close()
     return 0
 def main():
     parser = argparse.ArgumentParser(description="Run the continuous local MSI worker supervisor")
