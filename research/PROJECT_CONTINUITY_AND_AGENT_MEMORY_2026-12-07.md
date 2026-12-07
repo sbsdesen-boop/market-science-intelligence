@@ -261,3 +261,20 @@ The empirical report now includes a bounded Binance Spot 5m pull for 2025-03-01 
 - Initial smoke failure #2: Knowledge task produced no artifact in a subsequent run. The smoke script now checks task state/last_error and captures worker stdout so the exact handler/worker cause is visible. This is diagnostic instrumentation, not a pass.
 - Several old workflow failures in the notification inbox refer to intermediate commits and are superseded. Track only the latest head SHA and current run result.
 - The Windows smoke test uses three distinct logical worker IDs in one hosted OS account. It does not prove OS-level identity isolation; the script reports that limitation explicitly.
+
+
+## 22. Windows smoke passed and WorkerOutput identity bug fixed
+
+- Root cause found from Windows smoke diagnostics: running python -m runtime.worker loads the worker module as __main__, while handlers imported WorkerOutput from runtime.worker, creating two class identities. The worker's strict isinstance(output, WorkerOutput) check then blocked otherwise valid handler outputs.
+- Fixed by moving the shared immutable WorkerOutput dataclass to runtime/models.py; both worker engine and handlers import the exact same class. Added a unit test for shared type identity.
+- Windows PowerShell smoke now passes:
+  - Run 47843038137, job log confirms result=PASS.
+  - Windows runner win32, Python 3.12; PowerShell bootstrap succeeded.
+  - Knowledge, Market, Validation each executed through separate logical worker IDs.
+  - Four tasks completed, four artifacts created, at least 12 append-only events recorded.
+  - Wrong-role claim blocked; premature handoff blocked; Knowledge -> Validation PASS -> Market handoff -> Validation PASS completed.
+  - OS-level identity isolation explicitly remains unproven: all three logical workers ran under the same hosted Windows OS account.
+- Duplicate Windows workflow runs were reduced by removing the PR trigger (the stacked PR branch already triggers on push) and adding branch concurrency cancellation. The smoke code result remains valid for commit c3210236c4c4a36a565122e8aece28b55391f20e; subsequent workflow-only change is d6d5db1523a55a1963981ff07ff381fd52845801.
+- Runtime Tests and Contract Tests passed on commit c3210236c4c4a36a565122e8aece28b55391f20e (52-test suite). The Windows smoke also passed on that commit.
+- Issue #16 was updated with the verified result and the remaining local-operator OS identity boundary. Keep it open until the user's actual Windows machine completes a local run.
+- PR #14 remains open/draft. Do not merge automatically; preserve stack order #12 -> #13 -> #14 and request human approval.
