@@ -110,3 +110,115 @@ def knowledge_library_retrieval(payload: dict[str, Any]) -> WorkerOutput:
 
 
 HANDLERS["KNOWLEDGE_LIBRARY_RETRIEVAL"] = knowledge_library_retrieval
+
+
+def _evidence_records(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], tuple[str, ...]]:
+    records = payload.get("evidence_records")
+    if not isinstance(records, list) or not records:
+        raise ValueError("evidence_records must be a non-empty list")
+    refs = _refs(payload)
+    allowed = set(refs)
+    for item in records:
+        if not isinstance(item, dict):
+            raise ValueError("each evidence record must be an object")
+        ref = item.get("source_reference")
+        if not isinstance(ref, str) or ref not in allowed:
+            raise ValueError("every evidence record must cite a task source_reference")
+        if not str(item.get("claim", "")).strip():
+            raise ValueError("every evidence record requires a non-empty claim")
+    return records, refs
+
+
+def science_evidence_synthesis(payload: dict[str, Any]) -> WorkerOutput:
+    """Classify supplied research evidence; never invent or fetch literature."""
+    records, refs = _evidence_records(payload)
+    normalized = []
+    for item in records:
+        status = item.get("evidence_status")
+        if status not in {"CONFIRMED", "HYPOTHESIS", "UNVERIFIED"}:
+            raise ValueError("evidence_status must be CONFIRMED, HYPOTHESIS, or UNVERIFIED")
+        normalized.append({
+            "claim": item["claim"],
+            "source_reference": item["source_reference"],
+            "evidence_status": status,
+            "observed_at_utc": item.get("observed_at_utc"),
+        })
+    result = {
+        "task_type": "SCIENCE_EVIDENCE_SYNTHESIS",
+        "synthesis_scope": "SUPPLIED_EVIDENCE_ONLY",
+        "findings": normalized,
+        "causality_established": False,
+        "limitations": ["No external literature search was performed.",
+                        "Evidence classifications are supplied by the task author and are not independently validated."],
+    }
+    return WorkerOutput(json.dumps(result, ensure_ascii=False, sort_keys=True), refs)
+
+
+def news_event_register(payload: dict[str, Any]) -> WorkerOutput:
+    """Normalize supplied dated event records; do not assert causal impact."""
+    records, refs = _evidence_records(payload)
+    normalized = []
+    for item in records:
+        timestamp = item.get("observed_at_utc")
+        if not isinstance(timestamp, str) or not timestamp.endswith("Z"):
+            raise ValueError("news events require observed_at_utc in UTC ending Z")
+        normalized.append({
+            "event": item["claim"],
+            "observed_at_utc": timestamp,
+            "source_reference": item["source_reference"],
+            "event_status": item.get("evidence_status", "UNVERIFIED"),
+            "price_causality": "NOT_ESTABLISHED",
+        })
+    result = {"task_type": "NEWS_EVENT_REGISTER", "events": normalized,
+              "limitations": ["No live news retrieval was performed.",
+                              "Temporal proximity does not establish causation."]}
+    return WorkerOutput(json.dumps(result, ensure_ascii=False, sort_keys=True), refs)
+
+
+def social_signal_assessment(payload: dict[str, Any]) -> WorkerOutput:
+    """Assess only explicitly supplied social observations after permission checks."""
+    if payload.get("collection_authorized") is not True or payload.get("source_terms_confirmed") is not True:
+        raise PermissionError("social assessment requires explicit collection_authorized and source_terms_confirmed=true")
+    records, refs = _evidence_records(payload)
+    normalized = []
+    for item in records:
+        normalized.append({
+            "observation": item["claim"],
+            "source_reference": item["source_reference"],
+            "observed_at_utc": item.get("observed_at_utc"),
+            "evidence_status": item.get("evidence_status", "UNVERIFIED"),
+        })
+    result = {"task_type": "SOCIAL_SIGNAL_ASSESSMENT",
+              "assessment_scope": "USER_SUPPLIED_PERMISSIONED_RECORDS_ONLY",
+              "observations": normalized,
+              "collection_performed": False,
+              "limitations": ["No accounts, private groups, or social platforms were accessed.",
+                              "No collection or scraping was performed."]}
+    return WorkerOutput(json.dumps(result, ensure_ascii=False, sort_keys=True), refs)
+
+
+def advisor_synthesis(payload: dict[str, Any]) -> WorkerOutput:
+    """Summarize only supplied PASS-reviewed evidence; preserve unresolved items."""
+    records, refs = _evidence_records(payload)
+    accepted, unresolved = [], []
+    for item in records:
+        review = item.get("validation_status")
+        entry = {"claim": item["claim"], "source_reference": item["source_reference"],
+                 "validation_status": review or "NOT_TESTED"}
+        (accepted if review == "PASS" else unresolved).append(entry)
+    result = {"task_type": "ADVISOR_SYNTHESIS",
+              "verified_findings": accepted,
+              "unresolved_or_rejected": unresolved,
+              "recommendation_authority": "RESEARCH_PRIORITIZATION_ONLY",
+              "trading_instruction": False,
+              "limitations": ["Only supplied records marked validation_status=PASS are treated as verified.",
+                              "This synthesis does not independently validate evidence."]}
+    return WorkerOutput(json.dumps(result, ensure_ascii=False, sort_keys=True), refs)
+
+
+HANDLERS.update({
+    "SCIENCE_EVIDENCE_SYNTHESIS": science_evidence_synthesis,
+    "NEWS_EVENT_REGISTER": news_event_register,
+    "SOCIAL_SIGNAL_ASSESSMENT": social_signal_assessment,
+    "ADVISOR_SYNTHESIS": advisor_synthesis,
+})
