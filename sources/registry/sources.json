@@ -788,6 +788,101 @@
       "review_state": "metadata_checked_content_unreviewed",
       "last_checked_utc": "2026-12-07",
       "notes": "SSRN record gives journal, volume 22 issue 1, pages 4-9, 2023, and posted date 2023-12-19. Exact issue publication date should be verified from journal copy before final citation."
+    },
+    {
+      "source_id": "SRC-SCHWENKLER-CRYPTO-DATA-QUALITY-2025-001",
+      "title": "Aggregate Confusion In Crypto Market Data",
+      "publisher": "G. Schwenkler, A. Shah, D. Yang; SEC-hosted research paper",
+      "canonical_url": "https://www.sec.gov/files/cryptodata-sec-102525.pdf",
+      "source_type": "academic_research_paper",
+      "domains": [
+        "crypto_market_data_quality",
+        "cross_provider_validation",
+        "asset_identifier_integrity",
+        "measurement_error"
+      ],
+      "publication_date": "2025-10-26",
+      "coverage": "Audits eight crypto data providers over November 2018–October 2024. Reports identifier instability, cross-provider price/volume discrepancies, and measurement errors; proposes clustered provider aggregation and median-based filtering.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_pdf"
+      ],
+      "license_or_terms": "Publicly accessible SEC-hosted PDF. Copyright and reuse terms have not been independently reviewed; retain metadata, links and concise notes only.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "candidate_unreviewed; selected abstract/introduction/findings passages inspected, full methodology and data replication not yet reviewed.",
+      "limitations": [
+        "Provider-level aggregate comparisons are not equivalent to exchange-level raw OHLCV cross-checks.",
+        "Eight providers are not the full crypto data vendor universe.",
+        "Model-based explanations in the paper are not direct proof of any one vendor's internal process.",
+        "No empirical result from this paper establishes Momentum Radar signal efficacy."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Research relevance: reinforces the need to preserve venue, quote currency, identifier, and volume semantics; do not pool provider aggregates as if they were identical."
+    },
+    {
+      "source_id": "SRC-PINDZA-CRYPTO-MICROSTRUCTURE-2026-001",
+      "title": "Microstructure alpha: hierarchical learning and cross-asset transfer in cryptocurrency markets",
+      "publisher": "Edson Pindza; Frontiers in Blockchain",
+      "canonical_url": "https://doi.org/10.3389/fbloc.2026.1811716",
+      "source_type": "peer_reviewed_original_research_article",
+      "domains": [
+        "crypto_market_microstructure",
+        "short_horizon_returns",
+        "cross_asset_transfer",
+        "transaction_costs",
+        "walk_forward_validation"
+      ],
+      "publication_date": "2026-06-11",
+      "coverage": "Uses 3,417,972 minute-level observations from six cryptocurrencies across Binance spot and perpetual futures, August 2025–February 2026. Abstract reports stable minute-frequency features but severe gradient-boosted overfitting under leakage controls, no strategy surviving realistic exchange fees, and limited transfer across assets.",
+      "geographic_scope": "international",
+      "access_method": [
+        "open_access_article"
+      ],
+      "license_or_terms": "Open-access article hosted by Frontiers. Verify the article's exact reuse licence before copying figures, tables, or substantial text; store concise notes and citations.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "peer_reviewed_original_research; article identity, date, abstract and introductory sample description checked; detailed replication and supplementary data review pending.",
+      "limitations": [
+        "Sample covers approximately 6.5 months and the 2025–2026 expansion phase only.",
+        "Six major cryptocurrencies and Binance only; results may not generalize to all assets or venues.",
+        "Authors report cost assumptions that omit some real execution frictions.",
+        "Not evidence of a profitable early-movement or exit signal."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Methodological relevance: asset-specific calibration, purged walk-forward evaluation, and explicit transaction-cost accounting. Treat as a research lead, not a transferable trading rule."
+    },
+    {
+      "source_id": "SRC-NEFEDOV-CRYPTO-FACTOR-OVERFITTING-2026-001",
+      "title": "How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies",
+      "publisher": "Sergey Nefedov; SSRN",
+      "canonical_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7350238",
+      "source_type": "working_paper",
+      "domains": [
+        "crypto_backtest_overfitting",
+        "multiple_testing",
+        "deflated_sharpe_ratio",
+        "walk_forward_validation",
+        "transaction_costs"
+      ],
+      "publication_date": "2026-08-27",
+      "coverage": "SSRN abstract describes a comparison of naive and nested walk-forward protocols for six factors across 137 Binance USDT perpetual contracts during 2020–2024, with explicit transaction costs and a pre-committed 24-configuration grid.",
+      "geographic_scope": "international",
+      "access_method": [
+        "public_abstract"
+      ],
+      "license_or_terms": "SSRN record states CC BY-NC-ND 4.0. Full-text reuse and redistribution restricted by the stated licence; do not reproduce or adapt substantial content.",
+      "retrieval_timestamp_utc": "2026-12-07T00:00:00Z",
+      "reliability_assessment": "working-paper metadata and abstract checked; full paper, code, data and robustness analysis not independently reviewed.",
+      "limitations": [
+        "Working paper, not yet independently replicated in MSI.",
+        "Abstract-level findings are not a substitute for examining definitions, costs, sample construction and robustness.",
+        "Perpetual futures results do not directly transfer to spot-market movement detection.",
+        "No result establishes a Momentum Radar signal threshold."
+      ],
+      "review_state": "candidate_unreviewed",
+      "last_checked_utc": "2026-12-07",
+      "notes": "Discovery lead for recording experiment counts, pre-committing parameter grids, nested walk-forward testing and explicit costs. Full text is not accessible in this review session."
     }
   ]
 }
