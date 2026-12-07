@@ -11,7 +11,6 @@ import argparse
 import csv
 import hashlib
 import json
-import os
 import sys
 import zipfile
 from datetime import datetime, timezone
@@ -119,7 +118,6 @@ def main() -> int:
     if out.exists() and any(out.iterdir()):
         parser.error(f"Output directory is not empty; refusing to overwrite: {out}")
 
-    out.mkdir(parents=True, exist_ok=True)
     retrieved = datetime.now(timezone.utc).isoformat()
     if source.is_file() and zipfile.is_zipfile(source):
         archive_hash = sha256_file(source)
@@ -157,6 +155,9 @@ def main() -> int:
         ],
     }
 
+    # Create the output directory only after the source has been fully inspected.
+    # Failed source validation/CRC checks therefore leave no partial output directory.
+    out.mkdir(parents=True, exist_ok=True)
     json_path = out / "kraken_archive_inventory.json"
     csv_path = out / "kraken_archive_members.csv"
     json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
