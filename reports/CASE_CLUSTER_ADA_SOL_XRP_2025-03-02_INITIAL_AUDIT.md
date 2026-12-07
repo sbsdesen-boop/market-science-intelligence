@@ -90,3 +90,36 @@ Binance Vision Dataset Terms v1.0 (26 Aug 2026) permit individual personal non-p
 - Binance Vision Dataset Terms: https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md
 - Binance Public Data README: https://github.com/binance/binance-public-data/blob/master/README.md
 - Binance Vision clarification issue #502: https://github.com/binance/binance-public-data/issues/502
+
+
+## Independent-source daily cross-check (Binance Spot REST vs Massive Crypto aggregates)
+
+**Cross-check run:** 2026-12-07  
+**Event date:** 2025-03-02 UTC  
+**Binance instrument identity:** Spot USDT pairs, UTC daily klines (`timeZone=0`)  
+**Massive instrument identity:** aggregated crypto USD tickers (`X:ADAUSD`, `X:SOLUSD`, `X:XRPUSD`, `X:BTCUSD`), Custom Bars endpoint `/v2/aggs/ticker/{ticker}/range/1/day/2025-03-01/2025-03-04`, `adjusted=false`, ascending timestamp.
+
+| Asset | Binance 2025-03-01 close | Binance 2025-03-02 close | Binance return | Massive 2025-03-01 close | Massive 2025-03-02 close | Massive return | Return difference (Binance − Massive) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ADA | 0.6593 USDT | 1.1350 USDT | +72.1523% | 0.6588 USD | 1.1356 USD | +72.3740% | -0.2217 pp |
+| SOL | 143.66 USDT | 178.71 USDT | +24.3979% | 143.59 USD | 178.72 USD | +24.4655% | -0.0676 pp |
+| XRP | 2.1916 USDT | 2.9396 USDT | +34.1303% | 2.1911 USD | 2.9398 USD | +34.1701% | -0.0397 pp |
+| BTC (market control) | 86,064.53 USDT | 94,270.00 USDT | +9.5341% | 86,018.76 USD | 94,265.48 USD | +9.5871% | -0.0530 pp |
+
+| Asset | Binance 2025-03-03 close | Binance next-day return | Massive 2025-03-03 close | Massive next-day return |
+|---|---:|---:|---:|---:|
+| ADA | 0.8578 USDT | -24.4229% | 0.8571 USD | -24.5245% |
+| SOL | 142.16 USDT | -20.4521% | 142.05 USD | -20.5181% |
+| XRP | 2.3873 USDT | -18.7883% | 2.3858 USD | -18.8448% |
+| BTC | 86,220.61 USDT | -8.5387% | 86,161.10 USD | -8.5974% |
+
+**Interpretation**
+- The three altcoin event-day classifications replicate across the two independently queried data sources and distinct quote instruments. All three remain above the +20% UTC close-to-close criterion in both sources.
+- The next UTC day is negative in both sources for all three assets; the large giveback is also replicated.
+- Return differences are small in this sample (0.0397–0.2217 percentage points for the three altcoins). This is cross-source corroboration of the daily event label, not proof that the venues have identical prices or coverage.
+- BTC rose about 9.5% on the same day in both sources. This supports a broad-market risk-on context in this small cluster, but does not establish that BTC caused the altcoin moves.
+- Binance's returned daily `quote volume` is denominated in USDT; Massive's aggregate `v` field is base-asset volume for these crypto bars. Do **not** compare those volume figures as if they shared units or venue coverage. Binance's OHLCV is Binance Spot; Massive's aggregated crypto bars are a separate aggregated-source product.
+- The Massive response supplied one daily bar per UTC timestamp for each requested ticker. The first timestamp (2025-03-01 00:00 UTC) is the prior-day baseline; the second (2025-03-02 00:00 UTC) is the event day; the third is the immediate post-event day. The fourth returned row is 2025-03-04 and was not used in the table above.
+
+**Evidence status:** Daily close-to-close event labels now have two-source replication (Binance Spot USDT and Massive aggregated USD). Intraday timing, volume semantics, 15m/1h pre-event signal behavior, and catalyst attribution remain separate work items. No claim is made that this is a full-market scan.
+
