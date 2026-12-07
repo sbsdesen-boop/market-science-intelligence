@@ -1,3 +1,11 @@
+## 2026-12-07 — Early movement and weakening pilot
+- Added Binance Spot 15m observations for the 2025-03-02 ADA/SOL/XRP/BTC cluster and the 2024-11-10 DOGE/SHIB/BTC comparison.
+- Compared first +1%/+3%/+5% daily-open closes with prior-24h median 15m quote volume; the volume context varies materially, so no universal +1% or RVOL trigger is adopted.
+- Added 5m post-peak retracement measurements for ADA/SOL/XRP/BTC on 2025-03-02; retrospective drawdown levels are not presented as validated exit rules.
+- Updated MR-P1-010 as a pilot sample collected, with broader cohort coverage pending.
+- Added the pilot research report. No independent cross-venue replication, time-of-day-adjusted RVOL, cost-adjusted replay or predictive edge is claimed.
+- No raw restricted data was uploaded and no OKX CryptoScalp Pro changes were made.
+
 ## 2026-12-07 — Continuous movement detection and lifecycle protocol
 - Clarified that the historical UTC daily close-to-close >=20% rule is a large-move case label only, not a minimum movement-detection or hypothetical-entry threshold.
 - Adopted a lifecycle research model: WATCH → MOVEMENT_CANDIDATE → HYPOTHETICAL_IN_POSITION → WEAKENING_OR_EXIT_RISK → WATCH_AFTER_EXIT → REENTRY_CANDIDATE.
