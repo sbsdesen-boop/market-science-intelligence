@@ -370,3 +370,10 @@ After the run, inspect the console result and both reports. The R0 inventory is 
 - PR #22 removes the separate `testzip()` pass and relies on `ZipExtFile` CRC verification while each member is streamed to EOF for SHA-256; CRC errors are wrapped with the member name. Added a regression test that fails if a separate `testzip()` pass is invoked.
 - At checkpoint update time, no workflow run was yet returned for PR #22 head. Therefore PR #22 is NOT yet CI-validated, independently reviewed, or merged. Do not run the real archive with PR #22 until those gates pass.
 - The actual Kraken ZIP and the user's local Windows machine remain inaccessible to the assistant and have not been modified. Once PR #22 passes CI and independent review, provide a single local execution command; preserve the archive and five source parts unchanged. The R0 report still does not replace the subsequent OHLCVT candle coverage audit.
+
+
+### PR #22 validation update
+- PR #22 head `54a82ad64c80bbafdf202237c0beda3528e4b585` completed GitHub Actions run `47935892238` — MSI Runtime Contract Tests: SUCCESS.
+- Job steps completed successfully: dependency installation, `python -m unittest discover -s tests -v`, task-ledger validation, and supervised pilot.
+- PR #22 remains open/draft and has no independent review submission yet. Mergeability is currently reported false by GitHub; do not infer a merge or approval from the successful CI run.
+- The next gate is independent human review of the exact PR #22 head. After approval and required checks are stable, merge and then provide the single-pass local command.
