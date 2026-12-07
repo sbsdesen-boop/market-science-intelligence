@@ -165,6 +165,7 @@ def main() -> int:
                 "timezone": "UTC",
                 "volume_semantics": "base_asset",
             },
+            depends_on_task_ids=[knowledge["task_id"]],
         )
         with tempfile.TemporaryDirectory(dir=DB_DIR) as tmp_child:
             child_path = Path(tmp_child) / "market-child.json"
