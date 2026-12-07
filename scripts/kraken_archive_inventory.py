@@ -43,7 +43,7 @@ def sniff_csv_bytes(data: bytes) -> dict:
     except UnicodeDecodeError:
         return {"encoding": "non-utf8-or-binary"}
     try:
-        dialect = csv.Sniffer().sniff(sample[:8192], delimiters=",;\\t")
+        dialect = csv.Sniffer().sniff(sample[:8192], delimiters=",;" + chr(9))
         rows = list(csv.reader(sample.splitlines()[:3], dialect))
         return {
             "encoding": "utf-8",
@@ -114,6 +114,8 @@ def main() -> int:
         parser.error(f"Source does not exist: {source}")
     if out == source or source in out.parents:
         parser.error("Output directory must not be inside the source archive/directory.")
+    if out.exists() and not out.is_dir():
+        parser.error(f"Output path exists and is not a directory: {out}")
     if out.exists() and any(out.iterdir()):
         parser.error(f"Output directory is not empty; refusing to overwrite: {out}")
 
