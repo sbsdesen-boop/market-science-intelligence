@@ -2,12 +2,12 @@
 
 **Created:** 2026-12-07  
 **Workflow:** MR-PHASE1-001  
-**Status:** queued for supervised execution  
+**Status:** active — supervised research queue  
 **Runtime note:** MSI role contracts and task ledger are documented. This file does not imply persistent workers, scheduler execution or independent model instances are live.
 
 ## Workflow objective
 
-Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol candidate Spot cohort. Produce a reproducible daily OHLCV coverage/quality matrix, then identify UTC close-to-close >=20% candidate events. Intraday-only events remain a separate class.
+Build and test a continuous, multi-timeframe movement-detection research process using the bounded ten-symbol Binance Spot cohort and existing historical observations. The historical UTC daily close-to-close >=20% threshold remains a **large-move case label only**; it is not a minimum entry, alert or movement-detection threshold. Small early movements, momentum acceleration, weakening structure, exit-risk signals and re-entry candidates must also be studied. Intraday-only events remain separately classified from daily-close events.
 
 ## Shared task envelope
 
@@ -16,22 +16,29 @@ Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol c
 - Time standard: UTC
 - Evidence classes: verified observation; supported claim; hypothesis; inference; unknown/not checked
 - Required provenance: provider, endpoint/archive, venue, market type, instrument ID, quote asset, timeframe, retrieval timestamp, coverage, raw hash, transformations and rights status
-- Prohibited: fabricated data, unapproved bulk acquisition, paid access, external publication, trading, OKX CryptoScalp Pro changes or automatic integration
+- Every event record must distinguish observation time, signal time, hypothetical decision time and evaluation horizon.
+- Every signal study must preserve both positive and negative examples, including false positives, missed moves, delayed exits and premature exits.
+- Prohibited: fabricated data, unapproved bulk acquisition, paid access, external publication of restricted data, trading execution, OKX CryptoScalp Pro changes or automatic integration
 - Completion requires artifact reference, acceptance check, limitations and handoff role
 
 ## Task queue
 
 | Task ID | Owner role | Depends on | Status | Output |
 |---|---|---|---|---|
-| MR-P1-001 | Research Orchestrator | None | queued | Versioned cohort snapshot and dependency ledger |
-| MR-P1-002 | Knowledge Agent | MR-P1-001 | queued | Provider terms/rights matrix for Binance API, Binance Vision and Kraken archive |
-| MR-P1-003 | Market Agent | MR-P1-001, MR-P1-002 | queued | Ten-symbol instrument metadata and daily OHLCV coverage/quality matrix |
+| MR-P1-001 | Research Orchestrator | None | active | Versioned cohort snapshot and dependency ledger |
+| MR-P1-002 | Knowledge Agent | MR-P1-001 | completed_with_limits | Provider terms/rights matrix for Binance API, Binance Vision and Kraken archive |
+| MR-P1-003 | Market Agent | MR-P1-001, MR-P1-002 | completed_initial_snapshot | Ten-symbol instrument metadata and daily OHLCV coverage/quality matrix |
 | MR-P1-004 | Validation Agent | MR-P1-003 | queued | Independent reproduction and challenge report |
-| MR-P1-005 | Science Agent | MR-P1-004 | queued | Falsifiable pre-breakout feature hypotheses, clearly marked exploratory |
+| MR-P1-005 | Science Agent | MR-P1-004 | queued | Falsifiable multi-timeframe movement, continuation and reversal hypotheses |
 | MR-P1-006 | News & Event Agent | Price-qualified events from MR-P1-003 | queued / dependency-gated | Event/publication/retrieval timeline with source quality |
 | MR-P1-007 | Social Intelligence Agent | Rights/method approval and price-qualified event | blocked_pending_access_review | Aggregate attention protocol and, only if approved, timestamped observations |
-| MR-P1-008 | Advisor Agent | Reviewed outputs from MR-P1-004 through MR-P1-007 | queued / dependency-gated | Evidence-labeled scenario brief |
+| MR-P1-008 | Advisor Agent | Reviewed outputs from MR-P1-004 through MR-P1-007 | queued / dependency-gated | Evidence-labeled scenario brief; no execution authority |
 | MR-P1-009 | Case Autopsy & Archive Curator | Validated event and outcome records | queued / dependency-gated | Case record, post-event outcomes and false-positive archive entry |
+| MR-P1-010 | Market Agent | MR-P1-003 | queued | Multi-timeframe movement panel (1d/4h/1h/15m/5m where available), volatility-normalized movement and volume context |
+| MR-P1-011 | Science Agent | MR-P1-010 | queued | Entry-candidate, continuation, weakening, exit-risk and re-entry hypotheses; no fixed universal percentage threshold |
+| MR-P1-012 | Validation Agent | MR-P1-010, MR-P1-011 | queued | Event-driven replay, false-positive/false-negative analysis, delay and whipsaw assessment |
+| MR-P1-013 | Case Autopsy & Archive Curator | MR-P1-012 | queued | Lifecycle case records: watch → candidate → hypothetical entry → weakening/exit → watch → re-entry candidate |
+| MR-P1-014 | Research Orchestrator | MR-P1-012, MR-P1-013 | queued | Phase 1 movement-detection milestone and agent handoff package |
 
 ## Acceptance criteria
 
@@ -43,13 +50,14 @@ Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol c
 ### MR-P1-002 — Knowledge & provenance
 - Check current terms from primary provider sources.
 - Separate API access, metadata access, archive download and research reuse rights.
-- Never mark bulk reuse approved without explicit supporting terms or permission.
-- Record source URL, access date, version and decision rationale.
+- Kraken archive support response supplied by the project owner permits personal-use programmatic collection, storage, analysis and AI/ML use, subject to Kraken terms, API limits and no redistribution/publication as a data service.
+- Binance Vision terms v1.0 permit private personal non-production, non-commercial historical research/backtesting subject to CC BY-NC-SA 4.0 and additional terms; no commercial use, live production trading or redistribution of raw/derivative historical feeds.
+- Record source URL, access date, version and decision rationale. These sources are usable within the stated boundaries; do not mark them as generally unrestricted.
 
 ### MR-P1-003 — Market data
 - Snapshot instrument metadata before acquisition.
 - Preserve spot identity and quote currency; do not mix derivatives.
-- Validate UTC daily open/close boundaries, chronological order, duplicate timestamps, OHLC constraints, missing dates, volume units and incomplete current candle handling.
+- Validate UTC boundaries, chronological order, duplicate timestamps, OHLC constraints, missing dates, volume units and incomplete current candle handling.
 - Start with bounded permitted API requests; no broad archive download.
 - Flag every symbol/date not covered. Do not claim market-wide completeness.
 
@@ -57,12 +65,16 @@ Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol c
 - Reviewer must not be the author of the calculations under review.
 - Recompute from raw inputs and documented transformations.
 - Report disagreements and inconclusive outcomes; do not smooth conflicts away.
-- The previous Kraken/Binance comparison is a pilot result, not a universal tolerance standard.
+- The previous Kraken/Binance comparison is a bounded pilot result, not a universal tolerance standard.
 
 ### MR-P1-005 — Science
-- Form measurable, falsifiable hypotheses only after the data cohort and event definitions are fixed.
-- Candidate concepts include range compression, relative-volume expansion, pullback structure and momentum change.
-- No thresholds or predictive claims before adequate comparison with false positives and baselines.
+- Do not use +20% as the minimum movement-detection or hypothetical-entry threshold.
+- Treat +20% UTC daily close-to-close as a historical large-move case label, retained for continuity with the archive.
+- Study smaller movements from the earliest observable phase, using multi-timeframe context and volatility-normalized features.
+- Keep candidate entry, continuation, weakening/exit-risk and re-entry as separate labels and hypotheses.
+- Do not define a universal +1%, +2% or other fixed threshold before asset/timeframe baselines and false-positive controls are tested.
+- Compare against matched non-event periods, weak moves, failed breakouts, choppy ranges and missed moves.
+- No predictive claims before out-of-sample or walk-forward validation.
 
 ### MR-P1-006 — News & event
 - Record event time, publication time and retrieval time separately in UTC.
@@ -76,7 +88,7 @@ Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol c
 ### MR-P1-008 — Advisor
 - Use only traceable and reviewed evidence.
 - Present uncertainty, alternative explanations and invalidation conditions.
-- No guaranteed outcomes or trade execution instructions.
+- No guaranteed outcomes, personalized investment advice or trade execution instructions.
 
 ### MR-P1-009 — Case archive
 - Capture pre-event windows (24h, 6h, 1h, 15m, 5m) where data permits.
@@ -84,13 +96,41 @@ Start Phase 1 from the bounded BTC/ETH cross-provider pilot and the ten-symbol c
 - Include failed moves and false positives.
 - Preserve data gaps and venue-specific semantics.
 
+### MR-P1-010 — Multi-timeframe movement panel
+- Use the existing ten-symbol bounded cohort first; do not wait for full-market coverage.
+- Calculate returns and volume context on 1d/4h/1h/15m/5m where available.
+- Compare absolute percentage movement with ATR/realized-volatility-normalized movement.
+- Preserve quote-volume and base-volume units separately.
+- Identify the earliest observable movement time without look-ahead.
+
+### MR-P1-011 — Lifecycle hypotheses
+- Define explicit research states: WATCH, MOVEMENT_CANDIDATE, HYPOTHETICAL_IN_POSITION, WEAKENING_OR_EXIT_RISK, WATCH_AFTER_EXIT, REENTRY_CANDIDATE.
+- Entry and exit hypotheses must be evaluated separately; a strong entry signal does not cancel a later weakening signal.
+- A hypothetical exit returns the instrument to observation; it does not end the case record.
+- Re-entry is a new candidate event with its own evidence and costs, not an automatic consequence of a pullback.
+- Include fees, spread, slippage, latency and cooldown assumptions in any simulated lifecycle result; if unavailable, mark net performance unknown.
+- This is research/replay only, not live order execution.
+
+### MR-P1-012 — Replay and validation
+- Use chronological event-driven replay with no future-data leakage.
+- Report precision/recall or equivalent event-detection measures, false alarms per asset/time, detection delay, missed moves, premature exits, re-entry churn and net-of-cost simulated outcomes where costs are evidenced.
+- Compare simple baselines (fixed percentage, volatility breakout, moving-average/momentum and range/volume baselines) against proposed features.
+- Use walk-forward or held-out periods; avoid tuning and evaluating on the same dates.
+- Do not declare an edge from the current small case set.
+
+### MR-P1-013 — Lifecycle case archive
+- Store each lifecycle transition with UTC timestamp, observed features, rule/model version, data source and evidence classification.
+- Preserve the full path through exit and re-entry; do not collapse a multi-leg episode into one daily return.
+- Label user-provided numerical examples as illustrative unless tied to a source instrument and timestamp.
+
 ## Current evidence carried forward
 
-- Kraken BTC XBT/USD 1440 file: 4,731 rows; ETH/USD 1440 file: 4,067 rows; user-reported structural checks show UTC midnight alignment, zero duplicate timestamps and zero invalid OHLCV rows, with historical gaps.
-- Kraken/Binance September 2026: 30 matched days each for BTC and ETH. Mean absolute daily-return differences: BTC 0.022364 pp; ETH 0.020770 pp. Mean close ratios: BTC 0.9997151782; ETH 0.9997172270.
-- These are bounded pilot observations. User supplied terminal outputs; they have not been independently rerun in this workflow.
-- Kraken archive rights review remains pending. Binance Vision bulk rights review remains separate and pending. Permitted API retrieval may proceed within provider terms.
-- No complete ten-symbol OHLCV validation, no full-market scan and no predictive edge are claimed.
+- Binance Spot daily sample: 9,613 completed observations across the ten-symbol cohort, covering 2024-03-13 through 2026-12-06 for nine symbols and 2025-03-25 through 2026-12-06 for PARTIUSDT. This is a bounded rolling sample, not full 2016–2026 coverage.
+- The sample contained 38 symbol-days meeting the historical >=20% daily close-to-close label; these are candidates, not a market-wide count or a validated strategy.
+- The 2025-03-02 ADA/SOL/XRP cluster is mechanically confirmed from Binance Spot responses, with sharp next-day givebacks. No common cause or predictive signal is established.
+- Other multi-asset examples show that daily +20% outcomes can have different intraday paths; the daily threshold is therefore unsuitable as the sole early-movement detector.
+- Kraken BTC/ETH archive and September 2026 cross-provider pilot are bounded evidence. User supplied local terminal outputs have not been independently rerun here.
+- No full ten-symbol historical OHLCV validation, no full-market scan and no predictive edge are claimed.
 
 ## Handoff order
 
