@@ -2,7 +2,7 @@ name: MSI Windows Runtime Smoke Test
 
 on:
   pull_request:
-    branches: ["main"]
+    branches: ["runtime/source-library-retrieval-v0.1"]
     types: [opened, synchronize, reopened]
     paths:
       - "runtime/**"
