@@ -34,7 +34,7 @@ Build and test a continuous, multi-timeframe movement-detection research process
 | MR-P1-007 | Social Intelligence Agent | Rights/method approval and price-qualified event | blocked_pending_access_review | Aggregate attention protocol and, only if approved, timestamped observations |
 | MR-P1-008 | Advisor Agent | Reviewed outputs from MR-P1-004 through MR-P1-007 | queued / dependency-gated | Evidence-labeled scenario brief; no execution authority |
 | MR-P1-009 | Case Autopsy & Archive Curator | Validated event and outcome records | queued / dependency-gated | Case record, post-event outcomes and false-positive archive entry |
-| MR-P1-010 | Market Agent | MR-P1-003 | queued | Multi-timeframe movement panel (1d/4h/1h/15m/5m where available), volatility-normalized movement and volume context |
+| MR-P1-010 | Market Agent | MR-P1-003 | pilot sample collected; expansion pending | Multi-timeframe movement panel (1d/4h/1h/15m/5m where available), volatility-normalized movement and volume context |
 | MR-P1-011 | Science Agent | MR-P1-010 | queued | Entry-candidate, continuation, weakening, exit-risk and re-entry hypotheses; no fixed universal percentage threshold |
 | MR-P1-012 | Validation Agent | MR-P1-010, MR-P1-011 | queued | Event-driven replay, false-positive/false-negative analysis, delay and whipsaw assessment |
 | MR-P1-013 | Case Autopsy & Archive Curator | MR-P1-012 | queued | Lifecycle case records: watch → candidate → hypothetical entry → weakening/exit → watch → re-entry candidate |
@@ -122,6 +122,13 @@ Build and test a continuous, multi-timeframe movement-detection research process
 - Store each lifecycle transition with UTC timestamp, observed features, rule/model version, data source and evidence classification.
 - Preserve the full path through exit and re-entry; do not collapse a multi-leg episode into one daily return.
 - Label user-provided numerical examples as illustrative unless tied to a source instrument and timestamp.
+
+## 2026-12-07 movement-detection pilot update
+
+- Pulled Binance Spot 15m klines for ADA/SOL/XRP/BTC around 2025-03-02 and DOGE/SHIB/BTC around 2024-11-10, plus 5m post-peak bars for the 2025-03-02 cluster.
+- Observed that first +1% daily-open closes had materially different preceding-24h median-volume ratios across assets and episodes; +1% is therefore a watch observation, not a universal trigger.
+- Recorded post-peak retracement observations and first retrospective 5% drawdown closes for the March 2025 cluster. These are not validated exit rules.
+- Added research report `research/PHASE1_EARLY_MOVEMENT_AND_WEAKENING_PILOT_2026-12-07.md`. Ordinary-day/failed-move controls, time-of-day volume adjustment and chronological replay remain outstanding.
 
 ## Current evidence carried forward
 
