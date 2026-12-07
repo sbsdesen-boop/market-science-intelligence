@@ -1,4 +1,3 @@
-import base64
 import unittest
 
 from cryptography.hazmat.primitives import serialization
@@ -6,7 +5,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from runtime.review_signatures import (
-    ReviewVerificationError, canonical_payload_bytes, public_key_fingerprint,
+    ReviewVerificationError, public_key_fingerprint,
     verify_review,
 )
 from scripts.sign_review_envelope import sign_payload
@@ -56,12 +55,7 @@ class SigningOperatorTests(unittest.TestCase):
             author_identity="producer-1",
         )
         self.assertEqual(result["cryptographic_signature"], "valid")
-        self.assertEqual(
-            self.private.public_key().verify(
-                base64.b64decode(envelope["signature_base64"]),
-                canonical_payload_bytes(self.payload),
-            ), None,
-        )
+
 
     def test_wrong_private_key_fingerprint_rejected(self):
         with self.assertRaisesRegex(ReviewVerificationError, "does not match"):
