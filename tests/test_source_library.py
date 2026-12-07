@@ -78,6 +78,17 @@ class SourceLibraryTests(unittest.TestCase):
             for item in result["results"]
         ))
 
+
+    def test_archival_and_practitioner_interviews_are_searchable_with_explicit_review_state(self):
+        aip = search_registry({"source_ids": ["SRC-AIP-SIMONS-ORAL-HISTORY-001"]})
+        ssrn = search_registry({"source_ids": ["SRC-SIMONS-JIC-INTERVIEW-2023-001"]})
+        self.assertEqual(aip["results_count"], 1)
+        self.assertEqual(ssrn["results_count"], 1)
+        self.assertEqual(aip["results"][0]["review_state"], "metadata_checked_content_unreviewed")
+        self.assertEqual(ssrn["results"][0]["review_state"], "metadata_checked_content_unreviewed")
+        self.assertIn("rights", aip["results"][0]["license_or_terms"].lower())
+        self.assertIn("all rights reserved", ssrn["results"][0]["license_or_terms"].lower())
+
     def test_invalid_limit_and_empty_query_are_rejected(self):
         with self.assertRaises(ValueError):
             search_registry({"source_query": "crypto", "limit": 0})
