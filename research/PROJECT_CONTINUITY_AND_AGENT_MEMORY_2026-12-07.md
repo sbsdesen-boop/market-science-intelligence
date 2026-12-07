@@ -163,3 +163,16 @@ Important PRs:
 - Review scope remains bounded: the Validation worker checks artifact digest, declared acceptance-criteria coverage and evidence-reference presence. It explicitly does not authenticate external evidence or assert semantic truth. Do not call this full scientific independent replication.
 - Node runtime warning remains in CI: `actions/checkout@v4` and `actions/setup-python@v5` declare Node 20 and are forced to Node 24. Tests pass, but workflow maintenance should update to supported Node 24-compatible action versions after checking their compatibility.
 - Telegram token alert remains open until the owner confirms revocation/rotation. No secret value belongs in this repository.
+
+
+## 13. Evidence-linkage hardening and latest verification
+
+- Validation now rejects any criterion evidence reference that is not present in the target artifact's stored provenance, or explicitly bound to the target artifact ID / SHA-256 digest.
+- Added regression test `test_fabricated_evidence_reference_blocks_review`; it confirms a fabricated external URL blocks the Validation task and leaves the target artifact in `review_required`.
+- End-to-end Knowledge -> Market -> Validation integration test remains green.
+- Latest verification:
+  - Contract run `47841036175` on runtime code commit `479b6460f3c7ee5bfeb99dc73ffcf7a3ce10a50c`: success; unit tests, task-ledger validation and supervised pilot all completed successfully.
+  - Contract run `47841047490` on test commit `313237335bfa487926fc06cb3b651d3a5d3c0dde`: success; log confirms both the end-to-end chain test and fabricated-reference rejection test passed; full suite **50 tests**.
+  - Runtime unit-test run `47841036294` on `479b6460f3c7ee5bfeb99dc73ffcf7a3ce10a50c`: success.
+- Latest PR #14 head at this check: `313237335bfa487926fc06cb3b651d3a5d3c0dde`; PR remains open and draft.
+- The validation improvement strengthens referential integrity only. It does not verify that an external URL is truthful, authoritative, current, or accurately interpreted. That requires a later independent source-retrieval/evidence audit capability.
