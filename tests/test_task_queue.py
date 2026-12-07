@@ -188,6 +188,7 @@ class QueueTests(unittest.TestCase):
         report = {
             "target_task_id": target["task_id"],
             "target_artifact_id": "ART-SIGNED-TARGET",
+            "target_artifact_sha256": target_artifact["content_sha256"],
             "decision": "PASS",
         }
         complete_with_artifact(
@@ -232,6 +233,8 @@ class QueueTests(unittest.TestCase):
                 "public_key_pem": pem,
                 "fingerprint": fingerprint,
                 "status": "active",
+                "reviewer_identity": "human-reviewer-1",
+                "reviewer_role": "human_reviewer",
             }],
         }
         result = finalize_signed_review(
