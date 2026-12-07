@@ -137,3 +137,70 @@ class HandlerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_technical_lifecycle_handler_preserves_states_without_threshold_or_prediction(self):
+        from runtime.handlers import technical_lifecycle_analysis
+        output = technical_lifecycle_analysis({
+            "source_references": ["ohlcv:fixture"],
+            "lifecycle_observations": [{
+                "state": "WEAKENING_OR_EXIT_RISK",
+                "observed_at_utc": "2026-12-08T10:00:00Z",
+                "timeframe": "15m",
+                "features": {"rvol": 2.1, "rsi": 71},
+                "source_reference": "ohlcv:fixture",
+            }],
+        })
+        result = json.loads(output.content)
+        self.assertEqual(result["lifecycle_observations"][0]["state"], "WEAKENING_OR_EXIT_RISK")
+        self.assertFalse(result["prediction_made"])
+        self.assertFalse(result["universal_threshold_defined"])
+
+    def test_technical_lifecycle_rejects_unknown_state_or_non_utc_time(self):
+        from runtime.handlers import technical_lifecycle_analysis
+        base = {"source_references": ["fixture:1"], "lifecycle_observations": [{
+            "state": "BUY_NOW", "observed_at_utc": "2026-12-08T10:00:00Z",
+            "features": {}, "source_reference": "fixture:1",
+        }]}
+        with self.assertRaises(ValueError):
+            technical_lifecycle_analysis(base)
+        base["lifecycle_observations"][0]["state"] = "WATCH"
+        base["lifecycle_observations"][0]["observed_at_utc"] = "local time"
+        with self.assertRaises(ValueError):
+            technical_lifecycle_analysis(base)
+
+    def test_behavioral_hypothesis_requires_falsifiable_fields_and_alternatives(self):
+        from runtime.handlers import behavioral_hypothesis_register
+        item = {
+            "hypothesis_id": "H-1", "mechanism": "attention feedback",
+            "measurable_proxy": "timestamped aggregate attention index",
+            "expected_direction": "positive association before controls",
+            "boundary_conditions": "only in liquid spot pairs",
+            "alternative_explanations": ["market-wide volatility"],
+            "disconfirmation_test": "no effect in held-out matched controls",
+            "source_reference": "paper:1",
+        }
+        result = json.loads(behavioral_hypothesis_register({
+            "source_references": ["paper:1"], "hypotheses": [item],
+        }).content)
+        self.assertEqual(result["validation_status"], "NOT_TESTED")
+        self.assertFalse(result["causality_established"])
+        item["alternative_explanations"] = []
+        with self.assertRaises(ValueError):
+            behavioral_hypothesis_register({"source_references": ["paper:1"], "hypotheses": [item]})
+
+    def test_case_autopsy_preserves_missingness_and_requires_utc_linked_transitions(self):
+        from runtime.handlers import case_autopsy_archive
+        record = {
+            "case_id": "CASE-1", "instrument_id": "KRAKEN:ABC/USD:SPOT",
+            "event_class": "INTRADAY_ONLY", "event_at_utc": "2026-12-08T10:00:00Z",
+            "price_source_quality": "UNVERIFIED",
+            "pre_event_windows": {"24h": "UNAVAILABLE", "1h": {"status": "PRESENT"}},
+            "post_event_outcomes": {"24h": "NOT_YET_AVAILABLE"},
+            "lifecycle_transitions": [{"state": "WATCH", "observed_at_utc": "2026-12-08T09:00:00Z", "source_reference": "ohlcv:1"}],
+        }
+        result = json.loads(case_autopsy_archive({"source_references": ["ohlcv:1"], "case_record": record}).content)
+        self.assertFalse(result["missing_values_inferred"])
+        record["lifecycle_transitions"][0]["observed_at_utc"] = "local"
+        with self.assertRaises(ValueError):
+            case_autopsy_archive({"source_references": ["ohlcv:1"], "case_record": record})
