@@ -188,3 +188,28 @@ GitHub issues and the task ledger now serve as an executable work queue for supe
 | MR-P1-017 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/6 | open; may use currently available samples while inventory proceeds |
 | MR-P1-018 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/7 | open |
 
+
+
+## 2026-12-07 — Knowledge library and runtime priority
+
+### Owner direction
+The owner identified the operational multi-agent runtime as the top priority and requested a durable research reference library containing practitioner interviews, credible histories, books, papers and market/finance sources. The library must improve research quality and speed without replacing empirical validation.
+
+### Operating decision
+- Couple the supervised worker runtime with a source-grounded, citation-first knowledge library.
+- Practitioner accounts (including Jim Simons/Renaissance) are context and hypothesis generators, not evidence that a proprietary method is known or that it will transfer to crypto.
+- Academic and technical sources must be linked to exact source IDs and page/section/timecode locators.
+- Distinguish source statement, our interpretation, project observation, hypothesis and tested result.
+- Respect copyright and source terms: bibliographic records and lawful notes/short quotations only; no wholesale copyrighted books or restricted raw market datasets in GitHub.
+- Start with Jim Simons primary interviews/testimony and Bailey et al. backtest-overfitting literature, then expand to statistics, time series, market microstructure, volatility/momentum, event studies and causal inference.
+
+### New work packages
+- MR-P1-019 — runtime engineering, top priority: https://github.com/sbsdesen-boop/market-science-intelligence/issues/8
+- MR-P1-020 — source-grounded research knowledge library: https://github.com/sbsdesen-boop/market-science-intelligence/issues/9
+
+### Canonical design artifact
+- `research/KNOWLEDGE_LIBRARY_AND_MULTIAGENT_RUNTIME_PLAN_2026-12-07.md`
+- Commit: `c9c7787b13cc31fb40d8d0468ace1c201196ec87`
+
+### Runtime status and acceptance
+The design and issues are recorded; this does not mean persistent agents have been deployed. R0/R1 implementation and the 12 acceptance tests in the design artifact must pass before calling the runtime operational. Keep role workers least-privilege; require distinct producer and validator identities; preserve explicit human acceptance. Research only; no automated orders; OKX remains isolated.
