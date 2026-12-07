@@ -32,6 +32,18 @@ class QueueTests(unittest.TestCase):
         self.db.close()
         self.tmp.cleanup()
 
+    def test_enqueue_validates_full_task_schema(self):
+        invalid = task()
+        invalid["unexpected_field"] = "must not be accepted"
+        with self.assertRaisesRegex(ValueError, "schema validation failed"):
+            enqueue(self.db, invalid, "invalid-schema")
+
+    def test_enqueue_rejects_task_type_outside_role_contract(self):
+        invalid = task()
+        invalid["task_type"] = "INDEPENDENT_REVIEW"
+        with self.assertRaises(PermissionError):
+            enqueue(self.db, invalid, "wrong-role-task-type")
+
     def test_enqueue_and_claim(self):
         enqueue(self.db, task(), "idem-1")
         claimed = claim_next(self.db, "worker-a", "knowledge")
