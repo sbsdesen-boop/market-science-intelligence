@@ -107,9 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         key = load_private_key(args.private_key)
         envelope = sign_payload(payload, key)
         output = Path(args.output)
-        with output.open("x", encoding="utf-8", newline="\\n") as stream:
+        with output.open("x", encoding="utf-8") as stream:
             json.dump(envelope, stream, ensure_ascii=False, sort_keys=True, indent=2)
-            stream.write("\\n")
+            stream.write(chr(10))
         print(json.dumps({
             "signed": True,
             "output": str(output),
