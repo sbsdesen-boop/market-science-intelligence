@@ -50,6 +50,8 @@ def main():
                 task("TASK-MSI-PILOT-M", "market", "Confirm market-data scope remains metadata-only and no OHLCV claim is made.", "ART-MSI-PILOT-M", "TASK-MSI-PILOT-K"),
                 task("TASK-MSI-PILOT-V", "validation", "Independently review the dry-run artifacts and gate.", "ART-MSI-PILOT-V", "TASK-MSI-PILOT-M"),
             ]
+            # Parentage is lineage; execution blocking must be explicit.
+            tasks[1]["depends_on_task_ids"] = ["TASK-MSI-PILOT-K"]
             for row in tasks:
                 enqueue(db, row, "pilot:" + row["task_id"])
             require_role("knowledge", "SCHEMA_LEDGER_AUDIT")
