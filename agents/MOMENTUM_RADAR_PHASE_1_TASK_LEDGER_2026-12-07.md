@@ -179,3 +179,12 @@ GitHub issues and the task ledger now serve as an executable work queue for supe
 - MR-P1-017: matched positive/negative/ordinary controls and failed-move case construction.
 - MR-P1-018: durable artifact, evidence and handoff enforcement across every research work unit.
 
+
+### GitHub issue queue references
+| Task ID | GitHub issue | State at creation |
+|---|---|---|
+| MR-P1-015 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/4 | open |
+| MR-P1-016 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/5 | open; depends on archive inventory |
+| MR-P1-017 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/6 | open; may use currently available samples while inventory proceeds |
+| MR-P1-018 | https://github.com/sbsdesen-boop/market-science-intelligence/issues/7 | open |
+
