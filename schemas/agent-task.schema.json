@@ -166,7 +166,11 @@
         "OHLCV_COVERAGE_ASSESSMENT",
         "INDEPENDENT_REVIEW",
         "EVIDENCE_AUDIT",
-        "KNOWLEDGE_LIBRARY_RETRIEVAL"
+        "KNOWLEDGE_LIBRARY_RETRIEVAL",
+        "SCIENCE_EVIDENCE_SYNTHESIS",
+        "NEWS_EVENT_REGISTER",
+        "SOCIAL_SIGNAL_ASSESSMENT",
+        "ADVISOR_SYNTHESIS"
       ]
     },
     "source_query": {
@@ -345,6 +349,53 @@
       },
       "uniqueItems": true,
       "description": "Execution dependency edges. Distinct from parent_task_id lineage."
+    },
+    "evidence_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "source_reference"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "evidence_status": {
+            "enum": [
+              "CONFIRMED",
+              "HYPOTHESIS",
+              "UNVERIFIED"
+            ]
+          },
+          "validation_status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_TESTED"
+            ]
+          }
+        }
+      }
+    },
+    "collection_authorized": {
+      "type": "boolean"
+    },
+    "source_terms_confirmed": {
+      "type": "boolean"
     }
   },
   "allOf": [
@@ -434,6 +485,47 @@
         "required": [
           "market_contract",
           "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "enum": [
+              "SCIENCE_EVIDENCE_SYNTHESIS",
+              "NEWS_EVENT_REGISTER",
+              "SOCIAL_SIGNAL_ASSESSMENT",
+              "ADVISOR_SYNTHESIS"
+            ]
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence_records",
+          "source_references"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "SOCIAL_SIGNAL_ASSESSMENT"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "collection_authorized",
+          "source_terms_confirmed"
         ]
       }
     }
