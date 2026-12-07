@@ -213,3 +213,15 @@ The owner identified the operational multi-agent runtime as the top priority and
 
 ### Runtime status and acceptance
 The design and issues are recorded; this does not mean persistent agents have been deployed. R0/R1 implementation and the 12 acceptance tests in the design artifact must pass before calling the runtime operational. Keep role workers least-privilege; require distinct producer and validator identities; preserve explicit human acceptance. Research only; no automated orders; OKX remains isolated.
+
+
+## 2026-12-07 — Supervised worker runtime implementation PR
+
+- PR #10 opened (draft): https://github.com/sbsdesen-boop/market-science-intelligence/pull/10
+- Branch: runtime/supervised-workers-v0.1
+- Implemented role-scoped SQLite task claiming, artifact submission to review_required, and a separate validation gate before completed.
+- Added a single-task worker engine with explicit allowlisted handler injection and operator notes.
+- Added GitHub Actions unit-test workflow; no workflow run was returned at the time of recording, so tests are NOT YET VERIFIED in CI.
+- Important limits: no deployed persistent worker service, cryptographic worker identity, process/container isolation, LLM/model adapter, production scheduler, kill switch, or registered production handlers. CLI defaults to no handlers. This is an implementation prototype, not an operating autonomous agent system.
+- Added Wikipedia/Wikimedia source policy: discovery and bibliography expansion only; verify critical claims against original sources; record revisions/locators and individual Commons licenses.
+- Next: obtain CI run, repair failures, add handler integration tests, enforce worker identity at OS/process boundary, then run supervised local pilot and independent review.
