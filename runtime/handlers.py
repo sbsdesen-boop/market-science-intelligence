@@ -207,7 +207,7 @@ def advisor_synthesis(payload: dict[str, Any]) -> WorkerOutput:
                  "validation_status": review or "NOT_TESTED"}
         (accepted if review == "PASS" else unresolved).append(entry)
     result = {"task_type": "ADVISOR_SYNTHESIS",
-              "verified_findings": accepted,
+              "records_marked_pass_by_input": accepted,
               "unresolved_or_rejected": unresolved,
               "recommendation_authority": "RESEARCH_PRIORITIZATION_ONLY",
               "trading_instruction": False,
