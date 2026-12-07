@@ -285,6 +285,11 @@
         }
       }
     },
+    "assigned_reviewer_identity": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human identity authorized to sign the final review receipt."
+    },
     "target_task_id": {
       "type": "string",
       "pattern": "^TASK-[A-Z0-9-]+$"

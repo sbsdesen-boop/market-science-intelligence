@@ -50,6 +50,8 @@ def main():
                 task("TASK-MSI-PILOT-M", "market", "Confirm market-data scope remains metadata-only and no OHLCV claim is made.", "ART-MSI-PILOT-M", "TASK-MSI-PILOT-K"),
                 task("TASK-MSI-PILOT-V", "validation", "Independently review the dry-run artifacts and gate.", "ART-MSI-PILOT-V", "TASK-MSI-PILOT-M"),
             ]
+            # Parentage is lineage; execution blocking must be explicit.
+            tasks[1]["depends_on_task_ids"] = ["TASK-MSI-PILOT-K"]
             for row in tasks:
                 enqueue(db, row, "pilot:" + row["task_id"])
             require_role("knowledge", "SCHEMA_LEDGER_AUDIT")
@@ -61,15 +63,17 @@ def main():
                 "Existing WF-2026-001 ledger: 11 task records passed Draft 2020-12 schema validation.",
                 ["schemas/agent-task.schema.json", "agents/workflows/WF-2026-001-task-ledger.json"],
                 "knowledge-worker")
-            accept_review(db, k["task_id"], "ART-MSI-PILOT-K", "validation-reviewer", "validation", "PASS", "Schema and ledger evidence inspected.")
+            try:
+                accept_review(db, k["task_id"], "ART-MSI-PILOT-K", "validation-reviewer",
+                              "validation", "PASS", "unsigned pilot review")
+            except PermissionError:
+                unsigned_review_guard = "PASS: unsigned review rejected"
+            else:
+                raise AssertionError("unsigned review unexpectedly finalized the task")
 
+            # Downstream work must remain queued until a signed independent review is finalized.
             m = claim_next(db, "market-worker", "market")
-            assert m["task_id"] == "TASK-MSI-PILOT-M"
-            complete_with_artifact(db, m["task_id"], "ART-MSI-PILOT-M",
-                "Metadata-only boundary confirmed. No OHLCV rows downloaded or analyzed; no market finding asserted.",
-                ["docs/SUPERVISED_PILOT_001.md", "markets/PUBLIC_ATTENTION_MARKET_DATA_CONTRACT.md"],
-                "market-worker")
-            accept_review(db, m["task_id"], "ART-MSI-PILOT-M", "validation-reviewer", "validation", "PASS", "Metadata-only scope and provenance inspected.")
+            assert m is None
 
             v = claim_next(db, "validation-review-queue", "validation")
             assert v["task_id"] == "TASK-MSI-PILOT-V"
@@ -84,19 +88,20 @@ def main():
 
             statuses = {task_id: db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()["status"]
                         for task_id in ("TASK-MSI-PILOT-K", "TASK-MSI-PILOT-M", "TASK-MSI-PILOT-V")}
-            assert len(list_events(db, "TASK-MSI-PILOT-K")) == 4
-            assert len(list_events(db, "TASK-MSI-PILOT-M")) == 4
+            assert len(list_events(db, "TASK-MSI-PILOT-K")) == 3
+            assert len(list_events(db, "TASK-MSI-PILOT-M")) == 1
             assert len(list_events(db, "TASK-MSI-PILOT-V")) == 3
             print(json.dumps({
                 "pilot": "MSI-SUPERVISED-PILOT-001",
                 "mode": "metadata_only_dry_run",
                 "schema_validation": "PASS",
                 "knowledge": "PASS",
-                "market": "PASS",
-                "queue_handoff": "PASS",
+                "market": "NOT_RUN — blocked pending signed review",
+                "queue_handoff": "BLOCKED — unsigned review rejected",
+                "unsigned_review_guard": unsigned_review_guard,
                 "independence_guard": independence_guard,
                 "task_statuses": statuses,
-                "validation_gate": "OPEN — distinct human reviewer required",
+                "validation_gate": "PENDING — signed human review required",
                 "data_collection": "NOT PERFORMED",
                 "scientific_hypothesis_test": "NOT PERFORMED"
             }, indent=2))

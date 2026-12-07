@@ -165,6 +165,7 @@ def main() -> int:
                 "timezone": "UTC",
                 "volume_semantics": "base_asset",
             },
+            depends_on_task_ids=[knowledge["task_id"]],
         )
         with tempfile.TemporaryDirectory(dir=DB_DIR) as tmp_child:
             child_path = Path(tmp_child) / "market-child.json"
@@ -200,43 +201,42 @@ def main() -> int:
         )
         enqueue(db, k_review, "WINSMOKE-VALIDATE-KNOWLEDGE")
         knowledge_validation_output = worker("validation-worker", db)
-        if read_task(db, k_review["task_id"])["status"] != "completed":
-            raise AssertionError("Knowledge Validation worker failed: " + knowledge_validation_output)
-        if read_task(db, knowledge["task_id"])["status"] != "completed":
-            raise AssertionError("Knowledge parent did not complete after Validation PASS")
+        if read_task(db, k_review["task_id"])["status"] != "review_required":
+            raise AssertionError(
+                "Validation worker must publish a report without finalizing it: "
+                + knowledge_validation_output
+            )
+        if read_task(db, knowledge["task_id"])["status"] != "review_required":
+            raise AssertionError("Knowledge parent must await signed human review")
 
+        # A Validation PASS report is not a signed human finalization receipt.
         with tempfile.TemporaryDirectory(dir=DB_DIR) as tmp_child:
             child_path = Path(tmp_child) / "market-child.json"
             write_json(child_path, market)
-            run([PYTHON, str(HANDOFF), "--db", str(db),
-                 "--parent-task-id", knowledge["task_id"],
-                 "--child-task", str(child_path),
-                 "--idempotency-key", "WINSMOKE-MARKET-HANDOFF"])
+            blocked = run([
+                PYTHON, str(HANDOFF), "--db", str(db),
+                "--parent-task-id", knowledge["task_id"],
+                "--child-task", str(child_path),
+                "--idempotency-key", "WINSMOKE-MARKET-HANDOFF",
+            ], expect_success=False)
+            blocked_output = blocked.stdout + blocked.stderr
+            if "completed parent task" not in blocked_output:
+                raise AssertionError(
+                    "Unsigned handoff was not rejected for the expected reason: "
+                    + blocked_output
+                )
+
+        # Explicit dependency edge: the Market worker must not claim this task.
+        enqueue(db, market, "WINSMOKE-MARKET-WAITING-FOR-SIGNED-REVIEW")
         market_worker_output = worker("market-worker", db)
         market_row = read_task(db, market["task_id"])
-        if market_row["status"] != "review_required":
+        if market_row["status"] != "queued":
             raise AssertionError(
-                "Market worker failed to create a reviewable artifact; "
-                f"status={market_row['status']}, last_error={market_row.get('last_error')}, "
-                f"stdout={market_worker_output}"
+                "Market task escaped its dependency gate; "
+                f"status={market_row['status']}, stdout={market_worker_output}"
             )
-        market_artifact = artifact_for(db, market["task_id"])
-        m_review = validation_task(
-            "TASK-WINSMOKE-VALIDATE-MARKET", market["task_id"],
-            market_artifact, market_criteria,
-            ["The artifact states timezone UTC.",
-             "The artifact records base_asset volume semantics.",
-             "The artifact states zero rows downloaded and no price/coverage claim."],
-        )
-        enqueue(db, m_review, "WINSMOKE-VALIDATE-MARKET")
-        market_validation_output = worker("validation-worker", db)
-        if read_task(db, m_review["task_id"])["status"] != "completed":
-            raise AssertionError("Market Validation worker failed: " + market_validation_output)
-
-        for task_id in (knowledge["task_id"], k_review["task_id"],
-                        market["task_id"], m_review["task_id"]):
-            if read_task(db, task_id)["status"] != "completed":
-                raise AssertionError(f"Task did not complete: {task_id}")
+        if payload_for(db, market["task_id"]).get("output_artifact_ids"):
+            raise AssertionError("Blocked Market task unexpectedly produced an artifact")
 
         import sqlite3
         db_conn = sqlite3.connect(str(db))
@@ -245,20 +245,23 @@ def main() -> int:
             event_count = db_conn.execute("SELECT COUNT(*) FROM task_events").fetchone()[0]
         finally:
             db_conn.close()
-        if artifact_count != 4:
-            raise AssertionError(f"Expected four artifacts, found {artifact_count}")
-        if event_count < 12:
+        if artifact_count != 2:
+            raise AssertionError(f"Expected two pre-review artifacts, found {artifact_count}")
+        if event_count < 7:
             raise AssertionError(f"Expected append-only audit events, found {event_count}")
 
     print(json.dumps({
         "result": "PASS",
         "platform": sys.platform,
-        "roles_exercised": ["knowledge", "market", "validation"],
-        "tasks_completed": 4,
-        "artifacts_created": 4,
-        "audit_events_minimum": 12,
+        "roles_exercised": ["knowledge", "validation"],
+        "market_worker_invoked": True,
+        "tasks_completed": 0,
+        "artifacts_created": 2,
+        "audit_events_minimum": 7,
         "wrong_role_claim_blocked": True,
         "premature_handoff_blocked": True,
+        "market_dependency_gate_blocked_claim": True,
+        "signed_human_review_still_required": True,
         "separate_logical_worker_ids": True,
         "os_level_identity_isolation_proven": False,
     }, sort_keys=True))
