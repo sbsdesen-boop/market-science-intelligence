@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 STATUSES = {"queued", "in_progress", "blocked", "review_required", "completed", "rejected"}
 TERMINAL = {"completed", "rejected"}
 ALLOWED = {
@@ -32,6 +34,19 @@ def _parse_utc(value: str) -> datetime:
     if not value.endswith("Z"):
         raise ValueError("timestamps must be UTC ISO-8601 values ending in Z")
     return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def _validate_task_schema(task: dict[str, Any]) -> None:
+    schema_path = Path(__file__).resolve().parents[1] / "schemas" / "agent-task.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    errors = list(
+        Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(task)
+    )
+    if errors:
+        details = "; ".join(
+            f"{list(error.absolute_path)}: {error.message}" for error in errors
+        )
+        raise ValueError("task envelope schema validation failed: " + details)
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
@@ -94,6 +109,12 @@ def enqueue(db: sqlite3.Connection, task: dict[str, Any], idempotency_key: str,
     from runtime.role_contracts import ROLE_CONTRACTS
     if task["agent_role"] not in ROLE_CONTRACTS:
         raise PermissionError("task role is not enabled in this runtime: " + str(task["agent_role"]))
+    _validate_task_schema(task)
+    task_type = task.get("task_type")
+    if task_type and task_type not in ROLE_CONTRACTS[task["agent_role"]].may_execute:
+        raise PermissionError(
+            f"{task['agent_role']} may not execute {task_type}"
+        )
     if task["status"] != "queued":
         raise ValueError("new tasks must enter the queue with status='queued'")
     if not idempotency_key.strip():
