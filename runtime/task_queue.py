@@ -91,6 +91,9 @@ def enqueue(db: sqlite3.Connection, task: dict[str, Any], idempotency_key: str,
     missing = [key for key in required if key not in task]
     if missing:
         raise ValueError(f"task envelope missing required fields: {', '.join(missing)}")
+    from runtime.role_contracts import ROLE_CONTRACTS
+    if task["agent_role"] not in ROLE_CONTRACTS:
+        raise PermissionError("task role is not enabled in this runtime: " + str(task["agent_role"]))
     if task["status"] != "queued":
         raise ValueError("new tasks must enter the queue with status='queued'")
     if not idempotency_key.strip():
