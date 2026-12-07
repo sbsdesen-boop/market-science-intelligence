@@ -1,0 +1,8 @@
+.venv/
+runtime_state/
+config/worker-identities.local.json
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
