@@ -30,8 +30,14 @@ class ReviewSignatureTests(unittest.TestCase):
             "reviewer_identity": "reviewer-human-1",
             "key_id": "test-key",
             "key_fingerprint": self.fingerprint,
-            "decision": "supported",
-            "artifacts": [{"artifact_id": "report-1", "sha256": "a" * 64}],
+            "decision": "PASS",
+            "review_task_id": "TASK-REVIEW-001",
+            "target_task_id": "TASK-TARGET-001",
+            "target_artifact_id": "target-1",
+            "artifacts": [
+                {"artifact_id": "report-1", "sha256": "a" * 64},
+                {"artifact_id": "review-1", "sha256": "b" * 64},
+            ],
         }
         self.registry = {
             "schema_version": "1.0",
@@ -43,7 +49,7 @@ class ReviewSignatureTests(unittest.TestCase):
                 "status": "active",
             }],
         }
-        self.hashes = {"report-1": "a" * 64}
+        self.hashes = {"report-1": "a" * 64, "review-1": "b" * 64}
 
     def envelope(self, payload=None):
         payload = payload or self.payload
@@ -69,7 +75,7 @@ class ReviewSignatureTests(unittest.TestCase):
 
     def test_artifact_hash_mismatch_rejected(self):
         with self.assertRaises(ReviewVerificationError):
-            verify_review(self.envelope(), self.registry, {"report-1": "b" * 64})
+            verify_review(self.envelope(), self.registry, {"report-1": "c" * 64, "review-1": "b" * 64})
 
     def test_untrusted_or_provisional_key_rejected(self):
         registry = {
@@ -150,7 +156,10 @@ class ReviewSignatureTests(unittest.TestCase):
         actual_hash = hashlib.sha256(artifact_bytes).hexdigest()
         payload = {
             **self.payload,
-            "artifacts": [{"artifact_id": "file-backed-report", "sha256": actual_hash}],
+            "artifacts": [
+                {"artifact_id": "file-backed-report", "sha256": actual_hash},
+                {"artifact_id": "review-1", "sha256": "b" * 64},
+            ],
         }
         with tempfile.TemporaryDirectory() as temp_dir:
             artifact_path = Path(temp_dir) / "review-artifact.txt"
@@ -160,12 +169,12 @@ class ReviewSignatureTests(unittest.TestCase):
             result = verify_review(
                 self.envelope(payload),
                 self.registry,
-                {"file-backed-report": observed_hash},
+                {"file-backed-report": observed_hash, "review-1": "b" * 64},
                 expected_reviewer_identity="reviewer-human-1",
                 author_identity="author-1",
             )
         self.assertEqual(result["cryptographic_signature"], "valid")
-        self.assertEqual(result["artifact_count"], 1)
+        self.assertEqual(result["artifact_count"], 2)
 
 
 if __name__ == "__main__":
