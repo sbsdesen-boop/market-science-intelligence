@@ -127,9 +127,9 @@ def get_task(db: sqlite3.Connection, task_id: str) -> dict[str, Any] | None:
 
 def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
     payload = json.loads(payload_json)
-    deps = list(payload.get("depends_on", []))
-    if payload.get("parent_task_id"):
-        deps.append(payload["parent_task_id"])
+    # Parentage is lineage only. Execution dependencies are explicit edges.
+    # "depends_on" remains a read-only legacy alias for older task records.
+    deps = list(payload.get("depends_on_task_ids", payload.get("depends_on", [])))
     if not deps:
         return True
     for dep in deps:
@@ -400,3 +400,35 @@ def complete_validation_review(db: sqlite3.Connection, review_task_id: str,
         db.execute("ROLLBACK")
         raise
     return get_task(db, review_task_id)
+
+
+def enqueue_handoff(db: sqlite3.Connection, parent_task_id: str,
+                    child_task: dict[str, Any], idempotency_key: str,
+                    actor: str = "orchestrator") -> dict[str, Any]:
+    """Create a role-to-role child task only after a reviewed PASS parent artifact."""
+    parent = get_task(db, parent_task_id)
+    if parent is None:
+        raise KeyError(parent_task_id)
+    if parent["status"] != "completed":
+        raise ValueError("handoff requires a completed parent task")
+    parent_payload = json.loads(parent["payload_json"])
+    reviews = parent_payload.get("review", [])
+    if not reviews or reviews[-1].get("decision") != "PASS":
+        raise ValueError("handoff requires a latest independent PASS review")
+    if not parent_payload.get("output_artifact_ids"):
+        raise ValueError("handoff requires a parent output artifact")
+    child = dict(child_task)
+    if child.get("agent_role") == parent["agent_role"]:
+        raise ValueError("handoff must route to a different logical role")
+    if child.get("agent_role") not in {"knowledge", "market", "validation"}:
+        raise PermissionError("handoff target role is not enabled in this runtime")
+    existing_parent = child.get("parent_task_id")
+    if existing_parent not in (None, parent_task_id):
+        raise ValueError("child task already has a different parent_task_id")
+    child["parent_task_id"] = parent_task_id
+    dependencies = list(child.get("depends_on_task_ids", []))
+    if parent_task_id not in dependencies:
+        dependencies.append(parent_task_id)
+    child["depends_on_task_ids"] = dependencies
+    child["status"] = "queued"
+    return enqueue(db, child, idempotency_key, actor=actor)
