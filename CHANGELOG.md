@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Bounded BTC daily cross-provider check
+- Added a three-date completed UTC daily close comparison for Binance Spot, USDⓈ-M, COIN-M and Massive X:BTCUSD.
+- BTC close-to-close moves were below +20% in the two observed intervals; this is BTC-only and not a market-wide event scan.
+- Binance Spot and Massive closes agreed within 0.16% in this small sample; raw volumes were not compared because provider and contract semantics differ.
+- Excluded the incomplete 2026-12-07 bar; Vision archive rights HOLD and Massive historical entitlement limits remain.
+
+
 ## 2026-12-06 — Supervised queue dry run passed
 - GitHub Actions passed 12 unit tests and validated all 11 WF-2026-001 ledger records against the canonical Draft 2020-12 task schema.
 - Metadata-only pilot completed Knowledge and Market queue tasks with immutable artifact hashes and provenance; Validation stopped at `review_required` pending a distinct human reviewer.
