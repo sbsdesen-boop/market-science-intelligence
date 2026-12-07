@@ -9,7 +9,7 @@ import hashlib
 import json
 import uuid
 
-from runtime.task_queue import get_task, get_artifact, complete_validation_review
+from runtime.task_queue import get_task, get_artifact, complete_with_artifact
 
 
 def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: str) -> dict:
@@ -102,23 +102,13 @@ def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: st
             "PASS is limited to the declared structural/evidence-linkage scope.",
         ],
     }
-    evidence = json.dumps({
-        "review_artifact_id": review_artifact_id,
-        "decision": decision,
-        "criteria_checks": ordered,
-        "scope": report["review_scope"],
-    }, ensure_ascii=False, sort_keys=True)
-    result = complete_validation_review(
+    result = complete_with_artifact(
         db=db,
-        review_task_id=review_task["task_id"],
-        target_task_id=target_task_id,
-        target_artifact_id=target_artifact_id,
-        reviewer_id=reviewer_id,
-        review_artifact_id=review_artifact_id,
+        task_id=review_task["task_id"],
+        artifact_id=review_artifact_id,
         content=json.dumps(report, ensure_ascii=False, sort_keys=True),
         provenance=list(provenance) + [f"artifact-sha256:{digest}"],
-        decision=decision,
-        evidence=evidence,
+        actor=reviewer_id,
     )
     return {
         "task_id": review_task["task_id"],
@@ -126,4 +116,5 @@ def run_independent_review(db, review_task: dict, payload: dict, reviewer_id: st
         "artifact_id": review_artifact_id,
         "decision": decision,
         "status": result["status"],
+        "finalization": "PENDING_SIGNED_HUMAN_REVIEW",
     }
