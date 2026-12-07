@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ class CrossCheckTests(unittest.TestCase):
         start = datetime(2025, 2, 28, tzinfo=timezone.utc)
         kraken, binance = [], []
         for i, close in enumerate((100.0, 110.0, 130.0, 120.0)):
-            ts = int((start.replace() + __import__("datetime").timedelta(days=i)).timestamp())
+            ts = int((start + timedelta(days=i)).timestamp())
             kraken.append([ts, close, close * 1.1, close * 0.9, close, 1000, 50])
             ms = ts * 1000
             binance.append([ms, close, close * 1.1, close * 0.9, close, 1000, "0", 100000, 60, 0, 0, "0"])
