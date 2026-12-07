@@ -6,7 +6,8 @@ from pathlib import Path
 from runtime.handlers import (
     source_metadata_review, provenance_register, market_data_contract_review
 )
-from runtime.worker import WorkerOutput, run_once
+from runtime.models import WorkerOutput
+from runtime.worker import run_once
 from runtime.task_queue import connect, enqueue, get_task, get_artifact
 
 
@@ -21,6 +22,10 @@ class HandlerTests(unittest.TestCase):
             "rights_status": "UNRESOLVED",
             "storage_classification": "TEST_ONLY",
         }
+
+    def test_worker_and_handlers_share_one_output_type(self):
+        from runtime.worker import WorkerOutput as WorkerOutputFromEngine
+        self.assertIs(WorkerOutput, WorkerOutputFromEngine)
 
     def test_source_metadata_review_checks_completeness_without_rights_approval(self):
         output = source_metadata_review({
