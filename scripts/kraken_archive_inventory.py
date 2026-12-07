@@ -65,19 +65,24 @@ def inspect_zip_member(zf: zipfile.ZipFile, info: zipfile.ZipInfo) -> dict:
     }
     if info.is_dir():
         return record
-    with zf.open(info, "r") as src:
-        digest = hashlib.sha256()
-        first = b""
-        while True:
-            block = src.read(CHUNK)
-            if not block:
-                break
-            digest.update(block)
-            if len(first) < 8192:
-                first += block[: 8192 - len(first)]
-        record["sha256"] = digest.hexdigest()
-        if info.filename.lower().endswith((".csv", ".txt")):
-            record["csv_header_or_sample"] = sniff_csv_bytes(first)
+    try:
+        # Reading each member to EOF both computes SHA-256 and lets ZipExtFile
+        # validate its CRC. This avoids a separate full-archive testzip() pass.
+        with zf.open(info, "r") as src:
+            digest = hashlib.sha256()
+            first = b""
+            while True:
+                block = src.read(CHUNK)
+                if not block:
+                    break
+                digest.update(block)
+                if len(first) < 8192:
+                    first += block[: 8192 - len(first)]
+            record["sha256"] = digest.hexdigest()
+            if info.filename.lower().endswith((".csv", ".txt")):
+                record["csv_header_or_sample"] = sniff_csv_bytes(first)
+    except zipfile.BadZipFile as exc:
+        raise RuntimeError(f"ZIP CRC test failed at member: {info.filename}") from exc
     return record
 
 
@@ -122,9 +127,7 @@ def main() -> int:
     if source.is_file() and zipfile.is_zipfile(source):
         archive_hash = sha256_file(source)
         with zipfile.ZipFile(source, "r") as zf:
-            bad_member = zf.testzip()
-            if bad_member is not None:
-                raise RuntimeError(f"ZIP CRC test failed at member: {bad_member}")
+            # CRC validation is performed while each member is streamed for SHA-256.
             members = [inspect_zip_member(zf, info) for info in zf.infolist()]
         source_type = "zip"
     elif source.is_dir():
