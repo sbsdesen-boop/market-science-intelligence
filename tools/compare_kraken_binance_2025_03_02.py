@@ -15,7 +15,6 @@ import json
 import math
 import sys
 import zipfile
-from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
@@ -58,6 +57,25 @@ def csv_rows(path: Path) -> Iterable[list[str]]:
             yield from csv.reader(f)
 
 
+def validate_candle(path: Path, line_no: int, row: dict) -> None:
+    values = [row[k] for k in ("open", "high", "low", "close", "base_volume")]
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError(f"{path}:{line_no}: non-finite OHLCV value")
+    if min(values[:4]) <= 0 or row["base_volume"] < 0:
+        raise ValueError(f"{path}:{line_no}: non-positive price or negative volume")
+    if row["high"] < max(row["open"], row["close"], row["low"]):
+        raise ValueError(f"{path}:{line_no}: high violates OHLC invariant")
+    if row["low"] > min(row["open"], row["close"], row["high"]):
+        raise ValueError(f"{path}:{line_no}: low violates OHLC invariant")
+
+
+def insert_unique(out: dict[int, dict], ts: int, row: dict, path: Path, line_no: int) -> None:
+    if ts in out:
+        raise ValueError(f"{path}:{line_no}: duplicate candle timestamp {utc_iso(ts)}")
+    validate_candle(path, line_no, row)
+    out[ts] = row
+
+
 def load_kraken(path: Path) -> dict[int, dict]:
     out = {}
     for line_no, row in enumerate(csv_rows(path), 1):
@@ -66,11 +84,12 @@ def load_kraken(path: Path) -> dict[int, dict]:
         if len(row) < 7:
             raise ValueError(f"{path}:{line_no}: expected 7 Kraken columns, got {len(row)}")
         ts = int(float(row[0]) * 1000)
-        out[ts] = {
+        item = {
             "open": float(row[1]), "high": float(row[2]), "low": float(row[3]),
             "close": float(row[4]), "base_volume": float(row[5]),
             "trades": int(float(row[6])),
         }
+        insert_unique(out, ts, item, path, line_no)
     return out
 
 
@@ -83,11 +102,12 @@ def load_binance(path: Path) -> dict[int, dict]:
             raise ValueError(f"{path}:{line_no}: expected >=11 Binance kline columns, got {len(row)}")
         # Vision Spot timestamps are milliseconds since Unix epoch.
         ts = int(row[0])
-        out[ts] = {
+        item = {
             "open": float(row[1]), "high": float(row[2]), "low": float(row[3]),
             "close": float(row[4]), "base_volume": float(row[5]),
             "quote_volume": float(row[7]), "trades": int(float(row[8])),
         }
+        insert_unique(out, ts, item, path, line_no)
     return out
 
 
