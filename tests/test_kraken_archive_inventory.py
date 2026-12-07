@@ -113,11 +113,9 @@ class KrakenArchiveInventoryTests(unittest.TestCase):
         out = self.root / "reports"
         stderr = io.StringIO()
         with patch("sys.argv", ["tool", str(source), "--out", str(out)]):
-            with contextlib.redirect_stderr(stderr):
-                with self.assertRaises(SystemExit) as raised:
-                    main()
-        self.assertEqual(raised.exception.code, 2)
-        self.assertIn("ZIP CRC test failed", stderr.getvalue())
+            with self.assertRaisesRegex(RuntimeError, "ZIP CRC test failed"):
+                main()
+        self.assertFalse(out.exists())
 
     def test_invalid_source_does_not_create_output(self):
         source = self.root / "not-an-archive.txt"
