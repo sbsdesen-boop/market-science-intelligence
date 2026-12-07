@@ -298,3 +298,40 @@ Owner handoff instructions to provide in chat:
 - The assistant will inspect those outputs, then issue a separate, schema-specific OHLCVT coverage-audit command. Do not conflate the inventory run with the later candle audit.
 
 No claim is made that the manifest, file inventory or OHLCVT coverage has been newly re-verified by the assistant in this session. The local run is pending PR #21 validation.
+
+
+## 13. Six scientific research layers — owner reminder and agent curriculum
+
+The owner supplied the “Momentum Radar – 6 Scientific Research Katmanı” methodology extension (dated 2026-11-20) and explicitly requested that the MSI research roles be taught to apply these layers. This is a methodology extension only, not a bot/strategy change.
+
+A durable methodology document was added:
+- `research/SIX_SCIENTIFIC_RESEARCH_LAYERS_METHODOLOGY_v1.0.md`
+- Commit: `5dbd5165a9abf8ce87862b0e1d656c8f3be239c8`
+- It preserves the six owner-specified layers: probability theory; statistics; combinatorics; financial/risk mathematics; game theory/participant behavior; data science/AI with news and social intelligence.
+- It records the integrated research flow, UTC news/social event schema, implementation sequence, acceptance checklist, limitations and role ownership.
+- It explicitly retains the >=20% historical UTC daily close-to-close event label as separate from smaller early-movement/lifecycle observations; prohibits causal claims from timing alone, unsupported universal thresholds, automatic strategy creation and OKX integration.
+
+The shared agent instructions were updated:
+- `agents/ROLE_PROMPTS.md`
+- Commit: `9a71c47a07b4f16dcc22082affa93583e3450370`
+- Every role is directed to apply the six-layer methodology only within its authorized scope, preserve the dependency order (data/provenance first; baselines; controlled combinations; risk/cost simulation; behavior/news/social according to coverage; AI only after clean labels and leakage-safe evaluation), and avoid opaque composite scores.
+- This updates the written role curriculum/prompts; it does not mean ten autonomous agents are deployed or have completed training/execution.
+
+## 14. PR #21 — initial code-review corrections; tests and independent approval still pending
+
+A fresh read of `scripts/kraken_archive_inventory.py` on PR #21 identified two issues before real-archive use:
+- CSV delimiter sniffing passed the literal backslash-plus-t sequence instead of a tab character.
+- An existing output path that was a regular file could reach `iterdir()` and raise an unhandled `NotADirectoryError`.
+
+Both were corrected on the PR branch:
+- New head: `b85ccc1888f934f2c4b74459a2019289be861907`
+- CSV sniffing now explicitly includes the tab character.
+- The output path is now rejected with a clear parser error if it exists but is not a directory; non-empty output directories remain refused.
+
+Validation truth at checkpoint:
+- PR #21 remains open/draft/unmerged.
+- Latest head is `b85ccc1888f934f2c4b74459a2019289be861907`.
+- No workflow runs were returned for this exact head at the time of inspection.
+- No PR review submissions were present.
+- Synthetic ZIP/directory, CRC failure, source/output path safety, non-empty output, hashing and CSV parsing tests have not yet been completed. Do not describe the tool as tested or ready for the real archive.
+- Recommended independent approval sequence: finish automated/synthetic tests first; then the owner uses the separate GitHub account for an independent review/approval; only after review and required checks pass should the tool be run against the real Kraken archive. A preliminary read-only review may happen earlier, but final approval should be based on the tested head.
