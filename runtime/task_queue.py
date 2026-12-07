@@ -262,15 +262,15 @@ def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: st
         raise ValueError("artifact content must be non-empty")
     if not provenance:
         raise ValueError("at least one provenance reference is required")
-    row = db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
-    if row is None:
-        raise KeyError(task_id)
-    if row["status"] != "in_progress":
-        raise ValueError("only an in_progress task can be completed")
     digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
     now = utc_now()
     db.execute("BEGIN IMMEDIATE")
     try:
+        row = db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+        if row is None:
+            raise KeyError(task_id)
+        if row["status"] != "in_progress":
+            raise ValueError("only an in_progress task can be completed")
         db.execute("""INSERT INTO artifacts
           (artifact_id,task_id,created_at,content,content_sha256,provenance_json)
           VALUES (?,?,?,?,?,?)""",
@@ -303,46 +303,10 @@ def get_artifact(db: sqlite3.Connection, artifact_id: str) -> dict[str, Any] | N
 def accept_review(db: sqlite3.Connection, task_id: str, artifact_id: str,
                   reviewer_id: str, reviewer_role: str, decision: str,
                   evidence: str) -> dict[str, Any]:
-    """Independent validation gate for artifacts awaiting review."""
-    if reviewer_role != "validation":
-        raise PermissionError("only validation role may accept a research artifact")
-    if decision not in {"PASS", "FAIL", "NOT_TESTED"}:
-        raise ValueError("decision must be PASS, FAIL, or NOT_TESTED")
-    if not reviewer_id.strip() or not evidence.strip():
-        raise ValueError("reviewer identity and evidence are required")
-    db.execute("BEGIN IMMEDIATE")
-    try:
-        row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
-        if row is None:
-            raise KeyError(task_id)
-        if row["status"] != "review_required":
-            raise ValueError("task is not awaiting review")
-        artifact = db.execute("SELECT * FROM artifacts WHERE artifact_id=? AND task_id=?",
-                              (artifact_id, task_id)).fetchone()
-        if artifact is None:
-            raise ValueError("review artifact does not belong to this task")
-        payload = json.loads(row["payload_json"])
-        producer = payload.get("producer_id")
-        if producer and producer == reviewer_id:
-            raise PermissionError("producer cannot independently review its own artifact")
-        target = "completed" if decision == "PASS" else ("blocked" if decision == "NOT_TESTED" else "rejected")
-        now = utc_now()
-        payload["status"] = target
-        payload.setdefault("review", []).append({
-            "artifact_id": artifact_id, "reviewer_id": reviewer_id,
-            "reviewer_role": reviewer_role, "decision": decision,
-            "evidence": evidence, "reviewed_at_utc": now})
-        db.execute("UPDATE tasks SET status=?,payload_json=?,updated_at=?,last_error=NULL WHERE task_id=?",
-                   (target, json.dumps(payload, sort_keys=True), now, task_id))
-        db.execute("INSERT INTO task_events (task_id,event_at,actor,from_status,to_status,detail) VALUES (?,?,?,?,?,?)",
-                   (task_id, now, reviewer_id, "review_required", target,
-                    json.dumps({"event":"independent_review","artifact_id":artifact_id,
-                                "decision":decision,"evidence":evidence}, sort_keys=True)))
-        db.execute("COMMIT")
-    except Exception:
-        db.execute("ROLLBACK")
-        raise
-    return get_task(db, task_id)
+    """Deprecated unsigned review path. Finalization requires a verified signature."""
+    raise PermissionError(
+        "unsigned review acceptance is disabled; use the signed-review finalization gate"
+    )
 
 
 def complete_validation_review(db: sqlite3.Connection, review_task_id: str,
@@ -350,80 +314,10 @@ def complete_validation_review(db: sqlite3.Connection, review_task_id: str,
                                reviewer_id: str, review_artifact_id: str,
                                content: str, provenance: list[str], decision: str,
                                evidence: str) -> dict[str, Any]:
-    """Atomically record a Validation task artifact and its decision on a target artifact."""
-    import hashlib
-    from runtime.role_contracts import require_independent_reviewer
-
-    if decision not in {"PASS", "FAIL", "NOT_TESTED"}:
-        raise ValueError("decision must be PASS, FAIL, or NOT_TESTED")
-    if not reviewer_id.strip() or not content.strip() or not provenance or not evidence.strip():
-        raise ValueError("reviewer, content, provenance, and evidence are required")
-    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
-    now = utc_now()
-    db.execute("BEGIN IMMEDIATE")
-    try:
-        review_row = db.execute("SELECT * FROM tasks WHERE task_id=?", (review_task_id,)).fetchone()
-        target_row = db.execute("SELECT * FROM tasks WHERE task_id=?", (target_task_id,)).fetchone()
-        artifact = db.execute("SELECT * FROM artifacts WHERE artifact_id=? AND task_id=?",
-                              (target_artifact_id, target_task_id)).fetchone()
-        if review_row is None or target_row is None:
-            raise KeyError(review_task_id if review_row is None else target_task_id)
-        if review_row["status"] != "in_progress" or review_row["agent_role"] != "validation":
-            raise ValueError("review task must be in_progress and assigned to validation")
-        if target_row["status"] != "review_required" or artifact is None:
-            raise ValueError("target task/artifact is not awaiting review")
-        review_payload = json.loads(review_row["payload_json"])
-        target_payload = json.loads(target_row["payload_json"])
-        require_independent_reviewer(
-            target_payload.get("agent_role", ""), "validation",
-            target_payload.get("producer_id", ""), reviewer_id
-        )
-        target_status = "completed" if decision == "PASS" else (
-            "rejected" if decision == "FAIL" else "blocked"
-        )
-        db.execute("""INSERT INTO artifacts
-          (artifact_id,task_id,created_at,content,content_sha256,provenance_json)
-          VALUES (?,?,?,?,?,?)""",
-          (review_artifact_id, review_task_id, now, content, digest,
-           json.dumps(provenance, sort_keys=True)))
-        target_payload["status"] = target_status
-        target_payload.setdefault("review", []).append({
-            "artifact_id": target_artifact_id,
-            "review_artifact_id": review_artifact_id,
-            "reviewer_id": reviewer_id,
-            "reviewer_role": "validation",
-            "decision": decision,
-            "evidence": evidence,
-            "reviewed_at_utc": now,
-        })
-        review_payload["status"] = "completed"
-        review_payload.setdefault("output_artifact_ids", []).append(review_artifact_id)
-        review_payload["review_decision"] = decision
-        review_payload["reviewed_target_task_id"] = target_task_id
-        db.execute("""UPDATE tasks SET status=?,payload_json=?,updated_at=?,last_error=NULL
-          WHERE task_id=?""",
-          (target_status, json.dumps(target_payload, sort_keys=True), now, target_task_id))
-        db.execute("""UPDATE tasks SET status='completed',payload_json=?,updated_at=?,
-          lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
-          (json.dumps(review_payload, sort_keys=True), now, review_task_id))
-        db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,?,?,?)""",
-          (target_task_id, now, reviewer_id, "review_required", target_status,
-           json.dumps({"event":"independent_review","artifact_id":target_artifact_id,
-                       "review_artifact_id":review_artifact_id,"decision":decision,
-                       "evidence":evidence}, sort_keys=True)))
-        db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,'in_progress','completed',?)""",
-          (review_task_id, now, reviewer_id,
-           json.dumps({"event":"validation_task_completed","target_task_id":target_task_id,
-                       "review_artifact_id":review_artifact_id,"decision":decision}, sort_keys=True)))
-        db.execute("COMMIT")
-    except Exception:
-        db.execute("ROLLBACK")
-        raise
-    return get_task(db, review_task_id)
+    """Deprecated unsigned review path. Validation workers may only prepare reports."""
+    raise PermissionError(
+        "unsigned validation completion is disabled; use the signed-review finalization gate"
+    )
 
 
 def enqueue_handoff(db: sqlite3.Connection, parent_task_id: str,
