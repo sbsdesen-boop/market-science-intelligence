@@ -122,3 +122,31 @@ Use Binance Spot 5m/15m candles from 2025-03-01 00:00 UTC through 2025-03-04 00:
 - exit-risk and re-entry replay, including false positives and cost sensitivity.
 
 Keep the historical >=20% event label separate from the continuous movement-candidate detector.
+
+
+## 4A. Binance 5m inspection — early +1% crossings and impulse timing
+
+A separate bounded Binance Spot `5m` pull covered 2025-03-01 00:00 UTC through the 2025-03-03 00:00 UTC boundary for all four symbols. It returned 577 rows per symbol (288 event-day bars plus the prior day and the inclusive boundary candle). The previous UTC daily close was taken from the 2025-03-01 23:55 UTC candle close.
+
+First event-day close crossing each cumulative return level versus the previous UTC daily close:
+
+| Asset | First +1% close | First +5% close | First +10% close | First +20% close |
+|---|---|---|---|---|
+| ADA | 02:05 UTC (+1.05%) | 15:25 (+12.04%) | 15:25 (+12.04%) | 15:30 (+22.86%) |
+| SOL | 00:45 UTC (+1.23%) | 15:25 (+5.72%) | 15:35 (+11.88%) | 16:35 (+24.71%) |
+| XRP | 01:55 UTC (+1.07%) | 15:25 (+8.82%) | 15:30 (+14.63%) | 15:40 (+21.48%) |
+| BTC | 15:30 UTC (+1.70%) | 16:35 (+6.45%) | 23:00 (+10.03%) | Not reached |
+
+The early +1% crossings for ADA, SOL and XRP occurred many hours before the 15:25 UTC impulse. Before the 15:00 UTC hourly candle closed, ADA had retreated from its first +1% close (0.6662) to the 14:00 hourly close (0.6476), a -2.79% change; SOL had retreated from 145.42 to 140.76, -3.20%; XRP moved from 2.2151 to 2.2263, +0.51%. These are useful early-candidate / possible false-positive observations, not evidence that +1% is a signal threshold.
+
+For the first 5m bar crossing +5%, base volume compared with the median base volume of the preceding 12 five-minute bars (a rolling 60-minute comparison, not time-of-day-adjusted RVOL) was:
+- ADA: 187.10x
+- SOL: 85.12x
+- XRP: 57.94x
+- BTC: 2.68x
+
+At exactly 15:00 UTC, the five-minute bar volume ratios versus the preceding 12-bar median were only 0.80x ADA, 0.84x SOL, 1.68x XRP and 1.66x BTC. The main ADA/SOL/XRP volume expansion therefore becomes visible later in the 15:00–16:00 UTC hour, not in its first 5-minute candle.
+
+**Interpretation:** the 5m inspection sharpens the event clock: three altcoins had modest +1% crossings hours before the main impulse, then ADA and SOL gave those early gains back; the strong shared expansion begins around 15:25 UTC. A detector that simply fires on +1% would be exposed to early noise. The discriminating evidence, if any, must be found in the evolving volume/range/relative-strength structure and tested against matched ordinary controls.
+
+This remains descriptive. The 60-minute rolling median is not a time-of-day baseline; no signal rule, alert threshold, entry/exit performance or net-of-cost result is claimed.
