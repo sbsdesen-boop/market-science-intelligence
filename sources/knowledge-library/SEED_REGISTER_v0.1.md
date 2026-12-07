@@ -53,3 +53,22 @@ A source record may move from candidate to screened only after:
 - a reviewer other than the extractor checks the citation and summary.
 
 No source in this seed register is yet accepted as empirical evidence for a crypto-market signal.
+
+
+## Canonical source-registry crosswalk (2026-12-07)
+
+The following MSI source IDs were added to `sources/registry/sources.json`. They remain `candidate_unreviewed`; this crosswalk does not verify their contents, exact dates, reuse rights, or bibliographic metadata.
+
+| Seed register ID | Canonical registry ID | Current state |
+|---|---|---|
+| MSI-KNOW-001 | SRC-SIMONS-TESTIMONY-001 | candidate_unreviewed |
+| MSI-KNOW-002 | SRC-MIT-SIMONS-001 | candidate_unreviewed |
+| MSI-KNOW-003 | SRC-SIMONS-FOUNDATION-001 | candidate_unreviewed |
+| MSI-KNOW-004 | SRC-BAILEY-POBO-001 | candidate_unreviewed |
+| MSI-KNOW-005 | SRC-BAILEY-BOF-001 | candidate_unreviewed |
+| MSI-KNOW-006 | SRC-LOPEZDEPRADO-BOOK-001 | candidate_unreviewed |
+| MSI-KNOW-007 | SRC-HARRIS-BOOK-001 | candidate_unreviewed |
+| MSI-KNOW-008 | SRC-CHAN-BOOK-001 | candidate_unreviewed |
+| MSI-KNOW-009 | SRC-ZUCKERMAN-BOOK-001 | candidate_unreviewed |
+
+Next Knowledge tasks should verify each record's exact title, authors/speaker, publication or interview date, primary/secondary classification, current access/reuse terms, and a page/section/timecode locator. Until that work is reviewed, these records are discovery leads only.
