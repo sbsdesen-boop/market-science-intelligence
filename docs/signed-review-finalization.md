@@ -106,8 +106,8 @@ mandatory.
 - No real reviewer key is provisioned.
 - No private-key generation, custody, rotation, revocation ceremony, or identity
   proof workflow is provided by this code change.
-- No dedicated operator CLI or UI for signing/finalization is provided yet;
-  the current gate is a Python API.
+- No automated key provisioning, private-key custody, rotation, revocation,
+  or independent identity-proof ceremony is implemented.
 - Human review must remain outside the Validation worker. Validation produces
   a report but cannot sign or finalize it.
 - Validation scope remains structural integrity and evidence linkage only;
