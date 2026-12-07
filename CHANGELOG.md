@@ -1,3 +1,12 @@
+## 2026-12-07 — Continuous movement detection and lifecycle protocol
+- Clarified that the historical UTC daily close-to-close >=20% rule is a large-move case label only, not a minimum movement-detection or hypothetical-entry threshold.
+- Adopted a lifecycle research model: WATCH → MOVEMENT_CANDIDATE → HYPOTHETICAL_IN_POSITION → WEAKENING_OR_EXIT_RISK → WATCH_AFTER_EXIT → REENTRY_CANDIDATE.
+- Separated entry and exit hypotheses; re-entry requires a fresh candidate and independent evidence.
+- Added multi-timeframe, volatility-normalized movement research and explicit false-positive, missed-move, detection-delay, premature-exit and re-entry-churn evaluation tasks.
+- Recorded the project owner's +1%, +9.72% and +2.11% example as illustrative only, not as a verified market event or threshold.
+- Updated the Phase 1 MSI task ledger with MR-P1-010 through MR-P1-014. No live execution or OKX CryptoScalp Pro integration is authorized.
+- Added the protocol report. Raw restricted datasets and derivative historical feeds are not uploaded.
+
 # Changelog
 
 ## 2026-12-07 — ADA/SOL/XRP 2025-03-02 event cluster initial audit
