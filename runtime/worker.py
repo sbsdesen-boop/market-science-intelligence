@@ -14,6 +14,7 @@ from typing import Callable
 
 from runtime.role_contracts import require_role
 from runtime.task_queue import connect, claim_next, complete_with_artifact, transition
+from runtime.validation import run_independent_review
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,10 @@ def run_once(db_path: str, worker_id: str, worker_role: str,
                     "reason": "task_type_missing"}
         try:
             require_role(worker_role, task_type)
+            if task_type == "INDEPENDENT_REVIEW":
+                if worker_role != "validation":
+                    raise PermissionError("INDEPENDENT_REVIEW is restricted to validation")
+                return run_independent_review(db, task_row, payload, worker_id)
             handler = handlers.get(task_type)
             if handler is None:
                 raise LookupError(f"no reviewed handler registered for {task_type}")
@@ -84,9 +89,10 @@ def main() -> int:
     role = load_worker_identity(args.config, args.worker_id)
     # Import after WorkerOutput is defined; the handler module imports this type.
     from runtime.handlers import HANDLERS
+    from runtime.role_contracts import ROLE_CONTRACTS
     allowed = {
         task_type: handler for task_type, handler in HANDLERS.items()
-        if task_type in __import__("runtime.role_contracts", fromlist=["ROLE_CONTRACTS"]).ROLE_CONTRACTS[role].may_execute
+        if task_type in ROLE_CONTRACTS[role].may_execute
     }
     result = run_once(args.db, args.worker_id, role, handlers=allowed)
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
