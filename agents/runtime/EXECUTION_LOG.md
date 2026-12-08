@@ -19,3 +19,14 @@ Append new entries; do not rewrite prior entries.
 - Validation task `TASK-MR001-VAL`: queued; independent reviewer is still required. This assistant session will not self-certify its own research as independent.
 - Advisor task `TASK-MR001-ADV`: queued behind independent validation.
 - Confirmed terms boundary: private, non-production historical research/backtesting is the maintainer-clarified permitted category; live proprietary trading execution, commercial order generation, compensated signal distribution and commercial product integration are outside the stated permission. Broader use remains blocked pending written licensing clarification.
+
+## 2026-12-08 — Market role bounded metadata pass
+- Actor: supervised Market Universe & OHLCV role invocation.
+- Official Binance Public Data README and official downloader README reviewed.
+- Artifact added: `reports/WF-MR-001_MARKET_COVERAGE_METADATA.md` (commit `2919bc3d2e760b3b0e79838b5327b59c7a8d87ad`).
+- Queue record updated in commit `7423d9fd058055b31a8de368c361fbaa577cd392`; Market task remains `in_progress`, not completed.
+- Confirmed: documented daily/monthly organization; Spot, USD-M and COIN-M separation; sibling CHECKSUM files; correction/update history; Spot microsecond timestamp boundary from 2025-01-01.
+- Not tested: full object-index crawl, file-level manifest, symbol/date coverage, delisted-symbol inventory.
+- Evidence grade: E2 for official documentation structure only.
+- No bulk archive payloads downloaded.
+- Next action: obtain reproducible read-only object listing and bounded market-type samples; then request independent validation.
