@@ -654,3 +654,63 @@ B. In the research environment: resolve an explicitly permitted source route for
 C. Only after A or an independently sufficient alternative source route and B are evidenced, close Phase 0.3 with a signed-off bounded-scope decision and formally open Phase 1.
 
 No OKX CryptoScalp Pro changes or integration. No raw data redistribution.
+
+
+## Kraken BTC/USD focused verification — archive checksums and REST semantics (2026-12-08)
+
+### Official archive integrity metadata
+
+Kraken's official OHLCVT support article enumerates exactly five ordered parts, `.part00` through `.part04`, each described as approximately 2 GB. Its Windows concatenation order is 00, 01, 02, 03, 04. The official per-part SHA-256 manifest is now readable and has been checked against the three hashes previously reported by the project owner:
+
+| Part | Official SHA-256 | Comparison with user-reported hash |
+|---|---|---|
+| part00 | `12ce809a0cc12c421f9bb871434f71eca8b3c258cb194efae258318a683b9491` | MATCH |
+| part01 | `7086e1915e79b5157fae05978ca9603da7f918a091652b5fdedda7d7a53d03ee` | MATCH |
+| part02 | `880fcf84e177e50ca946f3f5cb6d57c721a4950853ca1bf6bdde526896013cc7` | MATCH |
+| part03 | `3fa1fdfbb94c5a3cc861068a11b5c309502a8ac8da0f4c6f091c5a2968451157` | Not locally checked |
+| part04 | `db2c8b80c92a2e09b3f71f464b0b55574bd56c645d2560169dbbe4887b9c00eb` | Not locally checked |
+
+The three MATCH results establish that the owner-reported hash strings exactly equal Kraken's published expected hashes; they do **not** establish that the local files currently present on the user's computer hash to those values. This agent cannot access the user's Windows E: drive and has not recomputed any local file hash. No missing part was downloaded; no files were concatenated or extracted.
+
+Kraken publishes the assembled ZIP SHA-256 as `bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7`. Exact byte sizes for each part are not stated in the official article or checksum manifest; only “approximately 2 GB” is documented. Do not infer exact sizes from that phrase. Full archive coverage is through 2026-09-30.
+
+### BTC/USD OHLCVT semantics and daily boundary
+
+The official OHLCVT article documents headerless CSV rows as `timestamp, open, high, low, close, volume, trades`; timestamps are Unix/POSIX epoch values, prices are in quote-asset units, volume is quantity in the base asset, and trades is the number of individual trades. Only intervals containing trades are emitted; missing archive rows represent no-trade intervals and are not zero-filled. The archive offers 1440-minute intervals.
+
+The project's Kraken Support ticket #23755644 response, supplied by the owner, specifically states that BTC/USD 1440-minute candles are UTC-aligned. This is treated as **SUPPORTED** owner-supplied provider correspondence, not independently authenticated identity evidence or a direct payload-level test. It is scoped only to BTC/USD 1440-minute candles; it is not generalized to other Kraken pairs, intervals, products or market types.
+
+### Public REST OHLC endpoint: documented behavior
+
+Kraken's official REST OHLC documentation states:
+- `interval=1440` is supported.
+- Response candle timestamps are Unix seconds (the example payload uses a 10-digit epoch value); do not confuse this with the separate Trades endpoint's nanosecond `since` cursor.
+- The response contains up to 720 most recent committed candles plus one always-present current, uncommitted candle (up to 721 total). Older history cannot be paged into view.
+- `since` is an integer Unix timestamp; it returns entries starting at or after that time only within the latest available window. It is intended for polling using the previous response's `last` value, not for bypassing the 720-committed-candle history limit.
+- A no-trade interval is explicitly represented with count=0, OHLC equal to the previous close, and VWAP/volume=0. This differs from the downloadable archive, where no-trade intervals are omitted.
+
+A small live REST payload was not retained or admitted as a research sample in this run. The endpoint is suitable for a bounded recent read-only smoke test, but its final row must be excluded from completed-day calculations until the interval has closed and a later response confirms it as committed. REST history alone cannot validate long historical coverage.
+
+### Cross-source comparison protocol
+
+Keep these instruments as separate venue/market-family series:
+1. Kraken BTC/USD Spot.
+2. Binance BTCUSDT Spot.
+3. Binance BTCUSDT USDⓈ-M perpetual.
+4. Binance BTCUSD_PERP COIN-M perpetual.
+5. Massive X:BTCUSD, with its instrument/feed definition recorded before comparison.
+
+Compare only matching UTC daily dates and completed daily closes. Do not equate spot and perpetual markets, quote currencies, contract specifications, settlement conventions, or Massive's feed definition. Compare close prices/returns only after confirming the same UTC boundary and valid date coverage. Do not compare volume as though units or market scope were interchangeable: Kraken OHLCVT volume is BTC base quantity; Binance Spot kline fields distinguish base and quote volume; derivatives and Massive volume fields require their own contract/feed semantics.
+
+### Evidence classification and gate
+
+- **CONFIRMED:** Kraken's official five-part list/order; published part00–part04 SHA-256 values; assembled ZIP SHA-256; documented OHLCVT schema, epoch timestamp, base-volume and trade-count meanings, archive no-trade omission; REST 720 committed-candle limit, current uncommitted row, since behavior and explicit no-trade zero-count representation.
+- **SUPPORTED:** owner-supplied Kraken Support ticket #23755644 statement that BTC/USD 1440-minute candles align to UTC days; owner-reported part00–part02 hash strings match Kraken's official manifest exactly.
+- **UNRESOLVED:** actual current local part00–part02 bytes and their sizes; whether part03/part04 are present locally; local hash verification of all five parts; assembled ZIP checksum; inspection of BTC/USD 1440-minute rows; direct payload confirmation of UTC day boundaries; any date-matched close comparison with Binance Spot, USDⓈ-M, COIN-M or Massive. No cross-source price/volume dataset was acquired in this run.
+
+Official sources:
+- https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data
+- https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt
+- https://docs.kraken.com/api-reference/market-data/get-ohlc-data
+
+Scope remains private personal research under the user-supplied support clarification. No third-party distribution, public data service or commercial use is proposed. No OKX CryptoScalp Pro changes.
