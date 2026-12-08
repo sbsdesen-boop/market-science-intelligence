@@ -387,3 +387,23 @@ After the run, inspect the console result and both reports. The R0 inventory is 
 - The merged R0 now validates each ZIP member's CRC during the same decompression stream used to calculate that member's SHA-256; separate `ZipFile.testzip()` pass removed. Regression test confirms no separate pass.
 - Ready to run the approved tool once against the user's local ZIP, subject to local path checks. Assistant has not accessed or modified the local archive.
 - Expected outputs remain `kraken_archive_inventory.json` and `kraken_archive_members.csv`. R0 still inventories structure/checksums only; it does not establish candle completeness, timestamp gaps, or delisted-market universe completeness. A separate schema-aware OHLCVT coverage audit follows from these reports.
+
+
+## 17. 2026-12-07 MSI daily report — bounded BTC cross-provider sample
+
+- Added `reports/BTC_DAILY_CROSS_PROVIDER_COMPARISON_2026-12-07.md` from the owner-supplied MSI daily report.
+- Recorded four separate series: Binance Spot BTCUSDT, Binance USDⓈ-M BTCUSDT perpetual, Binance COIN-M BTCUSD_PERP perpetual, and Massive X:BTCUSD.
+- The reported sample was retrieved 2026-12-07 05:14 UTC and used completed 4, 5 and 6 December UTC daily candles only; the incomplete 7 December candle was excluded.
+- Owner-reported close-to-close returns:
+  - 4→5 Dec: Spot -5.32%, USDⓈ-M -5.31%, COIN-M -5.20%, Massive -5.30%.
+  - 5→6 Dec: Spot +7.78%, USDⓈ-M +7.75%, COIN-M +7.79%, Massive +7.83%.
+- The report states Spot–Massive close-level differences of approximately 0.156%, 0.133%, and 0.082% across the three dates. This is recorded as a small-sample descriptive observation only.
+- Evidence grade retained as E2. Raw provider payloads, exact close values/timestamps and calculation code were not attached for independent reproduction; do not upgrade to E3.
+- No +20% BTC daily close-to-close event was reported in those two intervals. This is strictly BTC/two-interval scope, not a market-wide conclusion.
+- Timestamp warning retained: Binance REST defaults to millisecond timestamps; Binance Vision Spot archives use microseconds for data from 2025-01-01 onward according to the owner report. Never merge these paths without explicit unit handling.
+- Volume comparison was not performed; volume units/methodology remain provider- and contract-specific.
+- Binance Vision archive rights gate remains HOLD; no ZIP/checksum content download. Massive's three-day successful sample does not prove general historical entitlement.
+- Social attention hypothesis `HYP-2026-001` remains E0: no social dataset collected or test run. `no_accessible_accounts` for advertising data is not evidence that the user has no account.
+- Historical instrument universe and rights remain the next Phase 0.3 priority: separate Spot/USDⓈ-M/COIN-M inventories; investigate FTTUSDT/SNTUSDT listing/delisting chronology; resolve COIN-M prefixes; do not treat the 3,750 Spot folder-name count as a complete historical universe.
+- Owner-reported prior commits: comparison report `16c8466`; CHANGELOG `8d6f30c`. These identifiers are provenance notes, not independently inspected commits in this update.
+- Phase 0.3 remains OPEN. No OKX CryptoScalp Pro or trading-execution integration/change.
