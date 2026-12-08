@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parents[1]
+REPO = ROOT.parent
 QUEUE_DIR = ROOT / "queue"
 SCHEMA_PATH = REPO / "schemas" / "agent-queue.schema.json"
 LOG_PATH = ROOT / "RUNNER_STATUS.md"
