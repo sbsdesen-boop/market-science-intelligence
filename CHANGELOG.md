@@ -123,3 +123,13 @@
 - Opened MR-P1-020 (issue #9) for source registry, literature extraction, citations and hypothesis linkage.
 - Recorded copyright/source-rights limits and explicit no-OKX/no-automated-orders boundaries.
 - Design and issue creation are complete; no persistent autonomous agents are claimed to be deployed.
+
+
+## 2026-12-08 — Bounded cross-sectional crypto scan
+- Snapshotted Binance exchange metadata separately: Spot 3,763 symbols (1,387 TRADING), USDⓈ-M 965 (822 TRADING), COIN-M 30 (30 TRADING). Counts are current metadata only, not historical coverage.
+- Queried Massive grouped crypto daily responses for 2026-12-05 and 2026-12-06: 363 and 383 returned USD-pair rows, with 356 matched tickers.
+- Found 6 Massive-only close-to-close >=20% candidates and 43 intraday-high >=20% candidates among matched provider rows; neither set is a complete-market census or independently verified case list.
+- WOO was above +20% close-to-close in both Massive X:WOOUSD (+30.81%) and Binance Spot WOOUSDT (+25.94%) on 2026-12-06; preserved the material magnitude discrepancy and USD/USDT distinction. Status: cross-provider corroborated candidate, not E3.
+- BTC 2026-12-04/05, 05/06 and 06/07 close-to-close returns remained below +20% across Spot, USDⓈ-M and COIN-M.
+- Recorded current Binance 24h ticker row counts separately from UTC daily labels; no rolling-window values were used for +20% event verification.
+- Added report; no raw provider payloads were committed. No paid access, permissions, orders, campaigns, Momentum Radar or OKX CryptoScalp Pro changes.
