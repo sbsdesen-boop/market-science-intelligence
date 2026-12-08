@@ -387,3 +387,21 @@ After the run, inspect the console result and both reports. The R0 inventory is 
 - The merged R0 now validates each ZIP member's CRC during the same decompression stream used to calculate that member's SHA-256; separate `ZipFile.testzip()` pass removed. Regression test confirms no separate pass.
 - Ready to run the approved tool once against the user's local ZIP, subject to local path checks. Assistant has not accessed or modified the local archive.
 - Expected outputs remain `kraken_archive_inventory.json` and `kraken_archive_members.csv`. R0 still inventories structure/checksums only; it does not establish candle completeness, timestamp gaps, or delisted-market universe completeness. A separate schema-aware OHLCVT coverage audit follows from these reports.
+
+
+## 18. 2026-12-08 09:51 UTC — daily partial OKX market snapshot
+
+- Added `reports/MOMENTUM_RADAR_DAILY_MARKET_RESEARCH_2026-12-08.md` from the owner-supplied daily research report.
+- Coverage is explicitly PARTIAL; observation is a ranking snapshot, not a complete market scan.
+- Reported OKX Spot rolling-24h leaders: ZETA +107.33%, ACE +85.14%, APE +22.34%, ZK +22.21%, GRVT +21.39%; CP +16.82%, PONS +15.46%. Prices and turnover were retained in the daily report.
+- Reported USDT-margined derivatives leaders: ZETAUSDT +66.17%, EDENUSDT +43.65%, AZTECUSDT +31.63%, ZKUSDT +25.40%, HUSDT +23.54%, GRVTUSDT +23.12%, PIEVERSEUSDT +17.87%. Regional quote-specific UM observations are kept separate and not averaged.
+- BTC/macro snapshot values and provider variation in BTC dominance are transcribed as reported, not independently reproduced.
+- No raw OHLCV or ranking payloads were attached. All numerical ranking observations remain owner-reported snapshot evidence; no UTC daily close-to-close or intraday +20% case is newly verified.
+- ZETA and ACE are strong rolling-24h movement candidates only. No Radar first-detection timestamp/price or pre-breakout RVOL/compression evidence exists in this report; early-capture success is NOT demonstrated.
+- Existing records must be updated rather than duplicated: NES (reported Spot -10.25%, derivatives -15.20%), ACE (prior case ID unresolved), PONS, PIEVERSE, INIT, SSV, MMT MR-001, IRYS MR-002, SENT, YB, WIN. ACE identity must be matched before creating any new case.
+- Failure labels for MMT, BIGTIME, MOVE and BLUR remain unchanged without new time-series evidence.
+- No measured compression/RVOL/volume acceleration/order-book absorption/structure shift/BTC-relative strength/MFE/MAE/exit-protection metrics. No time-matched primary catalyst or social data test. Social-attention hypothesis is not advanced.
+- No infrastructure progress is claimed. Phase 0.1 local SQLite read-only audit remains pending. Phase 0.3 historical/source validation remains open; Kraken XBT/USD checksum/manifest gate remains pending.
+- Next single market-data priority: retrieve NES OKX history-candles at 5m/15m/1h/4h and reconstruct the prior candidate window. ACE/ZETA are next comparison group; then verify Spot/SWAP/delivery-FUTURES coverage separately and compare failed cases MMT/BIGTIME/MOVE/BLUR.
+- No trading, execution, or OKX CryptoScalp Pro changes/integration.
+- Evidence discipline: this record transcribes owner-supplied values. It is not an independent API reproduction.
