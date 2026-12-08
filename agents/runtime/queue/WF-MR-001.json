@@ -15,32 +15,16 @@
       "question": "What exact Binance Vision archive paths, products, intervals, date bounds, evidence outputs and approval gates are in scope?",
       "scope": "Metadata-only, read-only source audit. No bulk data acquisition and no inference that public availability grants reuse rights.",
       "depends_on": [],
-      "allowed_source_classes": [
-        "repository_records",
-        "official_provider_documentation",
-        "official_terms"
-      ],
-      "acceptance_criteria": [
-        "Scope and exclusions are explicit",
-        "Each downstream task has a single owner and dependency",
-        "Rights and independent-review gates are explicit"
-      ],
+      "allowed_source_classes": ["repository_records", "official_provider_documentation", "official_terms"],
+      "acceptance_criteria": ["Scope and exclusions are explicit", "Each downstream task has a single owner and dependency", "Rights and independent-review gates are explicit"],
       "expected_artifact": "reports/WF-MR-001_SCOPE_AND_GATES.md",
       "status": "completed",
       "created_at_utc": "2026-12-08T00:00:00Z",
       "updated_at_utc": "2026-12-08T12:15:00Z",
-      "approval_gates": [
-        "No bulk download",
-        "No paid access",
-        "No credentials or external writes"
-      ],
+      "approval_gates": ["No bulk download", "No paid access", "No credentials or external writes"],
       "evidence_grade": "E2",
-      "output_artifact_ids": [
-        "reports/WF-MR-001_SCOPE_AND_GATES.md"
-      ],
-      "limitations": [
-        "No full archive/object index crawl performed."
-      ],
+      "output_artifact_ids": ["reports/WF-MR-001_SCOPE_AND_GATES.md"],
+      "limitations": ["No full archive/object index crawl performed."],
       "unresolved_questions": []
     },
     {
@@ -52,37 +36,18 @@
       "title": "Verify source identity and terms status",
       "question": "What official Binance Vision source locations, product documentation, terms and access conditions can be verified?",
       "scope": "Official documentation and metadata only; distinguish reachable, metadata_checked, terms_review_pending and approved_for_research.",
-      "depends_on": [
-        "TASK-MR001-ORCH"
-      ],
-      "allowed_source_classes": [
-        "official_provider_documentation",
-        "official_terms",
-        "repository_records"
-      ],
-      "acceptance_criteria": [
-        "Canonical URLs and retrieval timestamps recorded",
-        "Terms status is explicit and evidence-backed",
-        "Unknown or ambiguous permissions remain pending"
-      ],
+      "depends_on": ["TASK-MR001-ORCH"],
+      "allowed_source_classes": ["official_provider_documentation", "official_terms", "repository_records"],
+      "acceptance_criteria": ["Canonical URLs and retrieval timestamps recorded", "Terms status is explicit and evidence-backed", "Unknown or ambiguous permissions remain pending"],
       "expected_artifact": "reports/WF-MR-001_SOURCE_PROVENANCE.md",
       "status": "completed",
       "created_at_utc": "2026-12-08T00:00:00Z",
       "updated_at_utc": "2026-12-08T12:15:00Z",
-      "approval_gates": [
-        "Rights approval required before any bulk acquisition"
-      ],
+      "approval_gates": ["Rights approval required before any bulk acquisition"],
       "evidence_grade": "E2",
-      "output_artifact_ids": [
-        "reports/WF-MR-001_SOURCE_PROVENANCE.md"
-      ],
-      "limitations": [
-        "Maintainer issue response is not a bespoke legal agreement.",
-        "No legal opinion offered."
-      ],
-      "unresolved_questions": [
-        "Any intended use outside private non-production research requires written licensing clarification."
-      ]
+      "output_artifact_ids": ["reports/WF-MR-001_SOURCE_PROVENANCE.md"],
+      "limitations": ["Maintainer issue response is not a bespoke legal agreement.", "No legal opinion offered."],
+      "unresolved_questions": ["Any intended use outside private non-production research requires written licensing clarification."]
     },
     {
       "task_id": "TASK-MR001-MKT",
@@ -93,33 +58,18 @@
       "title": "Audit archive discoverability and market coverage metadata",
       "question": "Can file-level availability, checksum/correction signals, historical symbols and delisting scope be established without downloading the bulk archive?",
       "scope": "Read-only metadata inventory. Separate Spot, margin, swap and futures; preserve symbol, quote, interval and date semantics.",
-      "depends_on": [
-        "TASK-MR001-ORCH",
-        "TASK-MR001-KNOW"
-      ],
-      "allowed_source_classes": [
-        "official_archive_metadata",
-        "official_exchange_documentation"
-      ],
-      "acceptance_criteria": [
-        "File paths and date ranges are recorded where verifiable",
-        "Historical symbol/delist limitations are documented",
-        "No unsupported completeness claim is made"
-      ],
+      "depends_on": ["TASK-MR001-ORCH", "TASK-MR001-KNOW"],
+      "allowed_source_classes": ["official_archive_metadata", "official_exchange_documentation"],
+      "acceptance_criteria": ["File paths and date ranges are recorded where verifiable", "Historical symbol/delist limitations are documented", "No unsupported completeness claim is made"],
       "expected_artifact": "reports/WF-MR-001_MARKET_COVERAGE_METADATA.md",
       "status": "in_progress",
       "created_at_utc": "2026-12-08T00:00:00Z",
-      "updated_at_utc": "2026-12-08T12:15:00Z",
-      "approval_gates": [
-        "No bulk download",
-        "Provider/market-type semantics preserved"
-      ],
+      "updated_at_utc": "2026-12-08T15:20:00Z",
+      "approval_gates": ["No bulk download", "Provider/market-type semantics preserved"],
       "evidence_grade": "E2",
-      "output_artifact_ids": [],
-      "limitations": [
-        "File-level archive index and historical delisted-symbol coverage not yet audited."
-      ],
-      "unresolved_questions": []
+      "output_artifact_ids": ["reports/WF-MR-001_MARKET_COVERAGE_METADATA.md"],
+      "limitations": ["Official documentation reviewed, but object-index crawl and file-level manifest are not completed.", "No per-symbol date coverage or delisted-symbol inventory established."],
+      "unresolved_questions": ["Can the official object listing be queried reproducibly and sampled by market type?"]
     },
     {
       "task_id": "TASK-MR001-VAL",
@@ -130,27 +80,14 @@
       "title": "Independently review pilot evidence and claims",
       "question": "Are source, terms, coverage and checksum claims reproducible and appropriately limited?",
       "scope": "Independent review of source and market artifacts; reviewer must not be the originating analyst.",
-      "depends_on": [
-        "TASK-MR001-KNOW",
-        "TASK-MR001-MKT"
-      ],
-      "allowed_source_classes": [
-        "official_provider_documentation",
-        "official_archive_metadata",
-        "pilot_artifacts"
-      ],
-      "acceptance_criteria": [
-        "Reproduction steps are recorded",
-        "Unsupported claims are rejected or downgraded",
-        "PASS/FAIL/NOT TESTED is assigned per gate"
-      ],
+      "depends_on": ["TASK-MR001-KNOW", "TASK-MR001-MKT"],
+      "allowed_source_classes": ["official_provider_documentation", "official_archive_metadata", "pilot_artifacts"],
+      "acceptance_criteria": ["Reproduction steps are recorded", "Unsupported claims are rejected or downgraded", "PASS/FAIL/NOT TESTED is assigned per gate"],
       "expected_artifact": "reports/WF-MR-001_INDEPENDENT_REVIEW.md",
       "status": "queued",
       "created_at_utc": "2026-12-08T00:00:00Z",
       "updated_at_utc": null,
-      "approval_gates": [
-        "Independent reviewer required"
-      ],
+      "approval_gates": ["Independent reviewer required"],
       "evidence_grade": "NOT_ASSESSED",
       "output_artifact_ids": [],
       "limitations": [],
@@ -165,24 +102,14 @@
       "title": "Prepare evidence-bounded pilot decision brief",
       "question": "What is established, unresolved and the next justified research step after the pilot audit?",
       "scope": "Use only outputs reviewed by the independent validation gate.",
-      "depends_on": [
-        "TASK-MR001-VAL"
-      ],
-      "allowed_source_classes": [
-        "reviewed_pilot_artifacts"
-      ],
-      "acceptance_criteria": [
-        "Confirmed facts, hypotheses and unknowns are separated",
-        "Coverage and rights limitations are explicit",
-        "No trading instructions are produced"
-      ],
+      "depends_on": ["TASK-MR001-VAL"],
+      "allowed_source_classes": ["reviewed_pilot_artifacts"],
+      "acceptance_criteria": ["Confirmed facts, hypotheses and unknowns are separated", "Coverage and rights limitations are explicit", "No trading instructions are produced"],
       "expected_artifact": "reports/WF-MR-001_DECISION_BRIEF.md",
       "status": "queued",
       "created_at_utc": "2026-12-08T00:00:00Z",
       "updated_at_utc": null,
-      "approval_gates": [
-        "Validation gate must be complete"
-      ],
+      "approval_gates": ["Validation gate must be complete"],
       "evidence_grade": "NOT_ASSESSED",
       "output_artifact_ids": [],
       "limitations": [],
