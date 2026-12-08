@@ -3,6 +3,7 @@ name: MSI Agent Queue Runner
 on:
   push:
     branches:
+      - main
       - runtime/supervised-agent-queue-v1
     paths:
       - "agents/runtime/queue/**"
