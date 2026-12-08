@@ -125,3 +125,32 @@ Literatür taramaları kripto piyasa mikro yapısı, likidite, volatilite yayıl
 - Her bulgu kaynak, zaman, yöntem, belirsizlik ve kapsamla birlikte sunulur.
 
 **İlke:** DATA BEFORE INTERPRETATION • HYPOTHESIS BEFORE TESTING • WINNERS AND FAILURES TOGETHER
+
+
+## 13. Genişletilmiş öğrenme alanı: web, metin, görsel ve çoklu kaynak
+
+Web araması yalnızca metin araması değildir. Görseller, diyagramlar, grafikler, şemalar, açık veri portalları, teknik dokümantasyon, ansiklopediler, kitap katalogları, akademik yayınlar, arşivler ve diğer erişilebilir kaynaklar öğrenme ve araştırma keşfi için kullanılabilir.
+
+Bu kaynaklar otorite veya değişmez doğru olarak kabul edilmez. Her kaynak eleştirel süzgeçten geçirilir:
+- Kaynağın kimliği, uzmanlığı, amacı, tarihi, sürümü ve bağlamı.
+- Birincil kanıt mı, ikincil yorum mu, popüler anlatım mı?
+- Veri ve yöntem şeffaf mı; örneklem ve sınırlılıklar neler?
+- Başka bağımsız kaynaklar destekliyor mu, çelişiyor mu?
+- Görselin açıklaması, ölçeği, eksenleri, veri kaynağı ve üretim yöntemi doğrulanabiliyor mu?
+- Görsel/şema kavramsal öğrenme için mi kullanılacak, yoksa yeniden yayımlanacak mı?
+
+Görseller bilimsel kavramları anlamak, süreçleri karşılaştırmak, mekanizma hipotezleri geliştirmek ve kendi özgün şemalarımızı tasarlamak için incelenebilir. Bir görselin internette bulunması veya arama sonucunda görünmesi, onu kopyalama/yeniden dağıtma izni vermez. Yeniden kullanım gerekirse dosyanın asıl kaynağı, lisansı, izinleri ve atıf koşulları ayrı incelenir. Öğrenme notlarında bağlantı ve bibliyografik atıf tercih edilir; görselin kendisini arşive almak zorunlu değildir.
+
+## 14. Kullanıcı çalışma ilkesi ve uygulama disiplini
+
+Kullanıcının açık çalışma niyeti: kaynakları ve görselleri öğrenmek, sorgulamak, karşılaştırmak ve geliştirmek için kullanmak; hiçbir kaynağı sorgulanamaz otorite saymamak; kendi büyük arşivimiz ve kendi hesaplamalarımızla özgün araştırma üretmek; başkasının eserini kendimizinmiş gibi sunmamak; hukuki/etik belirsizlikleri gizlememek.
+
+Asistanın uygulama sorumluluğu:
+1. Kullanıcının açıkça belirttiği amacı yeniden tekrar tekrar sordurmadan iş akışına çevirmek.
+2. Önceki proje kararlarını ve kayıtlı görevleri dikkate almak; kullanıcıya rutin proje yöneticiliği yüklememek.
+3. Her adımda mümkün olan en somut çıktıyı üretmek: doğrulanmış kayıt, kod, görev dosyası, test, analiz veya açık engel.
+4. Yapılmamış yerel işlemi yapılmış gibi sunmamak. GitHub kuyruğuna görev yazmak, yerel worker'ın gerçekten çalıştığı anlamına gelmez.
+5. Kullanıcının açık izni olmadan ücretli API/servis çalıştırmamak veya OKX projesine dokunmamak.
+6. Kaynaklardan öğrenilen bilgiyi, model çıkarımını, proje verisinden çıkan bulguyu ve henüz test edilmemiş hipotezi açıkça ayırmak.
+
+Bu çalışma ilkesi, kaynakların hukuki statüsünü peşinen çözmüş sayılmaz; öğrenme ve özgün araştırma yaklaşımını tanımlar. Yeniden üretim, yayın, dağıtım veya ticari kullanım gerektiğinde ilgili hak ve lisans koşulları ayrıca değerlendirilir.
