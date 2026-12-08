@@ -387,3 +387,29 @@ After the run, inspect the console result and both reports. The R0 inventory is 
 - The merged R0 now validates each ZIP member's CRC during the same decompression stream used to calculate that member's SHA-256; separate `ZipFile.testzip()` pass removed. Regression test confirms no separate pass.
 - Ready to run the approved tool once against the user's local ZIP, subject to local path checks. Assistant has not accessed or modified the local archive.
 - Expected outputs remain `kraken_archive_inventory.json` and `kraken_archive_members.csv`. R0 still inventories structure/checksums only; it does not establish candle completeness, timestamp gaps, or delisted-market universe completeness. A separate schema-aware OHLCVT coverage audit follows from these reports.
+
+
+## 17. 2026-12-08 — reminder archive reviewed; Kraken BTC/USD evidence gate recorded
+
+### Uploaded reminder package review
+- Inspected the uploaded `hatırlatma.rar` contents: MSI Agent System v0.2 role contracts/workflow/schemas/governance, the 2026-12-06 core-agent pilot report and continuation files, and Kraken Source Assessment v0.1.
+- Retained the durable ten-role architecture, evidence-only handoffs, UTC/source lineage, independent-validation boundary, raw OHLCV-first sequence, and no-OKX-change boundary.
+- The reminder package's `WF-MR-001` is a Binance Vision file-level audit and is historical context, not the current primary Kraken archive workflow.
+- The package's Kraken source assessment still marks rights pending. The newer owner-supplied Kraken Support response updates permission status only for private personal research/collection/storage/analysis; it does not establish redistribution or commercial rights.
+- The 2026-12-06 Binance symbol snapshot and BTC probes remain bounded historical pilot evidence, not a full historical universe or current Kraken archive proof.
+- The agent package describes supervised role specifications/prototypes, not ten deployed autonomous workers; that limitation remains unchanged.
+
+### New durable source/integrity record
+- Added `reports/KRAKEN_BTCUSD_SOURCE_AND_INTEGRITY_GATE_2026-12-08.md`.
+- It records the five-part archive structure/order and supplied official assembled-ZIP SHA-256:
+  `bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7`.
+- It preserves the reported part00–part02 manifest matches, while explicitly leaving local existence and actual hashes for all five parts unverified by the assistant; part03/part04 remain open in the supplied report.
+- It records the documented headerless seven-field OHLCVT schema, base/quote volume semantics, no-trade interval omission in archive files, and BTC/USD-only 1440-minute UTC alignment as SUPPORTED by owner-provided Kraken Support ticket #23755644. Sender identity was not independently authenticated.
+- It records REST's distinct no-trade representation and 720 completed-candle limit as documentation claims from the supplied report; no live REST BTC/USD sample was saved or tested here.
+- It defines five separate comparison series: Kraken BTC/USD Spot, Binance BTCUSDT Spot, Binance USDⓈ-M BTCUSDT perpetual, Binance COIN-M BTCUSD_PERP perpetual, and Massive X:BTCUSD. No aligned sample or comparison statistic currently exists.
+- It explicitly prevents broadening personal research permission into redistribution/commercial rights and preserves all OKX separation rules.
+
+### Current gate and next action
+- Do not concatenate or extract until the owner confirms all five local parts exist and each actual local SHA-256 matches Kraken's official manifest.
+- After all five part hashes pass, concatenate in official order and verify the assembled ZIP hash. Then run the already merged PR #22 inventory tool once; review its reports before designing the separate OHLCVT candle-coverage pass.
+- The assistant has not accessed the owner's Windows filesystem, computed local hashes, or inspected actual archive members. The archive inventory and candle coverage remain NOT TESTED.
