@@ -81,7 +81,7 @@ def main():
               "- Dependency readiness does not mean research completion.",
               "- Independent validation cannot be self-certified by the originating analyst.",
               "- No trading, external writes, bulk downloads or OKX project changes.", ""]
-    LOG_PATH.write_text("\\n".join(lines), encoding="utf-8")
+    LOG_PATH.write_text("\n".join(lines), encoding="utf-8")
     print("VALIDATION_PASS workflow={} tasks={}".format(args.workflow, len(tasks)))
     print("READY_TASKS=" + (",".join(t["task_id"] for t in ready) if ready else "none"))
     print("REPORT=agents/runtime/RUNNER_STATUS.md")
