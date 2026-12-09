@@ -118,3 +118,22 @@ Role allocation:
 - BK-010: synthesis editor, reading order and doctrine-readiness assessment.
 
 Assignments are staged context only, not proof of autonomous agent execution. Do not dump all materials at once.
+
+## 9. Historical market mechanism synthesis and expanded assignments — 2026-12-10
+
+New source-comparison artifact: [HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md](../synthesis/HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md).
+
+Current priority is deeper historical concept comparison—not immediate empirical testing. The central research object is a coherent explanation of movement generation: initial market conditions, expectations/information, attention/participation, positioning and order flow, executable liquidity and price impact, feedback, and possible continuation/exhaustion/reversal. This is a provisional map, not an accepted causal chain.
+
+The two-sided uncertainty principle governs every role: an unproven possibility is not rejected merely for lacking proof; a plausible possibility is not accepted merely for sounding reasonable. Unanswered questions remain in the register and must be refined rather than discarded. Q-013–Q-019 extend the existing Q-001–Q-012 register.
+
+### Next staged assignments
+1. **BK-002 + BK-005:** source-faithful deep comparison of Selden expectation/position/attention; Straker funding/collateral/liquidity network; Withers intermediation/inventory/reputation; Gibson speculative phases and event/fragility; Henderson marginal analysis.
+2. **BK-003:** map observable vs proxy-only vs latent variables and data-rights boundaries for marginal participation, order flow, depth, replenishment, funding and venue concentration.
+3. **BK-004:** map technical feature families to possible movement phases without defining thresholds or trade instructions.
+4. **BK-006 + BK-007:** distinguish event/publication/public-availability times and social attention from executed market participation.
+5. **BK-008:** audit existing cases for evidence supporting competing mechanism explanations; no new test run by default.
+6. **BK-009:** red-team every causal link for reverse causality, common causes, hindsight, proxy overreach and missing alternatives.
+7. **BK-010:** integrate outputs into a concept glossary, contradiction register and doctrine-readiness assessment.
+
+Deliver work in small packets. Every packet must retain source scope, opposing interpretations, conditions, unknowns and evidence requirements. GitHub assignment records are staged context only; do not claim background execution without run evidence.
