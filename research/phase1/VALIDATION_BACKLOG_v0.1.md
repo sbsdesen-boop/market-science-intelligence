@@ -84,4 +84,15 @@ Bir madde ancak veri kaynağı, örneklem, formül, kod/sürüm, sonuç ve sın�
 - [ ] **D-CAND-06:** Evaluate 5m/15m/1h/6h/24h horizons separately; do not pool unlike forecast horizons without adjustment.
 - [ ] **D-CAND-07:** Compare forecast combinations against individual and simple baseline models under identical out-of-sample and cost conditions.
 
-All seven are doctrine candidates only, not accepted principles. See `research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md` and review 008.
+All eleven are doctrine candidates only, not accepted principles. See `research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md` and reviews 008–009.
+
+
+## J. FPP3 Chapter 4 — deeper feature-family tests (all open)
+- [ ] **FPP4-H1 / ACF transformation sensitivity:** Compare ACF summaries on levels, log returns, first differences and seasonal differences; quantify stability and incremental value against matched controls.
+- [ ] **FPP4-H2 / STL component features:** Test trend strength, seasonal strength, spikiness, trend linearity/curvature and remainder ACF using frozen decomposition settings; run window/period sensitivity.
+- [ ] **FPP4-H3 / Regime-shift detection:** Evaluate one-sided level, variance and distribution shift features; measure detection delay, false-alarm rate and out-of-sample contribution.
+- [ ] **FPP4-H4 / Noise and dependence descriptors:** Test Hurst, spectral entropy, PACF, Ljung-Box/Box-Pierce and ARCH-LM descriptors with uncertainty and matched controls; do not interpret diagnostics as directional forecasts.
+- [ ] **FPP4-H5 / Feature stability and cross-asset comparability:** Evaluate tiled-mean/tiled-variance stability and feature-vector comparisons with train-only scaling/dimension reduction; prevent future leakage.
+- [ ] **FPP4-H6 / Causal precursor timing:** Ensure every feature at timestamp t uses only data available at or before t; explicitly measure whether shift/spikiness features detect before, during or after event onset.
+
+**Chapter 4 method note:** Feature definitions depend on the input series, sampling interval, window length, transformations and decomposition settings. Short-window estimates may be unstable. All FPP4 tests remain unrun; no precursor feature is validated.
