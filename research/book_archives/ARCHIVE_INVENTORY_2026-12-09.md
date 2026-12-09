@@ -78,6 +78,7 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 
 
 - **005 — Hartley Withers (1916), *International Finance*:** `FULLTEXT_REVIEW_005_WITHERS_1916.md`. Eight-chapter first-pass critical full-text survey; claim register WIT-01–WIT-14 and crypto-transfer boundaries recorded. Explicitly not a line-by-line scholarly review or modern empirical validation.
+- **006 — Hubert D. Henderson (1922), *Supply and Demand*:** `FULLTEXT_REVIEW_006_HENDERSON_1922.md`. Full HTML text inspected across the introduction and ten chapters; claim register HEN-01–HEN-14 and hypotheses HEN-H1–HEN-H5 recorded. Historical economic theory, not crypto empirical validation.
 
 ## 8. Sonraki işlem sırası
 
@@ -88,4 +89,4 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 5. Örtüşen ve çelişen iddiaları aynı operasyonel tanım ve hedef değişken üzerinden karşılaştırmak.
 6. Doktrin maddelerini yalnızca kaynak, karşı kanıt, sınır ve yanlışlama testi ile kabul etmek.
 
-**Mevcut sonuç:** Canlı dosya envanteri 430 girdidir; 384 benzersiz Git blob SHA'sı vardır. Beş tarihsel kaynak için inceleme kaydı bulunmaktadır (dört tam metin kritik inceleme ve bir ilk geçiş tam metin taraması). Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
+**Mevcut sonuç:** Canlı dosya envanteri 430 girdidir; 384 benzersiz Git blob SHA'sı vardır. Altı tarihsel kaynak için inceleme kaydı bulunmaktadır; bunların kapsam ve derinlikleri ilgili inceleme dosyalarında ayrı ayrı etiketlenmiştir. Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
