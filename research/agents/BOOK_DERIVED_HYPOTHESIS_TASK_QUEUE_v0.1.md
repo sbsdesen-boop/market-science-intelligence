@@ -85,3 +85,18 @@ Uygulama:
 - Her yeni paket sonrası görev çıktıları ve doktrin adayları güncellenir; bağımsız reviewer ayrılığı yoksa BK-009 PASS veremez.
 
 İlk paket: [AGENT_KNOWLEDGE_PACKET_001_v0.1.md](AGENT_KNOWLEDGE_PACKET_001_v0.1.md) — Kahn, Selden, Straker, Gibson ve ana proje charter. Paket 002 sıradaki tarihsel kaynak kümesi: Withers + Henderson.
+
+
+## 8. Comparative synthesis gate and Packet 002 (2026-12-10)
+
+The user clarified that learning must be comparative: new knowledge is to be checked against prior knowledge, contradictions identified, weak/false claims filtered, and both supported and unproven ideas treated seriously. Therefore, no new source packet is distributed as a standalone summary. It must include overlap, tensions, evidence weight, alternative explanations and falsification criteria.
+
+Created and read-back verified:
+- [WITHERS_HENDERSON_FPP3_COMPARATIVE_MATRIX_v0.1.md](../synthesis/WITHERS_HENDERSON_FPP3_COMPARATIVE_MATRIX_v0.1.md) — detailed matrix across Withers, Henderson, Kahn, Selden, Straker, Gibson and FPP3.
+- [AGENT_KNOWLEDGE_PACKET_002_v0.1.md](AGENT_KNOWLEDGE_PACKET_002_v0.1.md) — staged agent context with source scope, convergence, tensions, six NOT TESTED hypotheses and role assignments.
+
+Key unresolved tensions: equilibrium tendency vs dynamic regime; intermediary-supported liquidity vs independent participation; transparency vs false confidence/crowd synchronization; historical cycle narratives vs statistical periodicity; economic constructs vs OHLCV proxies.
+
+**Important scope:** Withers 005 is first-pass critical survey; Henderson 006 is structured first-pass survey; FPP3 008–010 are targeted chapter reviews. This is synthesis of those review records, not a claim that every original source has already undergone line-by-line scholarly audit. No raw OHLCV empirical run occurred. All six WH-F hypotheses remain NOT TESTED. Packet existence does not imply automatic injection into a persistent agent runtime.
+
+Next: continue the source audit, refine proxy validity and data-rights mapping (BK-002/BK-005), then independently review operational labels and test design (BK-004/BK-009). Do not promote any doctrine to ACCEPTED based on conceptual agreement alone.
