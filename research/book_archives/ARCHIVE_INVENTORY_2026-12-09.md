@@ -10,20 +10,20 @@
 | PDF | 322 |
 | HTML | 95 |
 | RAR | 2 |
-| Markdown | 8 |
+| Markdown | 9 |
 | CSV | 1 |
-| **Toplam** | **428** |
+| **Toplam** | **429** |
 
-Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 427 dosya girdisi, 427 bağımsız kitap/makale demek değildir.
+Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 429 dosya girdisi, 429 bağımsız kitap/makale demek değildir.
 
 ## 2. SHA-tekilleştirme
 
-- Dosya girdisi: **428**
-- Benzersiz Git blob SHA: **382**
+- Dosya girdisi: **429**
+- Benzersiz Git blob SHA: **383**
 - Birden fazla dosya adıyla temsil edilen SHA grubu: **42**
 - Yinelenen ek dosya adı girdisi: **46**
 
-Aynı Git blob SHA, içerik baytlarının Git nesnesi düzeyinde aynı olduğunu gösterir. Farklı SHA'lı iki PDF aynı makalenin farklı sürümü olabilir; bunun için DOI, başlık, yazar, sürüm ve sayfa karşılaştırması gerekir. Dolayısıyla 381 benzersiz blob sayısı da 381 bağımsız eser anlamına gelmez.
+Aynı Git blob SHA, içerik baytlarının Git nesnesi düzeyinde aynı olduğunu gösterir. Farklı SHA'lı iki PDF aynı makalenin farklı sürümü olabilir; bunun için DOI, başlık, yazar, sürüm ve sayfa karşılaştırması gerekir. Dolayısıyla 383 benzersiz blob sayısı da 383 bağımsız eser anlamına gelmez.
 
 ## 3. Dosya bazlı okuma envanteri
 
@@ -74,6 +74,7 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **002 — G. C. Selden (1912), Psychology of the Stock Market:** `FULLTEXT_REVIEW_002_SELDEN_1912.md`. Sekiz bölümün tamamı incelendi; ilk iddia kodlaması ve seçilmiş modern literatür karşılaştırması yapıldı. Sistematik literatür taraması değildir.
 
 - **003 — F. Straker (1904; 3rd ed. 1920), The Money Market:** `FULLTEXT_REVIEW_003_STRAKER_1904.md`. All 14 chapters and the Gold Reserve appendix inspected; first-pass claim register, internal tension review, crypto-transfer boundaries, and selected modern literature cross-check completed. Not a systematic literature review.
+- **004 — Thomas Gibson (1907), The Cycles of Speculation:** `FULLTEXT_REVIEW_004_GIBSON_1907.md`. Full HTML text inspected; first-pass claim register GIB-01–GIB-18 and hypotheses GIB-H1–H7 recorded. Historical primary source, not modern empirical validation.
 
 ## 8. Sonraki işlem sırası
 
