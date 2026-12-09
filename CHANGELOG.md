@@ -157,3 +157,10 @@
 - Recorded the user's observe → detect weakening → exit → continue monitoring → detect renewed movement → consider re-entry lifecycle. +9.72% and +2.33% are illustrative scenario values, not fixed thresholds; prior +2.11% example is also illustrative.
 - Recorded approximately 1.5% stop-loss as a provisional research parameter only. Its reference (entry-price adverse move vs account/position risk), trigger semantics, costs and execution assumptions remain undefined; no code or live rule changed.
 - Added independent validation requirements for exits, re-entries, false exits/re-entries, fees, slippage, MFE/MAE and out-of-sample testing. OKX CryptoScalp Pro remains untouched.
+
+## 2026-12-09 — Dynamic coin rotation, compounding allocation and portfolio risk budget
+- Extended the position lifecycle doctrine: after weakening-based exit, capital may rotate to another independently detected stronger opportunity; the exited coin remains on watch and can be re-entered on renewed strength. Cash is a valid state; no hindsight selection of the best-performing coin.
+- Recorded the user's illustrative allocation: 99.5% of available capital allocated to a buy and 0.5% retained as fee/cash reserve; next allocation is recalculated from total net capital to pursue compounding.
+- Audited the 100 USDT / +7% / 0.2% buy fee / 0.2% sell fee example. Under explicit assumptions, end capital is 106.55307 USDT (about +6.5531%), not 107 USDT net; excludes spread, slippage, partial fills and other costs.
+- Interpreted the user's clarification of 1.5% as a provisional maximum loss budget equal to 1.5% of total portfolio capital per trade, not a 1.5% adverse price move. Stop distance and position size must be linked; portfolio aggregate risk and execution semantics remain to be specified.
+- All percentages remain research parameters/examples, not validated thresholds or live trading rules. No orders, bot changes or OKX CryptoScalp Pro integration.
