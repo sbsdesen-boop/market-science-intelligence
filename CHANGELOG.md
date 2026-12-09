@@ -164,3 +164,11 @@
 - Audited the 100 USDT / +7% / 0.2% buy fee / 0.2% sell fee example. Under explicit assumptions, end capital is 106.55307 USDT (about +6.5531%), not 107 USDT net; excludes spread, slippage, partial fills and other costs.
 - Interpreted the user's clarification of 1.5% as a provisional maximum loss budget equal to 1.5% of total portfolio capital per trade, not a 1.5% adverse price move. Stop distance and position size must be linked; portfolio aggregate risk and execution semantics remain to be specified.
 - All percentages remain research parameters/examples, not validated thresholds or live trading rules. No orders, bot changes or OKX CryptoScalp Pro integration.
+
+## 2026-12-09 — Single-position operating rule and future doctrine synthesis
+- Recorded the user's explicit starting constraint: exactly one open coin position at a time for an extended initial period; no concurrent multi-coin positions.
+- Separated parallel agent research from parallel trading: while one position is open, other agents may scan and rank alternative candidates, but candidate discovery alone cannot trigger rotation. Exit must complete first; then revalidate the alternative using information available at that time.
+- Preserved cash as a valid state and continued monitoring of exited assets for possible single-position re-entry.
+- Recorded the planned future source intake after the user's stated 21-hour period, without inferring an absolute deadline because the reference start time was not specified.
+- Future doctrine synthesis must inspect the supplied book archive and both Claude-origin doctrines directly, record actual reading coverage, distinguish source claims from hypotheses, and validate measurable claims before any financial deployment.
+- Agent parallelism and reliability are not yet established; no multi-position trading, live orders, profitability claim or OKX CryptoScalp Pro integration is authorized.
