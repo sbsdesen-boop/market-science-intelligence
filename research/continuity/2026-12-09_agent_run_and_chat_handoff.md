@@ -103,3 +103,13 @@ Beş part00–part04 SHA256, kullanıcının önceki sohbette bildirdiği değer
 - Issue #34 Context Keeper tasarım/koordinasyon; gerçek yerel ajan, heartbeat veya kalıcı runtime kanıtı yok.
 - Roadmap v2.1 ve kurucu niyet Issue #34 üzerinden teyit edildi; bu çalışma turunda istenen ayrı founder-doctrine dosyası ve roadmap dosyasının tam metni repo ağacında bulunup okunamadı. Mevcut accessible doctrine/continuity kayıtları kullanıldı.
 - Sonraki tek öncelik: kullanıcı yerel çalışma alanında erişilebilir/izinli olan dar Binance Spot 10-sembol kohortundan ilk 1d/4h/1h/15m/5m movement panelini üretmek; önce metadata/terms/provenance ve mevcut ham örnek doğruluğunu belgelemek. OKX ranking snapshot'ını pre-breakout test verisi sayma.
+
+## Kullanıcı durum düzeltmesi — Phase 0.3 kapanışı
+
+Kullanıcının 2026-12-09 tarihli açık teyidi: **Phase 0.3 tamamlanmıştır.** Önceki bilgi merkezi v1.0/v1.1 içindeki “Phase 0.3 tamamlanmamıştır / BLOCKED BY P0.3 COVERAGE” ifadeleri eski durum kaydıdır; güncel proje durumunu temsil etmez ve yeni oturumlarda yürürlükte kabul edilmemelidir.
+
+- Phase 0.3 kapanış durumu: **CLOSED (kullanıcı teyidi)**.
+- Çalışma yönü: Phase 1 araştırması sürdürülür; Phase 0.3 kapsam matrisi işi rutin olarak yeniden açılmaz.
+- Bu kayıt, Phase 0.3'ün tüm piyasa/tüm borsa tarihsel kapsamasını kanıtladığı anlamına gelmez. Tam piyasa taraması iddiası yoktur; veri kaynağı ve kapsam sınırlamaları Phase 1 vakalarında korunur.
+- Kullanıcıdan yerel bilgisayarda ek işlem veya belge hazırlaması istenmiyor. Yeni bir bağımlılık gerçekten ortaya çıkmadıkça Phase 0.3'e geri dönülmeyecek.
+- Önceki bilgi merkezi ve roadmap arşiv belgeleri tarihsel kayıt olarak korunur; çelişki halinde bu daha yeni kullanıcı teyidi ve güncel Phase 1 çalışma kayıtları esas alınır.
