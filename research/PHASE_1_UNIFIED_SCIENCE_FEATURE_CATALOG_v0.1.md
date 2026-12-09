@@ -98,17 +98,17 @@ These are hypotheses, not findings. No thresholds, composite score, probability 
 ## 7. Status and dependencies
 
 - Catalog status: DRAFT / Phase 1 definition work started.
-- Phase 0.3 exit: NOT PASSED. The initial cohort and metadata-only archive ranges are documented, but no historical OHLCV route has yet been approved for persistent research acquisition.
-- Binance Vision: RIGHTS HOLD; no ZIP/CSV/checksum payload retrieval.
-- Binance public Spot REST: technically accessible, but applicable terms for the intended historical research, retention and publication use remain under review. No bulk acquisition or persistent dataset build authorized.
-- Massive: entitlement-limited for older periods; not a continuous 2016–2026 primary source.
-- Kraken archive: rights unresolved; no merge/extract.
-- OKX CryptoScalp Pro: untouched and separate.
+- Phase 0.3 exit: CLOSED (user-confirmed on 2026-12-09; see the current continuity record). This is a project-phase status, not a claim of complete 2016–2026 market coverage.
+- Source-level permissions remain independent constraints and must be honored for each acquisition/use. Historical holds recorded for Binance Vision and Kraken are not silently lifted by the phase closure; Massive remains entitlement-limited for older periods and is not a continuous 2016–2026 primary source.
+- Binance public Spot REST may be used only within applicable terms and the documented permitted scope; do not infer retention or redistribution rights from endpoint accessibility.
+- OKX CryptoScalp Pro remains untouched and separate.
 
 ## 8. Next work
 
-1. Resolve applicable terms for the intended use of public Binance Spot REST data.
-2. Freeze a cohort manifest with observation timestamp, symbol status, base/quote and date-range evidence.
-3. Once a permitted route is documented, obtain a small bounded sample and run Gate 1 checks: timestamps, duplicates, missing intervals, OHLC consistency, volume semantics and source reconciliation.
-4. Complete Phase 0.3 exit review on this bounded cohort; then formally declare Phase 1 active.
-5. Extend features only when a measured need emerges; keep this catalog lean and versioned.
+1. Freeze/reconfirm the bounded cohort manifest with observation timestamp, symbol status, base/quote and date-range evidence.
+2. Use only source routes whose applicable terms and permitted use are documented; retain source-specific holds where unresolved.
+3. Continue Phase 1 on matched ordinary-day, failed-move and control intervals in the existing cohort.
+4. Normalize movement by rolling ATR/realized volatility and compare volume against time-of-day-matched baselines.
+5. Replay candidate detection and weakening chronologically; quantify false alarms, missed moves, detection delay, adverse excursion, post-exit continuation and re-entry churn.
+6. Obtain distinct-reviewer reproduction from preserved permitted inputs before making signal or predictive claims.
+7. Extend features only when a measured need emerges; keep this catalog lean and versioned.
