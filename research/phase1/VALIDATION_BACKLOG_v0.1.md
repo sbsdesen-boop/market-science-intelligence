@@ -73,3 +73,15 @@ Bir madde ancak veri kaynağı, örneklem, formül, kod/sürüm, sonuç ve sın�
 - [ ] **FPP-H7 / Multiple testing:** Quantify performance loss after accounting for all tried assets, features, horizons, thresholds and model variants.
 
 **Method note:** The book's generic test-set proportion is not adopted mechanically. Use chronological splits sized for event counts and horizons. Do not assume iid residuals or normal prediction intervals for crypto returns without empirical checks. All FPP items remain untested.
+
+
+## I. FPP3 Chapters 2–4 and 13 / Doctrine candidates
+- [ ] **D-CAND-01:** Explore and visualise time series before model/feature selection; validate visual observations independently.
+- [ ] **D-CAND-02:** Separate trend-cycle, seasonality and remainder; test multiple seasonalities empirically by asset and regime.
+- [ ] **D-CAND-03:** Treat extracted time-series features as summaries, not signals, until chronological out-of-sample value is demonstrated.
+- [ ] **D-CAND-04:** Do not delete/smooth outliers until data error versus genuine market event is classified and raw values retained.
+- [ ] **D-CAND-05:** Identify the cause and pattern of missingness before imputation/exclusion.
+- [ ] **D-CAND-06:** Evaluate 5m/15m/1h/6h/24h horizons separately; do not pool unlike forecast horizons without adjustment.
+- [ ] **D-CAND-07:** Compare forecast combinations against individual and simple baseline models under identical out-of-sample and cost conditions.
+
+All seven are doctrine candidates only, not accepted principles. See `research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md` and review 008.
