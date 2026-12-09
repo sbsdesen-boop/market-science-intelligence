@@ -44,3 +44,50 @@ Bu ayrıntılar netleşmeden 1.5% kodlanmayacak, canlı işlem kuralına dönü�
 Bu ilke Momentum Radar araştırmasına aittir. OKX CryptoScalp Pro kodu, parametreleri, logları ve testleri değiştirilmez; otomatik entegrasyon yapılmaz.
 
 **Kanıt durumu:** Kullanıcı niyeti/strateji ilkesi olarak doğrulanmıştır. Sayısal parametrelerin etkinliği, kârlılığı ve genellenebilirliği henüz test edilmemiştir.
+
+## 7. Sermayenin coinler arasında dinamik taşınması
+Kullanıcının eklediği temel amaç: sermaye tek bir coinde bekletilmez. İzlenen evrende erken güçlenme davranışı gösteren varlıklar araştırılır; açık pozisyon zayıflama/düşüş emareleri verdiğinde çıkış değerlendirilir ve sermaye, başka bir coinde daha güçlü ve devam eden hareket kanıtı varsa oraya aktarılabilir. Çıkılan coin izlenmeye devam eder; yeniden güçlenme emaresi gösterirse tekrar giriş değerlendirilebilir.
+
+Bu, “her an mutlaka pozisyonda ol” kuralı değildir. Nakit/rezervde beklemek de geçerli bir durumdur. İki coin arasında geçiş, aynı zaman damgasında bilinen bilgiyle ve gerçekçi emir gerçekleşme sırasıyla simüle edilmelidir; gelecekteki en iyi performans gösteren coini geriye dönük seçmek yasaktır.
+
+Araştırmada ölçülecekler:
+- hareketin ilk algılanma zamanı ve gecikmesi;
+- aynı anda birden fazla aday olduğunda seçim kuralı ve sıralama;
+- çıkıştan sonraki nakitte kalma süresi ve alternatif coine geçiş gecikmesi;
+- çıkılan coinde kaçırılan devam hareketi ve yeniden giriş başarısı;
+- işlem başına ve portföy düzeyinde net getiri, devir hızı, ücret/slippage yükü ve maksimum düşüş;
+- eşzamanlı pozisyon, likidite, minimum emir büyüklüğü ve kullanılabilir bakiye kısıtları.
+
+Başka bir coine geçişin daha iyi sonuç vereceği henüz kanıtlanmış değildir; bu, karşılaştırmalı test hipotezidir.
+
+## 8. Sermaye tahsisi ve bileşik getiri örneği
+Kullanıcının tarif ettiği örnek sermaye dağılımı:
+- Her işlem öncesi toplam kullanılabilir sermayenin %99.5'i alım için ayrılır.
+- %0.5'i bakiye/komisyon rezervi olarak tutulur.
+- Kullanıcının örneğinde alış ve satış komisyonları ayrı ayrı %0.2 varsayılmıştır.
+- İşlemden sonra oluşan toplam net sermayenin sonraki işlemde yeniden %99.5'i alıma ayrılır; kalan %0.5 rezervde kalır. Böylece bileşik büyüme hedeflenir.
+
+**100 USDT üzerinden, açık varsayımlı örnek:**
+- Alıma ayrılan: 99.50 USDT; rezerv: 0.50 USDT.
+- Fiyatın alım tutarı üzerinde %7 yükseldiği varsayılırsa satış öncesi pozisyon değeri: 106.465 USDT.
+- Alış komisyonu: 99.50 × %0.2 = 0.199 USDT.
+- Satış komisyonu: 106.465 × %0.2 = 0.21293 USDT.
+- Komisyonların toplam portföyden ödendiği, alım tutarının 99.50 USDT olduğu ve diğer maliyetlerin sıfır olduğu basit varsayımda işlem sonu toplam sermaye: 106.55307 USDT. Net artış yaklaşık %6.5531 olur; 107 USDT yalnızca ücretler ve diğer sürtünmeler yok sayıldığında yuvarlatılmış brüt yaklaşımdır.
+- Sonraki işlem için %99.5 alım tahsisi yaklaşık 106.0203 USDT; %0.5 rezerv yaklaşık 0.5328 USDT olur.
+
+Bu örnek; spread, slippage, fiyat kayması, kısmi dolum, minimum emir büyüklüğü, vergi ve komisyonun hangi varlıkta tahsil edildiğini içermeyen matematiksel örnektir. Gerçek borsa ücret tarifesi doğrulanmadan %0.2 + %0.2 canlı ücret varsayımı kabul edilmeyecektir. %0.5 rezervin her koşulda tüm ücretleri karşılayacağı da garanti değildir.
+
+## 9. Toplam sermayenin %1.5'i zarar bütçesi
+Kullanıcının son açıklaması doğrultusunda yaklaşık %1.5 zarar kes ilkesi, **coin fiyatının girişten %1.5 düşmesi** şeklinde değil, **toplam portföy sermayesinin en fazla %1.5'inin tek işlemde risk bütçesi olarak kaybedilmesi** şeklinde kaydedilir.
+
+Bu bir pozisyon büyüklüğü/risk bütçesi ilkesidir; tek başına stop fiyatının nerede olacağını söylemez. Pozisyon büyüklüğü, seçilen ve test edilen stop mesafesi, ücret, spread ve beklenen slippage dikkate alınarak hesaplanmalıdır. Örneğin stop mesafesi genişse pozisyon küçülmeli; dar ise pozisyon büyüyebilir, ancak likidite ve diğer portföy risk limitleri ayrıca uygulanmalıdır.
+
+%1.5 değeri şimdilik kullanıcının önerdiği araştırma parametresidir; test edilip onaylanmış güvenli kayıp limiti veya kârlılık garantisi değildir. Stop tetikleme yöntemi (intrabar/kapanış), gap ve hızlı piyasada aşım, ücretlerin risk bütçesine dahil edilmesi, aynı anda açık pozisyonlar ve korelasyonlu coinlerin toplam riski ayrıca spesifiye edilmelidir. %1.5 portföy riski birden fazla eşzamanlı pozisyon için her pozisyona ayrı ayrı uygulanarak toplam riskin kontrolsüz büyümesine izin vermez; portföy toplam risk tavanı ayrıca tanımlanmalıdır.
+
+## 10. Kanıt durumu ve uygulama sınırı
+- Dinamik coin rotasyonu, zayıflamada çıkış, yeniden güçlenmede tekrar giriş ve bileşik sermaye tahsisi: **KULLANICI TARAFINDAN TANIMLANAN ARAŞTIRMA AMACI**.
+- %99.5 alım / %0.5 rezerv ve %0.2 alış + %0.2 satış: **ÖRNEK PARAMETRELER**; ücret ve yürütme koşulları borsada doğrulanmadı.
+- %7 fiyat artışı örneği: **HESAPLAMA SENARYOSU**, sabit kâr alma hedefi değil.
+- Toplam sermayenin %1.5'i risk bütçesi: **KULLANICI AÇIKLAMASIYLA NETLEŞEN, HENÜZ TEST EDİLMEMİŞ PARAMETRE**.
+- Bu yaklaşımın net kârlılığı, başka coinlere rotasyonun faydası ve optimal eşikleri henüz kanıtlanmış değildir.
+- Herhangi bir otomatik emir, canlı bot veya OKX CryptoScalp Pro entegrasyonu bu kayıtla yetkilendirilmiş değildir.
