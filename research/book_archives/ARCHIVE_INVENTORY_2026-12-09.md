@@ -14,7 +14,7 @@
 | CSV | 1 |
 | **Toplam** | **430** |
 
-Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 429 dosya girdisi, 429 bağımsız kitap/makale demek değildir.
+Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 430 dosya girdisi, 430 bağımsız kitap/makale demek değildir.
 
 ## 2. SHA-tekilleştirme
 
