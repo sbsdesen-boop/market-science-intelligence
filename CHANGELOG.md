@@ -1,3 +1,10 @@
+## 2026-12-09 — Strategic Voting collection and SPEM concept intake
+- Recorded the user-provided *Strategic Voting: Electoral Forecasting, Serious Games, and Agent Based Modeling* catalogue/bibliography as CATALOG_ONLY; the 1.8 GB item and cited papers were not downloaded or full-text reviewed in this session.
+- The pasted bibliography is visibly truncated at “Burden, B”; it is not treated as a complete collection inventory.
+- Derived IDEA-level SPEM research candidates around strategic expectations, dynamic relative-superiority networks, signal/action divergence, heterogeneous agent interaction and Bayesian updating.
+- Kept SPEM distinct from the previously proposed PTM-YT layers; any integration requires explicit measurement and empirical support.
+- Added falsification candidates, data/measurement caveats, and a staged full-text and validation plan. No score, trading threshold, or AL/SELL rule was created.
+
 ## 2026-12-09 — Claude doctrine comparison and original synthesis design
 - Reviewed the user-provided Terazi Doktrini and Kalabalık Yükü Doktrini texts as source material; did not treat either as a validated strategy.
 - Preserved the conflicting/unverified archive claims (74 unique books vs 115 titles) pending manifest-level verification.
