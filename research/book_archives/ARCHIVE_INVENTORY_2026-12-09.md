@@ -93,4 +93,4 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 5. Örtüşen ve çelişen iddiaları aynı operasyonel tanım ve hedef değişken üzerinden karşılaştırmak.
 6. Doktrin maddelerini yalnızca kaynak, karşı kanıt, sınır ve yanlışlama testi ile kabul etmek.
 
-**Mevcut sonuç:** Canlı dosya envanteri 430 girdidir; 384 benzersiz Git blob SHA'sı vardır. Altı tarihsel kaynak için inceleme kaydı bulunmaktadır; bunların kapsam ve derinlikleri ilgili inceleme dosyalarında ayrı ayrı etiketlenmiştir. Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
+**Mevcut sonuç:** Canlı dosya envanteri 430 girdidir; 384 benzersiz Git blob SHA'sı vardır. Altı tarihsel kaynak ve FPP3 için üç hedefli bölüm incelemesi (007–009) kayıtlıdır; bunların kapsam ve derinlikleri ilgili inceleme dosyalarında ayrı ayrı etiketlenmiştir. Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
