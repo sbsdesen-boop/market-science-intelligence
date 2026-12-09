@@ -92,3 +92,21 @@ Bu not kavramsal sentezdir; kripto verisi üzerinde hesaplama veya test yapılma
 Ayrıntılı soru kaydı Q-001–Q-012: `research/synthesis/OPEN_RESEARCH_QUESTIONS_AND_AGENT_ASSIGNMENTS_v0.1.md`.
 
 Bu maddeler ne kabul edilmiş doktrin ne de reddedilmiş fikirlerdir. Amaç, arşiv çözümlemesi ilerledikçe hangi koşullarda geçerli olabileceklerini, hangi koşullarda zayıfladıklarını ve risk alanını ne ölçüde daraltabileceklerini anlamaktır.
+
+## 7. İki yönlü belirsizlik ilkesi ve mekanizma odaklı araştırma — 2026-12-10
+
+**Temel ilke:** Bir ihtimali kanıtlanmadı diye reddetmeyeceğiz; mümkün görünüyor diye de doğru kabul etmeyeceğiz.
+
+- Kanıt yokluğu, bir ihtimalin imkânsız olduğunun kanıtı değildir.
+- Teorik makullük, tarihsel benzerlik veya tekil vaka doğruluk kanıtı değildir.
+- Açık sorular cevap bulunamadığında silinmez; tanımları, alternatif açıklamaları ve gerekli kanıtları geliştirilerek korunur.
+- İhtiyat dili, araştırmayı kapatan kategorik ret biçimine dönüştürülemez.
+- Olasılık dili, kanıtlanmış bulgu veya kabul edilmiş doktrin gibi sunulamaz.
+
+Yeni karşılaştırmalı çalışma: [Tarihsel Kaynaklar Arası Mekanizma Sentezi](../synthesis/HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md).
+
+Bu sentez, Kahn, Selden, Straker, Gibson, Withers ve Henderson incelemelerindeki marjinal katılım, beklenti, aracılık, likidite, fiyat oluşumu, kalabalık davranışı, spekülatif evre ve şok kırılganlığı kavramlarını karşılaştırır. Önerilen hareket üretim zinciri geçici araştırma haritasıdır; kabul edilmiş nedensel model değildir.
+
+Araştırma önceliği tek tek göstergelerin toplamı değil; başlangıç koşulları → beklenti/bilgi → dikkat/katılım → emir/sermaye akışı → yürütülebilir likidite/fiyat etkisi → geri besleme → devam/zayıflama/tersine dönüş ilişkilerini açıklayabilen tutarlı bir düşünce sistemi oluşturmaktır.
+
+Q-001–Q-019 açık tutulur. Yeni sorular mevcut soruları kapatmaz. Arşiv karşılaştırması ve kavramsal sentez olgunlaşmadan test aşaması öne alınmaz.
