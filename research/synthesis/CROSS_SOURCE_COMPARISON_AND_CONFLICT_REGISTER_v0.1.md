@@ -153,3 +153,8 @@ Ajanlar kaynakları “uzlaştırmak” zorunda değildir. Kanıt yoksa çatış
 
 ---
 **İlke:** Yeni bilgi eskisinin üzerine yığılmaz. Önce eşleştirilir, çelişki siciline alınır, kanıt ağırlığı tartılır; sonra test kuyruğuna ve ajan paketlerine aktarılır.
+
+
+## 10. Tarihsel olay arşivindeki OKX bölümlerinin sınırı
+
+Yüklenen `2016-2026_Kripto_Piyasasi_Tarihsel_Olaylar_Arsivi.docx` içinde OKX CryptoScalp Pro için veri şeması, backtest protokolü ve proje sıralaması içeren bölümler de bulunuyor. Bunlar belgenin tarihsel/önceki proje bağlamını gösterir; Momentum Radar için görev veya yetki oluşturmaz. Güncel Master Roadmap v2.1 ve proje ayrılığı kararı gereği bu bölümlerden bot parametresi, sinyal eşiği, test sonucu veya entegrasyon talimatı Momentum Radar'a aktarılmayacaktır. Olayların tarihsel haber/fiyat bağlamı, kendi kaynak ve doğrulama sınırlamalarıyla ayrı araştırma malzemesi olarak kalabilir.
