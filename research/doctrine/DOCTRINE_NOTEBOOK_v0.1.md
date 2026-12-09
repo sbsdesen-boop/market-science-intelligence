@@ -80,3 +80,15 @@ Bu sıra, bilimsel sınamayı reddetmez; sınamanın doğru zamanda, doğru soru
 Bu sentezin ana ayrımı: zaman serisi özellikleri geçmiş gözlemlerin sayısal betimleridir; ekonomik mekanizmaların doğrudan ölçümü veya gelecekteki hareketin otomatik habercisi değildir. ACF/Hurst/entropy/STL/shift gibi aileler, farklı girdiler ve dönüşümler üzerinde farklı soruları tarif eder. Trend gücü gelecekteki getiri yönü değildir; değişim noktası nedensel katalizör değildir; olağandışı özellik profili işlem fırsatı değildir. Tarihsel kaynakların marjinal katılım, likidite, güven, kalabalık davranışı ve spekülatif evre kavramlarıyla bağlantılar kuruldu; ancak OHLCV proxy'lerinin bu mekanizmaları doğrudan ölçtüğü varsayılmadı.
 
 Bu not kavramsal sentezdir; kripto verisi üzerinde hesaplama veya test yapılmamıştır.
+
+## 6. Açık ihtimallerin korunması — 2026-12-10
+Önceki sentezlerdeki ihtiyatlı ifadeler kategorik ret olarak okunmayacaktır. Aşağıdaki olasılıklar araştırmaya açık tutulur:
+- Yüksek trend gücü, uygun koşullarda sonraki hareketin olasılığı/yönü/büyüklüğü/sürekliliği hakkında bilgi taşıyabilir mi?
+- Yüksek Hurst tahmini, doğru seri ve ölçek üzerinde devamlılık/persistans hakkında yardımcı bilgi verebilir mi? Tek başına sinyal değildir; kontrol ve bağlam gerektirir.
+- Düşük spektral entropi, bazı koşullarda daha düzenli/örgütlü piyasa durumunu tarif ederek anlamlı olabilir mi? Kârlılık veya yönle eşitlenmez.
+- Döngüler veya yarı-döngüsel yapılar belirli rejimlerde var olabilir mi? Anlatı, sezonluk, spektral tepe ve tekrarlanabilir periyodiklik ayrıştırılmalıdır.
+- Değişim noktaları haber/aktör kanıtı değildir; fakat olay zaman çizelgesi ve bağımsız kanıtlarla birlikte araştırılabilir.
+
+Ayrıntılı soru kaydı Q-001–Q-012: `research/synthesis/OPEN_RESEARCH_QUESTIONS_AND_AGENT_ASSIGNMENTS_v0.1.md`.
+
+Bu maddeler ne kabul edilmiş doktrin ne de reddedilmiş fikirlerdir. Amaç, arşiv çözümlemesi ilerledikçe hangi koşullarda geçerli olabileceklerini, hangi koşullarda zayıfladıklarını ve risk alanını ne ölçüde daraltabileceklerini anlamaktır.
