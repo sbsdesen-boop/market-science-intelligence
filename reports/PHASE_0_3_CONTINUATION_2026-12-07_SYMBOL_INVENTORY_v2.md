@@ -714,3 +714,44 @@ Official sources:
 - https://docs.kraken.com/api-reference/market-data/get-ohlc-data
 
 Scope remains private personal research under the user-supplied support clarification. No third-party distribution, public data service or commercial use is proposed. No OKX CryptoScalp Pro changes.
+
+
+## Kraken BTC/USD live REST smoke test and matched UTC close comparison — 2026-12-09
+
+A bounded, read-only public REST request was made to:
+https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&since=1796515200
+
+The response returned four daily rows beginning at UTC midnights 2026-12-06, 2026-12-07, 2026-12-08 and 2026-12-09. The `last` cursor was 1796688000 (2026-12-08 00:00:00 UTC), while the final row began 2026-12-09 00:00 UTC. Consistent with the official API documentation, the Dec 9 row is the current uncommitted candle and is excluded. The completed Dec 8 Kraken BTC/USD Spot close was 47,285.0 USD. The response also demonstrates Unix-second candle timestamps and the 00:00 UTC daily open boundary for this observed BTC/USD sample. This is a transient smoke-test observation, not a retained historical dataset or an independent test of the full archive.
+
+For the same UTC date (2026-12-08), read-only daily kline/aggregate requests returned these completed closes:
+
+| Series (kept separate by market/feed) | UTC daily close | Difference vs Kraken |
+|---|---:|---:|
+| Kraken BTC/USD Spot | 47,285.00 USD | baseline |
+| Binance BTCUSDT Spot | 47,328.08 USDT | +9.11 bps |
+| Binance BTCUSDT USDⓈ-M perpetual | 47,306.50 USDT | +4.55 bps |
+| Binance BTCUSD_PERP COIN-M perpetual | 47,260.50 USD contract quote | -5.18 bps |
+| Massive X:BTCUSD crypto aggregate | 47,422.00 USD | +28.97 bps |
+
+The Binance Spot, USDⓈ-M and COIN-M observations were requested separately with UTC 1d bars and the exact open-time window 2026-12-08 00:00 through 2026-12-09 00:00 UTC. Their Dec 9 rows were excluded. Massive returned one UTC daily aggregate for Dec 8. Price differences are descriptive cross-venue/feed observations only; they are not evidence of a bad feed or an executable arbitrage. Massive's underlying exchange/feed composition and aggregation details for this ticker remain to be pinned to the exact entitlement/product specification. Contract/quote conventions also remain distinct.
+
+No volume comparison is made. Kraken's base-asset BTC volume, Binance Spot base/quote volumes, derivatives contract volumes and Massive aggregate volume are not assumed interchangeable. The Massive endpoint documentation states UTC aggregates and that no bar is generated for intervals without qualifying trades; its feed composition/volume unit still needs explicit confirmation for this ticker.
+
+### Classification
+
+- **CONFIRMED:** A live Kraken public OHLC response was obtained for XBTUSD at interval 1440; response timestamps are Unix seconds; the Dec 8 completed close and Dec 9 current-row distinction are directly observed. Separate Binance Spot, USDⓈ-M, COIN-M and Massive daily records were obtained for the same UTC date; only the Dec 8 completed closes were compared.
+- **SUPPORTED:** The Dec 8 observed Kraken candle starts at 00:00 UTC, consistent with the user-supplied Kraken Support ticket #23755644 statement that BTC/USD 1440-minute candles align to UTC days. The correspondence remains user-supplied and sender identity has not been independently authenticated.
+- **UNRESOLVED:** Full historical archive local integrity and BTC/USD CSV content; no-trade row handling in this small sample (no zero-count interval was encountered); Massive ticker feed composition and volume unit; longer matched-date cross-source bias/dispersion; exact local existence/size/hash of all five archive parts. The user's computer was not accessed. No archive part was downloaded, joined or extracted.
+
+### Sources
+
+- Kraken OHLCVT archive documentation: https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-close-volume-trades-data
+- Kraken part checksum manifest: https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt
+- Kraken REST OHLC documentation: https://docs.kraken.com/api-reference/market-data/get-ohlc-data
+- Kraken public read-only sample: https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&since=1796515200
+- Massive Crypto Custom Bars documentation: https://massive.com/docs/rest/crypto/aggregates/custom-bars
+- Binance Spot REST klines: https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints
+- Binance USDⓈ-M klines: https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data
+- Binance COIN-M klines: https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/Kline-Candlestick-Data
+
+The cross-source rows above are limited derived observations for the private research comparison; no raw response dump or bulk dataset was committed. No third-party data distribution or commercial use is authorized or proposed. No changes to OKX CryptoScalp Pro.
