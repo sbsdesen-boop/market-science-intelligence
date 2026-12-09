@@ -1,0 +1,63 @@
+# Momentum Radar — Test ve Doğrulama Bekleyenler Kaydı
+**Sürüm:** v0.1  
+**Kayıt tarihi:** 2026-12-10  
+**Durum:** Açık; hiçbir madde sonuçlanmış test olarak sunulmamıştır.  
+**Amaç:** Kitaplardan ve teorik çalışmalardan türetilen her hipotezi, veri erişimi ve metodoloji koşulları sağlandığında sistematik biçimde sınamak. Bu dosya araştırma kontrol listesidir; işlem botu talimatı veya canlı al-sat stratejisi değildir.
+
+## A. Ön koşullar — veri ve yöntem
+- [ ] Kaynak bazında kullanım/indirme/saklama izinlerini yeniden doğrula; Phase 0.3 kapanışı yeni veri edinme izni anlamına gelmez.
+- [ ] İlk Binance Spot USDT kohortu için sembol, listeleme/delist tarihleri, interval, quote currency ve veri sağlayıcısını manifestte sabitle.
+- [ ] Mevcut Kraken OHLCVT arşivinin konumunu, bütünlüğünü, kapsamını ve kullanım koşullarını yeniden doğrula; Binance ile birleştirmeden ayrı tut.
+- [ ] Her veri setinde UTC zaman damgası, sıralama, duplicate, eksik mum, 24 saatlik aralık, OHLC mantığı, sıfır/negatif hacim, quote/base hacim ve varsa trade-count/taker-buy alanlarını denetle.
+- [ ] Kaynaklar arası aynı sembol/gün karşılaştırmasında farkları yüzde puan olarak raporla; borsa ve hacim metodolojilerini karıştırma.
+- [ ] Ham veri SHA-256, indirme zamanı, kaynak URL/endpoint, parametreler ve dönüşüm kodu sürümünü kaydet.
+
+## B. Olay tanımı ve örneklem
+- [ ] UTC günlük kapanıştan kapanışa >=20% olayları intraday >=20% olaylarından ayrı etiketle.
+- [ ] Erken hareket araştırmasında %20 eşiğini zorunlu sinyal yapma; düşük oranlı hareket başlangıçlarını da sürekli hedef değişken/çoklu eşik duyarlılığı ile incele.
+- [ ] Olay pencerelerini T-24h, T-6h, T-1h, T-15m, T-5m olarak sabitle; olay anı ve sonrası pencereleri ayrı tut.
+- [ ] Her pozitif olay için aynı varlık/rejim/likidite sınıfından eşleştirilmiş negatif kontrol pencereleri seç.
+- [ ] Chronological train/validation/test bölünmesi uygula; geleceğe bakış ve veri sızıntısını engelle.
+- [ ] Hayatta kalma/listelenme yanlılığı, delist olan varlıklar, eksik arşiv ve seçilmiş başarılı vaka yanlılığını ölç.
+
+## C. Hipotez testleri — kitaplardan türetilen, henüz sınanmamış
+### WTP — Withers'tan türetilen faaliyet ve fiyat etkisi
+- [ ] **WTP-H1 / Faaliyet genişliği:** Fiyat hareketine eşlik eden işlem/faaliyet artışı tekil hacim artışından daha ayırt edici mi? Trade count ve mümkünse bağımsız işlem akışı ile test et.
+- [ ] **WTP-H2 / Fiyat ilerlemesi başına faaliyet:** Birim quote-volume veya işlem faaliyeti başına fiyat ilerlemesi olay öncesinde değişiyor mu? Fiyat etkisi ölçüsünün tanımını önceden sabitle; likidite vekiliyle karıştırma.
+- [ ] **WTP-H3 / Zayıflama ve yeniden giriş:** Hareket zayıfladığında çıkış/gözlem, yeni ve bağımsız hareket teyidinde yeniden giriş yaklaşımı tarihsel veride net sonuç üretiyor mu? İşlem maliyeti, spread/slippage, gecikme, stop/exit kuralı, yeniden giriş ve fırsat maliyetini dahil et. Bu bir strateji önerisi değil, retrospektif testtir.
+
+### Henderson — arz/talep ve marjinal etki
+- [ ] **HEN-H1:** Fiyatı aynı yönde taşıyan hacim/faaliyet artışı, fiyatın birim faaliyet başına ilerlemesiyle birlikte mi görülüyor?
+- [ ] **HEN-H2:** Piyasa rejimi ve BTC yönü kontrol edildiğinde olay öncesi ilişkiler korunuyor mu?
+- [ ] **HEN-H3:** Ortalama hacim yerine marjinal/son dönem faaliyet değişimi daha fazla bilgi taşıyor mu?
+- [ ] **HEN-H4:** Aynı toplam hacimde faaliyet dağılımı ve fiyat tepkisi farklı sonuç veriyor mu? OHLCV tek başına katılımcı kimliği veya emir defteri baskısını tanımlamaz.
+- [ ] **HEN-H5:** Likidite/varlık yaşam döngüsü ve borsa kurumları gözlenen fiyat-hacim ilişkisini değiştiriyor mu?
+
+## D. İstatistiksel güvenilirlik ve yanlış pozitif denetimi
+- [ ] Baz oranı (base rate) ve koşullu olasılıkları raporla; “sinyal sonrası yükseliş” tek başına öngörü kanıtı değildir.
+- [ ] Precision, recall, false-positive rate, false-discovery rate ve PR-AUC gibi sınıf dengesizliğine uygun ölçüleri hesapla.
+- [ ] Etki büyüklüğü ve güven aralıklarını raporla; yalnız p-değerine dayanma.
+- [ ] Çoklu hipotez/çoklu eşik/çoklu varlık denemeleri için ailewise hata veya FDR kontrolü uygula.
+- [ ] Otokorelasyon, volatilite kümelenmesi, rejim değişimi ve olayların örtüşmesini dikkate alan blok bootstrap/permutation veya uygun zaman serisi yöntemi kullan.
+- [ ] Eşik ve parametreleri test setinde seçme; geliştirme/validasyon sürecini önceden kaydet.
+- [ ] Varlık, dönem, likidite ve piyasa rejimi bazında dış örneklem sağlamlığını incele.
+- [ ] İşlem maliyeti, spread, slippage, gecikme, market impact ve uygulanabilirlik sınırlarını eklemeden ekonomik başarı iddiasında bulunma.
+
+## E. Teknik özellikler
+- [ ] RVOL hesaplamasında referans pencereyi, gün içi saat etkisini ve geçmiş veri gereksinimini sabitle.
+- [ ] EMA/RSI/MACD hesaplama konvansiyonlarını ve warm-up dönemini sabitle.
+- [ ] Volatilite, sıkışma, momentum kalıcılığı/ivmesi ve drawdown ölçülerini tanımla.
+- [ ] Quote-volume fiyat ilerlemesi, trade count ve taker-buy quote share alanları gerçekten mevcut mu ve kaynaklar arasında tutarlı mı kontrol et.
+- [ ] BTC-relative return ve kohort breadth özelliklerini yalnız eşzamanlı, erişilebilir verilerle hesapla.
+
+## F. Sonuç sonrası inceleme
+- [ ] Her olayda 24h/48h/72h/7d performansı ve maksimum olumlu/olumsuz hareketi ölç.
+- [ ] Başarısız sinyalleri ve yükseliş gerçekleşmeyen kontrol pencerelerini başarılarla aynı ayrıntıda incele.
+- [ ] Haber/sosyal katalizörleri zaman damgası ve kaynak kalitesiyle eşleştir; korelasyonu nedensellik diye sunma.
+- [ ] Sonuçları “doğrulanmış bulgu / araştırma hipotezi / veri eksikliği-belirsiz” sınıflarına ayır.
+
+## G. Kontrol kuralı
+Bir madde ancak veri kaynağı, örneklem, formül, kod/sürüm, sonuç ve sınırlamalar kaydedilip bağımsız yeniden üretilebilir olduğunda tamamlandı işaretlenebilir. Sadece kitapta okunmuş olması testin tamamlandığı anlamına gelmez. Hiçbir eşik veya bileşik skor yeterli dış örneklem kanıtı olmadan operasyonel sinyal ilan edilmeyecektir.
+
+## İlerleme kaydı
+- 2026-12-10: İlk kontrol listesi oluşturuldu. WTP-H1–H3 ve HEN-H1–H5 test bekleyen hipotezler olarak eklendi. Henüz bu dosyada hiçbir test sonucu yok.
