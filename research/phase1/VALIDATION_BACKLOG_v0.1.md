@@ -61,3 +61,15 @@ Bir madde ancak veri kaynağı, örneklem, formül, kod/sürüm, sonuç ve sın�
 
 ## İlerleme kaydı
 - 2026-12-10: İlk kontrol listesi oluşturuldu. WTP-H1–H3 ve HEN-H1–H5 test bekleyen hipotezler olarak eklendi. Henüz bu dosyada hiçbir test sonucu yok.
+
+
+## H. FPP — Forecasting: Principles and Practice (Hyndman & Athanasopoulos)
+- [ ] **FPP-H1 / Chronological generalisation:** Candidate movement features add value on strictly later unseen periods versus simple baselines.
+- [ ] **FPP-H2 / Rolling-origin stability:** Relationships persist across successive chronological test windows, assets and market regimes.
+- [ ] **FPP-H3 / Probability calibration:** Estimated continuation/weakening/reversal probabilities match observed frequencies; evaluate calibration curves, Brier/log loss and reliability by horizon/regime.
+- [ ] **FPP-H4 / Interval coverage:** Empirical 80%/95% forecast intervals achieve nominal out-of-sample coverage, including high-volatility regimes.
+- [ ] **FPP-H5 / Residual dependence:** Candidate model residuals are checked for autocorrelation and volatility clustering with dependence-aware diagnostics.
+- [ ] **FPP-H6 / Baseline superiority:** Candidate features outperform naïve/random-walk and simple rule baselines after costs and across multiple test windows.
+- [ ] **FPP-H7 / Multiple testing:** Quantify performance loss after accounting for all tried assets, features, horizons, thresholds and model variants.
+
+**Method note:** The book's generic test-set proportion is not adopted mechanically. Use chronological splits sized for event counts and horizons. Do not assume iid residuals or normal prediction intervals for crypto returns without empirical checks. All FPP items remain untested.
