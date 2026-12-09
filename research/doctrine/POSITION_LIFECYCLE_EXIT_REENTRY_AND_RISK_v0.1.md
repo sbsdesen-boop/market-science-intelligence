@@ -118,3 +118,17 @@ Kitap arşivi erişilebilir olduğunda:
 7. Ancak bağımsız tarihsel test, maliyet sonrası simülasyon ve ileri dönem doğrulaması yeterli sonuç verirse kontrollü finansal uygulama aşaması değerlendirilecek.
 
 **Sınır:** Bu plan kâr garantisi veya belirli tarihte canlı işlem başlangıcı değildir. Önce kanıt, sonra kontrollü uygulama. OKX CryptoScalp Pro ayrı kalır.
+
+## 13. Kurucu düzeltmesi — kitaplar ve doktrinler yeni bir doktrin üretmek için kaynak havuzudur
+Kullanıcının açık düzeltmesi: Kitap arşivi ve Claude tarafından hazırlanmış iki doktrin, mevcut fikirleri yalnızca kontrol etmek veya başkalarının ne yaptığını anlatmak için verilmiyor. Amaç; bu kaynaklardaki bilgi, kavram, yöntem ve ilişkileri Momentum Radar'ın özgün araştırma hedefiyle birleştirerek **yepyeni, gelişmiş ve kullanıcıya ait bir doktrin ortaya çıkarmaktır.**
+
+Bu nedenle gelecekteki kaynak çalışmasının çıktısı salt özet, literatür incelemesi veya kaynaklar arası benzerlik listesi olmayacaktır. Kaynaklar fikir üretiminde ve model kurmada etkin biçimde kullanılacak:
+- Kitaplardan ve iki doktrinden yeni mekanizmalar, kavramsal araçlar, ilişkiler ve açıklayıcı modeller türetilecek.
+- Farklı disiplinlerdeki kavramlar (matematik, fizik, kimya, psikoloji, davranış bilimi, piyasa mikro yapısı, haber ve sosyal dikkat) ortak bir özgün sistem mimarisinde sentezlenecek.
+- Her yeni kavramın Momentum Radar'da hangi gözlemlenebilir değişkene, ilişkiye, zaman ölçeğine veya karar problemine karşılık geldiği tasarlanacak.
+- Kaynakta doğrudan bulunmayan ama kaynaklardan hareketle geliştirilen özgün fikirler ayrıca işaretlenecek; bunlar kullanıcıya ait yeni model/hipotez tasarımları olarak yazılacak.
+- Nihai doktrin, yalnızca mevcut göstergelerin yeniden adlandırılması olmayacak; erken hareket algılama, güç/zayıflık değişimi, tek pozisyonla coin rotasyonu, çıkış ve yeniden giriş, sermaye bileşimi ve risk yönetimini tek bir tutarlı çerçevede açıklayan yeni bir sistem kurmayı hedefleyecek.
+
+Kanıt disiplini, yaratıcı sentezi durdurmak için değil, ortaya çıkan doktrinin hangi parçalarının kaynak bilgisi, hangilerinin yeni tasarım, hangilerinin test edilmiş mekanizma olduğunu açıkça göstermek için kullanılacaktır. Araştırma sırasında kullanıcının amacı başkalarının stratejilerini taklit etmek değil; bilgi ışığında özgün bir yaklaşım geliştirmektir.
+
+**Konuşma çalışma kuralı:** Her yeni Momentum Radar yanıtından önce erişilebilir GitHub proje kayıtları ve güncel devam notları kontrol edilerek konuşulacak; güncel kayıtta bulunmayan eski varsayımlar kesin bilgi gibi tekrarlanmayacaktır.
