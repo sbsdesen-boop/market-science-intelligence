@@ -10,16 +10,16 @@
 | PDF | 322 |
 | HTML | 95 |
 | RAR | 2 |
-| Markdown | 7 |
+| Markdown | 8 |
 | CSV | 1 |
-| **Toplam** | **427** |
+| **Toplam** | **428** |
 
 Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 427 dosya girdisi, 427 bağımsız kitap/makale demek değildir.
 
 ## 2. SHA-tekilleştirme
 
-- Dosya girdisi: **427**
-- Benzersiz Git blob SHA: **381**
+- Dosya girdisi: **428**
+- Benzersiz Git blob SHA: **382**
 - Birden fazla dosya adıyla temsil edilen SHA grubu: **42**
 - Yinelenen ek dosya adı girdisi: **46**
 
