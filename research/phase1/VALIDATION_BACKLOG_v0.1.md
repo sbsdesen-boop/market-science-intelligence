@@ -119,3 +119,19 @@ All eleven are doctrine candidates only, not accepted principles. See `research/
 - [ ] Her görevde evidence_grade ve execution_status alanlarını zorunlu tut; eksik kanıtı tamamlanmış gibi sunma.
 
 **Ajan görevlendirme sınırı:** Görev kuyruğu ve uzman rol dağılımı oluşturulmuştur; kalıcı/bağımsız arka plan ajan runtime'ı veya ham veri üzerinde tamamlanmış test sonucu anlamına gelmez.
+
+
+## M. Withers + Henderson × FPP3 karşılaştırmasından türetilen test kuyruğu (2026-12-10)
+
+Kaynak sentezi: [WITHERS_HENDERSON_FPP3_COMPARATIVE_MATRIX_v0.1.md](../synthesis/WITHERS_HENDERSON_FPP3_COMPARATIVE_MATRIX_v0.1.md) ve [Agent Knowledge Packet 002](../agents/AGENT_KNOWLEDGE_PACKET_002_v0.1.md). Aşağıdaki maddeler tarihsel kaynaklardan türetilmiş araştırma hipotezleridir; hiçbiri doğrulanmış bulgu veya doktrin değildir.
+
+- [ ] **WH-F1 / Venue concentration & depth fragility:** Venue bazlı hacim yoğunlaşması, spread ve executable depth resilience; pozitif hareket, başarısız hareket ve matched-control pencerelerinde karşılaştır. OHLCV-only veriyle depth sonucu çıkarma.
+- [ ] **WH-F2 / Marginal-vs-average activity proxy:** 5m/15m/1h fiyat ilerlemesi / quote-volume oranlarını, geçmişe dayalı 24h rolling baseline ve saat-gün mevsimselliğiyle karşılaştır. Bu oranı literal market impact veya gerçek marjinal talep diye adlandırma.
+- [ ] **WH-F3 / Regime & breadth conditioning:** BTC getiri/volatilite rejimi, cohort breadth ve BTC-relative return etkileşimlerini point-in-time evren ve matched controls ile test et. Ortak BTC faktörünü ayır.
+- [ ] **WH-F4 / Pre-event fragility × news:** Haber/olay öncesi spread, depth, volatility ve izinli ise funding/OI koşullarının olay sonrası tepkiyi değiştirip değiştirmediğini timestamp doğrulamasıyla incele. Eşzamanlılık nedensellik değildir.
+- [ ] **WH-F5 / Intermediary-like flow proxies:** Venue concentration, trade-size distribution, taker imbalance ve depth replenishment proxy'lerinin bağımsız katkısını test et. Bu proxy'lerden beneficial owner, insider, market maker inventory veya niyet çıkarma.
+- [ ] **WH-F6 / Lifecycle state transitions:** Aktivasyon, devam, zayıflama, başarısızlık ve yeniden aktivasyon etiketlerini yalnızca karar anında bilinen verilerle tanımla; state sırası zorunlu değil. Replay tutarlılığı ve inter-rater uyumu değerlendir.
+
+**Ortak metodoloji kapıları:** Önce veri hakkı ve alan erişimi; sonra veri kalite/UTC/venue/quote doğrulaması; one-sided feature cutoff; sabit target; pozitif + başarısız + matched-control örnekler; chronological rolling-origin; overlapping-label purge/embargo; train-only normalization; multiple-testing correction; ufuk ve rejim bazında etki büyüklüğü/belirsizlik. Ekonomik değer iddiası için gerçekçi fee/spread/slippage/latency/market-impact verisi gerekir.
+
+**Şimdiki durum:** WH-F1–WH-F6 = NOT TESTED. Ham OHLCV üzerinde yeni hesaplama yapılmadı. L2 depth, beneficial ownership, issuer/market-maker inventory, derivatives funding/OI ve sosyal/haber arşivi erişimleri doğrulanmadan bu alanlar varsayılamaz. Bu liste Phase 0.3'ü yeniden açmaz ve veri edinme izni vermez.
