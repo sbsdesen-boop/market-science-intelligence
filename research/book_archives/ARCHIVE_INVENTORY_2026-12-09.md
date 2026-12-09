@@ -10,28 +10,28 @@
 | PDF | 322 |
 | HTML | 95 |
 | RAR | 2 |
-| Markdown | 3 |
+| Markdown | 7 |
 | CSV | 1 |
-| **Toplam** | **423** |
+| **Toplam** | **427** |
 
-Önemli kapsam notu: Daha önceki 420 girdilik sayım, arşiv kaynaklarının önceki envanteridir. Canlı dizinde şu anda 423 dosya var; sonradan eklenen denetim/indeks belgeleri de bu sayıya dahildir. Bu nedenle 423 sayısı 423 bağımsız kitap/makale demek değildir.
+Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 427 dosya girdisi, 427 bağımsız kitap/makale demek değildir.
 
 ## 2. SHA-tekilleştirme
 
-- Dosya girdisi: **423**
-- Benzersiz Git blob SHA: **377**
+- Dosya girdisi: **427**
+- Benzersiz Git blob SHA: **381**
 - Birden fazla dosya adıyla temsil edilen SHA grubu: **42**
 - Yinelenen ek dosya adı girdisi: **46**
 
-Aynı Git blob SHA, içerik baytlarının Git nesnesi düzeyinde aynı olduğunu gösterir. Farklı SHA'lı iki PDF aynı makalenin farklı sürümü olabilir; bunun için DOI, başlık, yazar, sürüm ve sayfa karşılaştırması gerekir. Dolayısıyla 377 benzersiz blob sayısı da 377 bağımsız eser anlamına gelmez.
+Aynı Git blob SHA, içerik baytlarının Git nesnesi düzeyinde aynı olduğunu gösterir. Farklı SHA'lı iki PDF aynı makalenin farklı sürümü olabilir; bunun için DOI, başlık, yazar, sürüm ve sayfa karşılaştırması gerekir. Dolayısıyla 381 benzersiz blob sayısı da 381 bağımsız eser anlamına gelmez.
 
 ## 3. Dosya bazlı okuma envanteri
 
-Her dizin girdisi için yol, dosya adı, uzantı, Git SHA, byte boyutu, SHA kopya grubu, ilk kaynak türü, geçici konu açıklaması ve üç ayrı inceleme durumu kaydedildi.
+Her dizin girdisi için yol, dosya adı, uzantı, Git SHA, byte boyutu, SHA kopya grubu, ilk kaynak türü, geçici konu açıklaması ve inceleme durumları kaydedildi.
 
 **Dosya bazlı kayıt:** [SOURCE_READING_INVENTORY_2026-12-09.csv](./SOURCE_READING_INVENTORY_2026-12-09.csv)
 
-CSV'deki `provisional` sınıflandırma yalnızca dosya adı/uzantı örüntüsüne dayanır. Özellikle arXiv biçimine benzeyen numaralı PDF adları başlık ve konu doğrulaması yapılmadan konu sınıfı sayılmaz. Tüm kaynakların metadata, tam metin ve iddia kodlama durumları başlangıçta `not_checked / not_read / not_coded` olarak işaretlidir.
+CSV'deki `provisional` sınıflandırma yalnızca dosya adı/uzantı örüntüsüne dayanır. Özellikle arXiv biçimine benzeyen numaralı PDF adları başlık ve konu doğrulaması yapılmadan konu sınıfı sayılmaz. İç araştırma raporları kaynak eserlerden ayrı tutulur.
 
 ## 4. İlk tematik yönlendirme — henüz kaynak içeriği sınıflandırması değildir
 
@@ -57,7 +57,7 @@ Her kaynakta şu durumlar ayrı tutulur:
 - `claims_coded`: iddialar sayfa/bölüm referansıyla kaydedildi.
 - `external_evidence_checked`: iddialar bağımsız literatür ve karşı kanıtla karşılaştırıldı.
 
-Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin okuması değildir. Özet/abstract incelemesi de tam metin incelemesi olarak işaretlenmez.
+Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin okuması değildir. Özet/abstract incelemesi de tam metin incelemesi olarak işaretlenmez. İç raporlar orijinal kaynak okuması yerine geçmez.
 
 ## 6. Kanıt sınıfları
 
@@ -68,13 +68,18 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **N:** Desteklenmiyor, çelişkili veya karşı kanıtı baskın.
 - **U:** Henüz incelenmedi veya iddiayı değerlendirecek veri yok.
 
-## 7. Sonraki işlem sırası
+## 7. Tam metin inceleme kayıtları
+
+- **001 — Otto H. Kahn (1917), The New York Stock Exchange and Public Opinion:** `FULLTEXT_REVIEW_001_KAHN_1917.md`. Tarihsel birincil söylem kaynağı; bağımsız ampirik çalışma değil.
+- **002 — G. C. Selden (1912), Psychology of the Stock Market:** `FULLTEXT_REVIEW_002_SELDEN_1912.md`. Sekiz bölümün tamamı incelendi; ilk iddia kodlaması ve seçilmiş modern literatür karşılaştırması yapıldı. Sistematik literatür taraması değildir.
+
+## 8. Sonraki işlem sırası
 
 1. RAR içeriğini ayrı bir dosya listesi ve SHA zinciriyle açığa çıkarmak.
 2. 95 HTML kaynağının başlık/yazar/ana metin ve görsel oranını tek tek kontrol etmek.
-3. 322 PDF için DOI/arXiv/başlık metadata eşleştirmesi yapmak; aynı eser farklı sürüm/kopyalarını ayırmak.
+3. 322 PDF için DOI/arXiv/başlık metadata eşleştirmesi yapmak; aynı eserin farklı sürüm/kopyalarını ayırmak.
 4. Öncelikli temalarda tam metin okuması ve iddia çıkarımı yapmak.
 5. Örtüşen ve çelişen iddiaları aynı operasyonel tanım ve hedef değişken üzerinden karşılaştırmak.
 6. Doktrin maddelerini yalnızca kaynak, karşı kanıt, sınır ve yanlışlama testi ile kabul etmek.
 
-**Mevcut sonuç:** Dosya envanteri ve SHA kopya haritası oluşturuldu. Kaynakların tamamı okunmuş değildir; tematik yönlendirme henüz kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
+**Mevcut sonuç:** Canlı dosya envanteri 427 girdidir; 381 benzersiz Git blob SHA'sı vardır. İki tarihsel kaynak için tam metin inceleme kaydı bulunmaktadır. Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
