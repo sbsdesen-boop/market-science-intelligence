@@ -59,3 +59,24 @@ Bir kitapta yazması veya tek bir başarılı örnek, doktrin kabulü için yete
 
 - 2026-12-10: FPP3 Ch.5.4–5.10 hedefli incelemesi sonrası D-CAND-12–13 eklendi; ikisi de aday, ampirik olarak test edilmedi.
 - 2026-12-10: Kitap çıkarımlarının uzman rollere dağıtılması için BK-001–BK-010 görev kuyruğu açıldı; bağımsız ajan runtime'ı iddia edilmedi.
+
+## 4. Doktrin inşa sırası — arşiv sentezi önce gelir
+**2026-12-10 çalışma kararı:** Doktrin oluşturma süreci, mevcut adayların hemen teste sokulması şeklinde yürütülmeyecektir. Öncelik; eldeki tüm kitap, makale, araştırma, tarihsel olay ve proje arşivinin kaynak kapsamı korunarak incelenmesi, kaynaklar arası karşılaştırılması, aynı görünen kavramların gerçekten aynı şeyi anlatıp anlatmadığının ayrıştırılması, çelişkilerin ve boşlukların kaydedilmesi ve yeni bağlantıların araştırılmasıdır.
+
+Bu nedenle:
+- Mevcut D-CAND maddeleri geçici düşünce kayıtlarıdır; nihai doktrin değildir.
+- Test listeleri araştırma kuyruğunda bekleyebilir; her yeni fikir için hemen deney başlatmak zorunlu değildir.
+- Bir ilke, yalnızca bir kitapta geçtiği veya başka bir ilkeyle yüzeysel olarak örtüştüğü için kabul edilmez.
+- Önce kavramsal ve kaynak temelli bütünlük aranır: tanım, kapsam, varsayım, mekanizma, sınır, karşı görüş ve gözlenebilirlik.
+- Farklı yazarların aynı kelimeyi farklı anlamlarda kullanması özellikle işaretlenir.
+- Kaynaklar arasında çelişki varsa erken uzlaştırma yapılmaz; çelişki açık tutulur ve hangi koşullarda iki görüşün de geçerli olabileceği araştırılır.
+- Ancak geniş arşiv incelemesi ve sentez sonucunda özgün doktrin taslağı şekillendiğinde, hangi maddelerin nasıl sınanacağına karar verilir.
+
+Bu sıra, bilimsel sınamayı reddetmez; sınamanın doğru zamanda, doğru soruyla ve olgunlaşmış bir doktrin çerçevesiyle yapılmasını sağlar.
+
+## 5. 2026-12-10 yeni araştırma notu
+**FPP3 Chapter 4 cross-source synthesis:** `research/synthesis/FPP3_CH4_FEATURE_FAMILIES_CROSS_SOURCE_SYNTHESIS_v0.1.md`
+
+Bu sentezin ana ayrımı: zaman serisi özellikleri geçmiş gözlemlerin sayısal betimleridir; ekonomik mekanizmaların doğrudan ölçümü veya gelecekteki hareketin otomatik habercisi değildir. ACF/Hurst/entropy/STL/shift gibi aileler, farklı girdiler ve dönüşümler üzerinde farklı soruları tarif eder. Trend gücü gelecekteki getiri yönü değildir; değişim noktası nedensel katalizör değildir; olağandışı özellik profili işlem fırsatı değildir. Tarihsel kaynakların marjinal katılım, likidite, güven, kalabalık davranışı ve spekülatif evre kavramlarıyla bağlantılar kuruldu; ancak OHLCV proxy'lerinin bu mekanizmaları doğrudan ölçtüğü varsayılmadı.
+
+Bu not kavramsal sentezdir; kripto verisi üzerinde hesaplama veya test yapılmamıştır.
