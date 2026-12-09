@@ -101,3 +101,19 @@ Yeni kayıt: `research/synthesis/OPEN_RESEARCH_QUESTIONS_AND_AGENT_ASSIGNMENTS_v
 - Görevler kademeli paketlenecek; GitHub kaydı ajanların gerçekten çalıştırıldığı anlamına gelmez.
 
 Çalışma ilkesi: soruları erken kapatma; ihtimali kanıt gibi sunma; ihtiyatı ret gibi sunma. Önce arşiv, kavram, kaynak çatışması ve mekanizma incelemesi; özgün doktrin taslağı olgunlaştıktan sonra uygun sınama yaklaşımı belirlenir.
+
+## 12. 10 Aralık 2026 — tarihsel mekanizma sentezi ve genişletilmiş sorular
+
+Kullanıcının teyit ettiği temel ilke: **Bir ihtimali kanıtlanmadı diye reddetmeyeceğiz; mümkün görünüyor diye de doğru kabul etmeyeceğiz.** Cevapsız sorular araştırma varlığı olarak korunmalı, kaybolmadan saklanmalı, birbirine bağlanmalı ve daha iyi tanımlanmalıdır.
+
+Yeni dosya: [HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md](../synthesis/HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md).
+
+Bu çalışma Kahn 001, Selden 002, Straker 003, Gibson 004, Withers 005 ve Henderson 006 inceleme kayıtlarını; marjinal katılım, beklenti/pozisyon, aracılık, likidite ağı, fiyat oluşumu, kalabalık davranışı, spekülatif evreler ve önceden var olan kırılganlık açısından karşılaştırdı. Kaynak kapsamı korunmuştur: Withers ilk geçiş taraması, Henderson yapılandırılmış kısmi/ilk geçiş incelemesidir. Sentez, özgün eserlerin tümünün satır satır akademik denetiminin tamamlandığı anlamına gelmez.
+
+Geçici mekanizma haritası: başlangıç koşulları → beklenti/bilgi → dikkat/katılım → emir ve sermaye akışı → yürütülebilir likidite/fiyat etkisi → geri besleme → devam, zayıflama veya tersine dönüş. Bu, araştırma haritasıdır; kanıtlanmış nedensel zincir değildir.
+
+Açık soru sicili Q-001–Q-019'a genişletildi. Yeni Q-013–Q-019: hareket üretim zinciri, marjinal katılım, fiyat oluşumu/likidite tepkisi, organik ve aracılı talep ayrımı, spekülatif evreler, şok emilimi/önceden var olan kırılganlık, likidite sağlayıcı dayanıklılığı.
+
+Ajan rolleri BK-002–BK-010'a bu soruların kaynak denetimi, kavramsal mekanizma, veri gözlenebilirliği, haber/sosyal ayrımı, mevcut vaka arşivi ve adversarial incelemesi için kademeli görevler eklendi. Bu GitHub görev kayıtları ajanların arka planda çalıştırıldığı veya çıktı ürettiği anlamına gelmez.
+
+**Sıradaki iş:** Selden–Straker–Withers kavramlarını daha derin karşılaştırmak; ardından Gibson–Henderson'ın spekülatif evre, marjinal koşul, döngü ve piyasa grubu ayrışması fikirlerini bu haritaya bağlamak. Yeni bilgi paketi ancak bu karşılaştırma somutlaştığında hazırlanacak. Testler arşiv ve doktrin olgunlaşana kadar öne çekilmeyecek.
