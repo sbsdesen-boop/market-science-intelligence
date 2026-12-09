@@ -72,3 +72,16 @@ Mevcut çalışma sicili: altı tarihsel kaynak ve FPP3'ün farklı bölümlerin
 6. Ancak veri hakları + veri kalite kapıları geçerse sınırlı ampirik pilot başlat.
 
 **Şu anki dürüst durum:** Kitap hipotezlerinin ajan rolleriyle görevleştirilmesi başlatıldı; ham OHLCV üzerinde bu görev paketinden yeni ampirik test sonucu üretilmedi.
+
+
+## 7. Kademeli bilgi aktarımı ve ajan bağlamı
+Kullanıcı yönlendirmesi (2026-12-10): Kitap arşivinden çıkan analizler uzman rollere bir kerede yığılmayacak; küçük, sürümlü ve kaynak bağlantılı bilgi paketleri halinde peyderpey aktarılacak. Amaç ajanların görevlerini doğru bağlamla yapması ve doktrin adaylarının daha isabetli, yanlışlanabilir hale gelmesidir.
+
+Uygulama:
+- Her paket kaynak inceleme dosyalarına referans verir; kaynak iddiası, MR yorumu, hipotez, alternatif açıklama ve yanlışlama şartlarını ayırır.
+- Paketler sırayla yüklenir; bir paketin kapsamı, veri izni ve test durumu açık yazılır.
+- Ajan görevleri yalnızca kendilerine gerekli pakete bağlanır; tüm arşiv tek seferde bağlam yığını yapılmaz.
+- Paketler kalıcı/bağımsız ajan sistemine otomatik enjekte edildi diye iddia edilmez. Mevcut kanıt yalnızca sürümlü GitHub bilgi tabanı ve görev referansıdır.
+- Her yeni paket sonrası görev çıktıları ve doktrin adayları güncellenir; bağımsız reviewer ayrılığı yoksa BK-009 PASS veremez.
+
+İlk paket: [AGENT_KNOWLEDGE_PACKET_001_v0.1.md](AGENT_KNOWLEDGE_PACKET_001_v0.1.md) — Kahn, Selden, Straker, Gibson ve ana proje charter. Paket 002 sıradaki tarihsel kaynak kümesi: Withers + Henderson.
