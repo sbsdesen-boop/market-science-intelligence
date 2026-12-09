@@ -45,7 +45,17 @@ Bir kitapta yazması veya tek bir başarılı örnek, doktrin kabulü için yete
 - [Kaynak inceleme 008 — FPP3 Ch.2–4 ve Ch.13](../book_archives/FULLTEXT_REVIEW_008_HYNDMAN_ATHANASOPOULOS_2021_CH2-4_CH13.md)
 - [Kaynak inceleme 009 — FPP3 Ch.4 derinleştirme](../book_archives/FULLTEXT_REVIEW_009_HYNDMAN_ATHANASOPOULOS_2021_CH4_DEEPER.md)
 
-## 5. Değişiklik günlüğü
+## 5. Yeni adaylar — FPP3 Chapter 5
+
+| ID | Aday ilke | Kaynak | Durum | Yanlışlama / test gereği |
+|---|---|---|---|---|
+| D-CAND-12 | Residual diagnostics modelin kullanılmamış yapısını incelemek içindir; tek başına model seçimi veya tahmin üstünlüğü kanıtı değildir. | FPP3 Ch.5.4 | Aday | Residual testleri ile kronolojik dış örneklem tahmin başarısını ayrı raporla; residualı temiz modelin baseline'ı yenemediği durumları kaydet. |
+| D-CAND-13 | Tahmin noktası/olasılığı belirsizlik ve ufuk bazında kalibrasyon/coverage ile birlikte değerlendirilmelidir. | FPP3 Ch.5.5, 5.8, 5.10 | Aday | 5m/15m/1h/6h/24h için rolling-origin calibration, Brier/log loss ve nominal aralık coverage ölç; rejim bazında sapmayı raporla. |
+
+## 6. Değişiklik günlüğü
 - 2026-12-10: İlk doktrin defteri açıldı. D-CAND-01–07 aday statüsünde eklendi. Hiçbiri kabul edilmiş doktrin değildir.
 
 - 2026-12-10: FPP3 Ch.4.1–4.4 derinleştirmesi sonrası D-CAND-08–11 eklendi. Hepsi aday; hiçbirinin kripto verisinde test sonucu yok.
+
+- 2026-12-10: FPP3 Ch.5.4–5.10 hedefli incelemesi sonrası D-CAND-12–13 eklendi; ikisi de aday, ampirik olarak test edilmedi.
+- 2026-12-10: Kitap çıkarımlarının uzman rollere dağıtılması için BK-001–BK-010 görev kuyruğu açıldı; bağımsız ajan runtime'ı iddia edilmedi.
