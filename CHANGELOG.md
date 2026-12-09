@@ -150,3 +150,10 @@
 - Kept volume semantics separate and excluded the incomplete 2026-12-09 daily bar. No full-market coverage or predictive edge is claimed.
 - Added BTC cross-provider extension report and 2026-12-09 chat/agent handoff. Two enabled automation tasks were invoked for immediate execution; their inline research prompts were carried out partially in this session. No persistent autonomous worker was deployed.
 - No paid access, trades, account changes, redistribution or OKX CryptoScalp Pro changes.
+
+
+## 2026-12-09 — Position lifecycle, re-entry and provisional stop-risk doctrine
+- Clarified that the >=20% UTC daily close-to-close threshold is a historical event-label criterion only, not a mandatory early-detection, entry, exit or re-entry threshold.
+- Recorded the user's observe → detect weakening → exit → continue monitoring → detect renewed movement → consider re-entry lifecycle. +9.72% and +2.33% are illustrative scenario values, not fixed thresholds; prior +2.11% example is also illustrative.
+- Recorded approximately 1.5% stop-loss as a provisional research parameter only. Its reference (entry-price adverse move vs account/position risk), trigger semantics, costs and execution assumptions remain undefined; no code or live rule changed.
+- Added independent validation requirements for exits, re-entries, false exits/re-entries, fees, slippage, MFE/MAE and out-of-sample testing. OKX CryptoScalp Pro remains untouched.
