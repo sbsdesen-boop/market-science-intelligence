@@ -1,0 +1,44 @@
+# Momentum Radar — Doktrin Not Defteri
+**Sürüm:** v0.1  
+**Tarih:** 2026-12-10  
+**Durum:** Taslak / yaşayan kayıt. Bu belge tamamlanmış doktrin değildir.  
+**Amaç:** Kitaplardan, bilimsel literatürden ve veri deneylerinden gelen ilkeleri izlenebilir şekilde biriktirmek; yalnızca kanıt ve yanlışlama incelemesinden geçenleri daha sonra doktrine yükseltmek.
+
+## 1. Doktrin kabul süreci
+Her aday ilke aşağıdaki aşamalardan geçer:
+1. **Aday:** Kaynakta veya araştırma tartışmasında önerildi; henüz doğrulanmadı.
+2. **Operasyonel tanım:** Ölçülebilir, belirsiz olmayan bir tanım yazıldı.
+3. **Test tasarımı:** Veri evreni, hedef, karşılaştırma, dönem, metrik ve yanlışlama koşulu belirlendi.
+4. **Test edildi:** Kod, veri sürümü ve sonuç kaydedildi; bu aşama tek başına kabul anlamına gelmez.
+5. **Tekrarlanabilir:** Farklı dönem/varlık/rejim veya bağımsız kaynakta yeniden sınandı.
+6. **Doktrine kabul / reddedildi / askıda:** Kanıt ağırlığı, sınırlar ve karşı kanıtla karar verildi.
+
+Bir kitapta yazması veya tek bir başarılı örnek, doktrin kabulü için yeterli değildir. Her madde kaynak, sürüm/sayfa-bölüm, kanıt sınıfı, test kimliği, sınırlama ve son gözden geçirme tarihini taşımalıdır.
+
+## 2. Aday ilkeler
+
+| ID | Aday ilke | Kaynak | Durum | Yanlışlama / test gereği |
+|---|---|---|---|---|
+| D-CAND-01 | Model/özellik seçmeden önce seriyi grafiklerle keşfet ve veri anomalilerini gör. | FPP3 Ch.2 | Aday | Görsel inceleme sonrası tespit edilen anomali/örüntülerin bağımsız veri kalite ve istatistik testleriyle doğrulanması. |
+| D-CAND-02 | Trend-cycle, mevsimsellik ve kalan bileşeni ayır; çoklu mevsimselliği ancak veri destekliyorsa kullan. | FPP3 Ch.3, Ch.13 | Aday | UTC saat/gün etkileri varlık ve dönem bazında test edilir; ileri dönemlerde kararlılık aranır. |
+| D-CAND-03 | Zaman serisi özellikleri sayısal özetlerdir; dış örneklem değeri kanıtlanmadan sinyal değildir. | FPP3 Ch.4 | Aday | Özellik, basit baseline ve eşleştirilmiş kontrolle kronolojik dış örneklemde karşılaştırılır. |
+| D-CAND-04 | Aykırı gözlemi, veri hatası mı gerçek piyasa olayı mı sınıflandırmadan silme/düzeltme. | FPP3 Ch.13 | Aday | Ham kaynak çapraz kontrolü; gerçek olay/bozuk kayıt etiketlemesi; ham değer korunur. |
+| D-CAND-05 | Eksik veriyi doldurmadan önce eksikliğin nedenini ve örüntüsünü araştır. | FPP3 Ch.13 | Aday | Feed arızası, borsa duruşu, listeleme/delist, likidite ve gerçek sıfır işlem durumları ayrıştırılır. |
+| D-CAND-06 | Farklı tahmin ufuklarının hatalarını birbirine karıştırma; ufuk bazında değerlendir. | FPP3 Ch.13 | Aday | 5m/15m/1h/6h/24h sonuçları ayrı raporlanır; sabit ufuk ve rolling-origin testleri yapılır. |
+| D-CAND-07 | Tahmin birleştirmesinin yararını varsayma; tekil ve basit modellerle karşılaştır. | FPP3 Ch.13 | Aday | Kombinasyon, tekil modeller ve baselines ile aynı dış örneklem/maliyet koşulunda kıyaslanır. |
+
+## 3. Önceden kayıtlı temel araştırma ilkeleri
+- UTC zaman standardı ve kaynak/quote/volume ayrımı korunur.
+- Günlük kapanış olayları intraday olaylardan ayrı sınıflandırılır.
+- Tam piyasa taraması yapılmadıysa kapsam iddiası büyütülmez.
+- Doğrulanmış bulgu, araştırma hipotezi ve veri eksikliği birbirinden ayrılır.
+- Korelasyon, zaman birlikteliği veya haber eşleşmesi nedensellik diye sunulmaz.
+- %20 günlük olay eşiği tarihsel vaka etiketidir; erken hareket tespiti için zorunlu sinyal eşiği değildir.
+- Momentum Radar bulguları OKX CryptoScalp Pro'ya otomatik aktarılmaz; proje ayrılığı korunur.
+
+## 4. Bağlantılı test kayıtları
+- [Test ve Doğrulama Bekleyenler](../phase1/VALIDATION_BACKLOG_v0.1.md)
+- [Kaynak inceleme 008 — FPP3 Ch.2–4 ve Ch.13](../book_archives/FULLTEXT_REVIEW_008_HYNDMAN_ATHANASOPOULOS_2021_CH2-4_CH13.md)
+
+## 5. Değişiklik günlüğü
+- 2026-12-10: İlk doktrin defteri açıldı. D-CAND-01–07 aday statüsünde eklendi. Hiçbiri kabul edilmiş doktrin değildir.
