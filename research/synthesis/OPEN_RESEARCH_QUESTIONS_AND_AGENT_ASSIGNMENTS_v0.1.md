@@ -88,3 +88,33 @@ Sequence the work in small, cumulative packets. Do not dump the full archive on 
 
 ## 7. Current state
 All Q-001–Q-012 remain OPEN. This document is a preservation and task-allocation artifact, not a test plan, not evidence of agent execution, and not a validated signal catalogue.
+
+## 8. Expanded mechanism questions and archive-first principle — 2026-12-10
+
+**Bir ihtimali kanıtlanmadı diye reddetmeyeceğiz; mümkün görünüyor diye de doğru kabul etmeyeceğiz.** Kanıt yokluğu kategorik ret değildir; teorik makullük de kabul kanıtı değildir. Cevapsız sorular araştırma varlığı olarak korunur, bağlantıları ve gerekli kanıtları geliştirilir.
+
+New synthesis: [HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md](HISTORICAL_MARKET_MECHANISM_CROSS_SOURCE_SYNTHESIS_v0.1.md).
+
+### Q-013–Q-019 — Movement-generation mechanism
+- **Q-013:** What sequence links initial conditions, expectations, attention, positioning, order flow, liquidity, price impact and feedback? Which components lead, coincide or lag, and when does the sequence change?
+- **Q-014:** How can marginal participation and marginal price impact be distinguished from total participant count and aggregate volume?
+- **Q-015:** How do executable liquidity, spread, depth, replenishment, inventory and aggressive order flow interact to produce different price impact?
+- **Q-016:** How can organic/broad participation be distinguished from intermediary-supported, venue-concentrated or incentive-driven flow, and what remains unobservable?
+- **Q-017:** Are speculative phases—accumulation, broad participation, acceleration, concentration, distribution, liquidity withdrawal and forced closing—empirically distinguishable or retrospective narratives?
+- **Q-018:** Does pre-existing market fragility condition the response to the same news or shock?
+- **Q-019:** Under what observable conditions do liquidity providers withdraw, widen spreads or stop replenishing depth, and what cannot be inferred about intent/funding from public data?
+
+All Q-001–Q-019 remain OPEN. Q-013–Q-019 extend rather than replace Q-001–Q-012.
+
+### Expanded assignments
+- **BK-002:** source terminology and exact context for marginal participation, expectation, position, liquidity, intermediation and speculative phases.
+- **BK-003:** observability map for Q-014–Q-016/Q-019 across OHLCV, trades, taker fields, L2, derivatives and on-chain data; separate data classes and rights.
+- **BK-004:** conceptual mapping of trend/persistence/entropy/cycles to possible movement phases; no thresholds or trade rules.
+- **BK-005:** lead Q-010 and Q-013–Q-018; compare marginal participation, crowd behavior, confidence, absorption, intermediation and reflexivity.
+- **BK-006:** event time, publication time, public availability, prior expectations and pre-event fragility for Q-004/Q-018.
+- **BK-007:** distinguish social attention from executed participation and intermediary/organic flow.
+- **BK-008:** use existing cases to map competing explanations and evidence gaps; no default new test run.
+- **BK-009:** inspect every proposed mechanism link for reverse causality, common causes, selection, survivorship and proxy overreach.
+- **BK-010:** maintain Q-001–Q-019 relationship map, glossary, contradiction register and doctrine-readiness rationale.
+
+Every role must preserve exact source scope; distinguish source claim, interpretation, hypothesis and unknown; identify supporting/opposing sources; state alternatives; classify constructs as directly observable, proxy-only or latent; and preserve conditions where they might hold or fail. These are staged assignments, not evidence of background agent execution.
