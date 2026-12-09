@@ -1,64 +1,80 @@
-# Momentum Radar — Kitap Arşivi Envanteri
+# Momentum Radar — Kitap ve Araştırma Arşivi Envanteri
+**Canlı denetim:** 2026-12-09  
+**Kaynak:** GitHub Contents API, `research/book_archives/`  
+**Amaç:** Kaynak kapsamını sabitlemek; dosya varlığı, bibliyografik kimlik, okunma ve iddia incelemesini birbirinden ayırmak.
 
-**Denetim tarihi:** 2026-12-09  
-**Kaynak:** GitHub `research/book_archives/` dizininin GitHub Contents API üzerinden alınan doğrudan dizin listesi.  
-**Amaç:** İçerik incelemesi başlamadan önce arşiv kapsamını ve veri kalitesini sabitlemek.
+## 1. Canlı dizin sayımı
 
-## Kapsam sayımı
-
-| Tür | Dosya adedi |
+| Tür | Dosya girdisi |
 |---|---:|
 | PDF | 322 |
 | HTML | 95 |
 | RAR | 2 |
-| Markdown | 1 |
-| **Toplam** | **420** |
+| Markdown | 3 |
+| CSV | 1 |
+| **Toplam** | **423** |
 
-Bu sayılar dosya girdilerini gösterir; benzersiz eser veya tam metin sayısı değildir.
+Önemli kapsam notu: Daha önceki 420 girdilik sayım, arşiv kaynaklarının önceki envanteridir. Canlı dizinde şu anda 423 dosya var; sonradan eklenen denetim/indeks belgeleri de bu sayıya dahildir. Bu nedenle 423 sayısı 423 bağımsız kitap/makale demek değildir.
 
-## Yinelenen içerik
+## 2. SHA-tekilleştirme
 
-Aynı Git blob SHA'sına sahip farklı dosya adları bulundu. Örnekler:
-- `1401.1236.pdf` ve `1401.1236 (1).pdf`
-- `1402.3483.pdf` ve `1402.3483 (1).pdf`
-- `1511.05404.pdf` ve `(1)/(2)/(3)` kopyaları
-- `1602.01013.pdf` ve `(1)/(2)` kopyaları
-- `1610.08143.pdf` ve `(1)/(2)` kopyaları
-- `Vlaseros2014_repaired.pdf` ve `gönerildi githuba.pdf`
+- Dosya girdisi: **423**
+- Benzersiz Git blob SHA: **377**
+- Birden fazla dosya adıyla temsil edilen SHA grubu: **42**
+- Yinelenen ek dosya adı girdisi: **46**
 
-Aynı SHA, dosya içeriğinin Git nesnesi düzeyinde birebir aynı olduğuna kanıttır. Aynı eser olup farklı SHA taşıyan dosyalar ayrıca bibliyografik eşleştirme gerektirir.
+Aynı Git blob SHA, içerik baytlarının Git nesnesi düzeyinde aynı olduğunu gösterir. Farklı SHA'lı iki PDF aynı makalenin farklı sürümü olabilir; bunun için DOI, başlık, yazar, sürüm ve sayfa karşılaştırması gerekir. Dolayısıyla 377 benzersiz blob sayısı da 377 bağımsız eser anlamına gelmez.
 
-## İçerik inceleme durumu
+## 3. Dosya bazlı okuma envanteri
 
-**Henüz içerik incelemesi tamamlanmış değildir.** Bu denetim yalnızca dizin envanteridir. PDF'lerin tam metinleri, HTML'lerin metin/görsel niteliği ve RAR içeriği tek tek okunmuş sayılmaz. Dosya adlarından bilimsel sav veya sonuç çıkarılmamıştır.
+Her dizin girdisi için yol, dosya adı, uzantı, Git SHA, byte boyutu, SHA kopya grubu, ilk kaynak türü, geçici konu açıklaması ve üç ayrı inceleme durumu kaydedildi.
 
-## İnceleme protokolü
+**Dosya bazlı kayıt:** [SOURCE_READING_INVENTORY_2026-12-09.csv](./SOURCE_READING_INVENTORY_2026-12-09.csv)
 
-Her benzersiz içerik için kayıt:
-1. Kaynak yolu, Git SHA, boyut ve format.
-2. Bibliyografik kimlik: başlık, yazar, yıl, yayın/çalışma türü, DOI/arXiv/Gutenberg kimliği.
-3. Erişim/okunabilirlik: tam metin, kısmi metin, yalnız metadata, OCR/görsel, bozuk veya erişilemez.
-4. İncelenen kapsam: sayfa/satır/bölüm; tam metin değilse açıkça kapsam sınırı.
-5. Ana savlar ve operasyonel tanımlar.
-6. Yöntem, örneklem, veri, sonuç ve belirsizlik.
-7. Sınırlılıklar, karşı kanıtlar ve çelişen çalışmalar.
-8. Momentum Radar'a aktarılabilecek test edilebilir hipotezler; kanıt sınıfı ve yanlışlama koşulu.
+CSV'deki `provisional` sınıflandırma yalnızca dosya adı/uzantı örüntüsüne dayanır. Özellikle arXiv biçimine benzeyen numaralı PDF adları başlık ve konu doğrulaması yapılmadan konu sınıfı sayılmaz. Tüm kaynakların metadata, tam metin ve iddia kodlama durumları başlangıçta `not_checked / not_read / not_coded` olarak işaretlidir.
 
-## Doktrin için kanıt sınıfları
+## 4. İlk tematik yönlendirme — henüz kaynak içeriği sınıflandırması değildir
 
-- **E1 — Güçlü ampirik destek:** Bağımsız örneklemlerde tekrarlanmış, uygun karşılaştırma ve sağlamlık testleri bulunan bulgu.
-- **E2 — Sınırlı ampirik destek:** Tek/az sayıda örneklem, dar piyasa veya rejim; genellenebilirlik belirsiz.
-- **T — Teorik/mekanizma:** Mantıksal veya matematiksel mekanizma; tek başına ampirik doğrulama değildir.
-- **H — Araştırma hipotezi:** Makul fakat bu projede doğrulanmamış önerme.
-- **N — Desteklenmiyor/çelişkili:** Kanıt yetersiz, sonuçlar karışık veya karşı kanıt baskın.
-- **U — İncelenmedi/veri eksik:** Kaynak içeriği okunamadı ya da iddiayı değerlendirmek için veri yok.
+Arşivdeki dosyalar şu araştırma eksenlerine yönlendirilecek; bir dosya bu eksene ancak başlık/özet/tam metin incelendikten sonra atanacaktır:
 
-## Sıradaki işler
+1. Olasılık, istatistik, tahmin ve belirsizlik.
+2. Piyasa mikro yapısı, emir defteri, likidite, spread ve işlem akışı.
+3. Momentum, trend, teknik analiz ve zaman serileri.
+4. Hacim-fiyat ilişkisi, fiyat etkisi ve piyasa etkinliği.
+5. Volatilite, jump, rejim değişimi ve kuyruk riski.
+6. Davranışsal finans, sürü davranışı, dikkat ve sosyal yayılım.
+7. Ağ teorisi, varlıklar arası etkileşim, liderlik ve rotasyon.
+8. Makine öğrenmesi, istatistiksel öğrenme, ABM ve stratejik etkileşim.
+9. Risk, kaldıraç, türev piyasalar, fonlama ve likidasyon.
+10. Tarihsel/piyasa pratiği, biyografi, kişisel gelişim veya metafizik iddialar — bunlar ampirik piyasa bilimiyle aynı kanıt statüsüne alınmaz.
 
-1. PDF'leri SHA ile tekilleştir; bibliyografik metadata'yı başlık/DOI/arXiv üzerinden doğrula.
-2. HTML dosyalarını gerçek metin mi, görsel sayfa mı diye sınıflandır; tam metin erişimini ayrıca bul.
-3. RAR dosyalarının içeriğini güvenli biçimde listele/çıkar; içindeki dosyaları envantere dahil etmeden önce hash ve format doğrula.
-4. Kaynakları tema kümelerine ayır: piyasa mikro yapısı, momentum/trend, hacim-fiyat/likidite, volatilite/jump, davranış/sürü, sosyal dikkat, ağ/rotasyon, tahmin/ML/ABM, risk ve piyasa rejimi.
-5. Kaynak bazlı okuma kayıtlarından sonra örtüşme/çelişki matrisi ve doktrin üret.
+## 5. Okuma ve kanıt durumları
 
-**Uyarı:** Bu envanter, arşivdeki 420 dosyanın tamamının okunduğu veya doktrinin tamamlandığı anlamına gelmez.
+Her kaynakta şu durumlar ayrı tutulur:
+- `metadata_checked`: başlık/yazar/yıl/yayın/kimlik doğrulandı.
+- `text_access_checked`: metin çıkarılabilir mi, OCR/görsel mi, bozuk mu?
+- `full_text_reviewed`: tam metnin tamamı gerçekten incelendi.
+- `claims_coded`: iddialar sayfa/bölüm referansıyla kaydedildi.
+- `external_evidence_checked`: iddialar bağımsız literatür ve karşı kanıtla karşılaştırıldı.
+
+Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin okuması değildir. Özet/abstract incelemesi de tam metin incelemesi olarak işaretlenmez.
+
+## 6. Kanıt sınıfları
+
+- **E1:** Bağımsız örneklemlerde tekrarlanmış, uygun karşılaştırma ve sağlamlık testleri bulunan ampirik bulgu.
+- **E2:** Sınırlı örneklem, tek/az sayıda piyasa veya rejim; genellenebilirlik belirsiz.
+- **T:** Teorik/mekanizma; ampirik doğrulama değildir.
+- **H:** Test edilmesi gereken hipotez.
+- **N:** Desteklenmiyor, çelişkili veya karşı kanıtı baskın.
+- **U:** Henüz incelenmedi veya iddiayı değerlendirecek veri yok.
+
+## 7. Sonraki işlem sırası
+
+1. RAR içeriğini ayrı bir dosya listesi ve SHA zinciriyle açığa çıkarmak.
+2. 95 HTML kaynağının başlık/yazar/ana metin ve görsel oranını tek tek kontrol etmek.
+3. 322 PDF için DOI/arXiv/başlık metadata eşleştirmesi yapmak; aynı eser farklı sürüm/kopyalarını ayırmak.
+4. Öncelikli temalarda tam metin okuması ve iddia çıkarımı yapmak.
+5. Örtüşen ve çelişen iddiaları aynı operasyonel tanım ve hedef değişken üzerinden karşılaştırmak.
+6. Doktrin maddelerini yalnızca kaynak, karşı kanıt, sınır ve yanlışlama testi ile kabul etmek.
+
+**Mevcut sonuç:** Dosya envanteri ve SHA kopya haritası oluşturuldu. Kaynakların tamamı okunmuş değildir; tematik yönlendirme henüz kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
