@@ -1,3 +1,11 @@
+## 2026-12-09 — Claude doctrine comparison and original synthesis design
+- Reviewed the user-provided Terazi Doktrini and Kalabalık Yükü Doktrini texts as source material; did not treat either as a validated strategy.
+- Preserved the conflicting/unverified archive claims (74 unique books vs 115 titles) pending manifest-level verification.
+- Recorded conceptual strengths, measurement ambiguities, conflicting risk/position rules, data limitations, and the boundary that the KYD Python code was not re-opened in this review.
+- Proposed an IDEA-level project-original design candidate, Piyasa Tepki Mekaniği ve Yük Taşıma Modeli (PTM-YT), with separate activity, price response, response efficiency, crowding, fragility, and decay/revival layers; no composite score or trade rules adopted.
+- Preserved one-open-position, cash-is-valid, lifecycle exit/re-entry, and OKX separation constraints.
+- Added the comparative research note; hypotheses remain untested and require pre-registration, data availability review, and out-of-sample validation.
+
 ## 2026-12-07 — Broad-universe scope and GitHub durable-memory contract
 - Owner decision recorded: the ten-symbol cohort is a bounded pilot, not the research universe; inventory and scan all accessible historical instruments, quote pairs, venues and periods where rights and technical access permit.
 - Added archive inventory requirements, historical/delisted instrument retention, regime coverage, separate quote/volume semantics and multi-timeframe coverage rules.
