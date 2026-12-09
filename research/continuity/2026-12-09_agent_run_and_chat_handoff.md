@@ -68,3 +68,38 @@ Beş part00–part04 SHA256, kullanıcının önceki sohbette bildirdiği değer
 7. Sonuçları tüm piyasa taraması veya öngörü sinyali olarak sunma.
 
 **Kapanış:** DATA BEFORE INTERPRETATION • HYPOTHESIS BEFORE TESTING • WINNERS AND FAILURES TOGETHER
+
+
+## 2026-12-09 — Günlük OKX spot/türev snapshot araştırması (09:36 UTC)
+
+### Erişim ve kapsam
+- Güncel OKX web ranking sayfaları spot ve futures olarak ayrı incelendi. Bu bir ranking-snapshot taramasıdır; tam aktif market evreni taraması değildir.
+- OKX resmi REST JSON ham payload, instruments listesi, candles, order book ve ticker uç noktalarının yanıt gövdeleri bu çalışmada alınamadı. Dolayısıyla SWAP ile delivery FUTURES ayrımı enstrüman kimliği düzeyinde doğrulanamadı.
+- Spot sayfalarında bölgesel/yenileme farkı belirgin: KAT +32.89% / $1.19M ve başka US sayfasında +37.72% / $10.44M; ZETA +26.51% / $26.00M ve başka sayfada +21.04% / $163.48M. Bunlar tek bir konsolide ölçüm değildir.
+- Futures USDT-margined sayfalarında EDEN, TRUST, RLS ve KAT güçlü snapshot adayları. Farklı bölgesel futures sayfalarında ENA yaklaşık +22.14–23.77%, RIVER yaklaşık +21.02% gibi farklılaşan sıralamalar var. Futures subtype/quote ve sayfa kapsamı eşitlenmedi.
+- Retrieval reference: OKX spot rankings https://www.okx.com/en-us/markets/rankings/spot and https://www.okx.com/en-us/markets/rankings/spot/gainers-losers ; futures https://www.okx.com/en-ar/markets/rankings/futures and https://www.okx.com/es-la/markets/rankings/futures/gainers-losers .
+
+### Bulgular
+- Spot: KAT ve ZETA rolling-24h güçlü hareket snapshot adayları; ENA gelişen/rolling güçlü; ACE, NMR ve WIN izleme snapshot'ları. xSOXS bir hisse/ETF bağlantılı ürün görünümünde olduğundan native crypto adayı olarak sınıflandırılmadı.
+- Futures ranking: EDEN, TRUST, RLS, KAT ve ENA yüksek rolling-24h snapshot adayları; RIVER/INIT takip. Bunlar ayrı futures ranking gözlemleridir; SWAP havuzuna taşınmadı.
+- UTC daily close-to-close >=20%: bu taramada doğrulanmadı. Intraday >=20% OHLC: ham mum alınmadığından doğrulanmadı.
+- Radar pre-breakout: kanıt yok. İlk Radar timestamp + fiyat kaydı bulunmadığından erken yakalama iddiası kurulamaz.
+- Spot ranking sayfalarında fiyat/turnover/24h yüzdeleri arasında maddi farklar bulundu; sayfa/locale/yenileme/quote farkı çözülmeden tek değer seçilmedi.
+
+### Piyasa bağlamı
+- OKX spot BTC snapshot'ları yaklaşık $47.5–47.6k ve 24h -0.09% ile +0.63% arasında değişiyor; sayfa tutarsızlığı nedeniyle rejim yönü tek değerle sabitlenmedi.
+- Dış piyasa sağlayıcıları: Coinlib 9 Dec verisi toplam piyasa değeri ~$1.72T, BTC dominance %55.5 ve 24h hacim ~$61.9B; FKRadar farklı ölçümde ~$1.75T, BTC dominance %54.48 ve 24h değişim -%2.45 bildirdi. Sağlayıcı metodolojileri farklı; yalnızca risk iştahının zayıf/karışık olduğuna dair bağlam, kesin OKX rejimi değil.
+- BTC günlük cross-provider ayrışması 9 Dec raporunda kayıtlı: 7→8 Dec Binance Spot/USDⓈ-M/COIN-M ve Kraken negatif, Massive pozitif. Hacimler havuzlanmadı.
+
+### Hipotez katmanı
+- Sıkışma→RVOL→emilim→zayıf geri çekilme→momentum dönüşü→kırılım dizisini değerlendirecek 5m/15m/1h/4h ham mumlar yok. Tüm bu özellikler ölçülmedi.
+- Katalizör ve sosyal kanıt (X/Reddit/Telegram/Discord) bu taramada toplanmadı; sosyal ivme puanı üretilmedi.
+- Kâr koruma/MFE/MAE için Radar zamanlı giriş ve ardışık mum yolu bulunmuyor; yeni sonuç yok.
+- Yeni içerik öğrenimleri: 9 Dec comparative synthesis dokümanı incelendi; Terazi/Kalabalık Yükü kaynak fikirleri CONFIRMED strateji değil. MR-19 Market Response Efficiency & Asymmetry HYPOTHESIS/PROPOSED; hesaplanmış değil. Tekrar eden hacim/ilerleme verimliliği fikri MR-08 ile birleştirilmeli, yeni bulgu sayılmamalı.
+
+### Altyapı ve devam
+- Phase 1: hareket yaşam döngüsü ve weakening pilotu tanımlı; Binance Spot örnekleri betimleyici. Bağımsız replay/OOS ve false-positive ölçümü yok.
+- WF-MR-002 yerel Kraken worker sonucu kullanıcı tarafından raporlandı; bağımsız gerçek-veri doğrulaması yok. Eksik aralık nedenlerini kovalamama kararı korunur.
+- Issue #34 Context Keeper tasarım/koordinasyon; gerçek yerel ajan, heartbeat veya kalıcı runtime kanıtı yok.
+- Roadmap v2.1 ve kurucu niyet Issue #34 üzerinden teyit edildi; bu çalışma turunda istenen ayrı founder-doctrine dosyası ve roadmap dosyasının tam metni repo ağacında bulunup okunamadı. Mevcut accessible doctrine/continuity kayıtları kullanıldı.
+- Sonraki tek öncelik: kullanıcı yerel çalışma alanında erişilebilir/izinli olan dar Binance Spot 10-sembol kohortundan ilk 1d/4h/1h/15m/5m movement panelini üretmek; önce metadata/terms/provenance ve mevcut ham örnek doğruluğunu belgelemek. OKX ranking snapshot'ını pre-breakout test verisi sayma.
