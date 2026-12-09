@@ -26,6 +26,10 @@ Bir kitapta yazması veya tek bir başarılı örnek, doktrin kabulü için yete
 | D-CAND-05 | Eksik veriyi doldurmadan önce eksikliğin nedenini ve örüntüsünü araştır. | FPP3 Ch.13 | Aday | Feed arızası, borsa duruşu, listeleme/delist, likidite ve gerçek sıfır işlem durumları ayrıştırılır. |
 | D-CAND-06 | Farklı tahmin ufuklarının hatalarını birbirine karıştırma; ufuk bazında değerlendir. | FPP3 Ch.13 | Aday | 5m/15m/1h/6h/24h sonuçları ayrı raporlanır; sabit ufuk ve rolling-origin testleri yapılır. |
 | D-CAND-07 | Tahmin birleştirmesinin yararını varsayma; tekil ve basit modellerle karşılaştır. | FPP3 Ch.13 | Aday | Kombinasyon, tekil modeller ve baselines ile aynı dış örneklem/maliyet koşulunda kıyaslanır. |
+| D-CAND-08 | ACF özelliklerini düzey, getiri, fark ve mevsimsel fark serilerinde ayrı tanımla; otokorelasyonu yön tahmini sayma. | FPP3 Ch.4.2 | Aday | Her dönüşüm için matched-control ve kronolojik dış örneklem katkısı ölçülür; durağanlık ve pencere duyarlılığı raporlanır. |
+| D-CAND-09 | STL trend/mevsimsellik gücü ve remainder özelliklerini yalnızca sabitlenmiş ayrıştırma ayarlarıyla karşılaştır. | FPP3 Ch.4.3 | Aday | Pencere/period/robust ayar duyarlılığı ve ileri dönem kararlılığı test edilir; olay öncesi bilgi sızıntısı engellenir. |
+| D-CAND-10 | Seviye, varyans ve dağılım kayması özelliklerini olası rejim değişimi tanımlayıcıları olarak test et; tek başına erken sinyal sayma. | FPP3 Ch.4.4 | Aday | Tek yönlü kayan pencerelerle tespit gecikmesi, yanlış alarm oranı ve dış örneklem katkısı ölçülür. |
+| D-CAND-11 | Hurst, spektral entropi, ACF/PACF ve ARCH özelliklerini gürültü/yapı tanımlayıcıları olarak ele al; tahmin gücünü ayrıca kanıtla. | FPP3 Ch.4.4 | Aday | Kısa pencere belirsizliği, rejim/varlık ayrımı, matched controls, baseline kıyası ve çoklu test düzeltmesi uygulanır. |
 
 ## 3. Önceden kayıtlı temel araştırma ilkeleri
 - UTC zaman standardı ve kaynak/quote/volume ayrımı korunur.
@@ -39,6 +43,9 @@ Bir kitapta yazması veya tek bir başarılı örnek, doktrin kabulü için yete
 ## 4. Bağlantılı test kayıtları
 - [Test ve Doğrulama Bekleyenler](../phase1/VALIDATION_BACKLOG_v0.1.md)
 - [Kaynak inceleme 008 — FPP3 Ch.2–4 ve Ch.13](../book_archives/FULLTEXT_REVIEW_008_HYNDMAN_ATHANASOPOULOS_2021_CH2-4_CH13.md)
+- [Kaynak inceleme 009 — FPP3 Ch.4 derinleştirme](../book_archives/FULLTEXT_REVIEW_009_HYNDMAN_ATHANASOPOULOS_2021_CH4_DEEPER.md)
 
 ## 5. Değişiklik günlüğü
 - 2026-12-10: İlk doktrin defteri açıldı. D-CAND-01–07 aday statüsünde eklendi. Hiçbiri kabul edilmiş doktrin değildir.
+
+- 2026-12-10: FPP3 Ch.4.1–4.4 derinleştirmesi sonrası D-CAND-08–11 eklendi. Hepsi aday; hiçbirinin kripto verisinde test sonucu yok.
