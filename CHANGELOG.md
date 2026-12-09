@@ -141,3 +141,12 @@
 - No BTC +20% close-to-close interval in the two transitions examined. This remains a BTC-only bounded negative result, E2 descriptive evidence.
 - Kept volume series unpooled because Spot quote volume, USDⓈ-M notional and COIN-M volume/base-volume semantics differ; no volume equivalence claimed.
 - Added a standalone report; no raw provider payloads, paid access, permission changes, orders, campaigns, Momentum Radar or OKX CryptoScalp Pro changes.
+
+
+## 2026-12-09 — Kraken BTC cross-provider extension and checksum verification
+- Retrieved Binance Spot, USDⓈ-M, COIN-M, Kraken XBT/USD and Massive X:BTCUSD daily data; compared the completed 2026-12-07 → 2026-12-08 UTC close transition.
+- Binance Spot -0.210803%, USDⓈ-M -0.185676%, COIN-M -0.2279996%, Kraken -0.242616%, while Massive returned +0.048376%; the sign divergence is descriptive and its cause is unresolved.
+- Retrieved Kraken's official part-checksum list; all five previously user-reported part hashes matched the published list. Local part files and merged ZIP were not re-hashed in this environment.
+- Kept volume semantics separate and excluded the incomplete 2026-12-09 daily bar. No full-market coverage or predictive edge is claimed.
+- Added BTC cross-provider extension report and 2026-12-09 chat/agent handoff. Two enabled automation tasks were invoked for immediate execution; their inline research prompts were carried out partially in this session. No persistent autonomous worker was deployed.
+- No paid access, trades, account changes, redistribution or OKX CryptoScalp Pro changes.
