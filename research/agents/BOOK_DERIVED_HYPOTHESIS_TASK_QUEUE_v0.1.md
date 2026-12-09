@@ -1,0 +1,74 @@
+# Momentum Radar — Kitap Çıkarımları Ajan Test Kuyruğu v0.1
+
+**Tarih:** 2026-12-10  
+**Bağlam:** Master Research Roadmap v2.1; Special Agent Operating Pack v0.2  
+**Durum:** Tasarım ve görev ataması kaydı. Kalıcı/bağımsız arka plan ajan runtime'ı kurulduğu anlamına gelmez. Görevler uzman rolleri üzerinden yürütülebilir; gerçek veri hesapları kaynak izinleri ve veri kalite kapılarına bağlıdır.
+
+## 1. Amaç
+Kitap arşivi incelemelerinden türetilen D-CAND-01–13 ve ilgili WTP/HEN/FPP hipotezlerini eleştirel biçimde sınanabilir görevlere dönüştürmek. Ajan rolleri kitap iddialarını tekrar etmek yerine:
+- operasyonel tanım önermek,
+- alternatif açıklamaları ve yanlışlama koşullarını yazmak,
+- veri gereksinimi ve kaynak kısıtlarını belirtmek,
+- başarısız/negatif örnekleri dahil etmek,
+- bağımsız doğrulama için denetlenebilir çıktı üretmekle yükümlüdür.
+
+## 2. Ortak görev kayıt sözleşmesi
+Her görev çıktısı aşağıdaki alanları taşımalıdır:
+- task_id, parent_task_id, assigned_role, task_title
+- source_refs, doctrine_ids, hypothesis_ids
+- question, scope_in, scope_out
+- required_data, source_rights_status, data_quality_gate
+- operational_definition, feature_availability_cutoff_utc
+- target_definition, comparison/control_design
+- evaluation_method, multiple_testing_plan
+- falsification_conditions, alternative_explanations
+- evidence_grade (CONFIRMED / SUPPORTED / WEAK_EVIDENCE / REJECTED / NOT_TESTED / INSUFFICIENT_DATA)
+- execution_status (DESIGN_ONLY / BLOCKED / RUNNING / COMPLETE)
+- artifacts, reviewer, reviewer_independence, limitations, next_action
+
+Eksik alanlar uydurulmaz; bilinmiyorsa UNKNOWN/NOT TESTED yazılır. Bir rolün kendi çıktısını bağımsız doğrulama olarak işaretlemesi yasaktır.
+
+## 3. İlk görev paketi
+
+| Task ID | Atanan rol | Kapsam | Çıktı | Başlangıç durumu |
+|---|---|---|---|---|
+| BK-001 | Research Orchestrator | D-CAND-01–13, WTP/HEN/FPP hipotezlerini tekil ve çakışmasız test paketlerine ayır; bağımlılıkları ve öncelikleri yönet. | Ana görev manifesti, bağımlılık grafiği, açık blokajlar | DESIGN_ONLY |
+| BK-002 | Knowledge & Data Provenance | FPP/kitap hipotezlerinin her biri için gerekli alanları, kaynak/izin ve lineage gereksinimlerini eşleştir. Veri erişimini izinsiz genişletme. | Kaynak-alan-hipotez matrisi; hak durumu | DESIGN_ONLY |
+| BK-003 | Market Universe & OHLCV | 5m/15m/1h/6h/24h testleri için mevcut kohort ve interval uygunluğunu, ham mum kalite kapılarını ve eksik alanları tanımla; indirme yapma. | Kohort/interval uygunluk ve kalite kontrol planı | BLOCKED_FOR_EMPIRICAL_RUN |
+| BK-004 | Technical & Lifecycle Science | ACF/STL/entropy/Hurst/change-point/ARCH ve hareket yaşam döngüsü hedeflerini tek yönlü, geçmişe bakmayan operasyonel tanımlara çevir. | Formül sözlüğü, cutoff, target/label sözleşmesi | DESIGN_ONLY |
+| BK-005 | Behavioral & Cross-Disciplinary Science | Kahn/Selden/Straker/Gibson/Withers/Henderson fikirlerini gözlenebilir proxy'lere çevir; metaforları ölçülebilir olgudan ayır; proxy geçerliliğini eleştir. | Hipotez-proxy-alternatif açıklama matrisi | DESIGN_ONLY |
+| BK-006 | News & Catalyst Intelligence | Tarihsel kitap çıkarımlarının haber/katalizörle karıştırılmasını önleyecek publish/event/retrieval timestamp sözleşmesini kur. | Haber zamanlama ve kanıt hiyerarşisi kontrol listesi | DESIGN_ONLY |
+| BK-007 | Social & Attention Intelligence | Sosyal dikkat/katılım hipotezleri için izinli veri, örnekleme, temsil ve platform yanlılığı kontrolünü tasarla; veri toplama yok. | Sosyal veri erişim/kalite ve ölçüm tasarımı | BLOCKED_BY_RIGHTS_REVIEW |
+| BK-008 | Case Autopsy & Archive Curator | Her hipotez için pozitif, başarısız ve matched-control vaka şablonunu; olay örtüşmesi ve post-event pencerelerini tanımla. | Vaka karşılaştırma şablonu ve seçim politikası | DESIGN_ONLY |
+| BK-009 | Independent Validation | BK-001–008 planlarını originating role'den ayrı gözden geçir; leakage, survivorship, multiple testing, base rate, regime drift ve reviewer independence denetle. | PASS / FAIL / NOT TESTED metodoloji incelemesi | NOT_STARTED |
+| BK-010 | Research Advisor | Bulguları yalnızca kanıt sınıfına göre sentezle; strateji/işlem emri üretme. | Karar notu: desteklenen, reddedilen, test edilmemiş fikirler | WAITING_FOR_EVIDENCE |
+
+## 4. Kitap/inceleme kaynak sicili
+Mevcut çalışma sicili: altı tarihsel kaynak ve FPP3'ün farklı bölümlerine ait dört hedefli inceleme kaydı (007–010). Bu, on ayrı kitap anlamına gelmez. Kapsamlar:
+- Otto H. Kahn (1917), *The New York Stock Exchange and Public Opinion* — inceleme 001.
+- G. C. Selden (1912), *Psychology of the Stock Market* — inceleme 002.
+- F. Straker (1904; 3. baskı 1920), *The Money Market* — inceleme 003.
+- Thomas Gibson (1907), *The Cycles of Speculation* — inceleme 004.
+- Hartley Withers (1916), *International Finance* — inceleme 005; ilk geçiş eleştirel tarama.
+- Hubert D. Henderson (1922), *Supply and Demand* — inceleme 006; yapılandırılmış kısmi/ilk geçiş.
+- Hyndman & Athanasopoulos, *Forecasting: Principles and Practice*, 3. baskı (2021) — inceleme 007 Ch.5; 008 Ch.2–4 ve 13; 009 Ch.4.1–4.4 derinleştirme; 010 Ch.5.1–5.10 hedefli inceleme.
+
+## 5. Değişmez sınırlar
+- Phase 0.3 CLOSED kararı korunur; rutin olarak yeniden açılmaz.
+- Phase 0.3 kapanışı yeni veri edinme/saklama izni değildir.
+- Veri hakları teyit edilmeden bulk download veya sosyal veri toplama yapılmaz.
+- Kitaplardan türetilen fikirler aday hipotezdir; kaynak otoritesi ampirik kanıt değildir.
+- Başarılı örnekler kadar başarısız ve kontrol dönemleri de incelenir.
+- %20 günlük kapanış etiketi tarihsel uyumluluk içindir; erken algılamanın alt eşiği değildir.
+- OKX CryptoScalp Pro tamamen ayrı kalır; kod, parametre, log, test veya otomatik entegrasyona dokunulmaz.
+- “Arka planda ajan çalıştı” ifadesi yalnızca gerçek run/çıktı kanıtı varsa kullanılır.
+
+## 6. İlk çalışma sırası
+1. BK-001 görev manifesti ve bağımlılıkları sabitle.
+2. BK-002 ve BK-003 kaynak/veri uygunluğunu salt-okunur biçimde denetle.
+3. BK-004 ve BK-005 operasyonel tanım ve yanlışlama tasarımlarını hazırla.
+4. BK-008 pozitif/negatif/control vaka seçimini standardize et.
+5. BK-009 bağımsızlık sınırlamasını açıklayarak metodoloji denetimi yapsın.
+6. Ancak veri hakları + veri kalite kapıları geçerse sınırlı ampirik pilot başlat.
+
+**Şu anki dürüst durum:** Kitap hipotezlerinin ajan rolleriyle görevleştirilmesi başlatıldı; ham OHLCV üzerinde bu görev paketinden yeni ampirik test sonucu üretilmedi.
