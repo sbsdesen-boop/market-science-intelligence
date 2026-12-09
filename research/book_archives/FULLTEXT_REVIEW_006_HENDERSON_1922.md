@@ -3,7 +3,7 @@
 **Source:** Project Gutenberg eBook #10612, `research/book_archives/pg10612-images.html`  
 **Source Git blob SHA:** `d9bd624b4263f83f66e46bbe93fb36cd7a44f36d`  
 **Bibliographic identity in source:** *Supply and Demand*, Hubert D. Henderson, with an introduction by J. M. Keynes; title page dated 1922. Project Gutenberg metadata identifies the author as Sir Hubert Douglas Henderson (1890–1952), the introduction author as John Maynard Keynes, and the text as public domain in the USA.  
-**Review method:** Full HTML text was retrieved and inspected across the introduction, contents, all ten chapters, and concluding material. This is a critical first-pass full-text review and claim extraction, not a modern systematic literature review, not an independent re-derivation of every historical diagram, and not empirical validation for crypto markets.
+**Review method:** The full HTML source was retrieved. The title page, bibliographic metadata, Keynes introduction, contents, chapter headings, and representative passages at the beginnings/ends and selected sections of all ten chapters were inspected. This is a structured first-pass survey, **not** a paragraph-by-paragraph reading of the entire text, not a modern systematic literature review, not an independent re-derivation of every historical diagram, and not empirical validation for crypto markets.
 
 ## 1. Why this book matters to Momentum Radar
 
@@ -147,7 +147,7 @@ All tests require frozen labels, chronological splits, matched controls, missing
 
 ## 7. Evidence classification
 
-- **Source-derived / textual:** HEN-01–HEN-14 accurately summarize arguments present in the inspected source, subject to the historical context and limitations above.
+- **Source-derived / textual (representative passages):** HEN-01–HEN-14 summarize arguments present in the inspected sections; because this was a structured first-pass survey, they should not be treated as exhaustive coverage of every qualification in the book.
 - **Research hypotheses:** HEN-H1–HEN-H5. None has been empirically tested in this review.
 - **Unknown / unavailable from this source:** Crypto-specific predictive value, effect sizes, causal mechanisms, and any actionable entry/exit threshold.
 
