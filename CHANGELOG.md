@@ -1,3 +1,10 @@
+## 2026-12-09 — 12:39 Momentum Radar report reconciliation
+- Recovered the complete report text from the user after Gmail initially exposed only a truncated preview.
+- Fetched and verified the existing canonical artifacts: `reports/OKX_DAILY_SNAPSHOT_RESEARCH_2026-12-09.md` and `research/continuity/2026-12-09_agent_run_and_chat_handoff.md`.
+- Confirmed artifact existence and substantive alignment on the 09:36 UTC partial OKX ranking snapshot, Spot/Futures separation, regional discrepancies, absence of verified pre-breakout timestamp evidence, data gaps, MR-19 hypothesis status and next Binance 10-symbol multi-timeframe priority.
+- Corrected the earlier intake assessment: the report archive claim is confirmed at artifact-existence level. This is not independent validation of the underlying OKX observations or every execution claim.
+- Updated the provenance/reconciliation note. No market data was fabricated, no trade was placed and no OKX CryptoScalp Pro change was made.
+
 ## 2026-12-09 — 12:39 Momentum Radar email intake
 - Inspected the 12:39:43 Europe/Istanbul task-update email (09:39:43 UTC); its visible report preview states an approximately 09:36 UTC observation cut, partial-market scope, research-only/no-trading status, and claims a GitHub archive record.
 - Gmail returned a truncated body ending mid-sentence and no attachment; the substantive report, assets, figures, methods and source references could not be recovered.
