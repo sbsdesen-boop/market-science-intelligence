@@ -90,3 +90,14 @@ Yeni sentez: `research/synthesis/FPP3_CH4_FEATURE_FAMILIES_CROSS_SOURCE_SYNTHESI
 - OHLCV üzerinde özellik hesaplama, test, backtest veya sinyal doğrulaması yapılmadı.
 
 Doktrin not defterine arşiv incelemesi → karşılaştırma → kavramsal sentez → özgün doktrin taslağı → daha sonra uygun sınama sırası eklendi. Mevcut aday ilkeler aday olarak kalır.
+
+## 11. Kullanıcı düzeltmesi ve yeni görev alanı — 2026-12-10
+Kullanıcı özellikle şu epistemik düzeltmeyi yaptı: ihtiyatlı uyarılar, araştırma olasılığını kapatmak için kullanılmamalıdır. Yüksek trend gücü gelecekteki hareket hakkında koşullu bilgi taşıyabilir mi; Hurst devamlılık için kontrollü biçimde izlenebilir mi; düşük spektral entropi bazı bağlamlarda anlamlı olabilir mi; döngü ihtimali dışlanmadan incelenebilir mi? Bunlar açık sorulardır. Değişim noktası tek başına haber/aktör nedeni göstermez; ancak bu, olay bağlantılarının bağımsız kanıtla araştırılmasını engellemez.
+
+Yeni kayıt: `research/synthesis/OPEN_RESEARCH_QUESTIONS_AND_AGENT_ASSIGNMENTS_v0.1.md`
+- Q-001–Q-005: trend strength, Hurst, spectral entropy, change points/causal attribution, cycles.
+- Q-006–Q-012: price/volume/trade count/aggressive buying, asset vs market drivers, pre-move vs post-move structure, liquidity-dependent feature meaning, latent economic concepts, feature redundancy, false-appearance mechanisms.
+- Ajan görevleri BK-002–BK-010 arasında kaynak denetimi, teknik kavramlar, veri gözlenebilirliği, davranışsal mekanizmalar, haber, sosyal dikkat, vaka arşivi, bağımsız kavramsal eleştiri ve sentez olarak dağıtıldı.
+- Görevler kademeli paketlenecek; GitHub kaydı ajanların gerçekten çalıştırıldığı anlamına gelmez.
+
+Çalışma ilkesi: soruları erken kapatma; ihtimali kanıt gibi sunma; ihtiyatı ret gibi sunma. Önce arşiv, kavram, kaynak çatışması ve mekanizma incelemesi; özgün doktrin taslağı olgunlaştıktan sonra uygun sınama yaklaşımı belirlenir.
