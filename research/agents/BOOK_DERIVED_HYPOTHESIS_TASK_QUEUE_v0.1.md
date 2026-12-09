@@ -100,3 +100,21 @@ Key unresolved tensions: equilibrium tendency vs dynamic regime; intermediary-su
 **Important scope:** Withers 005 is first-pass critical survey; Henderson 006 is structured first-pass survey; FPP3 008–010 are targeted chapter reviews. This is synthesis of those review records, not a claim that every original source has already undergone line-by-line scholarly audit. No raw OHLCV empirical run occurred. All six WH-F hypotheses remain NOT TESTED. Packet existence does not imply automatic injection into a persistent agent runtime.
 
 Next: continue the source audit, refine proxy validity and data-rights mapping (BK-002/BK-005), then independently review operational labels and test design (BK-004/BK-009). Do not promote any doctrine to ACCEPTED based on conceptual agreement alone.
+
+## 2026-12-10 — Open question register and staged role assignments
+New governing research register: `research/synthesis/OPEN_RESEARCH_QUESTIONS_AND_AGENT_ASSIGNMENTS_v0.1.md`.
+
+Preserve Q-001–Q-012 as OPEN questions. In particular, do not close the possibility that trend strength, Hurst persistence, low spectral entropy or cycles may carry conditional information. Equally, do not promote any of them to signal status. The task is to understand definitions, contexts, confounds, source disagreements and observability while continuing archive review.
+
+Role allocation:
+- BK-002: source provenance, exact claims, editions/pages and terminology.
+- BK-003: OHLCV/market-structure observability, proxy limits and data rights.
+- BK-004: trend/Hurst/entropy/change-point/cycle conceptual analysis.
+- BK-005: behavioral/economic mechanisms and historical-source mapping.
+- BK-006: news/event taxonomy and time alignment, no causal inference by coincidence.
+- BK-007: social attention vs executed activity, provenance and platform bias.
+- BK-008: existing case archive gap audit and competing explanations.
+- BK-009: conceptual red-team, alternative explanations and proxy-overreach review; no immediate test mandate.
+- BK-010: synthesis editor, reading order and doctrine-readiness assessment.
+
+Assignments are staged context only, not proof of autonomous agent execution. Do not dump all materials at once.
