@@ -80,6 +80,10 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **005 — Hartley Withers (1916), *International Finance*:** `FULLTEXT_REVIEW_005_WITHERS_1916.md`. Eight-chapter first-pass critical full-text survey; claim register WIT-01–WIT-14 and crypto-transfer boundaries recorded. Explicitly not a line-by-line scholarly review or modern empirical validation.
 - **006 — Hubert D. Henderson (1922), *Supply and Demand*:** `FULLTEXT_REVIEW_006_HENDERSON_1922.md`. Full HTML text inspected across the introduction and ten chapters; claim register HEN-01–HEN-14 and hypotheses HEN-H1–HEN-H5 recorded. Historical economic theory, not crypto empirical validation.
 
+- **007 — Rob J. Hyndman & George Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3rd ed.:** `FULLTEXT_REVIEW_007_HYNDMAN_ATHANASOPOULOS_2021.md`. Chapter 5 targeted review; not a full-book review.
+- **008 — Rob J. Hyndman & George Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3rd ed.:** `FULLTEXT_REVIEW_008_HYNDMAN_ATHANASOPOULOS_2021_CH2-4_CH13.md`. Targeted review of Chapters 2–4 and 13; not a full-book review.
+- **009 — Rob J. Hyndman & George Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3rd ed.:** `FULLTEXT_REVIEW_009_HYNDMAN_ATHANASOPOULOS_2021_CH4_DEEPER.md`. Deeper targeted review of Chapter 4 sections 4.1–4.4; not a full-book review.
+
 ## 8. Sonraki işlem sırası
 
 1. RAR içeriğini ayrı bir dosya listesi ve SHA zinciriyle açığa çıkarmak.
