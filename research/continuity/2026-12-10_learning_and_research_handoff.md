@@ -79,3 +79,14 @@ Kaynakta incelenen özellik aileleri:
 - **Yapılmadı:** Bu oturumda ham OHLCV analizi, sinyal eşiği optimizasyonu veya canlı strateji testi.
 
 **Ana ilke:** Kitaplardan fikir toplamakla yetinmiyoruz; fikirleri veriye karşı sınayıp karşı kanıtı da arıyoruz. Veri desteklemezse hipotezi reddedeceğiz veya askıya alacağız.
+
+## 10. 10 Aralık 2026 — arşiv öncelikli doktrin sırası ve FPP3 Ch.4 sentezi
+Kullanıcı yönlendirmesi: doktrin olgunlaşmadan testleri öne çekme. Doğru test zamanı, eldeki bilgi arşivi incelenip karşılaştırıldıktan ve özgün doktrin çerçevesi ortaya çıktıktan sonradır. Bu nedenle test listeleri şu aşamada bekleyen araştırma kayıtlarıdır; her yeni hipotez için hemen test başlatılmayacaktır.
+
+Yeni sentez: `research/synthesis/FPP3_CH4_FEATURE_FAMILIES_CROSS_SOURCE_SYNTHESIS_v0.1.md`
+- FPP3 Ch.4'ün basit istatistik, ACF/PACF, STL, Hurst, spektral entropi, durağanlık/birim kök, istikrar/lumpiness, değişim, flat-spot ve ARCH özellik aileleri tarihsel kaynakların marjinal katılım, likidite, güven, kalabalık davranışı ve spekülatif evre fikirleriyle karşılaştırıldı.
+- Temel ayrımlar: özellik betimlemedir, mekanizma değildir; trend gücü gelecek getiri yönü değildir; istatistiksel değişim nedensel katalizör değildir; sıra dışı profil işlem fırsatı değildir; döngü anlatısı istatistiksel periyodiklik kanıtı değildir.
+- Kaynak incelemesi 009'un kapsamı korunuyor: FPP3 Ch.4.1–4.4 hedefli derin inceleme; tam kitap okuması değil. Tarihsel yazarlarla karşılaştırma mevcut inceleme kayıtları üzerinden yapılmıştır; tüm özgün metinlerin satır satır denetimi tamamlanmış değildir.
+- OHLCV üzerinde özellik hesaplama, test, backtest veya sinyal doğrulaması yapılmadı.
+
+Doktrin not defterine arşiv incelemesi → karşılaştırma → kavramsal sentez → özgün doktrin taslağı → daha sonra uygun sınama sırası eklendi. Mevcut aday ilkeler aday olarak kalır.
