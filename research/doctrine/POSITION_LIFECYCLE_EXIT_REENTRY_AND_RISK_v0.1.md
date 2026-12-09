@@ -91,3 +91,30 @@ Bu bir pozisyon büyüklüğü/risk bütçesi ilkesidir; tek başına stop fiyat
 - Toplam sermayenin %1.5'i risk bütçesi: **KULLANICI AÇIKLAMASIYLA NETLEŞEN, HENÜZ TEST EDİLMEMİŞ PARAMETRE**.
 - Bu yaklaşımın net kârlılığı, başka coinlere rotasyonun faydası ve optimal eşikleri henüz kanıtlanmış değildir.
 - Herhangi bir otomatik emir, canlı bot veya OKX CryptoScalp Pro entegrasyonu bu kayıtla yetkilendirilmiş değildir.
+
+## 11. Başlangıç dönemi: tek açık pozisyon ve ajanlar arası fırsat takibi
+Kullanıcı başlangıçta **aynı anda yalnızca tek açık pozisyon** taşımak istediğini açıkça belirtti. Bu yaklaşım uzun bir başlangıç dönemi boyunca korunacaktır; çoklu pozisyon, portföyü aynı anda birden fazla coine bölme veya paralel alım yapılmayacaktır.
+
+Ajanların araştırma ve izleme görevleri paralel yürüyebilir; ancak bu, paralel pozisyon açılması anlamına gelmez:
+- Birincil izleme/pozisyon ajanı mevcut tek pozisyonun gücünü, zayıflamasını ve çıkış riskini takip eder.
+- Diğer araştırma ajanları pozisyon açıkken piyasa evrenini tarar; daha erken/güçlü hareket ihtimali olan alternatif coinleri bağımsız kanıtlarla tespit edip aday olarak raporlar.
+- Alternatif aday bulunması tek başına mevcut pozisyondan çıkış veya yeni coine giriş emri değildir.
+- Sermaye rotasyonu ancak mevcut pozisyon için çıkış kararı/olayı tamamlandıktan sonra ve alternatif adayın koşulları o anda hâlâ geçerliyse değerlendirilir.
+- Geçiş sırasında nakitte kalmak mümkündür. Eski coin de izlenmeye devam eder ve yeniden güçlenirse tek pozisyon olarak tekrar seçilebilir.
+- Ajanlar aynı veriyi ve aynı zaman kesitini kullanmalı; görev sahipliği, veri zamanı, kanıt, güven düzeyi ve öneri gerekçesi ortak kayıt şemasına yazılmalıdır. Çelişen ajan görüşleri silinmemeli, bağımsız doğrulamaya gönderilmelidir.
+
+Bu tasarımın amacı, tek pozisyon disiplinini korurken fırsat keşfini hızlandırmaktır. Ajanların gerçekten paralel ve güvenilir çalıştığı henüz doğrulanmış değildir; ajan altyapısı, görev kuyruğu, gecikme, hata ve çakışma testleri ayrıca tamamlanmalıdır.
+
+## 12. Geniş doktrin sentezi için plan ve kaynak bekleme
+Kullanıcı, yaklaşık **21 saatlik süre dolduktan sonra** kitap arşivini paylaşacağını ve bu kaynak haznesinin araştırmada kullanılmasını istediğini belirtti. Bu süre ifadesinin başlangıç referansı bu kayıtta ayrıca tanımlanmamıştır; bu nedenle kesin takvim zamanı türetilmemiştir.
+
+Kitap arşivi erişilebilir olduğunda:
+1. Dosya envanteri, kaynak kimliği, baskı/edisyon ve metin çıkarım kalitesi denetlenecek.
+2. Kitapların tamamının okunduğu iddia edilmeyecek; gerçekten incelenen bölüm ve sayfalar kaydedilecek.
+3. İki Claude kaynaklı doktrin ayrı ayrı sürüm ve kaynak olarak incelenecek; mevcut metinler görülmeden içerikleri varsayılmayacak.
+4. Kitaplardan, iki doktrinden ve Momentum Radar'ın doğrulanmış araştırma bulgularından gelen iddialar birbirinden ayrılacak.
+5. Matematik, fizik, kimya, psikoloji, piyasa mikro yapısı, haber ve sosyal medya fikirleri ölçülebilir ve yanlışlanabilir hipotezlere dönüştürülecek.
+6. Birleştirilmiş daha gelişmiş doktrin, kaynak matrisi, kanıt seviyesi, karşı kanıt, başarısız örnek ve test planı içerecek; benzetmeler bilimsel kanıt yerine geçirilmeyecek.
+7. Ancak bağımsız tarihsel test, maliyet sonrası simülasyon ve ileri dönem doğrulaması yeterli sonuç verirse kontrollü finansal uygulama aşaması değerlendirilecek.
+
+**Sınır:** Bu plan kâr garantisi veya belirli tarihte canlı işlem başlangıcı değildir. Önce kanıt, sonra kontrollü uygulama. OKX CryptoScalp Pro ayrı kalır.
