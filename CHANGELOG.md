@@ -133,3 +133,11 @@
 - BTC 2026-12-04/05, 05/06 and 06/07 close-to-close returns remained below +20% across Spot, USDⓈ-M and COIN-M.
 - Recorded current Binance 24h ticker row counts separately from UTC daily labels; no rolling-window values were used for +20% event verification.
 - Added report; no raw provider payloads were committed. No paid access, permissions, orders, campaigns, Momentum Radar or OKX CryptoScalp Pro changes.
+
+
+## 2026-12-09 — BTC daily cross-provider divergence check
+- Extended completed UTC daily BTC comparison through 2026-12-08 across Binance Spot, USDⓈ-M, COIN-M and Massive X:BTCUSD; excluded the incomplete 2026-12-09 candle.
+- Found a small but label-relevant divergence for 2026-12-07 → 2026-12-08: Binance Spot -0.2108% vs Massive +0.0484% (about 0.259 percentage points); prior-day returns were close.
+- No BTC +20% close-to-close interval in the two transitions examined. This remains a BTC-only bounded negative result, E2 descriptive evidence.
+- Kept volume series unpooled because Spot quote volume, USDⓈ-M notional and COIN-M volume/base-volume semantics differ; no volume equivalence claimed.
+- Added a standalone report; no raw provider payloads, paid access, permission changes, orders, campaigns, Momentum Radar or OKX CryptoScalp Pro changes.
