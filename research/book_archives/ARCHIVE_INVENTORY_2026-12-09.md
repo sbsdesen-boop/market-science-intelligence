@@ -73,6 +73,8 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **001 — Otto H. Kahn (1917), The New York Stock Exchange and Public Opinion:** `FULLTEXT_REVIEW_001_KAHN_1917.md`. Tarihsel birincil söylem kaynağı; bağımsız ampirik çalışma değil.
 - **002 — G. C. Selden (1912), Psychology of the Stock Market:** `FULLTEXT_REVIEW_002_SELDEN_1912.md`. Sekiz bölümün tamamı incelendi; ilk iddia kodlaması ve seçilmiş modern literatür karşılaştırması yapıldı. Sistematik literatür taraması değildir.
 
+- **003 — F. Straker (1904; 3rd ed. 1920), The Money Market:** `FULLTEXT_REVIEW_003_STRAKER_1904.md`. All 14 chapters and the Gold Reserve appendix inspected; first-pass claim register, internal tension review, crypto-transfer boundaries, and selected modern literature cross-check completed. Not a systematic literature review.
+
 ## 8. Sonraki işlem sırası
 
 1. RAR içeriğini ayrı bir dosya listesi ve SHA zinciriyle açığa çıkarmak.
