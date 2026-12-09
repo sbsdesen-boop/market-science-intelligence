@@ -10,16 +10,16 @@
 | PDF | 322 |
 | HTML | 95 |
 | RAR | 2 |
-| Markdown | 9 |
+| Markdown | 10 |
 | CSV | 1 |
-| **Toplam** | **429** |
+| **Toplam** | **430** |
 
 Bu canlı sayım, arşivdeki kaynak dosyalarıyla birlikte araştırma denetim/indeks belgelerini de içerir. 429 dosya girdisi, 429 bağımsız kitap/makale demek değildir.
 
 ## 2. SHA-tekilleştirme
 
-- Dosya girdisi: **429**
-- Benzersiz Git blob SHA: **383**
+- Dosya girdisi: **430**
+- Benzersiz Git blob SHA: **384**
 - Birden fazla dosya adıyla temsil edilen SHA grubu: **42**
 - Yinelenen ek dosya adı girdisi: **46**
 
@@ -75,6 +75,9 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 
 - **003 — F. Straker (1904; 3rd ed. 1920), The Money Market:** `FULLTEXT_REVIEW_003_STRAKER_1904.md`. All 14 chapters and the Gold Reserve appendix inspected; first-pass claim register, internal tension review, crypto-transfer boundaries, and selected modern literature cross-check completed. Not a systematic literature review.
 - **004 — Thomas Gibson (1907), The Cycles of Speculation:** `FULLTEXT_REVIEW_004_GIBSON_1907.md`. Full HTML text inspected; first-pass claim register GIB-01–GIB-18 and hypotheses GIB-H1–H7 recorded. Historical primary source, not modern empirical validation.
+
+
+- **005 — Hartley Withers (1916), *International Finance*:** `FULLTEXT_REVIEW_005_WITHERS_1916.md`. Eight-chapter first-pass critical full-text survey; claim register WIT-01–WIT-14 and crypto-transfer boundaries recorded. Explicitly not a line-by-line scholarly review or modern empirical validation.
 
 ## 8. Sonraki işlem sırası
 
