@@ -96,3 +96,26 @@ All eleven are doctrine candidates only, not accepted principles. See `research/
 - [ ] **FPP4-H6 / Causal precursor timing:** Ensure every feature at timestamp t uses only data available at or before t; explicitly measure whether shift/spikiness features detect before, during or after event onset.
 
 **Chapter 4 method note:** Feature definitions depend on the input series, sampling interval, window length, transformations and decomposition settings. Short-window estimates may be unstable. All FPP4 tests remain unrun; no precursor feature is validated.
+
+
+## K. FPP3 Chapter 5 — tahmin araçları ve pratik sınırlamalar (hepsi açık)
+- [ ] **FPP5-H1 / Benchmark discipline:** Her aday özellik/modeli uygun naïve, random-walk, zero-return/base-rate ve basit persistence referanslarına karşı değerlendir; hedefe uygun benchmark seçimini önceden kaydet.
+- [ ] **FPP5-H2 / Residual-vs-forecast separation:** Residual ortalaması/otokorelasyonu/variance tanılarını model adequacy için raporla; bunları gerçek dış örneklem tahmin başarısıyla karıştırma.
+- [ ] **FPP5-H3 / Genuine out-of-sample:** Parametre, özellik ve eşik seçimini test verisinden ayır; test penceresini model geliştirmede kullanma.
+- [ ] **FPP5-H4 / Rolling-origin:** Ardışık kronolojik origin'lerde performansı ölç; olay outcome penceresi çakışmaları ve etiket sızıntısı için purge/embargo uygula.
+- [ ] **FPP5-H5 / Horizon-specific accuracy:** 5m/15m/1h/6h/24h hedeflerini ayrı değerlendir; bir ufuktaki başarıyı diğerine genelleme.
+- [ ] **FPP5-H6 / Interval coverage:** 80%/95% gibi önceden belirlenmiş aralıkların ampirik coverage değerlerini dış örneklemde, ufuk ve rejim bazında ölç; normal dağılım varsayımını doğrulamadan kullanma.
+- [ ] **FPP5-H7 / Probability calibration:** Devam/zayıflama/tersine dönüş olasılıklarını Brier score, log loss ve reliability/calibration analiziyle değerlendir.
+- [ ] **FPP5-H8 / Baseline superiority after costs:** Aday modelin baselines'a göre artı değerini, maliyet verisi mevcutsa spread/fee/slippage/latency/market impact sonrası incele; maliyet verisi yoksa kârlılık iddiası kurma.
+
+**Chapter 5 notu:** Residual tanıları, forecast evaluation ve economic evaluation ayrı katmanlardır. Residual testini geçmek, out-of-sample üstünlük veya kârlılık kanıtı değildir. Tüm FPP5 maddeleri NOT TESTED durumundadır.
+
+## L. Kitap çıkarımları uzman rol görevleri
+- [ ] BK-001–BK-010 görev manifestini incele; görev bağımlılıklarını ve önceliklerini sabitle.
+- [ ] BK-002/BK-003 kaynak hakları, kohort ve veri alanı ön koşullarını salt-okunur doğrula.
+- [ ] BK-004/BK-005 FPP ve tarihsel kitap fikirlerini ölçülebilir, yanlışlanabilir tanımlara çevir.
+- [ ] BK-008 pozitif, başarısız ve matched-control vaka seçimini tanımla.
+- [ ] BK-009 bağımsız metodoloji denetimini originating role'den ayrı yap; bağımsızlık yoksa NOT TESTED de.
+- [ ] Her görevde evidence_grade ve execution_status alanlarını zorunlu tut; eksik kanıtı tamamlanmış gibi sunma.
+
+**Ajan görevlendirme sınırı:** Görev kuyruğu ve uzman rol dağılımı oluşturulmuştur; kalıcı/bağımsız arka plan ajan runtime'ı veya ham veri üzerinde tamamlanmış test sonucu anlamına gelmez.
