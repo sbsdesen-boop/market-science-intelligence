@@ -701,3 +701,8 @@ Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel s
 **Disposition:** KEEP — HISTORICAL / CONCEPTUAL / CRITICAL-METHODOLOGICAL SOURCE. Ayrıntılı rapor: `research/book_archives/FULLTEXT_REVIEW_030_HAWKINS_CERTAIN_SUCCESS_1920.md`.
 
 **Araştırma dürüstlüğü:** OHLCV, piyasa etiketi, sinyal/eşik, trade veya OKX sistemi üzerinde işlem yapılmadı; ücretli API kullanılmadı. Sonraki adım: unique manifest'te sıradaki okunmamış uygun nesneyi doğrula.
+
+
+## 17. Sonraki kaynak seçimi — triage only
+
+Unique manifestte Review 030 sonrasında sıradaki uygun okunmamış HTML nesnesi olarak `research/book_archives/pg15161-images.html` seçildi. Metadata başlığı James D. McCabe Jr., *Great Fortunes, and How They Were Made* (1871); Project Gutenberg #15161; Git blob SHA `8370df3ab15ba49fb1470f030f1958395f6f8d1a`; 1,294,821 bytes. İçindekiler tüccarlar, kapitalistler, mucitler, yayıncılar, editörler, hukukçular, sanatçılar, din adamları, yazarlar ve aktörler üzerine biyografik profiller içeriyor. Metadata/başlık/içindekiler triage edildi; içerik incelemesi ve üç rol raporu henüz yapılmadı. Sıradaki görev bu eserin seçilmiş biyografik iddialarını, anlatı/örneklem yanlılığını ve tarihsel bağlamını üç işlev ve üç rol üzerinden incelemektir. Hak beyanı incelemede teyit edilecek; metadata tek başına tam hak değerlendirmesi değildir.
