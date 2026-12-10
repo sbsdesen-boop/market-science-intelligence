@@ -201,3 +201,15 @@ New staged agent context: `research/agents/AGENT_KNOWLEDGE_PACKET_006_FPP3_CH9_A
 The review covers stationarity/differencing, AR/MA/ARIMA, MLE, AICc order selection, automatic Hyndman–Khandakar selection, residual diagnostics, forecast intervals, seasonal ARIMA and ARIMA-vs-ETS. Core cautions: minimal interpretable differencing; over-differencing can induce artificial autocorrelation; AICc does not select d reliably and cannot directly compare ETS with ARIMA; automatic selection does not replace diagnostics or chronological outer evaluation; intervals may be too narrow.
 
 ARIMA-H1–H7 are OPEN / NOT TESTED. ARIMA is a complementary candidate family, not accepted. Conditional-volatility methods remain a separate candidate family for volatility targets. No empirical data work or OKX change occurred. Packet 006 is staged context only; autonomous agent execution is not claimed.
+
+
+## 15. Conditional-volatility literature review — 2026-12-10
+
+New source review: `research/book_archives/FULLTEXT_REVIEW_015_CONDITIONAL_VOLATILITY_ARCH_GARCH.md`.
+New staged agent context: `research/agents/AGENT_KNOWLEDGE_PACKET_007_CONDITIONAL_VOLATILITY_ARCH_GARCH.md`.
+
+The review covers Engle ARCH (1982), Bollerslev GARCH (1986), asymmetric volatility extensions (including GJR), heavy-tail innovation distributions, realized-volatility/HAR families and bounded cryptocurrency-volatility literature. It separates conditional variance, conditional standard deviation, absolute/squared return, realized variance, range-based measures and event probability. Volatility magnitude is not direction; GARCH is not an event classifier. Daily OHLCV does not reconstruct high-frequency realized variance. Persistence can be confounded by structural breaks and regime mixture.
+
+VOL-H1–H8 are OPEN / NOT TESTED. No data acquisition, ARCH-LM, residual diagnostics, model fit, forecast, model comparison, event study, backtest or threshold optimization occurred. Existing source-specific rights decisions remain unchanged; this packet grants no permission. Packet 007 is staged context only, not evidence of autonomous agent execution. BK-009 remains NOT TESTED without a genuinely separate reviewer. No OKX changes.
+
+Incremental role assignments are in Packet 007. Next conceptual work: compare volatility candidates with the complete target ontology and identify candidate event-probability/count-flow families before doctrine synthesis.
