@@ -762,3 +762,11 @@ Kullanıcı düzeltmesi: Review 029 ve 030'daki ihtiyatlı ifadeler, elektriksel
 **Yapılmayanlar:** OHLCV/L2/L3, sinyal/eşik, ücretli API, trade veya OKX değişikliği.
 
 **Sonraki adım:** Unique manifestte sıradaki unread object'i doğrula; aynı üç işlev/A-B-C protokolü ve disiplinler arası açıklık ilkesiyle sürdür.
+
+## 21. Sıradaki kaynak seçimi — triage only: Lillian M. Gilbreth, The Psychology of Management
+
+Review 032 sonrasında unique manifestte sıradaki okunmamış HTML nesnesi `research/book_archives/pg16256-images.html` olarak belirlendi. Git blob SHA `61760bf52e9a94aa404836c65b6065da7014f5bd`; manifest size 645,270 bytes. Kaynak Lillian Moller Gilbreth, *The Psychology of Management: The Function of the Mind in Determining, Teaching and Installing Methods of Least Waste*. Başlık sayfası 1921 baskısını; telif sayfası 1914 ve March 1914 yayın bilgisini gösteriyor. Project Gutenberg #16256; USA public-domain notice ve yerel hukuk uyarısı var.
+
+İçindekiler on bölüm: management genel çerçevesi, individuality, functionalization, measurement, analysis and synthesis, standardization, records and programmes, teaching, incentives ve welfare. Bu kaynak; ölçüm, iş akışı, kayıt, süreç ritmi, öğretim, teşvik ve insan-iş sistemi etkileşimi açısından disiplinler arası bilimsel çerçeveye güçlü adaydır. Ancak modern bilimsel geçerlilik ve kriptoya aktarım peşinen kabul edilmeyecek.
+
+**Durum:** Yalnızca metadata, başlık sayfası, hak bildirimi ve bölüm başlıkları triage edildi. Tam içerik incelemesi, A/B/C raporları ve inventory güncellemesi henüz yapılmadı. Sıradaki görev: seçilmiş bölümleri kaynaktan incele; ölçüm/analiz/standardizasyon/kayıt/öğretim/teşvik kavramlarını üç işlev ve üç rol protokolüyle değerlendir; piyasa morfolojisi, order-book veri kalitesi ve davranış hipotezlerine aktarılabilecek noktaları yalnızca aday olarak kaydet.
