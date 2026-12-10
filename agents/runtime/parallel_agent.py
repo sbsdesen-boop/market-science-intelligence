@@ -13,12 +13,12 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "artifacts" / "parallel-agent-pilot"
 MODEL = os.getenv("MSI_OPENAI_MODEL", "gpt-5.5")
 MAX_OUTPUT_TOKENS = int(os.getenv("MSI_MAX_OUTPUT_TOKENS_PER_AGENT", "700"))
-MAX_INPUT_CHARS = int(os.getenv("MSI_MAX_INPUT_CHARS", "20000"))
+MAX_INPUT_CHARS = int(os.getenv("MSI_MAX_INPUT_CHARS", "28000"))
 
 ROLE_INSTRUCTIONS = {
     "knowledge": (
         "You are the MSI Knowledge & Provenance Agent. Audit only the supplied "
-        "archive reviews and repository records, especially source reviews 023-025. "
+        "knowledge packets 013-015 derived from source reviews 023-025. "
         "Check whether source identity, claim IDs, rights caveats, source locators, "
         "and OPEN/NOT TESTED labels are preserved. Report exact gaps and never infer "
         "rights or empirical validity. Output a compact source-to-claim audit."
@@ -60,13 +60,13 @@ def load_context(role):
             path = REPO / rel
             if not path.is_file():
                 raise RuntimeError("Required upstream draft missing: " + rel)
-            parts.append("\\n--- UPSTREAM DRAFT (UNVERIFIED): " + rel + " ---\\n" +
+            parts.append("\n--- UPSTREAM DRAFT (UNVERIFIED): " + rel + " ---\\n" +
                          path.read_text(encoding="utf-8"))
     for rel in BASE_FILES:
         path = REPO / rel
         if not path.is_file():
             raise RuntimeError("Required project context missing: " + rel)
-        parts.append("\\n--- REPOSITORY SOURCE: " + rel + " ---\\n" +
+        parts.append("\n--- REPOSITORY SOURCE: " + rel + " ---\\n" +
                      path.read_text(encoding="utf-8"))
     if not parts:
         raise RuntimeError("No approved project context found")
