@@ -20,7 +20,7 @@ The workers receive the role contracts plus the three existing knowledge packets
 
 ## Explicit limitations
 - Manual trigger only; no schedule and no continuous operation.
-- Three model calls per run; each output capped at 700 tokens and input at 20,000 characters.
+- Three model calls per run; each output capped at 700 tokens and input at 28,000 characters.
 - The model validator is a separate job/call, but is **not** a human reviewer or an isolated scientific replication.
 - No external web, exchange, social or news retrieval; no market-data ingestion.
 - No task auto-completion, repository writes, publication, paid acquisition or trading.
