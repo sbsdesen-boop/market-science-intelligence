@@ -302,3 +302,18 @@ Bu nedenle bu belgeler yeniden üretilmedi.
 ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model fit, forecast, cross-validation, event study, backtest, threshold optimisation or strategy design occurred. No OKX CryptoScalp Pro changes. BK-009 remains NOT TESTED without a genuinely separate reviewer.
 
 **Next:** continue doctrine construction through target-specific alternative families and source/rights/observability crosswalk; then consolidate unresolved decisions and adversarial review before any empirical authorization.
+
+
+## 22. Conditional-volatility methods — ARCH/GARCH literature review (2026-12-10)
+
+**GitHub source review:** `research/book_archives/FULLTEXT_REVIEW_015_CONDITIONAL_VOLATILITY_ARCH_GARCH.md` (commit `2474cb173721f4cebb0dd429b47fdeab9e57cb01`). Targeted literature review of Engle (1982) ARCH, Bollerslev (1986) GARCH, asymmetric GARCH extensions, heavy-tail innovations, realized-volatility/HAR approaches and selected crypto-volatility literature.
+
+**Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_007_CONDITIONAL_VOLATILITY_ARCH_GARCH.md` (commit `e3f5bacba59b7de99cf6fb908561f3d25829ff7b`). Role-specific incremental assignments staged; no independent agent execution is claimed.
+
+**Core distinctions:** ARCH models conditional variance from past innovations; GARCH adds lagged conditional variance. Conditional variance, absolute/squared return, realized variance, range-based volatility and event probability are different targets. High forecast volatility is not positive direction or event probability. Daily OHLCV cannot reconstruct high-frequency realized variance. Structural breaks/regime mixtures can masquerade as persistent volatility. Model diagnostics and in-sample fit do not prove out-of-sample usefulness or causal mechanism.
+
+**Crypto literature boundary:** The 2024 review synthesizes 164 papers (2016–2022). A 2026 high-frequency comparison reports asset- and horizon-dependent rankings in its own 12-coin, 5-minute, 2018–2020 sample; it does not establish a universal winner or a Momentum Radar finding.
+
+**Hypotheses:** VOL-H1–H8 OPEN / NOT TESTED. No crypto data were acquired or tested; no ARCH-LM, residual diagnostic, fit, forecast, model comparison, event study, backtest or threshold optimization was performed. No new source or endpoint permission was created; existing rights ledger remains binding and unchanged. No OKX changes. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
+
+**Next:** compare candidate volatility targets/models with event-probability, count/flow and market-state target families; then integrate source observability, rights and cutoff dependencies into the doctrine candidate map. Do not begin empirical work before the user's archive-first doctrine gate and existing rights/data-quality gates are satisfied.
