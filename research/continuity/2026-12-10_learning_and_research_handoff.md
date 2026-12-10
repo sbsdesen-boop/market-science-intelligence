@@ -234,3 +234,24 @@ Bu nedenle bu belgeler yeniden üretilmedi.
 **Commit ve doğrulama:** Review 011 commit `359634518e7db26bc42eb7afd1bb473db43f5cec`; GitHub readback başarılı, blob SHA `5da905372df95dcecaf3b17bf69dac1458568bdc`.
 
 **Sonraki iş:** FPP3 Chapter 7 — time-series regression models. Özellikle association vs causal explanation, predictor'ın karar anında kullanılabilirliği, seri bağımlılık altında regresyon varsayımları ve dışsal değişkenlerin basit zaman-serisi benchmark'larına ilave katkısı incelenecek. Model fitting veya kripto testine geçilmeyecek; önce kaynak incelemesi ve kavram karşılaştırması yapılacak.
+
+
+## 18. 10 Aralık 2026 — FPP3 Bölüm 7: Time Series Regression Models
+
+**Ön kontrol:** GitHub'daki devam dosyası, FPP3 Bölüm 5 ve 6 incelemeleri, açık araştırma soruları ve arşiv envanteri yeniden okundu. Bölüm 7 incelemesi, önceki Bölüm 6 notunun açık bıraktığı sıradaki iş olarak yürütüldü.
+
+**Yeni kaynak incelemesi:** `research/book_archives/FULLTEXT_REVIEW_012_HYNDMAN_ATHANASOPOULOS_2021_CH7_TIME_SERIES_REGRESSION.md`
+- OTexts FPP3 çevrimiçi Bölüm 7 §§7.1–7.11 doğrudan incelendi.
+- Regresyon modeli ve least-squares; R²'nin eğitim uyumunu ölçmesi ama dış örneklem tahmin başarısını göstermemesi; residual diagnostics ve non-stationary serilerde spurious regression; predictor selection ve p-value/stepwise sonrası inference sınırları; ex-ante/ex-post tahmin farkı; lagged predictors; correlation/causation/forecasting ayrımı; confounding, multicollinearity ve tarihsel aralığın dışına extrapolation riski kaydedildi.
+- Momentum Radar için predictor'ın formül ve lookback yanında availability timestamp, ingestion timestamp, calculation cutoff ve forecast issue time ile tanımlanması gerektiği çıkarıldı.
+- İlave tahmin değeri, aynı forecast origin/horizon/target/test döneminde önceden belirlenmiş baseline'a karşı kronolojik dış örneklemde ölçülmeli. Tahmin faydası, mekanizma veya nedensellik kanıtı değildir.
+- REG-H1–H7 yöntem adayları eklendi; tümü OPEN / NOT TESTED.
+- Hiçbir model fit edilmedi; OHLCV, event study, backtest veya sinyal testi yapılmadı.
+
+**Kaynak:** https://otexts.com/fpp3/regression.html ve değerlendirme alt bölümü https://otexts.com/fpptr/regression-evaluation.html
+
+**Commit ve readback:** Review 012 commit `def32f0e329054f738f22a4e046aff25502a7170`; GitHub geri okuması başarılı, blob SHA `b867590a22824477b8819b67919404e224f645bb`.
+
+**Önemli sıra düzeltmesi:** Review 011 ve 012 arşiv envanterinin 001–009 listesinden sonra oluşturuldu; envanterde 011/012 kayıtlarının görünür kılınması gerekir. Bu bir içerik tekrarından ziyade katalog senkronizasyon işidir.
+
+**Sonraki iş:** Bölüm 7'yi Bölüm 5'in forecast evaluation/benchmark ilkeleri ve Bölüm 6'nın judgmental safeguards ilkeleriyle tek bir tutarlı değerlendirme çerçevesinde karşılaştır. Ardından FPP3 Bölüm 8 (exponential smoothing) kaynağını incele; bunu çözüm varsayma, olası baseline/model ailesi olarak ele al. Aynı forecast origin, horizon, target ve chronological evaluation pencereleri korunmadan model karşılaştırması yapılmayacak.
