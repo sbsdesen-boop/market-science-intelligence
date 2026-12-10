@@ -300,3 +300,20 @@ BRA-01–15 record the source claims; BRA-H1–H8 are OPEN / NOT TESTED. The sou
 **Observability and limits:** A path-dependent averaging-down test would require corporate-action-adjusted prices, delisted/failed securities, dividends, finite capital, correlation and execution assumptions. Collateral, custody, beneficial ownership, investor funding and issuer solvency require non-OHLCV records. No market data, issuer history, contract, collateral or performance verification was acquired. No rights status changed; BK-003 remains binding. No OKX change.
 
 Packet 010 stages BK-001–BK-010 role assignments. No autonomous agent run is claimed; BK-009 remains NOT_TESTED without an independent reviewer. BK-002 remains PARTIAL / OPEN.
+
+
+## 21. William Cotton — dealer quotes, spread, carry and intermediary incentives (2026-12-10)
+
+**Source review:** `research/book_archives/FULLTEXT_REVIEW_021_COTTON_EVERYBODYS_GUIDE_TO_MONEY_MATTERS.md`. William Cotton, *Everybody's Guide to Money Matters* (London, 1898), Project Gutenberg #1903; archive `research/book_archives/pg1903-images.html`; source blob SHA `207c07b4df9d84bab9233b4e0db0afc9825468c4`. Full HTML first-pass inspection; Preface, Chapters I–XI, Appendix, interest table, correspondence and transcriber/license notes; deeper focus on Ch. III, IV, VII, VIII and X.
+
+**Claim register:** COT-01–COT-20. Key additions: historical broker/jobber two-way quotes, bid/offer spread plus separate brokerage, bill discounting, deposit maturity, contango/backwardation and settlement, rumour-driven booms/distribution, intermediary conflicts, partly paid capital, collateral/title, claim seniority, common shocks and withdrawal/governance risk.
+
+**Cross-source comparison:** Cotton adds an explicit execution path to Selden/Kahn's attention-versus-position distinction; complements Straker/Withers on funding and intermediary liquidity; connects to Butler on float/short/carry, Rice/Francis/Le Bon on publicity and information asymmetry, and FPP3/ARCH-GARCH on the limits of time-series features. Historical jobbers are not modern market makers; historical settlement terminology is not perpetual funding. Similarity is conceptual, not independent corroboration.
+
+**Hypotheses:** COT-H1–H8 OPEN / NOT TESTED. Spread-conditioned price progress; funding/carry context; attention-versus-execution gap; distribution/concentration fragility; venue-specific settlement calendar; issuer/collateral fragility; common-factor exposure; intermediary incentive asymmetry.
+
+**Observability/rights:** OHLCV cannot reveal spread, executable depth, replenishment, aggressor flow, funding/borrow, ownership/inventory, collateral quality or solvency. Those require distinct source classes and approvals. No data acquisition or rights change. The Gutenberg source's transcriber warns that table errors were retained; numeric table use requires print-source verification.
+
+**Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_011_COTTON_DEALER_QUOTES_SPREAD_CARRY_v0.1.md` stages BK-001–BK-010 assignments. Packet existence is not autonomous execution; BK-009 remains NOT TESTED without a separate auditable reviewer.
+
+**No empirical work:** no crypto data, quotes, trades, L2, funding, news/social or issuer records acquired or analyzed; no model, event study, backtest, thresholds or strategy. No OKX CryptoScalp Pro changes.
