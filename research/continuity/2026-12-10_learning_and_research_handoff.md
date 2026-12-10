@@ -163,3 +163,31 @@ Ajan kuyruğuna BK-004 taslak çıktısı kaydedildi; BK-004 DESIGN_ONLY statüs
 **Bir sonraki teknik adım:** BK-003 gözlenebilirlik ve veri hakları matrisi; sonra BK-002/BK-005 kavram-kaynak izlenebilirlik denetimi ve BK-009 adversarial review. Ardından FPP3 Ch.5 ve kitap arşivi envanterine dönülecek.
 
 **Otomasyon notu:** Günlük araştırma rutini oluşturma girişimi, mevcut hesapta üç aktif zamanlanmış görev sınırına takıldı. Hiçbir mevcut otomasyon değiştirilmedi. Bu nedenle kalıcı günlük zamanlama kurulmadı; çalışma bu sohbet içinde yürütüldü.
+
+
+## 15. 10 Aralık 2026 — kapsamlı repo geçmiş denetimi ve BK-003 çıktısı
+
+Bu oturumda ana dalın recursive Git tree'si okundu: 620 yol, tree truncated=false. Repo erişimi sbsdesen-boop/market-science-intelligence olarak doğrulandı. Commit geçmişi son 100 kayıt üzerinden tarandı; en güncel commit 9ffe25d7f80c8e3b2d48aead21daefe72a2eb125 (BK-004 operational concept draft handoff update, 11:15 UTC). Bu, bütün Git tarihçesinin sınırsız eksiksiz denetimi değildir; erişilebilir son 100 commit ve ana dal dosya ağacı denetlendi. Issues/PRs/Actions tarihçesinin tamamı bu oturumda henüz sayfa sayfa doğrulanmadı.
+
+**Tekrarı önleyen doğrulamalar:**
+- BK-004 yaşam döngüsü/marjinal akış operasyonel kavram taslağı zaten mevcut: research/synthesis/OPERATIONAL_CONCEPTS_LIFECYCLE_AND_MARGINAL_IMPACT_v0.1.md. Yeniden oluşturulmadı.
+- Five-source comparison ve Packet 003 zaten ana dalda mevcut.
+- Phase 1 feature catalog (F-001–F-024), Withers-to-Data Test Plan (WTP-H1–H3), Q-001–Q-027 sicili ve eski WF-MR-001 görevleri mevcut; bunlar tekrar yazılmadı.
+- WF-MR-001 çalışma günlüğü: Orchestrator ve Knowledge görevleri completed; Market metadata görevi in_progress; bağımsız Validation queued; Advisor queued. File-level object index ve delisted-symbol inventory tamamlanmamış.
+- agents/runtime/runner.py yalnızca queue validation/status report üretir; LLM çağrısı veya task state mutation yapmaz.
+- agents/runtime/openai_runner.py supervised draft-only pilot; output taslak, task completion yapmaz.
+- agents/runtime/OPENAI_PILOT_SETUP.md pilotun manual dispatch, secret, usage review ve maliyet kontrol gereksinimlerini yazar. Sabit aylık harcama kontrolü uygulanmış değildir.
+- .github/workflows/msi-agent-queue.yml altı saatlik cron ile metadata queue runner çalıştırır; bu, uzman LLM ajanlarının bağımsız arka planda çalıştığı anlamına gelmez.
+- agents/runtime/README.md kalıcı otonom multi-agent servis olmadığını açıkça belirtir. Ajan rol çağrıları supervised work units olarak tasarlanmıştır.
+- WF-MR-001 pilotu ile kitap-arşiv ajan kuyruğu aynı görev değildir; bağımlılıkları karıştırılmamalıdır.
+
+**Yeni BK-003 çıktısı:**
+research/synthesis/BK003_OBSERVABILITY_AND_SOURCE_RIGHTS_MATRIX_v0.1.md
+
+Bu matris Q-020–Q-027'yi mevcut OHLCV feature seti, gerekli olabilecek trade/L2/derivatives/news/social katmanları, latent kavramların gözlenemezliği, karıştırıcılar ve kaynak haklarıyla eşleştirir. Sonuç: mevcut bounded OHLCV seti candle activity/return ve sınırlı price-progress proxy'si sağlar; executable liquidity, independent demand, beneficial ownership, intermediary inventory veya causal news effects'i göstermez.
+
+**Rights sınırı:** WF-MR-001 kaynak notundaki Binance Vision maintainer açıklaması yalnızca dar private non-production historical research/backtesting bağlamındadır. Binance Spot API, Kraken retention, Massive, trades/L2, derivatives, social/news için bu açıklama otomatik izin değildir. Önceki STOP/HOLD kararları geçerlidir. Bu oturumda hiçbir veri edinimi yapılmadı.
+
+**Ajan statüsü:** BK-003 matrix artefaktı asistan tarafından repo kaynaklarına dayalı hazırlandı; bu, ayrı bir ajan runtime'ının görevi yürüttüğü anlamına gelmez. BK-009 bağımsız review yapılmadı; NOT TESTED kalır. Mevcut runtime scheduled metadata runner ile supervised draft pilotu birbirinden ayrı tutulur. Gerçek uzman ajan yürütmesi/çıktısı iddia edilmez.
+
+**Sıradaki iş:** BK-002 kaynak/izin claim-to-source traceability; BK-005 latent mechanism/proxy overreach incelemesi; ardından gerçekten ayrı reviewer varsa BK-009 adversarial review. Kitap önceliği korunur; FPP3 Ch.5 ve geniş PDF/RAR envanter okuması devam eder. Ham veri edinimi, OHLCV testleri ve strateji/threshold üretimi bu aşamada başlatılmaz.
