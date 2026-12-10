@@ -339,3 +339,24 @@ ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model f
 **Doktrin-readiness:** NOT READY FOR IMPLEMENTATION. Öncelik sırası: KYD kodunun statik denetimi; Terazi arşiv manifest/SHA eşleştirmesi; exact source locator'lar; nötr feature/target sözlüğü; daha sonra mevcut izinli OHLCV evreninde önceden tanımlı test planı.
 
 **Yapılmayanlar:** Gerçek veri indirme/analiz, model/strateji backtest'i, eşik optimizasyonu, yeni veri izni, OKX değişikliği veya canlı emir çalıştırma yok.
+
+
+## 24. Gustave Le Bon — *The Crowd* tam metin incelemesi ve ana omurgayla karşılaştırma (2026-12-10)
+
+**Arşiv ön kontrolü:** Ana dalın recursive tree'si yeniden okundu (636 kayıt, truncated=false). 95 HTML metadata denetimi ve kaynak okuma envanteri incelendi. `pg445-images.html` önce yalnızca metadata seviyesindeydi; kaynak SHA `914e910207a7ad43bb07497d6b7fe8105144f46c` olarak doğrulandı. Kaynak Project Gutenberg eBook #445, Gustave Le Bon, *The Crowd: A Study of the Popular Mind*.
+
+**Yeni tam metin ilk-geçiş incelemesi:** `research/book_archives/FULLTEXT_REVIEW_016_LE_BON_THE_CROWD.md` (commit `0d0d16b9b0631deea1b00400b819baf45d5f9dbe`). Giriş, üç kitap ve bölüm yapısı incelendi; LB-01–LB-12 iddiaları kaydedildi. Kaynak 383,050 karakterlik HTML; OCR/transkripsiyon sınırlaması korunuyor.
+
+**Ana araştırma omurgasıyla karşılaştırma:**
+- Le Bon'un psikolojik kalabalık tanımı, Selden'in kamuoyu ile etkili sermaye/pozisyon ayrımıyla aynı şey değildir. Attention/opinion, participation/positioning ve executable flow/price impact ayrı katmanlar olarak tutulmalı.
+- Telkin, tekrar, bulaşma ve prestij; Selden'in beklenti/dikkat fikirlerini ve Kahn'ın kamuoyu çerçevesini tamamlayan tarihsel hipotezlerdir; sosyal görünürlük fiyat etkisi kanıtı değildir.
+- Le Bon'un ortak zihin/homojenleşme iddiası, piyasa içindeki karşıt taraflar, farklı zaman ufukları, hedge/arbitraj ve piyasa yapıcılığıyla gerilim içindedir.
+- Le Bon'un gelenek/kurum/uzun ömürlü inanç ayrımı Gibson'ın rejim ve uzun-kısa döngü anlatısıyla kavramsal temas taşır; evrensel evre sırası kanıtlamaz.
+- Straker/Withers'ın finansal ağ, aracılık, fonlama ve yürütülebilir likidite açıklamaları, sosyal psikoloji açıklamasının yerine geçmez; ayrı mekanizma katmanlarıdır.
+- “Irk” özcülüğü ve kalabalıkların genel akıl yürütme yetersizliği gibi dönemsel hükümler modern bilimsel gerçek olarak alınmadı.
+
+**Arşiv kaydı:** `SOURCE_READING_INVENTORY_2026-12-09.csv` içinde pg445 satırı metadata_checked / full_text_reviewed / first_pass_coded olarak güncellendi.
+
+**Bilimsel statü:** Kaynakta doğrudan görülenler, ana omurgayla kavramsal örtüşmeler, gerilimler ve modern veri gerektiren hipotezler ayrı tutuldu. Kripto verisi, sosyal veri, trade/L2 veya türev verisi kullanılmadı; ampirik test yapılmadı. Yeni veri hakkı doğmadı; mevcut hak matrisi değişmedi. OKX'e dokunulmadı.
+
+**Sonraki arşiv önceliği:** *Successful Stock Speculation* (J. J. Butler, pg26841) ve *My Adventures With Your Money* (George Graham Rice, pg44274) kaynaklarının metadata/okunma statüsünü kontrol et; sonra birini seçerek aynı iddia–örtüşme–çatışma–karşı kanıt disiplininde incele. Daha önce tamamlanmış kitap bölümlerini tekrar etme.
