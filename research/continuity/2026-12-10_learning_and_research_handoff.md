@@ -850,3 +850,16 @@ User explicitly confirmed the six-step manual protocol for every source: A prove
 Standing instruction: in every investigation, concurrently prepare the eventual market-data research through observability and rights matrices, UTC and point-in-time provenance, raw OHLCV quality controls, operational feature definitions, pre/post windows, BTC/regime and matched controls, positive/failed/near-miss cases, nulls/falsifiers, cost and leakage safeguards. Record actual progress and blockers; do not present preparation as empirical validation. Keep the >=20% UTC daily close event-study criterion distinct from lower-threshold exploratory movement detection. OKX CryptoScalp Pro remains untouched and separate.
 
 All role passes are manual and sequential in this ChatGPT workflow unless actual independent execution evidence exists. No persistent background agent execution is implied.
+
+
+## 42. Review 036 — William Henry Pyle, The Science of Human Nature (1917), Packet 020
+
+Source: Project Gutenberg #18477; blob SHA a4d919f624320b401e04f436ae10a9c3e6fa3f7a; manifest size 473438 bytes. Targeted review of title/prefatory guidance and Chapters II, V, VI, VII, VIII and IX. Historical educational psychology text; 1917 notice; no independent rights-holder check and no legal conclusion.
+
+Manual A: provenance PASS WITH SCOPE LIMIT. B: CONCEPTUAL CONTRIBUTION FOUND / MARKET APPLICATION NOT TESTED. C: MANUAL ADVERSARIAL PASS WITH LIMITATIONS. Packet 020 staged. PYL-H1–H6 OPEN / NOT TESTED.
+
+Method concepts: cue-response habit sequences, attention proxies (not direct cognitive measures), memory/path dependence, repeated associations, individual heterogeneity, and causal identification discipline. Red-team: dated psychology claims, ecological inference, market mechanics/algorithmic execution, nonstationarity, multiple testing, leakage, costs and absent counterfactuals.
+
+Empirical-readiness preparation advanced: observability distinction between OHLCV and trades/quotes/L2; venue/symbol/quote/timeframe/UTC provenance; 24h/6h/1h/15m/5m pre-event and 24h/48h/72h/7d post-event design; BTC/regime, matched controls, failed/near-miss cases, nulls, costs and leakage safeguards. No market dataset was loaded or analyzed; no data acquisition.
+
+Artifacts: Review 036, Packet 020, inventory and manifest updates, task queue section 29, this continuity note. Manual sequential roles only; no autonomous background agents. OKX CryptoScalp Pro remains untouched and separate.
