@@ -158,3 +158,13 @@ Incremental role work:
 - BK-010: doctrine-readiness memo after role outputs; no doctrine acceptance.
 
 All new tasks remain DESIGN_ONLY or NOT_STARTED. Q-020–Q-027 are OPEN / NOT TESTED. No OHLCV, trade, L2 or derivatives data was analyzed in this step. The packet is staged GitHub context, not automatic injection into a persistent runtime. Do not describe any role as RUNNING or COMPLETE without its actual output artifact and commit.
+
+
+## 11. BK-004 operational concept draft (2026-12-10)
+
+New draft:
+`research/synthesis/OPERATIONAL_CONCEPTS_LIFECYCLE_AND_MARGINAL_IMPACT_v0.1.md`
+
+The draft separates decision cutoff, lookback window and future assessment horizon; defines candidate lifecycle vocabulary (precondition, activation, initial reaction, propagation, continuation, decay, absorption candidate, terminal outcome, re-activation candidate); and distinguishes trade volume, trade count, aggressor flow, signed notional, OFI, displayed depth, executable depth, replenishment and price-impact proxies.
+
+This is a **design draft**, not an empirical result or accepted state-label specification. No thresholds, weights, event labels, tests or data acquisition were created. BK-004 remains DESIGN_ONLY pending source/role review. All open decisions in section 8 of the draft remain open.
