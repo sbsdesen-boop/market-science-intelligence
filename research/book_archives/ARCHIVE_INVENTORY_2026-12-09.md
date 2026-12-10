@@ -111,3 +111,12 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **Agent context:** research/agents/AGENT_KNOWLEDGE_PACKET_004_FPP3_CH5-8_FORECASTING_METHOD_v0.1.md. Staged context only; autonomous execution evidence değildir.
 
 **Katalog notu:** Bu eklemeler 2026-12-09 tarihli canlı sayım snapshot'ından sonradır. 430 girdilik tarihsel sayı güncel canlı dosya sayımı olarak kullanılmamalıdır.
+
+
+## 11. Archive-closed corpus reconciliation — live tree audit 2026-12-10
+
+The user has frozen the source universe: the existing archive is sufficient and no further additions are expected. See `research/book_archives/ARCHIVE_CLOSED_CORPUS_RECONCILIATION_2026-12-10.md` for the full path/hash/status audit.
+
+Current live reconciliation: 446 paths under `research/book_archives/` comprise 429 source-inventory rows, 16 derived full-text review documents and the inventory CSV itself. The 429 source rows contain 322 PDF, 95 HTML, 2 RAR and 10 Markdown objects. They collapse to 383 unique Git blob SHAs across 42 duplicate groups (46 extra path aliases). All 429 inventory paths exist in the live tree; the 17 extra live paths are exactly the 16 review files and the CSV inventory itself. The 383 unique blobs are not a count of books: source types and scope remain provisional.
+
+Reading inventory status snapshot: metadata not_checked 411 / metadata_checked 18; full_text not_read 411 / full_text_reviewed 10 / partial_reviewed 2 / not_applicable 6; claim_coding not_coded 411 / first_pass_coded 16 / not_applicable 2. These are current labels from the reading inventory at audit time, not a claim that the source universe has been fully classified or reviewed. The two RAR containers and all unique objects still require explicit triage. No further archive additions are to be requested. Direct project relevance determines reading priority, not silent exclusion from the denominator.
