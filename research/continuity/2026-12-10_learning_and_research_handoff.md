@@ -289,3 +289,16 @@ Bu nedenle bu belgeler yeniden üretilmedi.
 **New hypotheses:** TSM-H1–H7 are OPEN / NOT TESTED. No target, model, horizon, seasonality, baseline or threshold was accepted. No data acquisition, model fitting, forecast, event study, backtest, threshold optimization or trading rule was performed. No OKX CryptoScalp Pro code, parameters, logs or tests were touched.
 
 **Next sequence:** complete the source-rights/observability and target-ontology crosswalk through the assigned role tasks; then conduct a targeted FPP3 Chapter 9 ARIMA review as a separate candidate family; compare model families conceptually against the frozen target definitions before any empirical authorization. All rights, quality, cutoff and independent-review gates remain mandatory.
+
+
+## 21. FPP3 Chapter 9 ARIMA review — 2026-12-10
+
+**Source review:** `research/book_archives/FULLTEXT_REVIEW_014_HYNDMAN_ATHANASOPOULOS_2021_CH9_ARIMA_MODELS.md` (commit `d90f5154ef1d42b5aca7678fb2120b0a22178b20`). Targeted review of Chapter 9 sections 9.1–9.10. ARIMA is recorded as a complementary autocorrelation-based family to ETS, not a universal upgrade.
+
+**Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_006_FPP3_CH9_ARIMA_v0.1.md` (commit `d63cda440eb4f669130538868662ca1931ea4637`). Roles BK-001–BK-010 received incremental review assignments. This is staged context, not proof of runtime injection or independent execution.
+
+**Important cautions:** minimal interpretable differencing; over-differencing risk; AICc cannot select d reliably and cannot compare ETS and ARIMA likelihood classes directly; automatic selection does not replace residual diagnostics or chronological outer evaluation; prediction intervals may be too narrow. Conditional-volatility methods remain a separate candidate family for volatility targets.
+
+ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model fit, forecast, cross-validation, event study, backtest, threshold optimisation or strategy design occurred. No OKX CryptoScalp Pro changes. BK-009 remains NOT TESTED without a genuinely separate reviewer.
+
+**Next:** continue doctrine construction through target-specific alternative families and source/rights/observability crosswalk; then consolidate unresolved decisions and adversarial review before any empirical authorization.
