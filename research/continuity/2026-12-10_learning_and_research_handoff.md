@@ -722,3 +722,23 @@ Kullanıcı düzeltmesi: Review 029 ve 030'daki ihtiyatlı ifadeler, elektriksel
 **Uygulama:** agents/ROLE_PROMPTS.md ve research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md içine bu kurallar eklendi. Önceki Review 029/030 ifadeleri bu ekle birlikte okunacaktır; kaynak metinlerin tarihsel içeriği değiştirilmemiştir.
 
 **Sıradaki iş:** Review 031 için pg15161-images.html (James D. McCabe Jr., Great Fortunes, and How They Were Made, 1871) seçimi korunur. Bu kaynağı üç işlev ve üç rol üzerinden incele; biyografik başarı anlatısındaki seçilim/sağkalım yanlılığını, gözlenebilir davranış ile yazarın karakter atfını ve piyasa dışı kavramların olası aktarımını ayrı değerlendir. Ardından yeni kavramları önceki kaynaklarla sentezle. Ham OHLCV/L2 testi, eşik optimizasyonu, ücretli API veya OKX değişikliği yapma.
+
+## 19. 10 Aralık 2026 — Review 031: James D. McCabe Jr., Great Fortunes, and How They Were Made (1871)
+
+**Kaynak:** Project Gutenberg #15161; James Dabney McCabe Jr.; 1871 (title page; copyright entry 1870); path research/book_archives/pg15161-images.html; SHA 8370df3ab15ba49fb1470f030f1958395f6f8d1a. Gutenberg metadata/header USA public-domain notice verir; ABD dışındaki kullanıcıların yerel hukuku kontrol etmesini ister.
+
+**İnceleme kapsamı:** Metadata/title page, preface, contents ve Stephen Girard, John Jacob Astor, Cornelius Vanderbilt, Daniel Drew, Robert Fulton, Charles Goodyear, Samuel F.B. Morse, Cyrus W. Field biyografilerinden hedefli bölümler incelendi. Eser 38 bölüm ve farklı meslek gruplarını kapsar. Tüm 38 bölüm satır satır denetlenmedi; biyografik iddialar sistematik olarak dış kaynaklarla doğrulanmadı.
+
+**Üç işlev:** (1) Doğrudan alan kanıtı yalnızca 19. yüzyıl Amerikan ticaret, bankacılık, ulaşım, rekabet, sermaye, icatların ticarileşmesi ve altyapı tarihine ilişkin anlatı düzeyindedir; modern kripto piyasasına doğrudan kanıt değildir. (2) Yöntemsel katkı: başarılı kişileri seçerek inceleyen anlatının survivorship/selection bias riskini görünür kılması; başarıyı kişilik yerine aktör-fırsat-sermaye-kurum-teknoloji-rekabet-zaman etkileşimi olarak sorgulatması. Kontrollü bilimsel çalışma değildir. (3) Keşifsel: fırsat/çevre, finansman, ticarileşme, başarısız denemeler, rekabet ve altyapı darboğazları üzerine sorular. Persistence veya foresight başarıyı nedensel olarak kanıtlamaz.
+
+**Role A:** PASS WITH SCOPE LIMIT — kimlik/hash/başlık/yıl ve hak bildirimi kontrol edildi; kapsam kısmi. Biyografik iddiaların dış doğrulaması yapılmadı.
+**Role B:** CONCEPTUAL CONTRIBUTION FOUND; CRYPTO APPLICATION NOT TESTED — başarı anlatılarında seçim yanlılığı ve çok faktörlü mekanizma analizi öne çıkıyor.
+**Role C:** Modern kripto kanıtı FAIL/NOT SUPPORTED; başarıyı tekil kişilik özelliğine bağlamak FAIL; tarihsel hipotez üretimi PASS WITH LIMITATION; kripto transferi NOT TESTED. Aynı ChatGPT iş akışında manuel rol ayrımı; bağımsız insan/altyapı sertifikası değildir.
+
+**Disposition:** KEEP — HISTORICAL / CONCEPTUAL / CRITICAL-METHODOLOGICAL SOURCE. Ayrıntılı rapor: research/book_archives/FULLTEXT_REVIEW_031_MCCABE_GREAT_FORTUNES_1871.md.
+
+**Arşiv:** source-path inventory ve unique manifest satırı metadata_checked / partial_reviewed / first_pass_coded olarak güncellendi. Review 031 tam kitap incelemesi olarak işaretlenmedi.
+
+**Yapılmayanlar:** OHLCV, trade, L2/L3 veya türev analizi; sinyal/eşik; ücretli API; trade; OKX değişikliği.
+
+**Sonraki adım:** Unique manifestte sıradaki okunmamış nesneyi doğrula; aynı üç işlev ve A/B/C rol protokolüyle devam et. Arşiv sentezi önceliği korunur.
