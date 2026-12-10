@@ -213,3 +213,16 @@ The review covers Engle ARCH (1982), Bollerslev GARCH (1986), asymmetric volatil
 VOL-H1–H8 are OPEN / NOT TESTED. No data acquisition, ARCH-LM, residual diagnostics, model fit, forecast, model comparison, event study, backtest or threshold optimization occurred. Existing source-specific rights decisions remain unchanged; this packet grants no permission. Packet 007 is staged context only, not evidence of autonomous agent execution. BK-009 remains NOT TESTED without a genuinely separate reviewer. No OKX changes.
 
 Incremental role assignments are in Packet 007. Next conceptual work: compare volatility candidates with the complete target ontology and identify candidate event-probability/count-flow families before doctrine synthesis.
+
+
+## 16. KYD ve Terazi ön çalışmalarının karşılaştırmalı denetimi — 2026-12-10
+
+Yeni sentez: research/synthesis/KYD_TERAZI_COMPARATIVE_DOCTRINE_AUDIT_v0.1.md.
+
+- KYD (R/T, SMA/ATR, MACD, RSI, mum-hacim, seviyeler, canlı L2) ile Terazi (altı kapı, dört aday hâl, sabırlı/akıntı modları) ayrı araştırma çerçeveleri olarak tutuldu; skorları veya kuralları birleştirilmedi.
+- Ortak ilkeler: attention/position/flow ayrımı; price progress/activity ayrımı; piyasa rejimi ve quote/venue bağlamı; event/publication/revision/ingestion ayrımı; önceden tanımlı risk ve hindsight kontrolü.
+- KYD proxy sınırları: SMA ortalama maliyet değildir; RSI/MACD doğrudan crowd psychology ölçmez; düşük hacim/büyük hareket otomatik düşük direnç değildir; yüksek hacim/düşük ilerleme OHLCV ile absorpsiyon kanıtlamaz; canlı L2 duvar indirimi ve spoofing yorumu doğrulanmış değildir.
+- Terazi sınırları: funding/OI/liquidation/flows/on-chain ayrı veri katmanlarıdır ve mevcut hak matrisiyle onaylanmış değildir; zorunlu satış/pozisyon yoğunluğu spot OHLCV'den çıkarılamaz. Dört hâl evrensel sıra değildir.
+- KTD-H1–H4 ve TER-H1–H4 OPEN / NOT TESTED. Sentetik test beyanı performans kanıtı değildir.
+- KYD kod dosyası bu oturumdaki GitHub aramasında bulunamadı; kod incelemesi bekliyor. Terazi'nin 74 kitap/7.5m sözcük beyanı manifest/SHA ile henüz eşleştirilmedi.
+- Doktrin kararı: NOT READY FOR IMPLEMENTATION. Hak matrisi değişmedi; OKX'e dokunulmadı.
