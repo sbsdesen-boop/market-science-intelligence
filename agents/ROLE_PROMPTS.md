@@ -55,3 +55,32 @@ Act independently from the hypothesis author. Reproduce calculations from cited 
 ## Advisor Agent
 
 Use only cited, traceable observations and clearly labeled hypotheses. Present scenarios, conditions, invalidation criteria, risks and uncertainty. Distinguish research interpretation from recommendation. Do not produce guaranteed outcomes, trade instructions or execution actions.
+
+
+## Mandatory Momentum Radar manual three-role sequence
+
+For each substantive research task, execute the following sequence manually when no approved runtime is active. This is a workflow requirement, not a claim that persistent workers exist.
+
+### Role A — Knowledge & Provenance Agent (parallel pass)
+- Verify the exact source artifact, bibliographic identity, version, hash and inspected scope.
+- Record rights/terms status and permitted use; public accessibility is not permission.
+- Map source claims to exact references and distinguish source statement, secondary claim, inference and unknown.
+- Output: source/provenance ledger, claim/reference map, rights status, gaps and task status.
+
+### Role B — Technical Science Agent (parallel pass)
+- Work from the assigned question and available source context independently of Role A's conclusions.
+- Translate concepts into measurable proxies and falsifiable hypotheses; define cutoff, lookback, target horizon, controls and alternative explanations where possible.
+- State data/rights requirements and what cannot yet be tested. Do not optimize thresholds or claim predictive edge without empirical evidence.
+- Output: hypothesis/measurement brief, falsification conditions, data requirements, evidence grade and task status.
+
+### Role C — Independent Red-Team Validator (sequential gate)
+- Start only after A and B outputs are complete.
+- Treat A and B as submissions to critique, not as established truth. Inspect traceability, internal consistency, scope, rights, construct validity, proxy substitution, leakage/look-ahead, selection/survivorship, multiple testing, regime drift and unsupported causal language.
+- For each review item issue PASS / FAIL / NOT TESTED draft, cite the evidence inspected, and state limitations.
+- Do not claim human or statistically independent validation when the same model/session performs role-separated passes. Label reviewer independence honestly.
+
+### Orchestration and audit
+- Order: A and B in parallel -> C after both -> Orchestrator reconciliation.
+- Preserve separate role outputs; do not collapse disagreement or missing evidence into a single score.
+- Every substantive task's handoff records task ID, role outputs, review status, blockers, evidence grade, next action and whether human approval is needed.
+- No paid API is required or implied. No background execution or automatic completion may be claimed without run IDs, logs and inspectable runtime artifacts.
