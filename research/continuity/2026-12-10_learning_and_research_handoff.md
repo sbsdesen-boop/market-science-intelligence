@@ -425,3 +425,24 @@ No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 righ
 **Evidence status:** FRA-H1–H8 OPEN / NOT TESTED. No historical fact-check, modern crypto data analysis, API request, download, OHLCV/trade/L2/derivatives/news/social/financing/ownership data acquisition, or empirical test occurred. Existing rights decisions remain binding and unchanged. No new permissions, thresholds, signals, strategy or OKX changes. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED without a separate auditable reviewer.
 
 **Next:** inspect `pg44052-images.html` (Henry Voorce Brandenburg, *Profitable Stock Exchange Investments*) as a shorter candidate. Read the actual text and verify claims before deciding whether a full review adds value.
+
+
+## 28. Henry Voorce Brandenburg — *Profitable Stock Exchange Investments* (1901)
+
+**Source:** Project Gutenberg #44052; `research/book_archives/pg44052-images.html`; source blob SHA `05eb186d0aac6970f8b18cbc9f4789931d79b31c`. Structured first-pass review covered title/cover, preface, core pitch, averaging and insurance analogy, Western Union and American Sugar examples, company debenture offer, operating claims, dictionary, conclusion, Q&A and company solicitation.
+
+**Artifacts added and read back:**
+- `research/book_archives/FULLTEXT_REVIEW_020_BRANDENBURG_PROFITABLE_STOCK_EXCHANGE_INVESTMENTS.md`
+- `research/agents/AGENT_KNOWLEDGE_PACKET_010_BRANDENBURG_AVERAGING_DIVERSIFICATION_GUARANTEES_v0.1.md`
+
+**Main contribution:** A historical promotional investment booklet arguing that cash purchases of dividend-paying stocks, averaging down, broad diversification and patience can generate certain profits. It also solicits subscriptions to the company's three-year debenture bonds, claims to guarantee principal and 5% interest, and forecasts 25–50% annual returns. These are issuer/promoter claims, not verified performance or collateral facts. Claim IDs BRA-01–BRA-15; candidate hypotheses BRA-H1–H8.
+
+**Arithmetic check:** Ten-share lots bought at every price from 90 to 70 inclusive = 210 shares, $16,800 total cost, $80 average cost; at 90, gross mark-to-market difference is $2,100. With an assumed $5 annual dividend per share, gross yield on cost is 6.25%. The advertised “more than 43% annual income” is not reproducible from the displayed schedule; the American Sugar “4,900 times par value” measure is undefined. These calculations do not validate the strategy.
+
+**Critical limitations:** Finite capital, price below 70, non-recovery, permanent impairment, dividend cuts, correlation under stress, opportunity cost, spread/fees/tax, liquidity, debenture liability, collateral/custody, legal priority, issuer solvency and independent audit are not resolved by the booklet. The promotional purpose and company financial interest are explicit. No independent historical issuer check, contract review, OHLCV/dividend test, portfolio backtest or market-data acquisition was performed.
+
+**Cross-source comparison:** Butler (value/dividends/market timing), Rice (promotion and conflicts), Francis (public securities marketing and information asymmetry), Le Bon (persuasive authority/repetition), Kahn/Selden (attention vs effective capital), Straker/Withers (funding/collateral/intermediation), FPP3/ARCH-GARCH (variance/time series do not prove recovery). Conceptual convergence is not independent corroboration.
+
+**Evidence status:** BRA-H1–H8 OPEN / NOT TESTED. Inventory updated to metadata_checked / full_text_reviewed / first_pass_coded. BK-002 remains PARTIAL / OPEN; BK-003 rights matrix unchanged; BK-009 remains NOT_TESTED without independent reviewer. No new data rights, thresholds, strategy or OKX changes. Packet 010 is staged context only, not evidence of autonomous agent execution.
+
+**Next priority:** Return to the source inventory and select the next unreviewed work with highest relevance to price/volume dynamics, market microstructure or quantitative event detection; avoid another promotional text unless the inventory shows a stronger direct research value. Continue the mandatory source-to-archive-to-cross-source-to-hypothesis protocol.
