@@ -43,24 +43,15 @@ ROLE_INSTRUCTIONS = {
 }
 
 BASE_FILES = [
-    "research/book_archives/FULLTEXT_REVIEW_023_XENOPHON_ON_REVENUES.md",
-    "research/agents/AGENT_KNOWLEDGE_PACKET_013_XENOPHON_PUBLIC_FINANCE.md",
-    "research/book_archives/FULLTEXT_REVIEW_024_CANTILLON_ESSAI_SUR_LE_COMMERCE.md",
+    "agents/ROLE_PROMPTS.md",
+    "research/agents/AGENT_KNOWLEDGE_PACKET_013_XENOPHON_PUBLIC_INFRASTRUCTURE_PARTICIPATION.md",
     "research/agents/AGENT_KNOWLEDGE_PACKET_014_CANTILLON_MARKET_MONEY_BANKING.md",
-    "research/book_archives/FULLTEXT_REVIEW_025_HARPER_AFTER_1929_CRASH.md",
     "research/agents/AGENT_KNOWLEDGE_PACKET_015_HARPER_1929_LEVERAGE_EXECUTION.md",
-    "research/agents/BOOK_DERIVED_HYPOTHESIS_TASK_QUEUE_v0.1.md",
-    "research/continuity/2026-12-10_learning_and_research_handoff.md",
-    "research/MOMENTUM_RADAR_MASTER_RESEARCH_ROADMAP_v2.0.md",
 ]
 
 def load_context(role):
     parts = []
-    for rel in BASE_FILES:
-        path = REPO / rel
-        if path.is_file():
-            parts.append("\n--- REPOSITORY SOURCE: " + rel + " ---\n" +
-                         path.read_text(encoding="utf-8"))
+    # Put the two upstream drafts first so the validator never truncates them.
     if role == "independent_validator":
         for rel in [
             "artifacts/parallel-agent-pilot/knowledge.json",
@@ -69,8 +60,14 @@ def load_context(role):
             path = REPO / rel
             if not path.is_file():
                 raise RuntimeError("Required upstream draft missing: " + rel)
-            parts.append("\n--- UPSTREAM DRAFT (UNVERIFIED): " + rel + " ---\n" +
+            parts.append("\\n--- UPSTREAM DRAFT (UNVERIFIED): " + rel + " ---\\n" +
                          path.read_text(encoding="utf-8"))
+    for rel in BASE_FILES:
+        path = REPO / rel
+        if not path.is_file():
+            raise RuntimeError("Required project context missing: " + rel)
+        parts.append("\\n--- REPOSITORY SOURCE: " + rel + " ---\\n" +
+                     path.read_text(encoding="utf-8"))
     if not parts:
         raise RuntimeError("No approved project context found")
     return "".join(parts)[:MAX_INPUT_CHARS]
