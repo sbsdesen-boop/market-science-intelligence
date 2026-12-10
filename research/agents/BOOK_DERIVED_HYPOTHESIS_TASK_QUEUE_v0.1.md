@@ -457,3 +457,17 @@ Manual A/B/C passes only; no persistent agent execution or paid API.
 - Triage only: title page, 1870 English edition / translated from 1863 Paris edition, rights header, preface and contents inspected. Parts I–IV cover protection, balance of trade, absolute prices, labor, post hoc reasoning, spoliation/law, capital and interest.
 - Next task / Review 035: perform Knowledge & Provenance and Technical Science as separate parallel manual passes; then Red-Team; then Orchestrator. Evaluate argument quality, historical context, economic fallacies, counterexamples and source/editorial bias. Do not assume the free-trade conclusions are correct merely because the text is in the archive.
 - Status: metadata_checked / not_read / not_coded; no substantive review yet. BAB-H1–H8 remain open. No market data or rights changes.
+
+
+## 26. Review 035 — Frédéric Bastiat, Sophisms of the Protectionists (1870 edition)
+**Status:** targeted substantive first-pass completed; Packet 019 staged. BAS-H1–H8 OPEN / NOT TESTED.
+- Manual Role A: provenance, translation, publisher advocacy and rights caveat.
+- Manual Role B: effort/result, nominal-vs-real, gross-vs-net flows, post hoc causality, friction incidence and interdependence vs concentration.
+- Manual Role C: challenge advocacy bias, missing counterarguments, externalities, market power, strategic security, distribution and crypto analogy limits.
+- BK-001 deduplicate BAS-H1–H8 against Q-001–Q-027 and BAB-H1–H8.
+- BK-002 independently source historical tariff/wage/price/trade claims; text is not verification.
+- BK-003 map crypto observables/permissions for execution costs, depth, flows, event timestamps and counterparty concentration.
+- BK-004/005 define execution-efficiency and causal event-study measures, controls and falsifiers.
+- BK-006/007 point-in-time provenance and rights gates; no acquisition.
+- BK-008 positive/failed/control episodes only after gates; BK-009 adversarial bias review; BK-010 doctrine remains WAITING_FOR_EVIDENCE.
+Manual role passes only; no persistent agent execution.
