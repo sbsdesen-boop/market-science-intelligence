@@ -86,10 +86,31 @@ For each substantive research task, execute the following sequence manually when
 - No paid API is required or implied. No background execution or automatic completion may be claimed without run IDs, logs and inspectable runtime artifacts.
 
 
-## Multidisciplinary-source handling rule (mandatory)
+## Mandatory three-function source assessment (replaces ad hoc source labels)
 
-Do not reject a source merely because it is non-financial. Assign one or more roles: direct domain evidence; scientific/methodological framework; exploratory/conceptual generator; contextual/historical/ethical source. State what each role can support and its evidentiary ceiling.
+Every source must be assessed explicitly against these three functions. A source may serve one, two or all three; a function may be marked NOT SUPPORTED. Do not force-fit a source. These are the primary classification axes for every source review and every agent report:
 
-Separate the author's observations, contemporary scientific theory, conjecture, analogy, metaphysical assertion and our own inference. Preserve the author's framing faithfully without adopting it as fact. Concepts may inspire a research filter or hypotheses; each proposed application must be operationalized into measurable constructs, observable proxies, falsifiable predictions, controls and leakage-safe tests. Analogy is not mechanism. Intuition may suggest a question but may not validate an answer.
+1. **Direct domain evidence** — market, economics, price, volume, liquidity, finance and participant/institutional mechanisms. State the exact source claims, historical/contextual boundary, corroboration required and whether the source is direct evidence or only a secondary account. Historical financial texts are not automatically evidence about modern crypto markets.
+2. **Scientific method and conceptual framework** — tools for observation, time, measurement, causality, systems, uncertainty, model construction, experimentation, inference, falsification and limits of representation. Identify the actual methodological contribution and its limits; distinguish a source's scientific method from whether its substantive scientific claims remain accepted today.
+3. **Exploratory ideas and analogies** — concepts that may generate new research questions. Mark them as exploratory, state the analogy boundary, and never treat analogy as a mechanism, empirical finding or predictive signal.
 
-For non-financial works, Technical Science identifies transferable research-method concepts without forcing a market mapping. Red-Team challenges false analogy, category errors, anachronism, unsupported scientific claims and construct validity. Use NOT TESTED when the source cannot support a market claim.
+Contextual, historical, ethical or biographical material may be recorded as supporting metadata under the relevant function; it is not a fourth primary function and must not be used to evade the three-way classification.
+
+For each function, report: (a) source passages/sections inspected, (b) what is supported, (c) what is not supported, (d) evidentiary ceiling, (e) candidate measurable constructs/proxies if any, and (f) whether a crypto-market application is NOT TESTED, a hypothesis, or empirically verified. Preserve the author's framing faithfully while separating observation, contemporary theory, conjecture, analogy, metaphysical assertion and our own inference.
+
+For every candidate market application, require an operational definition, observable proxy, falsifiable prediction, predeclared time cutoff/lookback/target horizon, controls, alternative explanations, leakage-safe chronological validation and a clear rejection condition. Do not optimize thresholds during source review. Intuition and analogy may suggest questions but may not validate answers.
+
+Role A must produce the three-function provenance classification and source-to-claim map. Role B must independently assess methodological transfer, candidate constructs and falsifiability without forcing a market mapping. Role C must challenge role assignment, false analogy, category errors, anachronism, unsupported scientific claims, construct validity, rights assumptions and overclaiming. The orchestrator must reconcile differences while preserving uncertainty.
+
+## Standard source-review report (mandatory for every substantive source task)
+
+Each source review must contain:
+- Source identity, canonical path, stable identifier/hash, version/date, access and inspection timestamp, rights/terms status and inspected scope.
+- A three-row assessment table: Direct domain evidence / Scientific method & conceptual framework / Exploratory ideas & analogies. Each row states support, non-support, evidence ceiling, test status and references.
+- Role A report: provenance, identity, rights, claim/reference map, gaps, status.
+- Role B report: concepts, operational constructs/proxies, falsifiable candidate questions, controls/alternatives, data needs, test status.
+- Role C report: PASS / FAIL / NOT TESTED by issue, evidence inspected, scope and reviewer-independence limitation.
+- Orchestrator reconciliation: accepted findings, hypotheses only, rejected/unsupported interpretations, unresolved disagreement, next action and acceptance status.
+- Explicit statement that no OHLCV analysis, signal/threshold optimization, trading action or OKX change occurred unless separately evidenced and authorized.
+
+Do not claim persistent/background agents or infrastructure-level independence for manual role passes. The normal order remains Role A and Role B as separate parallel passes, then Role C, then orchestration.
