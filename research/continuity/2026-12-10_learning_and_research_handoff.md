@@ -681,3 +681,23 @@ Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel s
 **Üç işlevin ajanlara yüklenmesi:** `agents/ROLE_PROMPTS.md` güncellendi. Her kaynak için üç işlevli değerlendirme tablosu, Role A/B/C ayrı raporları ve Orchestrator uzlaştırması zorunlu hale getirildi. Bağlamsal/tarihsel/etik bilgiler dördüncü ana kategori değildir; ilgili işlevlere destekleyici metadata olarak kaydedilir.
 
 **Araştırma dürüstlüğü:** OHLCV analizi, sinyal/eşik optimizasyonu, alım-satım veya OKX değişikliği yapılmadı. Ücretli API kullanılmadı. Sonraki adım: frozen unique manifest'teki sıradaki okunmamış nesneyi doğrula ve aynı üç işlev/üç rol protokolüyle incele.
+
+
+## 16. 10 Aralık 2026 — Review 030: Norval A. Hawkins, *Certain Success* (1920)
+
+**Kaynak:** Project Gutenberg #14589; Norval A. Hawkins; üçüncü baskı, 1920; `research/book_archives/pg14589-images.html`; SHA `26ac9ac1ed442a33d67c1d4d5996c5de1b25085f`; 596,811 bytes. ABD kamu malı bildirimi ve yerel hukuk uyarısı kaydedildi. İçindekiler, giriş, “How to Study” ve satış, müşteri adayı/prospect, dikkat, ilgi, karar, eylem, itiraz, fırsat ve diğer insanları tanıma konularındaki hedefli bölümler incelendi. Her anekdot dış kaynakla doğrulanmadı.
+
+**Üç işlev değerlendirmesi:**
+1. **Doğrudan alan kanıtı:** 1920'ler satış uygulaması ve ikna üzerine tarihsel uygulayıcı metni. Kripto fiyatı, hacmi, order flow, likidite veya yatırımcı davranışı için doğrudan kanıt değildir.
+2. **Bilimsel yöntem/kavramsal çerçeve:** Dikkat, bilgi, ilgi, karar ve eylemi ayrı kavramlar olarak ele alma; yetenek ile yeteneğin başkalarınca tanınmasını ayırma; pratik/geri bildirim vurgusu. Bununla birlikte eser kontrollü modern bilimsel çalışma değildir; başarı garantileri ve beden dili yorumları doğrulanmış bilimsel yasa değildir.
+3. **Keşifsel fikir/analojiler:** Görünür dikkat ile gerçek katılımı, etkileşim ile eylemi, fırsat ve süreç engellerini ayrı ölçme soruları üretebilir. Satış hunisi doğrudan yatırımcı davranışına eşitlenmez; piyasa uygulaması NOT TESTED.
+
+**Role A — Knowledge & Provenance:** PASS WITH SCOPE LIMIT. Kimlik, baskı, yıl, hash ve hak uyarısı doğrulandı; hedefli tam metin taraması kapsamı kaydedildi. Anekdotların dış doğrulaması yapılmadı.
+
+**Role B — Technical Science:** Dikkat/ilgi/karar/eylem ayrımı ve latent yetenek ile gözlenen sinyal farkı kavramsal katkı olarak tutuldu. Olası araştırma soruları: kamuya açık dikkat göstergeleri gerçek işlem hacminden önce mi gelir; görünür etkileşim gerçek katılımdan ayrıştırılabilir mi? Botlar, örnekleme, platform kapsamı ve zaman damgası kontrolü gerekir. Henüz test edilmedi.
+
+**Role C — Red-Team:** Kimlik PASS; hak sınıflaması PASS WITH LIMITATION; tarihsel satış pratiği sınıflaması PASS WITH SCOPE LIMIT; başarı garantilerini nedensel yasa saymak FAIL; beden dili/fizyonomiyle karakter veya niyet çıkarmak FAIL/UNSUPPORTED; satış hunisini kriptoya doğrudan eşlemek FAIL/UNSUPPORTED; dikkat/eylem ayrımını soru üretici olarak kullanmak PASS WITH LIMITATION; piyasa tahmini NOT TESTED. Aynı ChatGPT oturumunda manuel rol ayrımıdır, insan/altyapı bağımsız denetimi değildir.
+
+**Disposition:** KEEP — HISTORICAL / CONCEPTUAL / CRITICAL-METHODOLOGICAL SOURCE. Ayrıntılı rapor: `research/book_archives/FULLTEXT_REVIEW_030_HAWKINS_CERTAIN_SUCCESS_1920.md`.
+
+**Araştırma dürüstlüğü:** OHLCV, piyasa etiketi, sinyal/eşik, trade veya OKX sistemi üzerinde işlem yapılmadı; ücretli API kullanılmadı. Sonraki adım: unique manifest'te sıradaki okunmamış uygun nesneyi doğrula.
