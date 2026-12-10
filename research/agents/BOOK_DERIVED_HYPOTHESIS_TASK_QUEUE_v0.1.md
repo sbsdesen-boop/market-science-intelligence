@@ -389,3 +389,33 @@ Source: Henry Howard Harper, *After the Stock Market Crash of November, 1929: A 
 Claim register HAR-01–HAR-15 covers crowd participation/new-era confidence, investment trusts, low yield vs financing costs, commissions, short-side hostility, execution/reporting delay, margin pyramiding, broker loans, forced liquidation, policy liquidity and post-crash anchoring. Harper is a contemporary participant and polemical commentator; anecdotes and causal attribution are not independently verified. Hypotheses HAR-H1–HAR-H8 OPEN / NOT TESTED.
 
 Agent packet 015: `research/agents/AGENT_KNOWLEDGE_PACKET_015_HARPER_1929_LEVERAGE_EXECUTION.md`; staged BK-001–BK-010 context only. No autonomous execution, market-data test, rights expansion, threshold, score, strategy or doctrine acceptance.
+
+
+## 5. Review 026 — Fetter targeted chapter packet (2026-12-10)
+
+**Source:** Frank A. Fetter (1904), *The Principles of Economics, with Applications to Practical Problems*; archive object `research/book_archives/pg40077-images.html`; SHA `3cfc29ed8e974c3ee0e94e531d72123504302a37`.  
+**Scope:** Chapters 4–5, 13–19, 28–31 and 33–37 only. Not a full-book review.  
+**Review:** `research/book_archives/FULLTEXT_REVIEW_026_FETTER_PRINCIPLES_OF_ECONOMICS_TARGETED.md`  
+**Packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_016_FETTER_DEMAND_CAPITAL_SPECULATION_CYCLES.md`
+
+New hypothesis family FET-H1–FET-H10:
+- demand/attention vs executed flow; substitution and peer-relative demand;
+- depth/spread and price impact;
+- full cost and net return;
+- float/supply shocks conditional on demand and depth;
+- coordination and market-structure observability;
+- leverage/information asymmetry and fragility;
+- breadth/liquidity/leverage regime-break interactions.
+
+All ten remain OPEN / NOT TESTED. No market data were downloaded or analyzed. No source permission is extended by this review.
+
+### BK task implications
+- BK-001: add FET-H1–H10 to deduplication and dependency graph.
+- BK-002: page-locator audit and retain targeted scope/rights caveat.
+- BK-003: observability matrix for attention, flow, depth, spread, float, costs, funding, OI and liquidation.
+- BK-004/005: operationalize demand-vs-attention, net return, supply/depth interaction and fragility; require alternative explanations.
+- BK-006/007: timestamp and rights gates remain binding.
+- BK-008: include failed and matched-control supply/liquidity/leverage cases.
+- BK-009: independently red-team historical-to-crypto analogy, proxy validity, leakage and multiple testing.
+- BK-010: WAITING_FOR_EVIDENCE.
+
