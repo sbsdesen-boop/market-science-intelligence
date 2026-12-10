@@ -9,12 +9,12 @@
 
 | Measure | Count | Interpretation |
 |---|---:|---|
-| All live files under `research/book_archives/` | 446 | Includes source objects plus derived review documents and the inventory itself |
+| All live files under `research/book_archives/` | 447 | Post-Review 026 count; includes source objects, 17 derived review documents and the inventory itself |
 | Source objects represented in reading inventory | 429 | Canonical path rows; this is the current frozen source-file denominator before scope triage |
-| Derived full-text review documents absent from source inventory | 16 | Review artifacts, not additional source books |
+| Derived review documents absent from source inventory | 17 | Review artifacts, including targeted Review 026; not additional source books |
 | Inventory CSV absent from its own rows | 1 | Expected self-exclusion |
 | Inventory paths missing from live tree | 0 | All 429 inventory paths resolve in the repository tree |
-| Live archive paths not represented in source inventory | 17 | Exactly 16 derived reviews + the inventory CSV |
+| Live archive paths not represented in source inventory | 18 | Exactly 17 derived reviews + the inventory CSV |
 | Unique Git blob SHAs among 429 source rows | 383 | Content-identity count, not necessarily 383 unique books |
 | Duplicate SHA groups | 42 | Alias/duplicate path groups |
 | Extra path aliases beyond unique blobs | 46 | 429 paths minus 383 unique blobs |
@@ -26,28 +26,28 @@
 - RAR: 2
 - Markdown auxiliary/source objects: 10
 
-The 16 additional Markdown files are review artifacts. The single additional CSV is the inventory file itself. This reconciles the older 430-entry snapshot convention (which counted the inventory CSV) with the current 429 source rows; do not describe 430 as the number of unique books.
+The 17 additional Markdown files are review artifacts. The single additional CSV is the inventory file itself. This reconciles the older 430-entry snapshot convention (which counted the inventory CSV) with the current 429 source rows; do not describe 430 as the number of unique books.
 
 ## 2. Current reading-status distribution
 
 | Status field | Status | Rows |
 |---|---|---:|
-| metadata_status | not_checked | 411 |
-| metadata_status | metadata_checked | 18 |
-| full_text_status | not_read | 411 |
+| metadata_status | not_checked | 410 |
+| metadata_status | metadata_checked | 19 |
+| full_text_status | not_read | 410 |
 | full_text_status | full_text_reviewed | 10 |
-| full_text_status | partial_reviewed | 2 |
+| full_text_status | partial_reviewed | 3 |
 | full_text_status | not_applicable | 6 |
-| claim_coding_status | not_coded | 411 |
-| claim_coding_status | first_pass_coded | 16 |
+| claim_coding_status | not_coded | 410 |
+| claim_coding_status | first_pass_coded | 17 |
 | claim_coding_status | not_applicable | 2 |
 
-These are inventory labels, not a final judgment of relevance or review quality. A row marked not_applicable still requires an explicit object-type/scope disposition. The 18 metadata-checked rows are not automatically all complete or empirically verified.
+These are inventory labels, not a final judgment of relevance or review quality. A row marked not_applicable still requires an explicit object-type/scope disposition. The 19 metadata-checked rows are not automatically all complete or empirically verified. Review 026 adds one targeted/partial review and one first-pass-coded source; it does not count as full-book completion.
 
 ## 3. Reconciliation result and caveats
 
 - The live tree and source inventory reconcile at path level: no inventory row points to a missing live path.
-- The 17 live paths not in the source inventory are all expected derived review files or the inventory CSV itself.
+- The 18 live paths not in the source inventory are all expected derived review files or the inventory CSV itself.
 - 429 source paths collapse to 383 unique content blobs. Review each unique content object once, while preserving every path alias and its relation to the canonical object.
 - 42 duplicate groups represent 46 additional paths beyond the unique-content count. The duplicate map must be retained; do not delete or silently discard aliases.
 - A Git blob SHA establishes content identity within this repository history, not bibliographic identity, edition identity, source rights, or “book” status.
@@ -62,7 +62,7 @@ These are inventory labels, not a final judgment of relevance or review quality.
 1. Produce a canonical unique-content manifest with every source path, SHA, duplicate group, size, extension and provisional type.
 2. Triage each unique object: bibliographic source/book, scientific paper, chapter extract, dataset, notes, archive/container, auxiliary, duplicate alias, corrupt/empty, inaccessible or out-of-scope.
 3. Inspect the 2 RAR containers and record tool availability, integrity, file listing, and any extraction failure without inventing contents.
-4. Reconcile the 18 existing metadata/review statuses against the actual review artifacts and source SHAs.
+4. Reconcile the 19 metadata-checked rows against actual review artifacts and source SHAs; retain the targeted-vs-full review distinction.
 5. Select a bounded but complete reading order across all eligible unique sources; direct MR relevance affects order, not whether a source disappears from the denominator.
 6. Update the inventory only after each object's disposition and review evidence are inspectable.
 
@@ -118,3 +118,8 @@ Cantillon adds a strong historical bridge across market clearing, entrepreneur r
 - Current counts: 429 source paths / 383 unique blobs; metadata_checked 22 / not_checked 407; full_text_reviewed 13 / partial_reviewed 2 / not_read 408 / not_applicable 6; first_pass_coded 19 / not_coded 408 / not_applicable 2.
 
 No OHLCV/trade/L2/derivatives/news/social data was acquired or tested. No source-rights expansion, agent activation, doctrine acceptance or OKX CryptoScalp Pro modification occurred.
+
+
+## 6. Post-Review 026 reconciliation delta
+
+Review 026 added one derived review document and changed the Fetter source row from not_checked / not_read / not_coded to metadata_checked / partial_reviewed / first_pass_coded. The source denominator remains 429 paths and 383 unique blobs; no source was added or removed. Current status counts above reflect this delta. Fetter remains a targeted chapter review, not a full-book review, and all FET-H1–FET-H10 remain OPEN / NOT TESTED. The unique manifest preserves the original source path and Git blob SHA.
