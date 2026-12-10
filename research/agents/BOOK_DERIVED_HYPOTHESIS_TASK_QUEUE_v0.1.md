@@ -191,3 +191,13 @@ The map separates four jobs: state description/detection; forecasting a measurab
 The candidate baseline ladder is design-only. SES, Holt, damped Holt, Holt-Winters and ETS remain unselected candidates. Signed returns must not be paired with multiplicative-error ETS; seasonality must not be assumed; AICc does not replace chronological outer evaluation. The note retains TSM-H1–H7 as OPEN / NOT TESTED.
 
 Incremental role assignments are in Packet 005. No empirical work, data acquisition, model fit, forecast, event study, backtest, threshold optimization or OKX change occurred. Packet 005 is staged GitHub context, not proof of autonomous agent execution. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
+
+
+## 14. FPP3 Chapter 9 ARIMA targeted review — 2026-12-10
+
+New source review: `research/book_archives/FULLTEXT_REVIEW_014_HYNDMAN_ATHANASOPOULOS_2021_CH9_ARIMA_MODELS.md`.
+New staged agent context: `research/agents/AGENT_KNOWLEDGE_PACKET_006_FPP3_CH9_ARIMA_v0.1.md`.
+
+The review covers stationarity/differencing, AR/MA/ARIMA, MLE, AICc order selection, automatic Hyndman–Khandakar selection, residual diagnostics, forecast intervals, seasonal ARIMA and ARIMA-vs-ETS. Core cautions: minimal interpretable differencing; over-differencing can induce artificial autocorrelation; AICc does not select d reliably and cannot directly compare ETS with ARIMA; automatic selection does not replace diagnostics or chronological outer evaluation; intervals may be too narrow.
+
+ARIMA-H1–H7 are OPEN / NOT TESTED. ARIMA is a complementary candidate family, not accepted. Conditional-volatility methods remain a separate candidate family for volatility targets. No empirical data work or OKX change occurred. Packet 006 is staged context only; autonomous agent execution is not claimed.
