@@ -484,3 +484,16 @@ No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 righ
 **Next action now:** execute Stage A of the governing plan: reconcile the frozen archive live tree against manifests/inventory, canonicalize unique source objects and hashes, classify every object, and publish an auditable denominator/exception ledger. Then proceed through every eligible unreviewed source using the mandatory source-review protocol. Do not jump to doctrine acceptance or agent activation before the gates.
 
 **Integrity note:** this is a project objective and work order, not evidence that archive review, empirical validation, doctrine validation, agent deployment or scalp release is already complete. Existing rights restrictions and BK-002 PARTIAL/OPEN, BK-003 binding, BK-009 NOT TESTED statuses remain unchanged. No OKX changes made.
+
+
+## 31. Stage A initial corpus reconciliation — 2026-12-10
+
+Live recursive GitHub tree and source reading inventory were compared. New audit: `research/book_archives/ARCHIVE_CLOSED_CORPUS_RECONCILIATION_2026-12-10.md`; commit `3bacd1cca5420a8c99f5687b991eb21b2e924d2f`; readback blob SHA `d1307828f58272ea4f4d0bd1b9f3c74c02142365`.
+
+**Initial reconciled counts:** 446 live paths in `research/book_archives/`: 429 source-inventory rows + 16 derived full-text review documents + 1 inventory CSV. The 429 source rows: 322 PDF, 95 HTML, 2 RAR, 10 Markdown. Content hashes: 383 unique Git blob SHAs, 42 duplicate groups, 46 extra path aliases. All 429 inventory paths exist in the live tree; the 17 paths not in inventory are exactly the 16 review files and the inventory CSV itself. The 383 unique blobs are not a count of unique books; source type/scope still requires triage.
+
+**Reading-status snapshot:** metadata not_checked 411 / metadata_checked 18; full_text not_read 411 / full_text_reviewed 10 / partial_reviewed 2 / not_applicable 6; claim_coding not_coded 411 / first_pass_coded 16 / not_applicable 2. Treat these as inventory labels, not quality certification. Two RAR containers require explicit integrity/content triage. The 18 checked rows require artifact/claim reconciliation. Do not infer that 18 reviewed items equal 18 books.
+
+**Archive inventory updated:** `research/book_archives/ARCHIVE_INVENTORY_2026-12-09.md`, section 11; commit `b6c1463fec17fe079ccb9a9f5ed067a3c90e20ff`; readback blob SHA `f0f2e957810b9b4db1d5e8832c8c68cad517759d`.
+
+**Next active work:** create canonical unique-object/duplicate manifest and complete type/scope/integrity triage. Review every eligible unique source; relevance sets order, not exclusion. Do not ask user for additional archive material. Rights matrix unchanged; no market data accessed; no agent runtime activated; no doctrine accepted; no scalp code touched.
