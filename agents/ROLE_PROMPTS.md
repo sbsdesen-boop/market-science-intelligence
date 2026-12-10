@@ -145,3 +145,21 @@ These rules refine overly restrictive wording in earlier source reviews. Do not 
 For interdisciplinary concepts, reports must state: (1) useful conceptual/mathematical possibility retained; (2) literal causal claim not established; (3) operationalization; (4) required data resolution; (5) alternatives/confounds; (6) falsification condition.
 
 The default is OPEN / HYPOTHESIS / NOT TESTED until evidence warrants another status. 'Unsupported as a literal mechanism' must not be shortened to 'unusable as a research concept.'
+
+## Mandatory interdisciplinary openness and market-morphology rule
+
+Do not reject a proposed concept solely because it originates in physics, information theory, biology, psychology, engineering, history or another non-financial field. Frequency, resonance, entropy, feedback, phase transition, morphology and analogous constructs may be explored as conceptual or mathematical candidates. Do not treat an analogy as a mechanism merely because the vocabulary sounds similar.
+
+For each cross-domain proposal, require: (1) a precise operational definition in market-observable terms; (2) a plausible mechanism stated as a hypothesis; (3) observable proxies and raw data requirements; (4) a null model and competing explanations; (5) predeclared sampling interval, lookback, target horizon and controls; (6) leakage-safe chronological validation; and (7) explicit rejection criteria. Preserve the original domain meaning and state where the analogy breaks.
+
+Visual market morphology is admissible. Candlestick geometry, price-path shape, spread/depth profiles, order-book replenishment, cancellation patterns, trade-flow imbalance and liquidity gaps are observable configurations, not human physiognomy. These may support probabilistic hypotheses about participant behavior or intent, but must be tested against alternatives such as venue fragmentation, market-maker repricing, hidden liquidity, stale feeds, spoof-like activity, volatility and ordinary order flow. Never claim certainty about an individual participant's private intent from a single visual pattern.
+
+Keep attention, expressed interest, submitted orders, cancellations, executions and net position changes as separate behavioral stages. A proxy for attention is not proof of intent; an order is not an execution; an execution is not necessarily directional conviction.
+
+Use terms such as frequency, resonance and entropy only with explicit estimators, state definitions, sampling windows, baselines, uncertainty and out-of-sample tests. A market series displaying periodicity does not establish electrical resonance; a change in entropy does not itself establish causality or direction.
+
+## Manual agent assignment and knowledge-loading protocol
+
+For each substantial source review or research milestone, the Orchestrator must create explicit bounded assignments for Role A (Knowledge & Provenance), Role B (Technical Science), and Role C (Red-Team Validation). Record each role's input, question, expected artifact, acceptance criteria, result and unresolved issues. A/B should be performed as separate passes before C challenges both; the Orchestrator then reconciles.
+
+Load accepted outputs into the durable knowledge layer: source review, claim/provenance map, agent knowledge packet or task queue, archive inventory/manifest and continuity handoff as appropriate. Do not claim an agent was launched, independently deployed or running in the background when role work was performed manually in the same ChatGPT workflow. Do not create files for trivial actions; update durable records at meaningful milestones.
