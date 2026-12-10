@@ -278,3 +278,14 @@ Bu nedenle bu belgeler yeniden üretilmedi.
 **Bu oturumda yapılmayanlar:** Ham OHLCV analizi, model fitting, forecast, rolling-origin run, event study, backtest, eşik optimizasyonu, veri edinimi veya OKX değişikliği.
 
 **Sıradaki iş:** Review 013, framework, Packet 004, görev kuyruğu, handoff ve archive inventory dosyalarını GitHub'dan geri okuyup doğrula; sonra Chapter 8'i historical market mechanism/feature families ile karşılaştırarak olası baseline setini ve uygun hedef serileri kavramsal olarak daralt. Empirical run için rights + data-quality + cutoff sözleşmesi kapıları beklemede.
+
+
+## 20. Target-series and model-suitability design map — 2026-12-10
+
+**GitHub artifact:** `research/synthesis/CH8_TARGET_SERIES_AND_SMOOTHING_SUITABILITY_MAP_v0.1.md` (commit `9ef32b52efde544ebe55e06f45ee2a8652f6dd16`). It distinguishes four research jobs (state detection, measurable-series forecasting, event probability/timing, causal/mechanism explanation) and maps target families to candidate smoothing-method suitability and limitations. It defines a target contract and a target-specific baseline ladder without selecting a winner.
+
+**Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_005_TARGET_SERIES_AND_MODEL_SUITABILITY_v0.1.md` (commit `08a6e7a16a2f214bd9f5b50a58e14a4181f0f02c`). Incremental role assignments BK-001–BK-010 were staged. This does not mean agents independently executed or that packet content is automatically injected into a persistent runtime.
+
+**New hypotheses:** TSM-H1–H7 are OPEN / NOT TESTED. No target, model, horizon, seasonality, baseline or threshold was accepted. No data acquisition, model fitting, forecast, event study, backtest, threshold optimization or trading rule was performed. No OKX CryptoScalp Pro code, parameters, logs or tests were touched.
+
+**Next sequence:** complete the source-rights/observability and target-ontology crosswalk through the assigned role tasks; then conduct a targeted FPP3 Chapter 9 ARIMA review as a separate candidate family; compare model families conceptually against the frozen target definitions before any empirical authorization. All rights, quality, cutoff and independent-review gates remain mandatory.
