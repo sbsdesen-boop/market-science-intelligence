@@ -102,3 +102,12 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 - **012 — Aynı eser, FPP3 Chapter 7, Time Series Regression Models:** `FULLTEXT_REVIEW_012_HYNDMAN_ATHANASOPOULOS_2021_CH7_TIME_SERIES_REGRESSION.md`. §§7.1–7.11 hedefli inceleme; regresyon, residual/spurious regression, predictor selection, ex-ante/ex-post, lagged predictors, causation/forecasting ayrımı ve multicollinearity. Tam kitap incelemesi değildir.
 
 **Katalog notu:** 011 ve 012, önceki 2026-12-09 canlı dosya sayımından sonra eklendi. 430 dosyalık sayım tarihsel snapshot olarak kalır; güncel canlı sayım olarak kullanılmamalıdır.
+
+
+## 10. Sonradan eklenen FPP3 incelemeleri ve sentez — 2026-12-10
+
+- **013 — Rob J. Hyndman & George Athanasopoulos (2021), FPP3 Chapter 8, Exponential Smoothing:** FULLTEXT_REVIEW_013_HYNDMAN_ATHANASOPOULOS_2021_CH8_EXPONENTIAL_SMOOTHING.md. §§8.1–8.9 hedefli inceleme; SES, Holt, damped trend, Holt-Winters, ETS state-space, estimation/model selection ve prediction intervals. Tam kitap incelemesi değildir.
+- **Cross-chapter synthesis:** research/synthesis/FPP3_CH5-7_INTEGRATED_FORECAST_EVALUATION_FRAMEWORK_v0.1.md. Reviews 007, 011, 012'yi ortak değerlendirme çerçevesinde birleştirir; ampirik test değildir.
+- **Agent context:** research/agents/AGENT_KNOWLEDGE_PACKET_004_FPP3_CH5-8_FORECASTING_METHOD_v0.1.md. Staged context only; autonomous execution evidence değildir.
+
+**Katalog notu:** Bu eklemeler 2026-12-09 tarihli canlı sayım snapshot'ından sonradır. 430 girdilik tarihsel sayı güncel canlı dosya sayımı olarak kullanılmamalıdır.
