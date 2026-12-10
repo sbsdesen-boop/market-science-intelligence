@@ -487,3 +487,14 @@ Manual role passes only; no persistent agent execution.
 - Record preparation progress and blockers without pretending it is market validation. Preserve distinction between >=20% UTC daily close event-study inclusion and lower-threshold exploratory movement detection.
 - Keep OKX CryptoScalp Pro strictly separate; no code/parameter/log changes or integration.
 - Manual sequential role execution only; no claim of autonomous background agents.
+
+
+## 29. Review 036 — William Henry Pyle, The Science of Human Nature (1917)
+- Review: \`research/book_archives/FULLTEXT_REVIEW_036_PYLE_SCIENCE_OF_HUMAN_NATURE_1917.md\`; Packet 020: \`research/agents/AGENT_KNOWLEDGE_PACKET_020_PYLE_HABIT_ATTENTION_MEMORY.md\`.
+- PYL-H1–H6 OPEN / NOT TESTED. Habit/cue-response, attention proxies, memory/path dependence, association, heterogeneity; explicit warning that aggregate proxies do not establish cognition.
+- BK-001 deduplicate PYL-H1–H6 against existing research hypotheses.
+- BK-002 independently validate/revise historical psychology claims using modern sources.
+- BK-003 map OHLCV/trades/quotes/L2/news observables and rights; cognition-measurement limits explicit.
+- BK-004/005 operational definitions, nulls, controls, out-of-sample design and falsifiers.
+- BK-006/007 UTC/provenance and rights gates; BK-008 positive/failed/near-miss/control cases after gates; BK-009 ecological inference, mechanical execution, nonstationarity, leakage, multiple testing and costs; BK-010 doctrine remains WAITING_FOR_EVIDENCE.
+Empirical readiness advanced only at design level; no market dataset analyzed.
