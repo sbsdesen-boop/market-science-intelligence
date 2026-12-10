@@ -446,3 +446,24 @@ No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 righ
 **Evidence status:** BRA-H1–H8 OPEN / NOT TESTED. Inventory updated to metadata_checked / full_text_reviewed / first_pass_coded. BK-002 remains PARTIAL / OPEN; BK-003 rights matrix unchanged; BK-009 remains NOT_TESTED without independent reviewer. No new data rights, thresholds, strategy or OKX changes. Packet 010 is staged context only, not evidence of autonomous agent execution.
 
 **Next priority:** Return to the source inventory and select the next unreviewed work with highest relevance to price/volume dynamics, market microstructure or quantitative event detection; avoid another promotional text unless the inventory shows a stronger direct research value. Continue the mandatory source-to-archive-to-cross-source-to-hypothesis protocol.
+
+
+## 29. William Cotton — Everybody's Guide to Money Matters (1898), dealer quotes and spread (2026-12-10)
+
+**Arşiv seçimi:** Kaynak okuma envanterinde daha önce okunmamış HTML adayları metadata düzeyinde tarandı. pg1903-images.html, başlığındaki açık Stock Exchange/dealing kapsamı ve içerik tablosundaki broker/jobber, contango/backwardation, boom/slump ve yatırım tuzakları nedeniyle yüksek artımlı uygunluk gösterdi. Kaynak seçimi başlıkla sınırlı bırakılmadı; gerçek metin incelendi.
+
+**Kaynak kimliği:** William Cotton, Everybody's Guide to Money Matters (London, 1898), Project Gutenberg #1903; research/book_archives/pg1903-images.html; source blob SHA 207c07b4df9d84bab9233b4e0db0afc9825468c4; HTML 250,208 karakter. Preface, contents, Chapters I–XI, Appendix, interest table, correspondence, transcriber/license notes first-pass inspected; Ch. III, IV, VII, VIII and X received focused review. Transcriber explicitly says table errors were retained and marked; numeric table reuse requires print-source verification.
+
+**Artifacts created and read back:**
+- research/book_archives/FULLTEXT_REVIEW_021_COTTON_EVERYBODYS_GUIDE_TO_MONEY_MATTERS.md — source-faithful claim register COT-01–COT-20, mechanism comparison, tensions, COT-H1–H8, observable/proxy-only/latent and rights map, BK-001–BK-010 staged tasks.
+- research/agents/AGENT_KNOWLEDGE_PACKET_011_COTTON_DEALER_QUOTES_SPREAD_CARRY_v0.1.md — incremental role context, no autonomous runtime claim.
+- research/book_archives/SOURCE_READING_INVENTORY_2026-12-09.csv — pg1903 row now metadata_checked / full_text_reviewed / first_pass_coded; readback blob SHA adfcedfc1faf4db1e1bbdadcbcb0bf289aaaf1b2.
+- research/agents/BOOK_DERIVED_HYPOTHESIS_TASK_QUEUE_v0.1.md — section 21 added; readback blob SHA de0b3ff7adcaea74dbb2361c90db2457ed935903.
+
+**Main research contribution:** Cotton gives an explicit historical dealer execution example: broker asks jobber for two-way quote; customer sale is at lower quote, purchase at higher quote; dealer spread and broker commission are distinct. It also describes bill discounting, deposit maturity, carry/settlement, rumours, intermediary incentives, capital calls, collateral and claim seniority. This sharpens the distinction between daily OHLCV-visible data and spread, executable depth, aggressor flow, funding, ownership and issuer-risk variables.
+
+**Cross-source comparison:** Adds an execution-path detail to Selden/Kahn's attention-versus-position distinction; complements Straker/Withers on funding/intermediation; connects to Butler on carry/short exposure, Rice/Francis/Le Bon on publicity/information asymmetry, and FPP3/ARCH-GARCH on limits of time-series-only inference. Conceptual convergence is not independent corroboration. Historical jobbers are not modern market makers; historical settlement terminology is not perpetual funding.
+
+**Evidence status:** COT-H1–H8 OPEN / NOT TESTED. No independent historical fact-check, crypto market data, quotes, trades, L2, funding, news/social or issuer records were acquired or analyzed. No model fit, event study, backtest, threshold optimization or strategy. Rights matrix unchanged; no new data permission. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED without a genuinely separate reviewer. No OKX CryptoScalp Pro changes.
+
+**Next priority:** Continue inventory-first screening of unreviewed sources, with preference for direct incremental relevance to price formation, market microstructure, volume/flow, liquidity, momentum and quantitative event detection. For any candidate, inspect actual metadata and text before committing to a full review; do not treat filename/title alone as sufficient.
