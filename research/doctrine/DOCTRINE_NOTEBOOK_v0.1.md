@@ -110,3 +110,35 @@ Bu sentez, Kahn, Selden, Straker, Gibson, Withers ve Henderson incelemelerindeki
 Araştırma önceliği tek tek göstergelerin toplamı değil; başlangıç koşulları → beklenti/bilgi → dikkat/katılım → emir/sermaye akışı → yürütülebilir likidite/fiyat etkisi → geri besleme → devam/zayıflama/tersine dönüş ilişkilerini açıklayabilen tutarlı bir düşünce sistemi oluşturmaktır.
 
 Q-001–Q-019 açık tutulur. Yeni sorular mevcut soruları kapatmaz. Arşiv karşılaştırması ve kavramsal sentez olgunlaşmadan test aşaması öne alınmaz.
+
+## 8. Disiplinler arası kavramların araştırmaya kabulü ve piyasa morfolojisi — 2026-12-10
+
+**Kullanıcı yönlendirmesiyle eklenen ilke:** Bir kavramın köken alanı finans dışında diye piyasa araştırmasından dışlanamaz. Elektriksel frekans/rezonans, entropi, faz, senkronizasyon, geri besleme ve benzeri kavramlar; literal fiziksel nedensellik iddiası kurmadan matematiksel, istatistiksel veya sistemsel araştırma yapıları olarak kullanılabilir. Review 029'daki elektriksel kavramları piyasa sinyali olarak desteklemeyen ifade daraltılarak okunacaktır: elektriksel mekanizmanın piyasada aynen çalıştığı kanıtlanmış değildir; frekans/rezonans benzeri piyasa yapıları araştırma fikri olarak dışlanamaz.
+
+### 8.1 Frekans, rezonans ve entropi
+- **Frekans/periodiklik:** Getiri, fiyat, hacim, volatilite, işlem akışı ve emir defteri durumlarında spektral tepe, wavelet ölçekleri, ACF, periyot kararlılığı ve faz ilişkileri incelenebilir.
+- **Rezonans-benzeri tepki:** Belirli bir piyasa ritmi/zaman ölçeği ile dışsal akış, dikkat şoku, likidite koşulu veya içsel geri besleme hizalandığında fiyat/volatilite/akış tepkisinin büyüyüp büyümediği araştırılabilir. Bu, elektriksel rezonansın fiziksel olarak piyasada gerçekleştiği iddiası değildir.
+- **Entropi:** Shannon, spectral, permutation, sample veya başka entropi tanımları ayrı ayrı tanımlanmalıdır. Girdi, ayrıklaştırma, pencere, estimator, örneklem uzunluğu, durağanlık ve surrogate/null karşılaştırması belirtilmeden entropi ifadesi yeterli değildir.
+- **Ani değişim yorumu:** Bu yapılar ani fiyat değişimi, hızlanma, senkronizasyon, istikrarsızlık veya tepki büyümesiyle ilişkili olabilir mi sorusu AÇIK tutulur. Veri örnekleme, borsa etkisi, ortak piyasa şoku ve mekanik periyodiklik gibi alternatifler de korunur.
+- Hiçbiri henüz doğrulanmış Momentum Radar sinyali veya kabul edilmiş doktrin değildir.
+
+### 8.2 Piyasa grafiği ve emir defteri morfolojisinden olası davranış/niyet çıkarımı
+Hawkins ve Blackford/Newcomb'daki insan görünüşü/fizyonomi iddiaları bilimsel kabul edilmez. Ancak piyasanın gözlenebilir dış görünüşü; mum yapısı, tepe-dip dizileri, hacim profili, spread, emir defteri derinlik şekli, emir ekleme/iptal, likidite yenilenmesi, gerçekleşen işlemler ve order-flow imbalance üzerinden araştırılabilir.
+
+Bu gözlemlerden agresif/aceleci alım-satım, pasif absorpsiyon, likidite sağlama/çekilmesi, birikim/dağıtım benzeri süreçler, envanter ayarlaması, kotasyon geri çekilmesi, momentum takibi veya yanıltıcı emir davranışı olasılığı gibi toplulaştırılmış ve olasılıksal piyasa davranışı hipotezleri üretilebilir. Tek başına iptal veya emir duvarı manipülasyon kanıtı değildir.
+
+Mum grafiği emir akışının kayıplı izdüşümüdür. İzinli ve mevcutsa OHLCV; trade tape, aggressor side, L2/L3 olayları, derinlik, spread, iptal ve gerçekleşme verileriyle karşılaştırılır. Görünen emir gerçek niyet, gizli emir veya belirli katılımcının kimliği olarak yorumlanmaz. Aynı morfoloji farklı mekanizmalardan doğabilir. Niyet kesin psikolojik okuma değil; gözlenebilir imzaya, alternatif açıklamalara, kapsama ve yanlışlama koşuluna bağlı latent davranış hipotezidir.
+
+### 8.3 Hawkins: dikkat → ilgi → karar → eylem
+Bu ayrım kavramsal olarak korunur. Piyasaya olası karşılıkları dikkat/arama/sosyal erişim; devam eden etkileşim; emir oluşturma/değiştirme; gerçekleşen işlem olabilir. Bunlar birbirinin yerine geçmez. Sosyal görünürlük yatırım niyeti, emir ise gerçekleşmiş katılım değildir. Her proxy için zaman gecikmesi, örneklem yanlılığı, bot/koordinasyon etkisi, platform kapsamı ve ölçüm hatası incelenir. Satış hunisi yatırımcı davranışına doğrudan eşitlenmez.
+
+### 8.4 Her yeni disiplinler arası fikir için asgari kayıt
+1. Korunan kavramsal/matematiksel olasılık.
+2. Kanıtlanmamış literal mekanizma veya nedensellik iddiası.
+3. Operasyonel tanım ve ölçülebilir proxy.
+4. Gerekli veri çözünürlüğü ve kaynak/izin durumu.
+5. Alternatif mekanizmalar, karıştırıcılar ve null model.
+6. Önceden tanımlı yanlışlama/zayıflatma koşulu.
+7. Durum: OPEN / HYPOTHESIS / NOT TESTED; test ve tekrarlanabilirlik olmadan doktrine kabul yok.
+
+**Doktrin yorumu:** 'Literal mekanizma olarak desteklenmedi' ifadesi 'araştırma kavramı olarak kullanılamaz' anlamına gelmez. Bir olasılık kanıtlanmadı diye reddedilmez; teorik olarak mümkün diye de doğru kabul edilmez.
