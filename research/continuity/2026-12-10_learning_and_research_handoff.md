@@ -589,3 +589,20 @@ The OpenAI API-based GitHub Actions pilot remains a draft PR and is not required
 These are role-separated review passes, not independent persistent server agents. A separate model role does not equal human certification. Do not claim continuous operation or automatic task completion. The manual workflow is sufficient to continue archive research without API spend.
 
 **Next source:** Review 027 should verify current inventory status before selecting the next unread unique object. Do not assume a filename or status from an older note. Continue the closed corpus only; do not request additional books/files. Keep OKX CryptoScalp Pro untouched.
+
+
+## 12. 10 Aralık 2026 — zorunlu manuel üç-rol protokolü
+
+Kullanıcı kararı: **MSI Paralel Ajan Pilotu v1'in üç rolü her anlamlı Momentum Radar araştırma görevinde manuel olarak kullanılacaktır.** Bu sıra anayasa/charter ve ajan rol talimatlarına işlendi.
+
+**Zorunlu görev sırası:**
+1. Knowledge & Provenance Agent ile Technical Science Agent birbirinden ayrı iki çalışma birimi olarak paralel yürütülür.
+2. Her iki rol çıktısı tamamlanmadan Independent Red-Team Validator başlamaz.
+3. Red-Team, ilk iki çıktıyı ayrı bir inceleme turunda eleştirir ve ilgili kontroller için PASS / FAIL / NOT TESTED taslağı verir.
+4. Orchestrator uyuşmazlıkları, kanıt boşluklarını ve sonraki işi kaydeder; desteklenmeyen sonuçları kabul etmez.
+
+**Manuel çalışma dürüstlüğü:** Bu uygulama ChatGPT içinde rol ayrımlı manuel incelemedir. Kalıcı arka plan ajanı, ayrı model altyapısı, insan bağımsız denetimi veya otomatik görev tamamlanması değildir. Her görevde bu sınırlama açıklanır. Ücretli API çağrısı yapılmaz. OKX CryptoScalp Pro'ya dokunulmaz.
+
+**Bu oturumda görev protokolü kaydı:** Üç rolün tamamı bu oturumdaki sonraki kaynak incelemesinde uygulanacak; rol çıktıları ve Red-Team taslak kararı, kaynak inceleme kaydı ile devam notunda izlenebilir olacaktır.
+
+**Devam noktası:** Closed corpus envanterinde sıradaki uygun ve henüz incelenmemiş unique source object'i doğrula; hak ve kimlik denetimini yap; ardından Technical Science rolüyle hipotez/proxy çıkar; iki çıktı tamamlandıktan sonra Red-Team denetimini yürüt. Kaynak başlığı veya eski envanter notu tek başına içerik incelemesi yerine geçmez.
