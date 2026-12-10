@@ -506,3 +506,21 @@ Created `research/book_archives/SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`: 3
 RAR triage: `images1.rar` (20,169,001 bytes; SHA `71512f96884b4b204d44d14084d8fc867ddacb49`) and `images2.rar` (24,150,018 bytes; SHA `023653f4cda413e7eb82e3811497f24c163aaee8`) were retrieved as base64 from GitHub and their RAR signatures/encoded lengths checked. They were not extracted; current container has no `unrar`, `7z`, `bsdtar` or `rar` executable. Status remains CONTAINER_CONTENTS_NOT_INSPECTED. Do not infer contents or count them as reviewed. No further archive additions are requested; extraction is an environment/tooling blocker to resolve if the contents are in scope.
 
 **Next:** continue unique-object triage from the canonical manifest, beginning with already available metadata/audit artifacts and then source files in relevance order, while preserving a complete denominator. No empirical data access, agent runtime activation, doctrine acceptance or scalp modification.
+
+
+## 33. Charles Duguid — *The Stock Exchange* review 022 completed (2026-12-10)
+
+**Source:** Charles Duguid, *The Stock Exchange* (first published 1904; third edition 1913), Gutenberg #59042; `research/book_archives/pg59042-images.html`; blob SHA `ca2cf49b307f998453c78942293f16b6bb5e0b35`; archived HTML 268,165 characters, 205 non-empty paragraphs, 23 headings. Full archived HTML first-pass inspection; focused review of broker/jobber structure, quotes/execution, settlement/clearing, carry, bull/bear/options, market-making, failures and official price records.
+
+**Artifacts:**
+- `research/book_archives/FULLTEXT_REVIEW_022_DUGUID_THE_STOCK_EXCHANGE.md` — DUG-01–DUG-22 and DUG-H1–H10; commit `69c6501e72e948966db09a582d16aa1aad735868`; readback SHA `01ad88f2e86362cf7b657e5642fc09662fd9e2ad`; 20,491 characters.
+- `research/agents/AGENT_KNOWLEDGE_PACKET_012_DUGUID_MARKET_STRUCTURE_SETTLEMENT_VOLUME_v0.1.md` — staged role context; commit `a99525bf5e16df7a27b7a14210cc2dc2c200c79a`; readback SHA `e99d90e91bde0cc4f92d3caf9a5d92bee2ff3c5b`; 4,727 characters.
+- `SOURCE_READING_INVENTORY_2026-12-09.csv`: pg59042 now metadata_checked / full_text_reviewed / first_pass_coded; readback SHA `0a49863e4d75129573dc98c7cd9547b59a37da86`.
+- `SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`: matching unique SHA row updated to reviewed/in-scope; readback SHA `be28c44d3ae3d4a7f25732fdac20114377a53fbf`.
+- `BOOK_DERIVED_HYPOTHESIS_TASK_QUEUE_v0.1.md`: section 23 added; final readback SHA `0cf93adc56b6054bf85e595ac20bebd26c902541`; 40,346 characters.
+
+**Incremental research value:** detailed historical description of broker-agent/jobber-dealer split, competing two-way quotes, spread widening, transaction costs, clearing/netting, contango/backwardation, bull/bear overhang and covering, staged new-issue market-making, default handling, listing prestige and incomplete official price/volume records. Cross-source comparisons made with Cotton, Butler, Rice, Francis, Selden, Kahn, Le Bon, Straker, Withers and FPP3/ARCH-GARCH. Historical convergence is conceptual, not independent corroboration. 1913 London practices are not modern crypto microstructure.
+
+**Evidence status:** DUG-H1–H10 OPEN / NOT TESTED. No independent historical fact-check or crypto market data analysis; no quotes/trades/L2/derivatives/news/social acquisition; no event study/backtest/threshold/strategy. Rights unchanged. No agent runtime activation; no doctrine acceptance; no OKX changes.
+
+**Next source priority:** continue from the frozen unique-object manifest. For HTML sources, the metadata audit identifies high-relevance unreviewed candidates including Duguid-adjacent `pg75570-images.html` (*Psychology of the Stock Market*), `pg75687-images.html` (*The Cycles of Speculation*), `pg62318-images.html` (Cantillon, *Essai sur le commerce*), `pg73648-images.html` (post-1929 market account), `pg59042` now reviewed, and `pg40077-images.html` (Fetter, *The Principles of Economics*). Inspect each actual source before selection. Do not ignore the 322 PDFs or 10 Markdown source/auxiliary objects; complete triage determines their status.
