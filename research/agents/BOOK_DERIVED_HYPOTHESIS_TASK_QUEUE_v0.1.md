@@ -137,3 +137,24 @@ The two-sided uncertainty principle governs every role: an unproven possibility 
 7. **BK-010:** integrate outputs into a concept glossary, contradiction register and doctrine-readiness assessment.
 
 Deliver work in small packets. Every packet must retain source scope, opposing interpretations, conditions, unknowns and evidence requirements. GitHub assignment records are staged context only; do not claim background execution without run evidence.
+
+
+## 10. Packet 003 — five-source deep comparison (2026-12-10)
+
+New comparative dossier:
+`research/synthesis/SELDEN_STRAKER_WITHERS_GIBSON_HENDERSON_DEEP_COMPARISON_v0.1.md`
+
+New staged context:
+`research/agents/AGENT_KNOWLEDGE_PACKET_003_v0.1.md`
+
+Incremental role work:
+- BK-002: claim-to-source traceability, editions/passages, scope and attribution audit.
+- BK-003: OHLCV vs trades/L2/derivatives/news observability and data-rights matrix; no acquisition.
+- BK-004: past-only operational definitions for lifecycle phases, marginal-impact proxies and regime-conditioned transitions; no thresholds or tests.
+- BK-005: concept ontology and mechanism/alternative-explanation matrix across the five sources.
+- BK-006: event/publication/revision/ingestion timestamps and expectation-evidence standard.
+- BK-008: read-only mapping of historical case archive gaps.
+- BK-009: adversarial review for proxy overreach, hindsight, selection, confounding and alternative explanations.
+- BK-010: doctrine-readiness memo after role outputs; no doctrine acceptance.
+
+All new tasks remain DESIGN_ONLY or NOT_STARTED. Q-020–Q-027 are OPEN / NOT TESTED. No OHLCV, trade, L2 or derivatives data was analyzed in this step. The packet is staged GitHub context, not automatic injection into a persistent runtime. Do not describe any role as RUNNING or COMPLETE without its actual output artifact and commit.
