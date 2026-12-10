@@ -360,3 +360,25 @@ ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model f
 **Bilimsel statü:** Kaynakta doğrudan görülenler, ana omurgayla kavramsal örtüşmeler, gerilimler ve modern veri gerektiren hipotezler ayrı tutuldu. Kripto verisi, sosyal veri, trade/L2 veya türev verisi kullanılmadı; ampirik test yapılmadı. Yeni veri hakkı doğmadı; mevcut hak matrisi değişmedi. OKX'e dokunulmadı.
 
 **Sonraki arşiv önceliği:** *Successful Stock Speculation* (J. J. Butler, pg26841) ve *My Adventures With Your Money* (George Graham Rice, pg44274) kaynaklarının metadata/okunma statüsünü kontrol et; sonra birini seçerek aynı iddia–örtüşme–çatışma–karşı kanıt disiplininde incele. Daha önce tamamlanmış kitap bölümlerini tekrar etme.
+
+
+## 25. J. J. Butler — *Successful Stock Speculation* tam metin incelemesi (2026-12-10)
+
+**Kaynak:** `research/book_archives/pg26841-images.html`, Project Gutenberg eBook #26841; kaynak SHA `4a424d088d8b97414c7ff50f6d1ada6ae5070127`. Eser Nisan 1922'de yazılmış, Aralık 1922'de yayımlanmış; National Bureau of Financial Information.
+
+**Yeni inceleme:** `research/book_archives/FULLTEXT_REVIEW_017_BUTLER_SUCCESSFUL_STOCK_SPECULATION.md` (commit `377ea5565165b61cc860472a6cfe7f81387e7f2a`). Beş bölüm ve 26 bölüm başlığı ilk-geçişte incelendi; BUT-01–BUT-14 iddia sicili oluşturuldu.
+
+**Ana omurgayla karşılaştırma:**
+- Floating/sellable supply: Selden'in arz bileşimi ve Withers'ın aracı envanteriyle örtüşür.
+- Short interest/covering: Selden'in pozisyon geri besleme mekanizmasını tamamlar.
+- Para piyasası/marjin: Straker'ın fonlama, teminat ve likidite ağıyla örtüşür; tarihsel broker-bank zinciri kripto türevlerine eşitlenmez.
+- Büyük/küçük hareket: Gibson'ın zaman ölçeği/rejim ayrımıyla temas eder.
+- Haber güvenilirliği/manipülasyon: Kahn, Selden ve Le Bon'un kamuoyu/tekrar/prestij fikirleriyle temas eder; manipülasyon niyeti ayrı kanıt ister.
+- İç gerilim: Butler intrinsic value altında alımı sürekli başarının temeli sayarken, aynı kitap teknik koşul, fiyat zamanlaması, short interest ve stop emirlerini tartışır. Bu iki yaklaşım tek stratejiye indirgenmedi.
+- Kaynağın ücretli hisse tavsiyesi hizmeti sunması çıkar çatışması ve başarı iddialarında kanıt ihtiyacı doğurur.
+
+**Arşiv envanteri:** pg26841 satırı metadata_checked / full_text_reviewed / first_pass_coded olarak güncellendi.
+
+**Bilimsel statü:** Kitap kaynak temelli hipotezler sağlar; modern kripto doğrulaması değildir. OHLCV, trade, L2, türev, haber veya sosyal veri analizi yapılmadı. Yeni veri edinim/saklama hakkı yoktur; rights matrix değişmedi. OKX'e dokunulmadı.
+
+**Sıradaki kaynak:** George Graham Rice, *My Adventures With Your Money* (pg44274) — promosyon, publicity, insider claims, mining finance ve kamu spekülasyonu anlatılarının Le Bon, Butler, Selden ve Kahn ile karşılaştırmalı incelenmesi.
