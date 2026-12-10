@@ -349,3 +349,23 @@ Packet 010 stages BK-001–BK-010 role assignments. No autonomous agent run is c
 **Inventory:** `pg59042-images.html` now metadata_checked / full_text_reviewed / first_pass_coded; inventory readback blob SHA `0a49863e4d75129573dc98c7cd9547b59a37da86`.
 
 **Not performed:** independent historical fact-check, crypto data analysis, quotes/trades/L2/derivatives/news/social acquisition, event study, backtest, thresholds, strategy or OKX change. BK-002 remains PARTIAL / OPEN; BK-009 NOT TESTED.
+
+
+## 24. Packet 013 — Xenophon, *On Revenues* (2026-12-10)
+
+New full-text review: `research/book_archives/FULLTEXT_REVIEW_023_XENOPHON_ON_REVENUES.md`.
+Source: Xenophon, *Poroi* / *On Revenues* / *Ways and Means*, translated by H. G. Dakyns; Project Gutenberg #1179; archived object `research/book_archives/pg1179-images.html`; source blob SHA `6a4380beec56e3805e100e86c0d7dca97ed537ff`. All six numbered sections of the archived English translation were inspected.
+
+Source claim register XEN-01–XEN-13 covers natural endowments, resident-foreigner participation, commercial/harbour infrastructure, silver and trade, public capital, mining capacity, slave labour, risk pooling, staged investment, public/private complementarity, peace and linked revenue channels. The source is a historical policy pamphlet and advocacy argument; its projected returns are not audited outcomes. Its proposed slave-labour model is explicitly documented as a historical/ethical boundary and is not transferable.
+
+Candidate hypotheses XEN-H1–H5 (participation conditions, activity/capacity, staged activity, diversification/common shocks, regime conditioning) are OPEN / NOT TESTED. Cross-source comparisons are conceptual only; no crypto market data, empirical test, rights change, threshold, score, strategy or doctrine acceptance occurred.
+
+New staged role context: `research/agents/AGENT_KNOWLEDGE_PACKET_013_XENOPHON_PUBLIC_INFRASTRUCTURE_PARTICIPATION.md`. BK-001–BK-010 assignments are staged; no autonomous execution is claimed. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED.
+
+Adjacent archive triage: `pg11262-images.html`, SHA `77f28fbae1a4d905ce62b0535fb2d9711c95787b`, identifies *Cyclopedia of Economics* by Samuel Vaknin, edited by Lidija Rangelovska, and explicitly labels itself copyrighted (C) 2007. Metadata was recorded; substantive review was deferred pending rights review. It is not classified as public domain merely because it is hosted by Project Gutenberg.
+
+Inventory updates:
+- `SOURCE_READING_INVENTORY_2026-12-09.csv`: pg1179 now metadata_checked / full_text_reviewed / first_pass_coded; pg11262 metadata_checked but not read / not coded with rights restriction. Readback blob SHA: `7ec0239212e54217896f871c7db11c767803fb70`.
+- `SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`: corresponding unique-object dispositions updated. Readback blob SHA: `e4e067cd9be600dcbc9e1d728ef7f4ad415a39a8`.
+
+No agent runtime activation, market-data access, OKX CryptoScalp Pro changes or scalp integration.
