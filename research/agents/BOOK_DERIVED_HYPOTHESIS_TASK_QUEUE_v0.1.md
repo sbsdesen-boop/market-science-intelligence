@@ -419,3 +419,14 @@ All ten remain OPEN / NOT TESTED. No market data were downloaded or analyzed. No
 - BK-009: independently red-team historical-to-crypto analogy, proxy validity, leakage and multiple testing.
 - BK-010: WAITING_FOR_EVIDENCE.
 
+## Task 018 — Gilbreth measurement and market morphology handoff (Review 033)
+
+**Source review:** `research/book_archives/FULLTEXT_REVIEW_033_GILBRETH_PSYCHOLOGY_OF_MANAGEMENT.md`
+**Knowledge packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_017_GILBRETH_MEASUREMENT_RECORDS_STANDARDS.md`
+
+- **Role A — Knowledge & Provenance:** record 1921 edition / 1914 copyright, hash, USA rights caveat, inspected ten-chapter scope, author standpoint, and unresolved manifest-vs-fetch byte discrepancy. Do not certify every historical claim.
+- **Role B — Technical Science:** translate event decomposition, measurement resolution, standards revision, useful records, actor-environment interaction and incentives into falsifiable candidate market constructs. Propose data schemas and tests; do not claim they have been run.
+- **Role C — Red-Team:** challenge measurement error, candle aggregation loss, order-book visibility vs intent, feed semantics, venue bias, regime overfit, look-ahead leakage, false positives and literal factory/market equivalence.
+- **Orchestrator:** reconcile A/B first, then C; preserve hypotheses as NOT TESTED until raw market data validates them.
+
+**Execution boundary:** Manual role passes in ChatGPT, not persistent/background independent agents. No paid API, no trading, no OKX modification.
