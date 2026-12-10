@@ -791,3 +791,14 @@ No OHLCV/trade/L2/derivatives/news/social analysis, data acquisition, model, eve
 Next: continue frozen-corpus triage from canonical unique-object manifest; inspect actual contents and rights before selecting the next source. PDF/RAR/Markdown objects remain in denominator. Resolve byte discrepancies through provenance, not by changing hashes or overwriting source objects.
 
 **Doktrin not defteri senkronizasyonu:** Review 034 için composite-state / cycle-geometry aday notu research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md içine eklendi; statü CANDIDATE / OPEN / NOT TESTED. Kabul edilmiş doktrin, sinyal veya skor değildir.
+
+
+## 38. Next source selected by actual-content triage — Frederic Bastiat
+
+Object: research/book_archives/pg20161-images.html; Project Gutenberg #20161; blob SHA 9909d71a25f691d740f2b824e9c92bad583ce80d; manifest size 602503 bytes.
+
+Triage inspected the actual title page, rights header, preface and contents. The source is Sophisms of the Protectionists, by Frédéric Bastiat; English edition published by the American Free Trade League in New York in 1870, translated from the Paris edition of 1863. Contents include protection, balance of trade, absolute prices, wages, theory/practice, post hoc reasoning, spoliation/law, capital and interest. The preface identifies the publishing league advocacy context; preserve that standpoint and do not assume its conclusions.
+
+Inventory/manifest updated to metadata_checked / not_read / not_coded. This is only triage; no substantive source review or A/B/C outputs yet.
+
+Next: Review 035 with the mandatory separate manual A/B passes, then C, then orchestration. No paid API, data acquisition, market test, doctrine acceptance or OKX change.
