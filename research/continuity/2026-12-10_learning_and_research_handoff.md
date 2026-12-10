@@ -406,3 +406,22 @@ RICE-01–15 capture publicity, selective success reporting, prestige/technical 
 RICE-H1–H8 are OPEN / NOT TESTED. The staged packet assigns work to BK-001–BK-010, including source locator/corroboration, observability/rights, lifecycle decomposition, cross-source critique, event timestamps, social measurement design, positive/negative/control cases, adversarial review and evidence-graded synthesis. Packet existence is not autonomous agent execution. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
 
 No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 rights matrix remains binding and unchanged.
+
+
+## 27. John Francis — *Chronicles and Characters of the Stock Exchange* (1850)
+
+**Source:** `research/book_archives/pg70656-images.html`, Project Gutenberg #70656, source blob SHA `13b69cdffd4858d235aa7aee676ef68212f26ace`. Title page identifies John Francis; original publication metadata gives 1850, Boston. Structured full-text first pass covered Preface, Chapters I–XVIII, Appendix, index and transcriber notes.
+
+**Artifacts added:**
+- `research/book_archives/FULLTEXT_REVIEW_019_FRANCIS_CHRONICLES_CHARACTERS_STOCK_EXCHANGE.md`
+- `research/agents/AGENT_KNOWLEDGE_PACKET_009_FRANCIS_STOCK_EXCHANGE_HISTORY_AND_INFORMATION_ASYMMETRY_v0.1.md`
+
+**Main contribution:** historical narrative on public borrowing, broker/intermediary incentives, false intelligence, time bargains, speculative credit, settlement/default discipline, crisis transmission, foreign-loan conflicts, promotion and the tension between productive capital formation and rent-seeking. Claim IDs FRA-01–FRA-15; candidate hypotheses FRA-H1–H8.
+
+**Source limitations:** Francis says the work is popular narrative, not statistical; Chapter XVII explicitly warns some legends are difficult to verify. The Appendix *The Anatomy of Exchange Alley* is a separate polemical text. Gutenberg contributor metadata lists Daniel Defoe, but appendix authorship/date/edition provenance has not been resolved. Historical anecdotes and accusations were not independently fact-checked.
+
+**Cross-source comparison:** conceptual convergence with Rice (publicity/false news/intermediary conflicts), Le Bon (repetition/prestige, but not the same as strategic misinformation), Kahn/Selden (attention versus executed position), Butler (time bargains/credit), Straker/Withers (financing/intermediation), and Gibson/Henderson (crisis narratives without universal cycle proof). Similarity is not independent corroboration.
+
+**Evidence status:** FRA-H1–H8 OPEN / NOT TESTED. No historical fact-check, modern crypto data analysis, API request, download, OHLCV/trade/L2/derivatives/news/social/financing/ownership data acquisition, or empirical test occurred. Existing rights decisions remain binding and unchanged. No new permissions, thresholds, signals, strategy or OKX changes. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED without a separate auditable reviewer.
+
+**Next:** inspect `pg44052-images.html` (Henry Voorce Brandenburg, *Profitable Stock Exchange Investments*) as a shorter candidate. Read the actual text and verify claims before deciding whether a full review adds value.
