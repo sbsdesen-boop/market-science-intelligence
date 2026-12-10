@@ -69,3 +69,14 @@ These are inventory labels, not a final judgment of relevance or review quality.
 ## 5. Research integrity
 
 No source has been newly downloaded. No market data was acquired or tested. No rights status changed. This reconciliation does not close BK-002, change BK-003, establish independent validation, activate agents, validate the doctrine, or certify the scalp system.
+
+
+## 6. Canonical unique-object manifest and container triage status
+
+Created `research/book_archives/SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`, containing 383 rows (one per unique Git blob SHA), preserving all 429 source paths as aliases and carrying current status fields plus explicit `PENDING_TRIAGE` / `HASH_GROUPED_NOT_CONTENT_VALIDATED` labels. GitHub commit `6e55928f0db33d5ab3d59fbb99b6b569915cdbf7`; readback blob SHA `8eaab0c8f9e8bc95a3235b97b55e2fae4695a9ec`; 186,813 characters.
+
+The two RAR objects were fetched from GitHub in base64 form and their repository blob SHAs and encoded lengths confirmed:
+- `images1.rar`: 20,169,001 bytes by inventory; SHA `71512f96884b4b204d44d14084d8fc867ddacb49`; base64 payload 27,340,205 characters; prefix indicates a RAR archive signature. Contents not extracted or inspected.
+- `images2.rar`: 24,150,018 bytes by inventory; SHA `023653f4cda413e7eb82e3811497f24c163aaee8`; base64 payload 32,736,692 characters; prefix indicates a RAR archive signature. Contents not extracted or inspected.
+
+No `unrar`, `7z`, `bsdtar` or `rar` executable is available in the current container. Therefore both RARs remain `CONTAINER_CONTENTS_NOT_INSPECTED`; do not infer their file lists or count their contents as reviewed. A compatible extraction environment or a documented user-provided extraction is needed, but no new archive additions are requested.
