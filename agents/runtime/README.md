@@ -35,3 +35,9 @@ Read-only Binance Vision archive/source audit:
 
 ## Boundaries
 This queue does not merge MSI with Momentum Radar or OKX CryptoScalp Pro. Research outputs may be referenced across projects only through explicit, reviewed handoffs. No code, parameters, thresholds, logs, or execution workflows in those projects may be changed by this runtime.
+
+
+## Parallel research pilot
+
+See `PARALLEL_PILOT_V1.md` and `.github/workflows/msi-parallel-agent-pilot.yml`.
+The workflow creates separate Knowledge and Technical Science draft jobs in parallel, then a dependent Validator draft job. It is manual-only and does not constitute persistent production workers. Do not run before confirming the `OPENAI_API_KEY` secret and provider-side spend controls.
