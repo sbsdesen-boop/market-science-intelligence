@@ -430,3 +430,16 @@ All ten remain OPEN / NOT TESTED. No market data were downloaded or analyzed. No
 - **Orchestrator:** reconcile A/B first, then C; preserve hypotheses as NOT TESTED until raw market data validates them.
 
 **Execution boundary:** Manual role passes in ChatGPT, not persistent/background independent agents. No paid API, no trading, no OKX modification.
+
+
+## 24. Review 034 — Roger W. Babson, Fundamentals of Prosperity (1920)
+**Status:** targeted first-pass completed; Packet 018 staged. BAB-H1–H8 OPEN / NOT TESTED.
+- BK-001: deduplicate BAB-H1–H8 against Q-001–Q-027 and existing cycle/composite candidates.
+- BK-002: locate original Babson chart, component series, weights and statistical bulletins; preserve 518-byte manifest/fetch discrepancy.
+- BK-003: observability/rights map for point-in-time macro, OHLCV, breadth, funding, liquidity and institutional reliability.
+- BK-004/005: operationalize composite state, component divergence, lead/lag, cumulative signed area and cycle hypotheses; specify nulls and falsifiers.
+- BK-006/007: specify release/vintage/ingestion/revision timestamps and permission gates; no data acquisition.
+- BK-008: later identify positive, failed and matched-control episodes only after corpus and rights gates.
+- BK-009: adversarial review of weights, retrospective dating, correlated inputs, multiple testing, leakage and causal overreach.
+- BK-010: doctrine readiness remains WAITING_FOR_EVIDENCE / archive completion.
+Manual A/B/C passes only; no persistent agent execution or paid API.
