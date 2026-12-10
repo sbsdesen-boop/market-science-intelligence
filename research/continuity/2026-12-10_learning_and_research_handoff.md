@@ -742,3 +742,23 @@ Kullanıcı düzeltmesi: Review 029 ve 030'daki ihtiyatlı ifadeler, elektriksel
 **Yapılmayanlar:** OHLCV, trade, L2/L3 veya türev analizi; sinyal/eşik; ücretli API; trade; OKX değişikliği.
 
 **Sonraki adım:** Unique manifestte sıradaki okunmamış nesneyi doğrula; aynı üç işlev ve A/B/C rol protokolüyle devam et. Arşiv sentezi önceliği korunur.
+
+## 20. 10 Aralık 2026 — Review 032: Upton Sinclair, The Profits of Religion
+
+**Kaynak:** Project Gutenberg #1558; Upton Sinclair (1878–1968); metadata title The Profits of Religion: An Essay in Economic Interpretation; path research/book_archives/pg1558-images.html; SHA 6f2f7e6535f880bb0c23c978691ff9fd2765aeeb; manifest size 605,010 bytes. Gutenberg metadata USA public-domain notice verir; yerel hukuk uyarısı korunur. Gutenberg release date 1998, özgün yayın tarihi değildir; metin 1917–1918 olaylarına ve ikinci baskı notuna atıf yapar; özgün bibliyografik tarih ayrıca teyit edilmelidir.
+
+**İnceleme kapsamı:** Metadata, açılış/Offertory, Bootstrap-Lifting, Trinity Corporation, Land and Livings, Tax Exemption, The Head Merchant, King Coal ve The Church Machine bölümlerinden hedefli kısımlar. Tam kitap denetimi yapılmadı.
+
+**Üç işlev:** (1) Tarihsel alan anlatısı: kurumsal mülkiyet, kira/rant, vergi muafiyeti, siyasi etki, emek koşulları, sanayi sahipliği ve ayrıcalıklar. Bazı bölümlerde 1914 U.S. Commission on Industrial Relations tanıklıklarına atıf var; alıntılar birincil kaynaktan ayrıca doğrulanmalı. (2) Yöntem/kavramsal çerçeve: kurumsal teşvikler, mülkiyet ve kontrol ayrımı, principal-agent, governance, rent extraction, regulatory capture ve kamu misyonu ile ekonomik teşvik arasındaki fark. Yazarın yaklaşımı açıkça polemik ve sosyalist/anti-clerical yorumdur; nötr veya sistematik ampirik çalışma değildir. (3) Keşifsel: kurum/venue/protokol kim tarafından kontrol edilir, gelir kimde toplanır, risk kimde kalır, hesaplar denetlenebilir mi, ayrıcalıklı erişim rekabeti nasıl etkiler? Kriptoya uygulama NOT TESTED.
+
+**Role A:** PASS WITH SCOPE LIMIT — kimlik/hash/USA hak bildirimi kontrol edildi; özgün yayın yılı belirsiz; iddialar ve alıntılar dış kaynaklarla henüz doğrulanmadı.
+**Role B:** CONCEPTUAL CONTRIBUTION FOUND; CRYPTO APPLICATION NOT TESTED — kurumsal teşvik, rent, governance, bilgi asimetrisi ve ayrıcalık kavramları soru üretici.
+**Role C:** Polemik ve genellemeler kanıt diye alınamaz; seçilmiş alıntılar/iddialar NOT VERIFIED; kurumsal ekonomi sorusu üretimi PASS WITH LIMITATION; doğrudan kripto kanıtı NOT SUPPORTED. Manuel aynı oturum rol ayrımı; bağımsız insan/altyapı denetimi değildir.
+
+**Disposition:** KEEP — HISTORICAL / INSTITUTIONAL-ECONOMIC / POLEMICAL SOURCE. Ayrıntılı kayıt: research/book_archives/FULLTEXT_REVIEW_032_SINCLAIR_PROFITS_OF_RELIGION.md.
+
+**Arşiv:** source inventory ve unique manifest satırı metadata_checked / partial_reviewed / first_pass_coded olarak güncellendi.
+
+**Yapılmayanlar:** OHLCV/L2/L3, sinyal/eşik, ücretli API, trade veya OKX değişikliği.
+
+**Sonraki adım:** Unique manifestte sıradaki unread object'i doğrula; aynı üç işlev/A-B-C protokolü ve disiplinler arası açıklık ilkesiyle sürdür.
