@@ -255,3 +255,26 @@ Bu nedenle bu belgeler yeniden üretilmedi.
 **Önemli sıra düzeltmesi:** Review 011 ve 012 arşiv envanterinin 001–009 listesinden sonra oluşturuldu; envanterde 011/012 kayıtlarının görünür kılınması gerekir. Bu bir içerik tekrarından ziyade katalog senkronizasyon işidir.
 
 **Sonraki iş:** Bölüm 7'yi Bölüm 5'in forecast evaluation/benchmark ilkeleri ve Bölüm 6'nın judgmental safeguards ilkeleriyle tek bir tutarlı değerlendirme çerçevesinde karşılaştır. Ardından FPP3 Bölüm 8 (exponential smoothing) kaynağını incele; bunu çözüm varsayma, olası baseline/model ailesi olarak ele al. Aynı forecast origin, horizon, target ve chronological evaluation pencereleri korunmadan model karşılaştırması yapılmayacak.
+
+
+## 19. 10 Aralık 2026 — FPP3 Bölüm 5–7 ortak değerlendirme çerçevesi ve Bölüm 8
+
+**GitHub ön kontrolü:** Devam dosyası, Bölüm 6/7 incelemeleri, Chapter 5 review kaydı, açık soru sicili, Packet 003 ve ajan görev kuyruğu yeniden okundu. Var olan incelemeler tekrarlanmadı.
+
+**Yeni sentez:** research/synthesis/FPP3_CH5-7_INTEGRATED_FORECAST_EVALUATION_FRAMEWORK_v0.1.md
+- Tahmin görevi/target/horizon/cutoff sözleşmesi; point-in-time bilgi kümesi ve leakage kontrolü; baselines ve incremental out-of-sample value; chronological holdout/rolling-origin; residual/model diagnostics; judgmental governance; association/forecast/causality ayrımı; failed cases, controls, base rates ve audit record tek çerçevede birleştirildi.
+- EVAL-H1–H6 eklendi; tümü OPEN / NOT TESTED. Bu sentez kabul edilmiş doktrin veya ampirik bulgu değildir.
+
+**Yeni kaynak incelemesi:** research/book_archives/FULLTEXT_REVIEW_013_HYNDMAN_ATHANASOPOULOS_2021_CH8_EXPONENTIAL_SMOOTHING.md
+- OTexts FPP3 Chapter 8 §§8.1–8.9 hedefli olarak incelendi.
+- SES; Holt linear trend; damped trend; additive/multiplicative Holt-Winters seasonality; ETS innovations state-space; SSE/likelihood estimation; AIC/AICc/BIC model selection; forecast distributions ve prediction intervals ele alındı.
+- Kripto uygulaması için kritik sınırlar: multiplicative errors strictly positive series gerektirir; signed returns için otomatik uygun değildir. Calendar seasonality varsayılmaz, doğrulanmalıdır. AICc seçimi outer chronological out-of-sample testin yerine geçmez. ETS univariate baseline'dır; market mechanism veya external drivers açıklaması değildir.
+- ETS-H1–H6 eklendi; tümü OPEN / NOT TESTED. SES/Holt/damped/HW/ETS yalnızca baseline/model-family adaylarıdır; çözüm ilan edilmedi.
+
+**Ajan aktarımı:** research/agents/AGENT_KNOWLEDGE_PACKET_004_FPP3_CH5-8_FORECASTING_METHOD_v0.1.md oluşturuldu ve görev kuyruğuna rol bazlı artımlı işler eklendi. Packet 004 GitHub üzerinde sürümlü bağlamdır; kalıcı ajan runtime'ına otomatik enjekte edildiği veya ajanların arka planda çalıştığı iddia edilmez. BK-009 bağımsız review hâlâ NOT TESTED.
+
+**Commitler:** Framework `64f937d62c9d4ce7fcc099331067c71b11e1d9fb`; Review 013 `0b3f1592c13bbb0680b30be9986ac125f3ee11f1`; Packet 004 `746f65784fb8362ab77987c7ba75ba06ec1710ca`.
+
+**Bu oturumda yapılmayanlar:** Ham OHLCV analizi, model fitting, forecast, rolling-origin run, event study, backtest, eşik optimizasyonu, veri edinimi veya OKX değişikliği.
+
+**Sıradaki iş:** Review 013, framework, Packet 004, görev kuyruğu, handoff ve archive inventory dosyalarını GitHub'dan geri okuyup doğrula; sonra Chapter 8'i historical market mechanism/feature families ile karşılaştırarak olası baseline setini ve uygun hedef serileri kavramsal olarak daralt. Empirical run için rights + data-quality + cutoff sözleşmesi kapıları beklemede.
