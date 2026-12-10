@@ -9,7 +9,7 @@ A manually triggered GitHub Actions workflow with three separate model-worker jo
 3. Each job runs in a separate GitHub-hosted runner/job identity and publishes a short-lived JSON artifact.
 
 ## First research slice
-The workers receive the role contracts plus the three existing knowledge packets 013-015 (Xenophon, Cantillon, Harper). The Knowledge role audits provenance/rights/claim labels. The Science role proposes falsifiable, leakage-safe hypotheses. The Validator receives both upstream draft artifacts and critiques them against the same source packets and project controls. The Knowledge role audits provenance/rights/claim labels. The Science role proposes falsifiable, leakage-safe hypotheses. The Validator critiques both drafts and the project controls.
+The workers receive the role contracts plus the three existing knowledge packets 013-015 (Xenophon, Cantillon, Harper). The Knowledge role audits provenance/rights/claim labels. The Science role proposes falsifiable, leakage-safe hypotheses. The Validator receives both upstream draft artifacts and critiques them against the same source packets and project controls.
 
 ## How to launch after merge
 1. Confirm the repository Actions secret `OPENAI_API_KEY` exists. The secret value is never read or written by this workflow.
