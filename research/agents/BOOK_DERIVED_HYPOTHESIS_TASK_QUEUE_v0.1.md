@@ -266,3 +266,19 @@ This is a standing workflow requirement, not a one-book exception. No book is ma
 9. Read back every GitHub write and verify exact markers, content and SHA. Do not mark a source or task complete if any required layer is missing.
 
 Minimum evidence labels: SOURCE-ASSERTED; REVIEW-RECORDED; INDEPENDENTLY-CORROBORATED; PROJECT-DATA-SUPPORTED; HYPOTHESIS; NOT-TESTED; INSUFFICIENT-DATA; CONTRADICTED. Conceptual overlap is never empirical confirmation. The user's archive-first gate remains in force; no test phase is advanced merely because a hypothesis has been written.
+
+
+## 19. John Francis — Chronicles and Characters of the Stock Exchange (1850)
+
+New full-text first-pass review: `research/book_archives/FULLTEXT_REVIEW_019_FRANCIS_CHRONICLES_CHARACTERS_STOCK_EXCHANGE.md`.
+New staged agent packet: `research/agents/AGENT_KNOWLEDGE_PACKET_009_FRANCIS_STOCK_EXCHANGE_HISTORY_AND_INFORMATION_ASYMMETRY_v0.1.md`.
+
+Source: John Francis, *Chronicles and Characters of the Stock Exchange* (1850), Project Gutenberg #70656; archive `research/book_archives/pg70656-images.html`; source blob SHA `13b69cdffd4858d235aa7aee676ef68212f26ace`. Full archived HTML was inspected in a structured first pass: Preface, Chapters I–XVIII, Appendix, index and transcriber notes. Francis explicitly says the main work is popular narrative, not statistical. Chapter XVII warns that some Exchange legends are difficult to prove. Appendix *The Anatomy of Exchange Alley* is a separate polemical text; Gutenberg contributor metadata lists Daniel Defoe, but exact authorship/date/edition provenance remains unresolved.
+
+FRA-01–15 record public borrowing, false intelligence, strategic signaling, time bargains, speculative credit, settlement/default discipline, crisis transmission, promotion, foreign-loan conflicts, political news and productive-capital tensions. FRA-H1–H8 are OPEN / NOT TESTED.
+
+**Cross-source comparison:** Rice overlaps on publicity/false news/intermediary conflicts and financing fragility; Le Bon on repetition/prestige but not strategic misinformation; Kahn/Selden on attention versus executed position; Butler on time bargains/credit; Straker/Withers on financing/intermediation; Gibson/Henderson on historical crisis narratives without universal phase proof. Similarity among historical narratives is not independent corroboration.
+
+**Evidence boundary:** no historical fact-check or crypto data test was performed. No OHLCV, trades, L2, derivatives, news, social, ownership, financing or settlement data were acquired or analyzed. The handoff does not establish approved data sufficient for these tests. Rights matrix unchanged; no new acquisition rights; no signal/threshold/strategy; OKX untouched. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED without separate reviewer.
+
+**Next archive candidate:** inspect and select the next source based on actual metadata and likely incremental value; `pg44052-images.html` (*Profitable Stock Exchange Investments*, Henry Voorce Brandenburg) is a shorter candidate, but must be read before claims are made.
