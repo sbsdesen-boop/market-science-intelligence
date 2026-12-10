@@ -282,3 +282,21 @@ FRA-01–15 record public borrowing, false intelligence, strategic signaling, ti
 **Evidence boundary:** no historical fact-check or crypto data test was performed. No OHLCV, trades, L2, derivatives, news, social, ownership, financing or settlement data were acquired or analyzed. The handoff does not establish approved data sufficient for these tests. Rights matrix unchanged; no new acquisition rights; no signal/threshold/strategy; OKX untouched. BK-002 remains PARTIAL / OPEN; BK-009 remains NOT TESTED without separate reviewer.
 
 **Next archive candidate:** inspect and select the next source based on actual metadata and likely incremental value; `pg44052-images.html` (*Profitable Stock Exchange Investments*, Henry Voorce Brandenburg) is a shorter candidate, but must be read before claims are made.
+
+
+## 20. Henry Voorce Brandenburg & Co. — *Profitable Stock Exchange Investments* (1901)
+
+New full-text first-pass review: `research/book_archives/FULLTEXT_REVIEW_020_BRANDENBURG_PROFITABLE_STOCK_EXCHANGE_INVESTMENTS.md`.
+New staged agent context: `research/agents/AGENT_KNOWLEDGE_PACKET_010_BRANDENBURG_AVERAGING_DIVERSIFICATION_GUARANTEES_v0.1.md`.
+
+Source: Project Gutenberg #44052; `research/book_archives/pg44052-images.html`; source blob SHA `05eb186d0aac6970f8b18cbc9f4789931d79b31c`. The first-pass review inspected cover/title, preface, core investment pitch, averaging/insurance analogy, Western Union and American Sugar examples, $500,000 debenture offer, operating claims, dictionary, conclusion, Q&A and company solicitation.
+
+BRA-01–15 record the source claims; BRA-H1–H8 are OPEN / NOT TESTED. The source is a promotional booklet and company prospectus. It solicits funds for three-year debenture bonds and claims to guarantee principal and 5% interest, while forecasting 25–50% annual returns. The issuer's claims do not establish independent collateral, audited solvency, actual issuance, realized performance or payment history.
+
+**Arithmetic check:** Ten-share lots at each price 90 through 70 inclusive produce 210 shares, $16,800 cost, $80 average price and $2,100 gross mark-to-market gain if price returns to 90. This is internally consistent under the stated schedule, but excludes prices below 70, permanent impairment, non-recovery, dividend cuts, costs, taxes, slippage, time and capital constraints. A $5 annual dividend per share implies $1,050 / $16,800 = 6.25% gross yield under the source's par/dividend assumptions. The advertised “more than 43% annual income” cannot be reproduced from the presented schedule. The American Sugar “4,900 times par value” metric is undefined.
+
+**Cross-source comparison:** Butler (intrinsic value/dividends/positioning), Rice (promotion/selective success/self-interest), Francis (securities promotion/intermediary incentives), Le Bon (authority/repetition as conceptual context), Kahn/Selden (attention vs effective capital/position), Straker/Withers (financing/collateral/intermediation), FPP3/ARCH-GARCH (time-series/variance not proof of recovery). Conceptual overlap is not corroboration.
+
+**Observability and limits:** A path-dependent averaging-down test would require corporate-action-adjusted prices, delisted/failed securities, dividends, finite capital, correlation and execution assumptions. Collateral, custody, beneficial ownership, investor funding and issuer solvency require non-OHLCV records. No market data, issuer history, contract, collateral or performance verification was acquired. No rights status changed; BK-003 remains binding. No OKX change.
+
+Packet 010 stages BK-001–BK-010 role assignments. No autonomous agent run is claimed; BK-009 remains NOT_TESTED without an independent reviewer. BK-002 remains PARTIAL / OPEN.
