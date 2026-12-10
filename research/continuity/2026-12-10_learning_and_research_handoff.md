@@ -830,3 +830,14 @@ Artifacts: research/book_archives/FULLTEXT_REVIEW_035_BASTIAT_SOPHISMS_OF_THE_PR
 No OHLCV/trade/order-book/derivatives/flow/macro/news/social analysis, data acquisition, model, event study, backtest, score, threshold, strategy, paid API, trade or OKX modification. No doctrine acceptance.
 
 Next: manual BK-001–BK-010 passes in order as the queue is reached; then continue frozen-corpus triage. Preserve source limitations and distinguish manual role simulation from actual independent agents.
+
+
+## 40. Next source selected by actual-content triage — William Henry Pyle
+
+Object: research/book_archives/pg18477-images.html; Project Gutenberg #18477; blob SHA a4d919f624320b401e04f436ae10a9c3e6fa3f7a; manifest size 473438 bytes.
+
+Actual title/preface/teacher/student guidance and contents inspected. Title: The Science of Human Nature: A Psychology for Beginners; author William Henry Pyle, Professor of Educational Psychology, University of Missouri; publication imprint Silver, Burdett & Co.; 1917 copyright notice. Author states this is a practical introductory manual for high-school and normal-school students, encourages observation and experiment to verify claims, and emphasizes a psychological attitude. Contents include development, mind/body, inherited tendencies, feeling/attention, habit, memory, thinking, individual differences and applied psychology.
+
+Inventory/manifest set metadata_checked / not_read / not_coded. This is triage only, not Review 036. Treat its historical psychology as dated and not current clinical/scientific consensus. Rights notice recorded; no legal conclusion.
+
+Next: Review 036 with separate manual A/B/C passes. No market data, strategy, paid API or OKX changes.
