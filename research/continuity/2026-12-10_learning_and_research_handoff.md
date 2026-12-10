@@ -524,3 +524,20 @@ RAR triage: `images1.rar` (20,169,001 bytes; SHA `71512f96884b4b204d44d14084d8fc
 **Evidence status:** DUG-H1–H10 OPEN / NOT TESTED. No independent historical fact-check or crypto market data analysis; no quotes/trades/L2/derivatives/news/social acquisition; no event study/backtest/threshold/strategy. Rights unchanged. No agent runtime activation; no doctrine acceptance; no OKX changes.
 
 **Next source priority:** continue from the frozen unique-object manifest. For HTML sources, the metadata audit identifies high-relevance unreviewed candidates including Duguid-adjacent `pg75570-images.html` (*Psychology of the Stock Market*), `pg75687-images.html` (*The Cycles of Speculation*), `pg62318-images.html` (Cantillon, *Essai sur le commerce*), `pg73648-images.html` (post-1929 market account), `pg59042` now reviewed, and `pg40077-images.html` (Fetter, *The Principles of Economics*). Inspect each actual source before selection. Do not ignore the 322 PDFs or 10 Markdown source/auxiliary objects; complete triage determines their status.
+
+
+## 34. Xenophon — *On Revenues* review 023 and adjacent rights triage (2026-12-10)
+
+The archive-first sequence continued with the first unreviewed HTML object selected from the canonical reading inventory: `pg1179-images.html`, Xenophon, *On Revenues* / *Ways and Means*, trans. H. G. Dakyns, Project Gutenberg #1179; immutable blob SHA `6a4380beec56e3805e100e86c0d7dca97ed537ff`. All six numbered sections were inspected. Review artifact: `research/book_archives/FULLTEXT_REVIEW_023_XENOPHON_ON_REVENUES.md`; commit `354531ffa30c44f3572ba49e8d7ede6a1780a55a`.
+
+The source contributes a historical public-infrastructure and participation layer: commercial access/settlement conditions, staged investment, diversification, mining capacity, public/private complementarity and macro peace conditions. It is a normative ancient policy pamphlet; no projected yield is treated as realized. Its advocacy of slave labour is recorded as a non-transferable historical/ethical boundary. Claims XEN-01–XEN-13; hypotheses XEN-H1–H5 OPEN / NOT TESTED.
+
+Agent context packet 013 created at `research/agents/AGENT_KNOWLEDGE_PACKET_013_XENOPHON_PUBLIC_INFRASTRUCTURE_PARTICIPATION.md`; commit `145545a7c406f73e3ca8fcfc48c6554e5c551589`. BK-001–BK-010 work is staged only, not executed by persistent agents.
+
+During adjacent HTML metadata triage, `pg11262-images.html` (SHA `77f28fbae1a4d905ce62b0535fb2d9711c95787b`) was identified as *Cyclopedia of Economics*, Samuel Vaknin, ed. Lidija Rangelovska. Its own header explicitly states copyright (C) 2007 and permission-based posting. It is marked metadata_checked / not_read / rights-restricted pending separate review; it is not assumed public domain.
+
+Updated source inventory blob SHA `7ec0239212e54217896f871c7db11c767803fb70`; updated unique-object manifest blob SHA `e4e067cd9be600dcbc9e1d728ef7f4ad415a39a8`. Current status counts: metadata_checked 20 / not_checked 409; full_text_reviewed 11 / partial_reviewed 2 / not_read 410 / not_applicable 6; first_pass_coded 17 / not_coded 410 / not_applicable 2. Denominator remains 429 source paths / 383 unique blobs; these are not book counts.
+
+**Next archive priority:** resume the frozen manifest and inspect actual contents before selection. The latest handoff's high-relevance candidate list includes pg62318 (Cantillon, *Essai sur le commerce*), pg73648 (post-1929 market account), and pg40077 (Fetter, *The Principles of Economics*); verify their inventory status and prior review coverage before starting. Do not re-review already completed Selden/Gibson solely because older metadata notes mention them. Continue the complete denominator and preserve PDF/Markdown/RAR triage.
+
+No empirical market data, strategy, threshold, score, rights expansion, agent activation, doctrine acceptance or OKX CryptoScalp Pro change occurred.
