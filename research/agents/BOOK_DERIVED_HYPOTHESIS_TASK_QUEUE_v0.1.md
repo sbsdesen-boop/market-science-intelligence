@@ -317,3 +317,16 @@ Packet 010 stages BK-001–BK-010 role assignments. No autonomous agent run is c
 **Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_011_COTTON_DEALER_QUOTES_SPREAD_CARRY_v0.1.md` stages BK-001–BK-010 assignments. Packet existence is not autonomous execution; BK-009 remains NOT TESTED without a separate auditable reviewer.
 
 **No empirical work:** no crypto data, quotes, trades, L2, funding, news/social or issuer records acquired or analyzed; no model, event study, backtest, thresholds or strategy. No OKX CryptoScalp Pro changes.
+
+
+## 22. Archive-closed completion objective and deferred agent activation (2026-12-10)
+
+**Binding project direction:** User confirms the current archive is sufficient and no further archive additions can be provided. Freeze the existing corpus for this research cycle. Do not ask for more books/files or opportunistically expand the book archive. Complete inventory reconciliation, deduplication, integrity classification and review of every eligible unique in-scope source. Corrupt, empty, inaccessible, duplicate, auxiliary and out-of-scope objects receive explicit dispositions; they are not silently counted as reviewed.
+
+**Governing plan:** `research/governance/ARCHIVE_CLOSED_RESEARCH_COMPLETION_AND_RELEASE_PLAN_v0.1.md` (version 0.1). It defines corpus freeze, source review, scientific synthesis, rights-cleared empirical validation, doctrine candidate/red-team review, deferred agent activation, separate scalp release gates and definition of done.
+
+**End-state requested:** (1) evidence-based Momentum Radar doctrine; (2) BK-001–BK-010 agent operating system prepared now and activated only after the research readiness gate; (3) a final scalp-system readiness outcome in parallel. “Prepared” is not “running”; no agent status may be advanced without runtime logs and inspectable outputs. Agent activation order and contracts must be completed and tested before execution.
+
+**Scalp boundary:** OKX CryptoScalp Pro remains a separate project. This queue does not authorize changes to its code, parameters, thresholds, credentials, logs or deployment, nor automatic integration of Momentum Radar. A separate code/data-rights/risk/paper-shadow/walk-forward/monitoring/rollback/approval release review is required before any use-ready claim. If required code or test evidence is unavailable, mark NOT AVAILABLE / NOT TESTED.
+
+**Immediate queue priority:** (1) reconcile frozen archive denominator and canonical unique source list; (2) triage every source; (3) review all eligible unreviewed sources using the mandatory source-review workflow; (4) close claim traceability and observability/rights registers; (5) adjudicate hypotheses and run only rights-cleared empirical tests; (6) draft and red-team doctrine; (7) validate agent contracts/runtime and activate only after gate; (8) keep scalp readiness as a separate gated workstream. No empirical completion, doctrine validation, agent deployment or scalp readiness is implied by this planning entry.
