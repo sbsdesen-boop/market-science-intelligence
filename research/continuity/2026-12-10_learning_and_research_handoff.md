@@ -384,7 +384,7 @@ ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model f
 **Sıradaki kaynak:** George Graham Rice, *My Adventures With Your Money* (pg44274) — promosyon, publicity, insider claims, mining finance ve kamu spekülasyonu anlatılarının Le Bon, Butler, Selden ve Kahn ile karşılaştırmalı incelenmesi.
 
 
-## 17. George Graham Rice — publicity, promotion, financing and market fragility (2026-12-10)
+## 26. George Graham Rice — publicity, promotion, financing and market fragility (2026-12-10)
 
 New full-text first-pass review: research/book_archives/FULLTEXT_REVIEW_018_RICE_MY_ADVENTURES_WITH_YOUR_MONEY.md.
 New staged agent packet: research/agents/AGENT_KNOWLEDGE_PACKET_008_RICE_PROMOTION_PUBLICITY_FINANCING_v0.1.md.
