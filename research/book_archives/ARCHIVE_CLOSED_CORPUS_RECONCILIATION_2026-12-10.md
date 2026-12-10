@@ -123,3 +123,21 @@ No OHLCV/trade/L2/derivatives/news/social data was acquired or tested. No source
 ## 6. Post-Review 026 reconciliation delta
 
 Review 026 added one derived review document and changed the Fetter source row from not_checked / not_read / not_coded to metadata_checked / partial_reviewed / first_pass_coded. The source denominator remains 429 paths and 383 unique blobs; no source was added or removed. Current status counts above reflect this delta. Fetter remains a targeted chapter review, not a full-book review, and all FET-H1–FET-H10 remain OPEN / NOT TESTED. The unique manifest preserves the original source path and Git blob SHA.
+
+
+
+## 12. Review 027 — pg11906 scope disposition (2026-12-10)
+
+**Source identity:** Claude Fayette Bragdon, *Four-Dimensional Vistas*, Project Gutenberg #11906; research/book_archives/pg11906-images.html; Git blob SHA 2f237574ead9ecd449060eae2f91ff2295b2789; 225,080 bytes. The archived HTML header identifies the author/title and the contents list chapters on higher-dimensional space, physical phenomena, curved time, sleep/dreams, consciousness and mysticism. Project Gutenberg metadata states public domain in the USA; no assumption is made about all jurisdictions.
+
+**Role A — Knowledge & Provenance:** PASS WITH SCOPE LIMIT. Source identity and hash matched the canonical manifest; title, author, metadata and contents inspected. USA rights statement recorded with local-law caveat. No financial-market claims identified in the inspected source structure.
+
+**Role B — Technical Science:** OUT OF SCOPE FOR MOMENTUM HYPOTHESIS GENERATION. The work supplies no operational finance/market variables, OHLCV concepts, price formation, liquidity, participation or falsifiable market mechanism. No market hypothesis extracted; philosophical analogy is not translated into a market mechanism.
+
+**Role C — Independent Red-Team:** PASS for the scope-triage decision; PASS for source identity; PASS WITH LIMITATION for rights classification; NOT TESTED for full chapter-by-chapter financial review because the source is not a financial-market work. This is a separate manual role pass in the same ChatGPT workflow, not human or infrastructure-level independent certification.
+
+**Disposition:** OUT_OF_SCOPE; metadata_checked; full-text and claim coding not_applicable. This is a scope disposition, not a full-text review. No crypto data, model, signal, score or OKX system was touched.
+
+**Corpus status counts after this disposition (source-path inventory):** {"rows":429,"metadata_checked":25,"metadata_not_checked":404,"full_text_reviewed":14,"partial_reviewed":3,"not_read":405,"not_applicable":7,"first_pass_coded":21,"not_coded":405,"coding_not_applicable":3}. Counts are source-path rows, not unique books; duplicate paths remain preserved.
+
+**Next:** continue the frozen manifest and inspect the next unreviewed unique object. No new archive sources requested.
