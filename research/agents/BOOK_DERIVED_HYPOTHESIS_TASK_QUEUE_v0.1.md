@@ -168,3 +168,14 @@ New draft:
 The draft separates decision cutoff, lookback window and future assessment horizon; defines candidate lifecycle vocabulary (precondition, activation, initial reaction, propagation, continuation, decay, absorption candidate, terminal outcome, re-activation candidate); and distinguishes trade volume, trade count, aggressor flow, signed notional, OFI, displayed depth, executable depth, replenishment and price-impact proxies.
 
 This is a **design draft**, not an empirical result or accepted state-label specification. No thresholds, weights, event labels, tests or data acquisition were created. BK-004 remains DESIGN_ONLY pending source/role review. All open decisions in section 8 of the draft remain open.
+
+
+## 12. FPP3 Chapters 5–8 integrated forecasting method — 2026-12-10
+
+New integrated framework: research/synthesis/FPP3_CH5-7_INTEGRATED_FORECAST_EVALUATION_FRAMEWORK_v0.1.md.
+New source review: research/book_archives/FULLTEXT_REVIEW_013_HYNDMAN_ATHANASOPOULOS_2021_CH8_EXPONENTIAL_SMOOTHING.md.
+New staged context packet: research/agents/AGENT_KNOWLEDGE_PACKET_004_FPP3_CH5-8_FORECASTING_METHOD_v0.1.md.
+
+Incremental assignments: BK-001 owns dependency/cutoff/baseline sequencing; BK-002 exact source locators and scope; BK-003 target-series/units/positivity/frequency suitability; BK-004 past-only feature/lifecycle mapping; BK-005 mechanism vs predictive association and confounders; BK-006 event-time and ex-ante availability; BK-007 point-in-time social data and revision bias; BK-008 positive/failed/non-event/matched-control cases; BK-009 adversarial leakage/baseline/selection/regime/reviewer audit; BK-010 readiness synthesis.
+
+EVAL-H1–H6 and ETS-H1–H6 are OPEN / NOT TESTED. SES, Holt, damped Holt, Holt-Winters and ETS are candidate comparison families, not accepted models. No data acquisition, empirical run, model fit or forecast is authorized by this context packet. The packet is staged context only; no autonomous role execution is claimed. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
