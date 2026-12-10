@@ -107,3 +107,14 @@ The denominator and duplicate map are unchanged. These status fields do not mean
 - Current counts: 429 source paths / 383 unique blobs; metadata_checked 21 / not_checked 408; full_text_reviewed 12 / partial_reviewed 2 / not_read 409 / not_applicable 6; first_pass_coded 18 / not_coded 409 / not_applicable 2.
 
 Cantillon adds a strong historical bridge across market clearing, entrepreneur risk, monetary circulation, exchange, interest and bank-credit fragility. This is a hypothesis-generation source only. No OHLCV/trade/L2/derivatives/news/social data was acquired or tested; no agent activation, doctrine acceptance or OKX CryptoScalp Pro modification occurred.
+
+
+## 9. Incremental archive triage — Harper 1929 case review 025 (2026-12-10)
+
+- `pg73648-images.html` (Henry Howard Harper, *After the Stock Market Crash of November, 1929*; SHA `e45db4f30646af3f6ee973005d646c2c2a6f4651`) received a full first-pass review of the entire pamphlet (printed pages 3–25).
+- Review artifact: `research/book_archives/FULLTEXT_REVIEW_025_HARPER_AFTER_1929_CRASH.md`; claims HAR-01–HAR-15; hypotheses HAR-H1–HAR-H8 OPEN / NOT TESTED.
+- Agent packet 015 staged: `research/agents/AGENT_KNOWLEDGE_PACKET_015_HARPER_1929_LEVERAGE_EXECUTION.md`; no agent runtime execution.
+- Source inventory and unique-object manifest updated to metadata_checked / full_text_reviewed / first_pass_coded. The source is contemporary participant commentary; anecdotes and causal attributions remain unverified.
+- Current counts: 429 source paths / 383 unique blobs; metadata_checked 22 / not_checked 407; full_text_reviewed 13 / partial_reviewed 2 / not_read 408 / not_applicable 6; first_pass_coded 19 / not_coded 408 / not_applicable 2.
+
+No OHLCV/trade/L2/derivatives/news/social data was acquired or tested. No source-rights expansion, agent activation, doctrine acceptance or OKX CryptoScalp Pro modification occurred.
