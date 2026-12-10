@@ -789,3 +789,5 @@ Role outcomes: Knowledge & Provenance PASS WITH SCOPE LIMIT; Technical Science C
 No OHLCV/trade/L2/derivatives/news/social analysis, data acquisition, model, event study, backtest, score, threshold, strategy, rights expansion, paid API, trade or OKX CryptoScalp Pro modification.
 
 Next: continue frozen-corpus triage from canonical unique-object manifest; inspect actual contents and rights before selecting the next source. PDF/RAR/Markdown objects remain in denominator. Resolve byte discrepancies through provenance, not by changing hashes or overwriting source objects.
+
+**Doktrin not defteri senkronizasyonu:** Review 034 için composite-state / cycle-geometry aday notu research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md içine eklendi; statü CANDIDATE / OPEN / NOT TESTED. Kabul edilmiş doktrin, sinyal veya skor değildir.
