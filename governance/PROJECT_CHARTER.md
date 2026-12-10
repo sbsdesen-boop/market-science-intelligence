@@ -37,3 +37,16 @@ MSI is separate from Momentum Radar and OKX CryptoScalp Pro. It must not modify 
 - Claims of continuous global-market coverage without verified infrastructure.
 - Treating sentiment, news coincidence, or scientific analogy as a standalone trading signal.
 - Over-engineering before a small reproducible workflow is demonstrated.
+
+
+## Mandatory manual parallel-agent protocol — Momentum Radar
+
+For every substantive Momentum Radar research task, the following three role passes are mandatory, even when no persistent agent runtime or paid API is available:
+
+1. **Knowledge & Provenance Agent** — independently establish source identity, bibliographic metadata, rights/terms status, retrieval/version/hash, claim IDs, exact references, and provenance gaps.
+2. **Technical Science Agent** — in parallel with Knowledge & Provenance, translate relevant material into observable variables, operational definitions, falsifiable hypotheses, alternative explanations, data requirements, and explicit non-claims. Historical concepts are not empirical crypto findings.
+3. **Independent Red-Team Validator** — begin only after the first two role outputs are complete. Review both outputs as a separate work unit; challenge provenance, reasoning, measurement validity, leakage/look-ahead, selection/survivorship, multiple testing, regime drift, and unsupported conclusions. Issue a draft status for each applicable item: PASS / FAIL / NOT TESTED, with evidence and limitations.
+
+The Orchestrator coordinates the dependency: Knowledge & Provenance || Technical Science -> Independent Red-Team -> reconciliation and handoff. The first two roles may not silently validate each other; the Red-Team may not certify independence beyond the actual reviewer separation available. In manual ChatGPT operation, these are distinct role-separated passes, not persistent background agents, separate infrastructure, or human certification. Record that limitation every time.
+
+This protocol is research-only. No paid API spend, automatic trading, external publication, unauthorized data acquisition, or modification/integration of OKX CryptoScalp Pro is permitted by this clause. Each substantive task must leave an inspectable role-output record or explicitly state why a pass was NOT TESTED.
