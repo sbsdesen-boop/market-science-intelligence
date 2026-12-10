@@ -24,7 +24,7 @@ ROLE_INSTRUCTIONS = {
         "rights or empirical validity. Output a compact source-to-claim audit."
     ),
     "science": (
-        "You are the MSI Technical Science Agent. Using only the supplied source "
+        "You are the MSI Technical Science Agent. Using only the supplied "
         "knowledge packets and role contract, identify a small set of falsifiable, leakage-safe "
         "research hypotheses relevant to early crypto momentum detection. For each, "
         "separate historical-source analogy from crypto evidence; specify measurable "
