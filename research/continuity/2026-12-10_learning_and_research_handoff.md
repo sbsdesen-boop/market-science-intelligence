@@ -541,3 +541,14 @@ Updated source inventory blob SHA `7ec0239212e54217896f871c7db11c767803fb70`; up
 **Next archive priority:** resume the frozen manifest and inspect actual contents before selection. The latest handoff's high-relevance candidate list includes pg62318 (Cantillon, *Essai sur le commerce*), pg73648 (post-1929 market account), and pg40077 (Fetter, *The Principles of Economics*); verify their inventory status and prior review coverage before starting. Do not re-review already completed Selden/Gibson solely because older metadata notes mention them. Continue the complete denominator and preserve PDF/Markdown/RAR triage.
 
 No empirical market data, strategy, threshold, score, rights expansion, agent activation, doctrine acceptance or OKX CryptoScalp Pro change occurred.
+
+
+## 35. Richard Cantillon — full-text review 024 and Packet 014 (2026-12-10)
+
+Selected from the latest handoff's high-relevance unreviewed HTML candidates after verifying the actual source. Source: `pg62318-images.html`, Richard Cantillon, *Essai sur la nature du commerce en général*, written c.1730–34 / first published 1755; French text; Henry Higgs editor; 1892 Harvard reprint; Project Gutenberg #62318; blob SHA `debf648b079c5cd586ef2aa7b040bc9f3273c58a`. All 35 chapters (17 + 10 + 8) inspected.
+
+Review 024: `research/book_archives/FULLTEXT_REVIEW_024_CANTILLON_ESSAI_SUR_LE_COMMERCE.md`; commit `7ffb8ab83f4f71e2fd74639c3e8b6f850a556f8e`. Agent packet 014: `research/agents/AGENT_KNOWLEDGE_PACKET_014_CANTILLON_MARKET_MONEY_BANKING.md`; commit `ca129d662eaa89bbb4c974afb433d809bce90589`.
+
+Research contribution: market clearing and bargaining; entrepreneur uncertainty and residual risk; spatial price/transport frictions; cash circulation and payment timing; heterogeneous effects of money entering through different channels; interest-rate determinants; bills of exchange and settlement; bank credit, reserve practices and confidence/run risk; official coin ratios vs market metal prices. Historical mechanisms are not modern crypto facts. CAN-01–CAN-16 recorded; CAN-H1–CAN-H10 OPEN / NOT TESTED. Comparisons are conceptual, not independent corroboration.
+
+Inventory and manifest updated for pg62318 to metadata_checked / full_text_reviewed / first_pass_coded. No new data source approval, market-data access, agent activation, strategy, threshold, doctrine acceptance or OKX CryptoScalp Pro change.
