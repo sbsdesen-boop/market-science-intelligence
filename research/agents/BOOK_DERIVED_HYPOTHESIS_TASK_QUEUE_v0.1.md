@@ -379,3 +379,13 @@ Source: Richard Cantillon, written c. 1730–1734, first published 1755; French 
 Claim register CAN-01–CAN-16 covers production/intrinsic value vs market price, market clearing, entrepreneur uncertainty, spatial trade frictions, circulation velocity, heterogeneous money-entry effects, interest, bills/FX, bank liabilities/reserves/runs, specie valuation and competitive/regime drift. Hypotheses CAN-H1–CAN-H10 are OPEN / NOT TESTED. Cross-source comparisons made with Cotton, Duguid, Straker, Withers, Henderson and FPP3. This is historical theory, not crypto-market empirical evidence.
 
 Agent packet 014: `research/agents/AGENT_KNOWLEDGE_PACKET_014_CANTILLON_MARKET_MONEY_BANKING.md`; staged BK-001–BK-010 context only. No autonomous execution is claimed. No new data permissions, thresholds, scores, strategy or doctrine acceptance.
+
+
+## 26. Packet 015 — Henry Howard Harper, *After the Stock Market Crash of November, 1929* (2026-12-10)
+
+New full-text review: `research/book_archives/FULLTEXT_REVIEW_025_HARPER_AFTER_1929_CRASH.md`.
+Source: Henry Howard Harper, *After the Stock Market Crash of November, 1929: A Supplementary Chapter to The Psychology of Speculation* (privately printed 1930); Project Gutenberg #73648; archived object `research/book_archives/pg73648-images.html`; source blob SHA `e45db4f30646af3f6ee973005d646c2c2a6f4651`. Entire pamphlet, printed pages 3–25, inspected.
+
+Claim register HAR-01–HAR-15 covers crowd participation/new-era confidence, investment trusts, low yield vs financing costs, commissions, short-side hostility, execution/reporting delay, margin pyramiding, broker loans, forced liquidation, policy liquidity and post-crash anchoring. Harper is a contemporary participant and polemical commentator; anecdotes and causal attribution are not independently verified. Hypotheses HAR-H1–HAR-H8 OPEN / NOT TESTED.
+
+Agent packet 015: `research/agents/AGENT_KNOWLEDGE_PACKET_015_HARPER_1929_LEVERAGE_EXECUTION.md`; staged BK-001–BK-010 context only. No autonomous execution, market-data test, rights expansion, threshold, score, strategy or doctrine acceptance.
