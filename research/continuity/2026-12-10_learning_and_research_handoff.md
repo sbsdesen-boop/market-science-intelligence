@@ -191,3 +191,23 @@ Bu matris Q-020–Q-027'yi mevcut OHLCV feature seti, gerekli olabilecek trade/L
 **Ajan statüsü:** BK-003 matrix artefaktı asistan tarafından repo kaynaklarına dayalı hazırlandı; bu, ayrı bir ajan runtime'ının görevi yürüttüğü anlamına gelmez. BK-009 bağımsız review yapılmadı; NOT TESTED kalır. Mevcut runtime scheduled metadata runner ile supervised draft pilotu birbirinden ayrı tutulur. Gerçek uzman ajan yürütmesi/çıktısı iddia edilmez.
 
 **Sıradaki iş:** BK-002 kaynak/izin claim-to-source traceability; BK-005 latent mechanism/proxy overreach incelemesi; ardından gerçekten ayrı reviewer varsa BK-009 adversarial review. Kitap önceliği korunur; FPP3 Ch.5 ve geniş PDF/RAR envanter okuması devam eder. Ham veri edinimi, OHLCV testleri ve strateji/threshold üretimi bu aşamada başlatılmaz.
+
+
+## 16. 10 Aralık 2026 — BK-002 claim-to-source traceability ilk geçiş
+
+Yeni kayıt:
+`research/synthesis/BK002_CLAIM_TO_SOURCE_TRACEABILITY_REGISTER_v0.1.md`
+
+Commit: `2473e983f19708b8d31140b4a6efd33658977719`; readback blob SHA: `6a54f7ee530462f9ad691fca3934688ed19b8759`.
+
+Bu ilk geçişte Kahn, Selden, Straker, Gibson, Withers ve Henderson kaynak incelemeleri; FPP3 Ch.5; Binance Public Data README/Terms/issue #502; Kraken OHLCVT teknik belgesi ve Massive erişim notları kaynak kimliği, inceleme derinliği, claim-ID veya bölüm düzeyi locator ve hak sınırları bakımından eşleştirildi.
+
+**Önemli bulgu:** mevcut inceleme kayıtları tüm iddialar için özgün metindeki sayfa/paragraf konumunu vermiyor. Bu nedenle BK-002 çıktısı birincil metin sayfa denetimi değil; kaynak-inceleme izlenebilirliği ve kısmi bölüm/claim-ID eşlemesidir. Eksik sayfalar tahmin edilmedi. Withers ilk geçiş; Henderson temsilî pasajlarla kısmi inceleme; FPP3 hedefli bölüm incelemesidir.
+
+**Rights sonucu:** Binance Vision Terms ve Binance Spot API ayrı kaynak/endpoint kararlarıdır. Issue #502 maintainer açıklaması yalnızca belirtilen dar kişisel, non-production tarihsel araştırma/backtesting bağlamında yorumlanır; Kraken şema belgesi lisans değildir; Massive erişim hatası da hak kararı değildir. Mevcut STOP/HOLD kapıları değişmedi.
+
+**Durum:** BK-002 PARTIAL / OPEN; PASS değil. P0 işler: özgün HTML'de claim-ID başına heading/paragraf/printed-page locator, Withers source hash ve bibliyografik kayıt tamamlama, Binance README/Terms immutable revision ve issue comment permalink, Kraken exact article + terms URL/version. Kullanıcının diğer hesabındaki ayrı insan incelemesi bağımsız kanıt katmanı olarak ayrıca korunacak; bu dosya onun yerine geçmez.
+
+**Bu adımda yapılmayanlar:** veri edinimi, OHLCV veya mikro-yapı testi, hukuki görüş, sinyal/eşik/strateji üretimi, OKX botuna müdahale. BK-009 bağımsız incelemesi NOT TESTED kalır.
+
+**Sıradaki sıra:** BK-002 P0 sayfa/paragraf locator tamamlama; ardından BK-005 kavram sözlüğü ve proxy-overreach/yanlışlama matrisi. Kitap arşivi önceliği sürer.
