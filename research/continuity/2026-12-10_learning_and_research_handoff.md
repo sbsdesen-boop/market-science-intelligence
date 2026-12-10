@@ -565,3 +565,27 @@ Research value: near-contemporaneous account of 1929 speculative participation, 
 Inventory and manifest updated for pg73648 to metadata_checked / full_text_reviewed / first_pass_coded. Current counts: 429 source paths / 383 unique blobs; metadata_checked 22 / not_checked 407; full_text_reviewed 13 / partial_reviewed 2 / not_read 408 / not_applicable 6; first_pass_coded 19 / not_coded 408 / not_applicable 2.
 
 No market data acquisition or analysis, agent activation, strategy, threshold, score, doctrine acceptance or OKX CryptoScalp Pro change.
+
+
+## 10. Review 026 — Fetter targeted chapters (2026-12-10)
+
+**Source:** Frank A. Fetter (1904), *The Principles of Economics, with Applications to Practical Problems*, Project Gutenberg #40077; archive SHA `3cfc29ed8e974c3ee0e94e531d72123504302a37`.  
+**Scope:** Targeted inspection of chapters 4–5, 13–19, 28–31 and 33–37. This is not a full-book review. Chapter 32 and all other unselected chapters remain unreviewed.  
+**Review artifact:** `research/book_archives/FULLTEXT_REVIEW_026_FETTER_PRINCIPLES_OF_ECONOMICS_TARGETED.md`  
+**Knowledge packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_016_FETTER_DEMAND_CAPITAL_SPECULATION_CYCLES.md`
+
+Main methodological value: distinguish attention from executed demand; money from capital and market capitalization; gross from net return; large scale from monopoly; productive risk-taking from uninformed margin betting; and apparent prosperity from realized profitability. FET-H1–FET-H10 are all OPEN / NOT TESTED. No empirical market-data analysis was performed. Fetter's 1904 concepts are hypothesis generators, not validated crypto mechanisms.
+
+The source inventory now marks the object metadata_checked / partial_reviewed / first_pass_coded. This status is explicitly targeted, not full-book completion.
+
+## 11. Manual multi-role operating mode (no paid API)
+
+The OpenAI API-based GitHub Actions pilot remains a draft PR and is not required for continuing the research. Until a separately approved, cost-controlled runtime exists, research roles are executed manually within the ChatGPT workflow:
+1. Knowledge & Provenance: source identity, page locators, rights, claim IDs and status labels.
+2. Technical / Market Science: falsifiable operational definitions, controls, cutoff times and data requirements.
+3. Independent Red-Team: alternative explanations, leakage, survivorship, multiple testing, regime drift and unsupported claims.
+4. Orchestrator / Knowledge Manager: update task queue, source inventory, handoff and GitHub artifacts.
+
+These are role-separated review passes, not independent persistent server agents. A separate model role does not equal human certification. Do not claim continuous operation or automatic task completion. The manual workflow is sufficient to continue archive research without API spend.
+
+**Next source:** Review 027 should verify current inventory status before selecting the next unread unique object. Do not assume a filename or status from an older note. Continue the closed corpus only; do not request additional books/files. Keep OKX CryptoScalp Pro untouched.
