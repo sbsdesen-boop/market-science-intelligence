@@ -450,3 +450,10 @@ Manual A/B/C passes only; no persistent agent execution or paid API.
 - Triage only: title page, 1870 English edition / translated from 1863 Paris edition, rights header, preface and contents inspected. Parts I–IV cover protection, balance of trade, absolute prices, labor, post hoc reasoning, spoliation/law, capital and interest.
 - **Next task / Review 035:** perform Knowledge & Provenance and Technical Science as separate parallel manual passes; then Red-Team; then Orchestrator. Evaluate argument quality, historical context, economic fallacies, counterexamples and source/editorial bias. Do not assume the author's free-trade conclusions are correct merely because the text is in the archive.
 - Status: metadata_checked / not_read / not_coded; no substantive review yet. BAB-H1–H8 remain open. No market data or rights changes.
+
+
+## 25. Next source triage — Frederic Bastiat, Sophisms of the Protectionists
+- Source object: research/book_archives/pg20161-images.html; Gutenberg #20161; blob SHA 9909d71a25f691d740f2b824e9c92bad583ce80d; manifest size 602503 bytes.
+- Triage only: title page, 1870 English edition / translated from 1863 Paris edition, rights header, preface and contents inspected. Parts I–IV cover protection, balance of trade, absolute prices, labor, post hoc reasoning, spoliation/law, capital and interest.
+- Next task / Review 035: perform Knowledge & Provenance and Technical Science as separate parallel manual passes; then Red-Team; then Orchestrator. Evaluate argument quality, historical context, economic fallacies, counterexamples and source/editorial bias. Do not assume the free-trade conclusions are correct merely because the text is in the archive.
+- Status: metadata_checked / not_read / not_coded; no substantive review yet. BAB-H1–H8 remain open. No market data or rights changes.
