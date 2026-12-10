@@ -471,3 +471,11 @@ Manual A/B/C passes only; no persistent agent execution or paid API.
 - BK-006/007 point-in-time provenance and rights gates; no acquisition.
 - BK-008 positive/failed/control episodes only after gates; BK-009 adversarial bias review; BK-010 doctrine remains WAITING_FOR_EVIDENCE.
 Manual role passes only; no persistent agent execution.
+
+
+## 27. Next source triage — William Henry Pyle, The Science of Human Nature (1917)
+- Object: research/book_archives/pg18477-images.html; Gutenberg #18477; blob SHA a4d919f624320b401e04f436ae10a9c3e6fa3f7a; manifest size 473438 bytes.
+- Triage inspected title, author, copyright notice, author preface, teacher/student guidance and contents. Ten chapters cover introduction; development; mind/body; inherited tendencies; feeling/attention; habit; memory; thinking; individual differences; applied psychology.
+- Author explicitly frames this as an introductory practical manual for high-school/normal-school students and encourages observation and experiments to verify claims. Treat historical claims as dated; do not import as modern clinical/scientific consensus.
+- **Review 036 next:** separate manual A/B/C passes. Focus on habit, attention, memory, learning, decision/action, individual differences and the book's own observation/experiment guidance. Red-team dated concepts, weak operational definitions, educational context, self-report/observer bias and lack of modern replication. No direct market signal presumed.
+- Status: metadata_checked / not_read / not_coded; no substantive review yet. Rights header and 1917 notice require provenance note; no legal conclusion.
