@@ -96,3 +96,14 @@ Updated status distribution (429 source paths; 383 unique blobs; counts are path
 - first_pass_coded 17; not_coded 410; not_applicable 2.
 
 The denominator and duplicate map are unchanged. These status fields do not mean the remaining objects are all books or all in-scope. RAR contents remain uninspected; all unresolved objects retain explicit triage work. No market data was acquired or tested, no rights status changed for market-data sources, and no agents were activated.
+
+
+## 8. Incremental archive triage — Cantillon review 024 (2026-12-10)
+
+- `pg62318-images.html` (Richard Cantillon, *Essai sur la nature du commerce en général*; blob SHA `debf648b079c5cd586ef2aa7b040bc9f3273c58a`) received a full first-pass review of all 35 chapters across three parts.
+- Review artifact: `research/book_archives/FULLTEXT_REVIEW_024_CANTILLON_ESSAI_SUR_LE_COMMERCE.md`; claims CAN-01–CAN-16; hypotheses CAN-H1–CAN-H10 OPEN / NOT TESTED.
+- Agent packet 014 staged: `research/agents/AGENT_KNOWLEDGE_PACKET_014_CANTILLON_MARKET_MONEY_BANKING.md`; no agent runtime execution.
+- Source reading inventory and unique-object manifest updated for pg62318 to metadata_checked / full_text_reviewed / first_pass_coded. No source permission or data-rights status changed.
+- Current counts: 429 source paths / 383 unique blobs; metadata_checked 21 / not_checked 408; full_text_reviewed 12 / partial_reviewed 2 / not_read 409 / not_applicable 6; first_pass_coded 18 / not_coded 409 / not_applicable 2.
+
+Cantillon adds a strong historical bridge across market clearing, entrepreneur risk, monetary circulation, exchange, interest and bank-credit fragility. This is a hypothesis-generation source only. No OHLCV/trade/L2/derivatives/news/social data was acquired or tested; no agent activation, doctrine acceptance or OKX CryptoScalp Pro modification occurred.
