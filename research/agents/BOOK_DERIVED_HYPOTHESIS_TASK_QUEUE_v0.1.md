@@ -369,3 +369,13 @@ Inventory updates:
 - `SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`: corresponding unique-object dispositions updated. Readback blob SHA: `e4e067cd9be600dcbc9e1d728ef7f4ad415a39a8`.
 
 No agent runtime activation, market-data access, OKX CryptoScalp Pro changes or scalp integration.
+
+
+## 25. Packet 014 — Richard Cantillon, *Essai sur la nature du commerce en général* (2026-12-10)
+
+New full-text review: `research/book_archives/FULLTEXT_REVIEW_024_CANTILLON_ESSAI_SUR_LE_COMMERCE.md`.
+Source: Richard Cantillon, written c. 1730–1734, first published 1755; French text, Henry Higgs ed., Harvard University reprint (1892); Project Gutenberg #62318; archived object `research/book_archives/pg62318-images.html`; source blob SHA `debf648b079c5cd586ef2aa7b040bc9f3273c58a`. All 35 chapters across three parts inspected.
+
+Claim register CAN-01–CAN-16 covers production/intrinsic value vs market price, market clearing, entrepreneur uncertainty, spatial trade frictions, circulation velocity, heterogeneous money-entry effects, interest, bills/FX, bank liabilities/reserves/runs, specie valuation and competitive/regime drift. Hypotheses CAN-H1–CAN-H10 are OPEN / NOT TESTED. Cross-source comparisons made with Cotton, Duguid, Straker, Withers, Henderson and FPP3. This is historical theory, not crypto-market empirical evidence.
+
+Agent packet 014: `research/agents/AGENT_KNOWLEDGE_PACKET_014_CANTILLON_MARKET_MONEY_BANKING.md`; staged BK-001–BK-010 context only. No autonomous execution is claimed. No new data permissions, thresholds, scores, strategy or doctrine acceptance.
