@@ -211,3 +211,26 @@ Bu ilk geçişte Kahn, Selden, Straker, Gibson, Withers ve Henderson kaynak ince
 **Bu adımda yapılmayanlar:** veri edinimi, OHLCV veya mikro-yapı testi, hukuki görüş, sinyal/eşik/strateji üretimi, OKX botuna müdahale. BK-009 bağımsız incelemesi NOT TESTED kalır.
 
 **Sıradaki sıra:** BK-002 P0 sayfa/paragraf locator tamamlama; ardından BK-005 kavram sözlüğü ve proxy-overreach/yanlışlama matrisi. Kitap arşivi önceliği sürer.
+
+
+## 17. 10 Aralık 2026 — GitHub yeniden denetimi ve FPP3 Bölüm 6 incelemesi
+
+Bu oturumda çalışmaya başlamadan önce GitHub'ın `research/`, `continuity/`, `synthesis/`, `agents/`, `phase1/`, `doctrine/` ve `book_archives/` kayıtları kontrol edildi.
+
+**Tekrar yapılmaması gereken mevcut işler doğrulandı:**
+- `SELDEN_STRAKER_WITHERS_GIBSON_HENDERSON_DEEP_COMPARISON_v0.1.md` mevcut; beş kaynağın analiz düzeyleri, kavramsal gerilimleri, Q-020–Q-027 ve Packet 003 zaten kaydedilmiş.
+- `AGENT_KNOWLEDGE_PACKET_003_v0.1.md` mevcut; BK-002/003/004/005/006/008/009/010 görev bağlamını içeriyor.
+- `OPERATIONAL_CONCEPTS_LIFECYCLE_AND_MARGINAL_IMPACT_v0.1.md` mevcut; yaşam döngüsü, akış, fiyat etkisi proxy'leri ve cutoff sözlüğü tanımlanmış.
+- BK-003 gözlenebilirlik/hak matrisi ve BK-002 claim-to-source traceability ilk geçişi mevcut. BK-002 hâlâ PARTIAL/OPEN; BK-009 bağımsız doğrulaması NOT TESTED.
+Bu nedenle bu belgeler yeniden üretilmedi.
+
+**Yeni kaynak incelemesi:** `research/book_archives/FULLTEXT_REVIEW_011_HYNDMAN_ATHANASOPOULOS_2021_CH6_JUDGMENTAL_FORECASTS.md`
+- FPP3 Chapter 6 §§6.1–6.8, 2026-10-18 tarihinde güncellenmiş çevrimiçi metin üzerinden hedefli olarak incelendi.
+- Ana katkı: yargısal tahminin hafıza/ilgi/anchoring/iyimserlik/çıkar yanlılıkları; açık görev tanımı, sistematik checklist, gerekçeyi belgeleme, gerçekleşen sonuçla değerlendirme ve tahminci-kullanıcı ayrımı.
+- Delphi'de bağımsız ilk tahminlerin, anonimlik ve kontrollü geri bildirimin grup baskısını azaltma amacı; analoji tahmininde tek tarihsel örneğe bağlanmama; senaryo tahmininde olasılığı kalibre edilmemiş senaryoları olasılık gibi sunmama.
+- Selden'in pozisyon/ön kabul yanlılığı ve Gibson'ın geriye dönük evre/haber anlatılarıyla yöntemsel bağlantı kuruldu.
+- JUD-H1–H6 araştırma adayları eklendi; tümü OPEN/NOT TESTED. Hiçbir kripto verisi test edilmedi.
+
+**Commit ve doğrulama:** Review 011 commit `359634518e7db26bc42eb7afd1bb473db43f5cec`; GitHub readback başarılı, blob SHA `5da905372df95dcecaf3b17bf69dac1458568bdc`.
+
+**Sonraki iş:** FPP3 Chapter 7 — time-series regression models. Özellikle association vs causal explanation, predictor'ın karar anında kullanılabilirliği, seri bağımlılık altında regresyon varsayımları ve dışsal değişkenlerin basit zaman-serisi benchmark'larına ilave katkısı incelenecek. Model fitting veya kripto testine geçilmeyecek; önce kaynak incelemesi ve kavram karşılaştırması yapılacak.
