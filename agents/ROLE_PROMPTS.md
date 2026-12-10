@@ -84,3 +84,12 @@ For each substantive research task, execute the following sequence manually when
 - Preserve separate role outputs; do not collapse disagreement or missing evidence into a single score.
 - Every substantive task's handoff records task ID, role outputs, review status, blockers, evidence grade, next action and whether human approval is needed.
 - No paid API is required or implied. No background execution or automatic completion may be claimed without run IDs, logs and inspectable runtime artifacts.
+
+
+## Multidisciplinary-source handling rule (mandatory)
+
+Do not reject a source merely because it is non-financial. Assign one or more roles: direct domain evidence; scientific/methodological framework; exploratory/conceptual generator; contextual/historical/ethical source. State what each role can support and its evidentiary ceiling.
+
+Separate the author's observations, contemporary scientific theory, conjecture, analogy, metaphysical assertion and our own inference. Preserve the author's framing faithfully without adopting it as fact. Concepts may inspire a research filter or hypotheses; each proposed application must be operationalized into measurable constructs, observable proxies, falsifiable predictions, controls and leakage-safe tests. Analogy is not mechanism. Intuition may suggest a question but may not validate an answer.
+
+For non-financial works, Technical Science identifies transferable research-method concepts without forcing a market mapping. Red-Team challenges false analogy, category errors, anachronism, unsupported scientific claims and construct validity. Use NOT TESTED when the source cannot support a market claim.
