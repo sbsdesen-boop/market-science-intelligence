@@ -142,3 +142,15 @@ Bu ayrım kavramsal olarak korunur. Piyasaya olası karşılıkları dikkat/aram
 7. Durum: OPEN / HYPOTHESIS / NOT TESTED; test ve tekrarlanabilirlik olmadan doktrine kabul yok.
 
 **Doktrin yorumu:** 'Literal mekanizma olarak desteklenmedi' ifadesi 'araştırma kavramı olarak kullanılamaz' anlamına gelmez. Bir olasılık kanıtlanmadı diye reddedilmez; teorik olarak mümkün diye de doğru kabul edilmez.
+
+
+## Babson — composite state and cycle geometry candidate (Review 034)
+Source: Roger W. Babson, Fundamentals of Prosperity (1920), Review 034; Packet 018.
+
+Candidate concepts only:
+- Transparent aggregation of heterogeneous indicator families with explicit lineage, timestamps, revisions, scales and weights.
+- Preserve component divergence and lead/lag rather than hiding it inside one score.
+- Test cumulative signed deviation/area around a predeclared baseline and multi-scale cycle structure.
+- Treat Babson's action/reaction area balance and stock/bond turning-point alignment as historical claims requiring independent reconstruction and null/out-of-sample testing.
+
+Status: CANDIDATE / OPEN / NOT TESTED. No doctrine acceptance, crypto validation, score, threshold or signal. Moral/religious explanations are not translated into ungrounded market variables. See Review 034 and Agent Knowledge Packet 018.
