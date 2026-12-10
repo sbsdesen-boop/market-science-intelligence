@@ -552,3 +552,16 @@ Review 024: `research/book_archives/FULLTEXT_REVIEW_024_CANTILLON_ESSAI_SUR_LE_C
 Research contribution: market clearing and bargaining; entrepreneur uncertainty and residual risk; spatial price/transport frictions; cash circulation and payment timing; heterogeneous effects of money entering through different channels; interest-rate determinants; bills of exchange and settlement; bank credit, reserve practices and confidence/run risk; official coin ratios vs market metal prices. Historical mechanisms are not modern crypto facts. CAN-01–CAN-16 recorded; CAN-H1–CAN-H10 OPEN / NOT TESTED. Comparisons are conceptual, not independent corroboration.
 
 Inventory and manifest updated for pg62318 to metadata_checked / full_text_reviewed / first_pass_coded. No new data source approval, market-data access, agent activation, strategy, threshold, doctrine acceptance or OKX CryptoScalp Pro change.
+
+
+## 36. Henry Howard Harper — 1929 crash case review 025 and Packet 015 (2026-12-10)
+
+Selected from the frozen archive's high-relevance unreviewed candidates after verifying the actual file. Source: `pg73648-images.html`, Henry Howard Harper, *After the Stock Market Crash of November, 1929: A Supplementary Chapter to The Psychology of Speculation* (privately printed 1930), Project Gutenberg #73648; source blob SHA `e45db4f30646af3f6ee973005d646c2c2a6f4651`. Entire pamphlet, printed pages 3–25, inspected.
+
+Review 025: `research/book_archives/FULLTEXT_REVIEW_025_HARPER_AFTER_1929_CRASH.md`; commit `db0fe6082bdb2a0c5b220606c725684ec9c4c55c`. Packet 015: `research/agents/AGENT_KNOWLEDGE_PACKET_015_HARPER_1929_LEVERAGE_EXECUTION.md`; commit `eb5bb6b8120baaed864683759d3759e581a45ece`.
+
+Research value: near-contemporaneous account of 1929 speculative participation, "new era" confidence, investment trusts, low dividend yields vs borrowing costs, broker commissions, margin pyramiding, broker loans, short-side hostility, execution/reporting delays, forced liquidation and post-crash recovery narratives. It complements Selden/Gibson psychology and Cotton/Duguid market plumbing, but is anecdotal and polemical. HAR-01–HAR-15; HAR-H1–HAR-H8 OPEN / NOT TESTED.
+
+Inventory and manifest updated for pg73648 to metadata_checked / full_text_reviewed / first_pass_coded. Current counts: 429 source paths / 383 unique blobs; metadata_checked 22 / not_checked 407; full_text_reviewed 13 / partial_reviewed 2 / not_read 408 / not_applicable 6; first_pass_coded 19 / not_coded 408 / not_applicable 2.
+
+No market data acquisition or analysis, agent activation, strategy, threshold, score, doctrine acceptance or OKX CryptoScalp Pro change.
