@@ -114,3 +114,34 @@ Each source review must contain:
 - Explicit statement that no OHLCV analysis, signal/threshold optimization, trading action or OKX change occurred unless separately evidenced and authorized.
 
 Do not claim persistent/background agents or infrastructure-level independence for manual role passes. The normal order remains Role A and Role B as separate parallel passes, then Role C, then orchestration.
+
+## Research openness amendment — cross-disciplinary mechanisms and observable intent (2026-12-10)
+
+These rules refine overly restrictive wording in earlier source reviews. Do not dismiss a concept merely because its original domain differs from financial markets. Do not promote it to an established market mechanism merely because the analogy is attractive.
+
+### A. Cross-domain concepts are admissible research constructs
+- Frequency, resonance, oscillation, phase, synchronization, feedback, entropy, turbulence, phase transition and threshold effects may be used as conceptual and mathematical frameworks for market research.
+- Distinguish literal physical mechanism, mathematical/statistical structure shared across domains, and metaphor used only to generate questions. A market application need not claim that electrical physics literally causes a price move.
+- Frequency hypotheses may be operationalized using periodicity, spectral peaks, wavelets, autocorrelation, cycle stability, phase relationships or multi-scale oscillation in price, returns, volume, volatility, trade flow or order-book state.
+- A resonance-like hypothesis may ask whether response is amplified when external flow, attention, liquidity or feedback aligns with a characteristic timescale or endogenous rhythm. This is a candidate interaction/response model, not an assumed electrical mechanism.
+- Entropy is not one interchangeable quantity. Candidate definitions include Shannon entropy of discretized returns/flow/book states, spectral entropy, permutation entropy, sample entropy or other explicit estimators. State binning, window length, estimator bias, finite-sample behavior, stationarity and null/surrogate comparisons.
+- Preserve the possibility that these constructs may explain abrupt changes, acceleration, synchronization, instability or price response. Also preserve null results and alternatives such as sampling artifacts, venue effects, common market shocks and mechanical periodicity.
+- Never state that a frequency or resonance pattern is a signal until defined and tested. Equally, never reject it solely because the source originated in electrical engineering or another non-financial discipline.
+
+### B. Observable market morphology and probabilistic intent inference
+- Hawkins/Blackford-era claims about human appearance, posture or character are not validated physiognomy. However, the research question may be reframed around observable market morphology: candlestick structure, highs/lows, volume profile, spread, depth shape, order additions/cancellations, replenishment, executions and order-flow imbalance.
+- Observable market morphology may support probabilistic hypotheses about latent participant behavior: urgency/aggression, passive absorption, liquidity provision/withdrawal, accumulation/distribution-like behavior, inventory adjustment, quote retreat, momentum chasing or possible deceptive activity. These are market-behavior hypotheses, not claims about an identifiable person's psychology.
+- Candles alone are a lossy projection of market activity. Where available and permitted, compare OHLCV with trades, aggressor side, L2/L3 order-book events, cancellations, depth, spread and execution outcomes. Do not imply that L2 snapshots reveal hidden orders or identity.
+- Use language such as 'consistent with', 'raises the probability of' or 'candidate behavior' rather than asserting intent as fact. Multiple mechanisms can produce the same visible pattern.
+- For any intent inference, state observable signature, competing explanations, time resolution, venue/participant coverage, confidence calibration and falsification condition. Distinguish executed flow from displayed liquidity and cancelled orders.
+- Do not infer sensitive personal traits or identify private individuals. The target is aggregate market-participant behavior observable in market data.
+
+### C. Hawkins attention-to-action framework
+- Keep attention, interest, decision and action as distinct conceptual stages.
+- Potential market observables may include attention/search/social reach; sustained engagement; watchlist or quote activity where lawfully available; order submission/amendment; and executed trades. These are not interchangeable and platform attention is not equivalent to investor intent.
+- Treat each mapping as a candidate construct with coverage, lag, selection bias and measurement error. Do not assume a universal linear funnel or direct sales-to-investment equivalence.
+
+### D. Mandatory disposition language
+For interdisciplinary concepts, reports must state: (1) useful conceptual/mathematical possibility retained; (2) literal causal claim not established; (3) operationalization; (4) required data resolution; (5) alternatives/confounds; (6) falsification condition.
+
+The default is OPEN / HYPOTHESIS / NOT TESTED until evidence warrants another status. 'Unsupported as a literal mechanism' must not be shortened to 'unusable as a research concept.'
