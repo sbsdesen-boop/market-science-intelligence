@@ -94,3 +94,11 @@ Dosyanın indirilmesi, açılması veya başlığının görülmesi tam metin ok
 6. Doktrin maddelerini yalnızca kaynak, karşı kanıt, sınır ve yanlışlama testi ile kabul etmek.
 
 **Mevcut sonuç:** Canlı dosya envanteri 430 girdidir; 384 benzersiz Git blob SHA'sı vardır. Altı tarihsel kaynak ve FPP3 için üç hedefli bölüm incelemesi (007–009) kayıtlıdır; bunların kapsam ve derinlikleri ilgili inceleme dosyalarında ayrı ayrı etiketlenmiştir. Arşivin tamamı okunmuş değildir; tematik yönlendirme kesin sınıflandırma değildir. Doktrin tamamlanmış ilan edilmemiştir.
+
+
+## 9. Sonradan eklenen FPP3 incelemeleri — 2026-12-10 katalog senkronizasyonu
+
+- **011 — Rob J. Hyndman & George Athanasopoulos (2021), FPP3 Chapter 6, Judgmental Forecasts:** `FULLTEXT_REVIEW_011_HYNDMAN_ATHANASOPOULOS_2021_CH6_JUDGMENTAL_FORECASTS.md`. §§6.1–6.8 hedefli inceleme; yargısal tahmin sınırlamaları, Delphi, analoji, senaryo ve judgmental adjustment. Tam kitap incelemesi değildir.
+- **012 — Aynı eser, FPP3 Chapter 7, Time Series Regression Models:** `FULLTEXT_REVIEW_012_HYNDMAN_ATHANASOPOULOS_2021_CH7_TIME_SERIES_REGRESSION.md`. §§7.1–7.11 hedefli inceleme; regresyon, residual/spurious regression, predictor selection, ex-ante/ex-post, lagged predictors, causation/forecasting ayrımı ve multicollinearity. Tam kitap incelemesi değildir.
+
+**Katalog notu:** 011 ve 012, önceki 2026-12-09 canlı dosya sayımından sonra eklendi. 430 dosyalık sayım tarihsel snapshot olarak kalır; güncel canlı sayım olarak kullanılmamalıdır.
