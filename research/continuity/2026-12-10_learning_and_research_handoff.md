@@ -659,3 +659,25 @@ Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel s
 
 **Disposition:** KEEP — HISTORICAL / CONCEPTUAL / CRITICAL-METHODOLOGICAL SOURCE. Kaynak hem organizasyonel davranış kavramları hem de “bilim” iddiasıyla ölçüm geçerliliğinin karıştırılmaması için eleştirel örnek sağlar. Piyasa kanıtı değildir.
 
+
+
+## 15. 10 Aralık 2026 — Review 029: Nikola Tesla, *Experiments with Alternate Currents of High Potential and High Frequency* (1892)
+
+**Kaynak kimliği:** Project Gutenberg #13476; Nikola Tesla; New York, 1892; `research/book_archives/pg13476-images.html`; Git blob SHA `06215d8434e5395bad1b43e7b5e7e2b42a42bc41`; canonical manifest size 273,875 bytes. Kaynak metadata'sı ABD kamu malı bildirimi veriyor; ABD dışındaki hukuk için lisans uyarısı korunuyor. Arşivlenmiş HTML tam metni ve lisans bölümü incelendi; tarihsel fizik deneylerinin her biri modern literatürle bağımsız doğrulanmış değildir.
+
+**Zorunlu üç işlev sınıflandırması:**
+1. **Doğrudan alan kanıtı:** Elektrik ve fizik alanındaki tarihsel deney anlatımı var. Kripto, finans, fiyat, hacim, likidite veya borsa mekanizmasına doğrudan kanıt YOK.
+2. **Bilimsel yöntem ve kavramsal çerçeve:** Deney düzeneği, ölçüm sisteminin gözlemi bozabilmesi, farklı düzeneklerin benzer çıktı üretmesi, sınır koşulları ve belirsizliği açıkça ifade etme açısından tarihsel metodolojik katkı VAR. Modern kontrollü deney/istatistik yöntemi yerine geçmez.
+3. **Keşifsel fikir ve analojiler:** Gizli ölçüm etkileşimleri, veri hattı artefaktları, koşullara bağlı davranış ve benzer görünen sonuçların farklı mekanizmalardan doğması üzerine araştırma soruları üretebilir. Elektriksel frekans/rezonans/dalga kavramlarının piyasa sinyali olduğu iddiası desteklenmez; piyasa uygulaması NOT TESTED.
+
+**Role A — Knowledge & Provenance:** PASS WITH SCOPE LIMIT. Kimlik, yazar, yıl, arşiv yolu, hash ve hak uyarısı doğrulandı; tam HTML incelendi. Her tarihsel fizik iddiasının modern geçerliliği ayrıca doğrulanmadı.
+
+**Role B — Technical Science:** Metodolojik katkı bulundu: ölçüm düzeneğinin etkisi, apparatus confounding, sınır koşulları, mekanizma ayrımı ve belirsizlik disiplini. Gelecekteki soru örnekleri: OHLCV zaman damgası/birim/quote/sampling farklılıkları veri artefaktı yaratıyor mu; benzer görünen piyasa örüntülerinin altında farklı katılım/likidite mekanizmaları var mı? Bunlar hipotez adayıdır; test yapılmadı.
+
+**Role C — Red-Team:** Kaynak kimliği PASS; ABD hak beyanı ve yerel hukuk sınırı PASS WITH LIMITATION; kripto piyasası için doğrudan kanıt kullanımı FAIL; metodolojik tarihsel örnek olarak kullanımı PASS WITH SCOPE LIMIT; elektriksel kavramları piyasa sinyali olarak aktarma FAIL/UNSUPPORTED; ölçüm artefaktı ve koşul bağımlılığı soruları NOT TESTED. Denetim aynı ChatGPT iş akışındaki manuel rol ayrımıdır, bağımsız insan/altyapı sertifikası değildir.
+
+**Disposition:** KEEP — SCIENTIFIC / METHODOLOGICAL FRAMEWORK SOURCE; NOT DIRECT CRYPTO-MARKET EVIDENCE. Ayrıntılı kayıt: `research/book_archives/FULLTEXT_REVIEW_029_TESLA_ALTERNATE_CURRENTS_METHODOLOGY.md`.
+
+**Üç işlevin ajanlara yüklenmesi:** `agents/ROLE_PROMPTS.md` güncellendi. Her kaynak için üç işlevli değerlendirme tablosu, Role A/B/C ayrı raporları ve Orchestrator uzlaştırması zorunlu hale getirildi. Bağlamsal/tarihsel/etik bilgiler dördüncü ana kategori değildir; ilgili işlevlere destekleyici metadata olarak kaydedilir.
+
+**Araştırma dürüstlüğü:** OHLCV analizi, sinyal/eşik optimizasyonu, alım-satım veya OKX değişikliği yapılmadı. Ücretli API kullanılmadı. Sonraki adım: frozen unique manifest'teki sıradaki okunmamış nesneyi doğrula ve aynı üç işlev/üç rol protokolüyle incele.
