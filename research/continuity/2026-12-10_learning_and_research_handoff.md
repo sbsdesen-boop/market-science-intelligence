@@ -147,3 +147,19 @@ Ajan görev kuyruğu güncellendi:
 4. BK-009 adversarial eleştiri; gerçek bağımsız reviewer yoksa bağımsız PASS yok.
 5. BK-010 doktrin-readiness değerlendirmesi.
 6. FPP3 Ch.5 ve geniş kitap arşivi envanter/kimliklendirmesine devam.
+
+
+## 14. 10 Aralık 2026 — BK-004 operasyonel kavram taslağı
+
+Yeni taslak:
+`research/synthesis/OPERATIONAL_CONCEPTS_LIFECYCLE_AND_MARGINAL_IMPACT_v0.1.md`
+
+Taslak; decision cutoff, lookback ve forward assessment horizon ayrımını; aday yaşam döngüsü kavramlarını; trade volume, trade count, aggressor flow, signed notional, OFI, displayed/executable depth, replenishment ve price-impact proxy ayrımlarını tanımladı. Ayrıca geçmişe bakma, survivorship, venue/quote mismatch, ortak piyasa sürücüsü, proxy substitution ve multiple-testing risklerini kayda aldı.
+
+Bu belge **operasyonel kavram taslağıdır**. Henüz kabul edilmiş etiket sözleşmesi değildir. Aktivasyon/decay/absorption için eşik, bileşik skor, feature ağırlığı veya işlem kuralı belirlenmedi. Yaşam döngüsü sırası zorunlu kabul edilmedi. Q-020–Q-027 OPEN / NOT TESTED kalır.
+
+Ajan kuyruğuna BK-004 taslak çıktısı kaydedildi; BK-004 DESIGN_ONLY statüsünde. Gerçek bağımsız ajan yürütmesi yoktur. Bu oturumda ampirik veri veya veri edinimi kullanılmadı.
+
+**Bir sonraki teknik adım:** BK-003 gözlenebilirlik ve veri hakları matrisi; sonra BK-002/BK-005 kavram-kaynak izlenebilirlik denetimi ve BK-009 adversarial review. Ardından FPP3 Ch.5 ve kitap arşivi envanterine dönülecek.
+
+**Otomasyon notu:** Günlük araştırma rutini oluşturma girişimi, mevcut hesapta üç aktif zamanlanmış görev sınırına takıldı. Hiçbir mevcut otomasyon değiştirilmedi. Bu nedenle kalıcı günlük zamanlama kurulmadı; çalışma bu sohbet içinde yürütüldü.
