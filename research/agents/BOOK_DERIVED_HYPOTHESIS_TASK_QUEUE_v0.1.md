@@ -179,3 +179,15 @@ New staged context packet: research/agents/AGENT_KNOWLEDGE_PACKET_004_FPP3_CH5-8
 Incremental assignments: BK-001 owns dependency/cutoff/baseline sequencing; BK-002 exact source locators and scope; BK-003 target-series/units/positivity/frequency suitability; BK-004 past-only feature/lifecycle mapping; BK-005 mechanism vs predictive association and confounders; BK-006 event-time and ex-ante availability; BK-007 point-in-time social data and revision bias; BK-008 positive/failed/non-event/matched-control cases; BK-009 adversarial leakage/baseline/selection/regime/reviewer audit; BK-010 readiness synthesis.
 
 EVAL-H1–H6 and ETS-H1–H6 are OPEN / NOT TESTED. SES, Holt, damped Holt, Holt-Winters and ETS are candidate comparison families, not accepted models. No data acquisition, empirical run, model fit or forecast is authorized by this context packet. The packet is staged context only; no autonomous role execution is claimed. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
+
+
+## 13. Target-series and Chapter 8 suitability map — 2026-12-10
+
+New conceptual map: `research/synthesis/CH8_TARGET_SERIES_AND_SMOOTHING_SUITABILITY_MAP_v0.1.md`.
+New staged agent context: `research/agents/AGENT_KNOWLEDGE_PACKET_005_TARGET_SERIES_AND_MODEL_SUITABILITY_v0.1.md`.
+
+The map separates four jobs: state description/detection; forecasting a measurable series; event probability/timing; and causal/mechanism explanation. It maps price/log-price, signed return, absolute return/realized volatility, venue/quote-specific volume, normalized activity, count/flow, liquidity proxies, binary event labels and cross-sectional breadth to candidate smoothing-method suitability and limitations.
+
+The candidate baseline ladder is design-only. SES, Holt, damped Holt, Holt-Winters and ETS remain unselected candidates. Signed returns must not be paired with multiplicative-error ETS; seasonality must not be assumed; AICc does not replace chronological outer evaluation. The note retains TSM-H1–H7 as OPEN / NOT TESTED.
+
+Incremental role assignments are in Packet 005. No empirical work, data acquisition, model fit, forecast, event study, backtest, threshold optimization or OKX change occurred. Packet 005 is staged GitHub context, not proof of autonomous agent execution. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
