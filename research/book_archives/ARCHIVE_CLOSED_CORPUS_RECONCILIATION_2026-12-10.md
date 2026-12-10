@@ -80,3 +80,19 @@ The two RAR objects were fetched from GitHub in base64 form and their repository
 - `images2.rar`: 24,150,018 bytes by inventory; SHA `023653f4cda413e7eb82e3811497f24c163aaee8`; base64 payload 32,736,692 characters; prefix indicates a RAR archive signature. Contents not extracted or inspected.
 
 No `unrar`, `7z`, `bsdtar` or `rar` executable is available in the current container. Therefore both RARs remain `CONTAINER_CONTENTS_NOT_INSPECTED`; do not infer their file lists or count their contents as reviewed. A compatible extraction environment or a documented user-provided extraction is needed, but no new archive additions are requested.
+
+
+## 7. Incremental archive triage — 2026-12-10
+
+After the initial 429-path / 383-unique-blob reconciliation:
+- `pg1179-images.html` (Xenophon, *On Revenues*; SHA `6a4380beec56e3805e100e86c0d7dca97ed537ff`) received a full six-section first-pass review 023 and is now metadata_checked / full_text_reviewed / first_pass_coded.
+- `pg11262-images.html` (Samuel Vaknin, *Cyclopedia of Economics*; SHA `77f28fbae1a4d905ce62b0535fb2d9711c95787b`) is metadata_checked but not substantively reviewed. Its header explicitly identifies it as copyrighted (C) 2007 and posted with permission/additional terms; disposition is RIGHTS_RESTRICTED_PENDING_REVIEW.
+- Reading inventory readback blob SHA: `7ec0239212e54217896f871c7db11c767803fb70`.
+- Unique-object manifest readback blob SHA: `e4e067cd9be600dcbc9e1d728ef7f4ad415a39a8`.
+
+Updated status distribution (429 source paths; 383 unique blobs; counts are path-row status fields):
+- metadata_checked 20; not_checked 409.
+- full_text_reviewed 11; partial_reviewed 2; not_read 410; not_applicable 6.
+- first_pass_coded 17; not_coded 410; not_applicable 2.
+
+The denominator and duplicate map are unchanged. These status fields do not mean the remaining objects are all books or all in-scope. RAR contents remain uninspected; all unresolved objects retain explicit triage work. No market data was acquired or tested, no rights status changed for market-data sources, and no agents were activated.
