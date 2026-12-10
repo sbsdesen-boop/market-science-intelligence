@@ -250,3 +250,19 @@ RICE-01–15 capture publicity, selective success reporting, prestige/technical 
 RICE-H1–H8 are OPEN / NOT TESTED. The staged packet assigns work to BK-001–BK-010, including source locator/corroboration, observability/rights, lifecycle decomposition, cross-source critique, event timestamps, social measurement design, positive/negative/control cases, adversarial review and evidence-graded synthesis. Packet existence is not autonomous agent execution. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
 
 No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 rights matrix remains binding and unchanged.
+
+
+## 18. Mandatory repeatable protocol for every archive source
+
+This is a standing workflow requirement, not a one-book exception. No book is marked complete on summary alone. For every source, the orchestrator must:
+1. Read the current handoff, this queue, BK-002 traceability register, BK-003 rights/observability matrix, source inventory and all directly relevant prior reviews before starting.
+2. Record bibliographic identity, edition, archive path, immutable source blob SHA, source/edition rights caveat and actual review scope.
+3. Extract a source-faithful claim register with stable IDs; separate author assertion, review-record statement, MR interpretation and independently corroborated fact.
+4. Compare each relevant claim with prior books, technical literature, existing project case records and available historical/market data. State explicitly whether comparison is conceptual, source-corroborated or data-backed; if the data are absent or unsuitable, mark NOT AVAILABLE / NOT TESTED rather than infer.
+5. Record convergence, contradiction, scope mismatch, time-scale mismatch, alternative mechanisms, source bias and falsification conditions. Preserve unresolved conflicts; do not force a single narrative.
+6. Map claims to observable, proxy-only and latent variables; identify minimum data, UTC cutoff, source lineage, quality gates and source-specific rights. No data acquisition is authorized by a book review or agent packet.
+7. Create role-specific staged tasks for BK-001–BK-010 using the shared task schema. Assign only the relevant material; no autonomous execution is claimed without actual run evidence and output artifacts.
+8. Update the source inventory, agent queue and handoff; create a synthesis/packet only when the new source adds substantive information.
+9. Read back every GitHub write and verify exact markers, content and SHA. Do not mark a source or task complete if any required layer is missing.
+
+Minimum evidence labels: SOURCE-ASSERTED; REVIEW-RECORDED; INDEPENDENTLY-CORROBORATED; PROJECT-DATA-SUPPORTED; HYPOTHESIS; NOT-TESTED; INSUFFICIENT-DATA; CONTRADICTED. Conceptual overlap is never empirical confirmation. The user's archive-first gate remains in force; no test phase is advanced merely because a hypothesis has been written.
