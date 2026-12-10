@@ -317,3 +317,25 @@ ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model f
 **Hypotheses:** VOL-H1–H8 OPEN / NOT TESTED. No crypto data were acquired or tested; no ARCH-LM, residual diagnostic, fit, forecast, model comparison, event study, backtest or threshold optimization was performed. No new source or endpoint permission was created; existing rights ledger remains binding and unchanged. No OKX changes. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
 
 **Next:** compare candidate volatility targets/models with event-probability, count/flow and market-state target families; then integrate source observability, rights and cutoff dependencies into the doctrine candidate map. Do not begin empirical work before the user's archive-first doctrine gate and existing rights/data-quality gates are satisfied.
+
+
+## 23. KYD ve Terazi ön çalışmaları — karşılaştırmalı doktrin denetimi (2026-12-10)
+
+**GitHub ön kontrolü:** Handoff, BK-002 claim/source register, BK-003 observability/rights matrix, task queue, Selden/Gibson/Henderson incelemeleri, beş kaynak karşılaştırması, lifecycle/marginal-impact taslağı ve arşiv envanteri yeniden okundu. Kullanıcının ekli Terazi metni doğrudan incelendi; KYD metni bu konuşmadaki kullanıcı içeriğinden alındı.
+
+**Yeni dosya:** research/synthesis/KYD_TERAZI_COMPARATIVE_DOCTRINE_AUDIT_v0.1.md (commit c8a96daecbfc5b95aec73e6aa6b5bebb7d19bd68; readback blob d27c0512d8365013e3248ce30922b96251438a3e).
+
+**Sonuç:** KYD ve Terazi ayrı tutuldu. KYD daha çok fiyat-türevi direnç/aşırılık proxy'leri ve sayısal karar hipotezleri; Terazi ise evren, rejim, pozisyon/ağırlık, beklenti, risk ve karşı tez kapıları sunuyor. Henüz birleştirilmedi.
+
+**Kritik denetim notları:**
+- SMA ortalama katılımcı maliyeti değildir; RSI/MACD doğrudan kalabalık psikolojisi ölçmez.
+- Yüksek hacim/düşük ilerleme tek başına absorpsiyon değildir; OHLCV ile doğrulanamaz. Trade/L2 ayrı katman ve mevcut hak matrisinde onaysızdır.
+- Funding/OI/liquidation/on-chain göstergeleri spot OHLCV değildir; mevcut hak kararları değişmedi.
+- Terazi'nin altı kapısı ve dört aday hâli araştırma dili olarak korunur; evrensel sıra veya işlem kuralı değildir.
+- KYD eşikleri, R/T ağırlıkları, L2 duvar indirimi, pozisyon yüzdeleri ve Terazi hipotez eşikleri doğrulanmamıştır.
+- KYD kod dosyası bu oturumdaki GitHub aramasında bulunamadı. Terazi'nin 74 kitap/7.5m sözcük arşiv beyanı manifest/SHA ile henüz eşleştirilmedi. Kaynak locator işi BK-002'de açık.
+- KTD-H1–H4 ve TER-H1–H4 OPEN / NOT TESTED. Sentetik test gerçek piyasa performansı göstermez.
+
+**Doktrin-readiness:** NOT READY FOR IMPLEMENTATION. Öncelik sırası: KYD kodunun statik denetimi; Terazi arşiv manifest/SHA eşleştirmesi; exact source locator'lar; nötr feature/target sözlüğü; daha sonra mevcut izinli OHLCV evreninde önceden tanımlı test planı.
+
+**Yapılmayanlar:** Gerçek veri indirme/analiz, model/strateji backtest'i, eşik optimizasyonu, yeni veri izni, OKX değişikliği veya canlı emir çalıştırma yok.
