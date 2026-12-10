@@ -645,3 +645,17 @@ Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel s
 **Bilim süzgeci:** Sezgi/analojiler soru üretebilir ama cevabı doğrulayamaz. Her kavram tanım, ölçülebilir proxy, yanlışlanabilir öngörü, kontrol grubu, alternatif açıklama, önceden belirlenmiş zaman penceresi ve sızıntısız dış örneklem testi gerektirir. Veri uyuşmazlıkları önce timestamp, enstrüman, quote, birim, sampling ve veri kalitesiyle açıklanır; veri hatası varsayımsal bir mekanizmayla kapatılmaz.
 
 **Devam:** Disiplinler arası kaynaklar için source-to-hypothesis bilimsel süzgecini geliştir; frozen corpus içindeki sıradaki okunmamış unique nesneyi aynı üçlü protokolle incele. Yeni kaynak ekleme yok. Ücretli API yok; OKX CryptoScalp Pro'ya dokunma.
+
+
+## 14. 10 Aralık 2026 — Review 028: Blackford & Newcomb, *Analyzing Character* (1922)
+
+**Kaynak:** Project Gutenberg #12649; Katherine M. H. Blackford ve Arthur Newcomb; 1922; `pg12649-images.html`; SHA `1edd103e05ce6a25d5526cc11c3346e7701e53eb`. ABD kamu malı bildirimi var; yerel hukuk caveat'i korunur. Hedefli bölüm incelemesidir, tam satır-satır inceleme değildir.
+
+**Role A — Knowledge & Provenance:** PASS WITH SCOPE LIMIT. Kimlik, yazarlar, yıl, kaynak kimliği, hash ve hak bildirimi doğrulandı. Giriş ve meslek uyumu, çalışan seçimi, ikna, bilimsel temel/sınırlamalar ve bilimin öğrenilmesi bölümlerinden hedefli kısımlar incelendi.
+
+**Role B — Technical Science:** Tarihsel/kavramsal katkı: kişi–iş–çevre uyumu; kötü seçim/atama/yönetim maliyetleri; dikkat→ilgi/arzu→karar/eylem→hizmet biçiminde ikna aşamaları; olgu toplama/doğrulama/sınıflandırma/teori revizyonu; insan özelliklerini ölçmede sınırlar. Bunlar modern doğrulanmış kanun değil, araştırma sorusu üreticileridir. Fiziksel görünüşten karakter çıkarımı yazarların iddiasıdır; modern doğrulama olmadan bilimsel gerçek kabul edilmez. Kripto piyasasına uygulama NOT TESTED.
+
+**Role C — Independent Red-Team:** kaynak rol sınıflaması PASS; kişi–iş–çevre çerçevesi soru üreticisi olarak PASS WITH LIMITATION; görünüş/fizyonomi üzerinden dürüstlük veya yetenek çıkarımı kabul edilmiş bilimsel sonuç olarak FAIL; ikna aşamalarının piyasa davranışına aktarımı NOT TESTED. Manuel aynı oturum rol ayrımıdır, bağımsız insan denetimi değildir.
+
+**Disposition:** KEEP — HISTORICAL / CONCEPTUAL / CRITICAL-METHODOLOGICAL SOURCE. Kaynak hem organizasyonel davranış kavramları hem de “bilim” iddiasıyla ölçüm geçerliliğinin karıştırılmaması için eleştirel örnek sağlar. Piyasa kanıtı değildir.
+
