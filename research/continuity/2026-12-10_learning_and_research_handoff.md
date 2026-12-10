@@ -802,3 +802,14 @@ Triage inspected the actual title page, rights header, preface and contents. The
 Inventory/manifest updated to metadata_checked / not_read / not_coded. This is only triage; no substantive source review or A/B/C outputs yet.
 
 Next: Review 035 with the mandatory separate manual A/B passes, then C, then orchestration. No paid API, data acquisition, market test, doctrine acceptance or OKX change.
+
+
+## 38. Next source selected by actual-content triage — Frederic Bastiat
+
+Object: research/book_archives/pg20161-images.html; Project Gutenberg #20161; blob SHA 9909d71a25f691d740f2b824e9c92bad583ce80d; manifest size 602503 bytes.
+
+Triage inspected the actual title page, rights header, preface and contents. The source is Sophisms of the Protectionists, by Frédéric Bastiat; English edition published by the American Free Trade League in New York in 1870, translated from the Paris edition of 1863. Contents include protection, balance of trade, absolute prices, wages, theory/practice, post hoc reasoning, spoliation/law, capital and interest. The preface identifies the publishing league advocacy context; preserve that standpoint and do not assume its conclusions.
+
+Inventory/manifest updated to metadata_checked / not_read / not_coded. This is only triage; no substantive source review or A/B/C outputs yet.
+
+Next: Review 035 with mandatory separate manual A/B passes, then C, then orchestration. No paid API, data acquisition, market test, doctrine acceptance or OKX change.
