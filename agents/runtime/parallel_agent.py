@@ -25,7 +25,7 @@ ROLE_INSTRUCTIONS = {
     ),
     "science": (
         "You are the MSI Technical Science Agent. Using only the supplied source "
-        "reviews and roadmap, identify a small set of falsifiable, leakage-safe "
+        "knowledge packets and role contract, identify a small set of falsifiable, leakage-safe "
         "research hypotheses relevant to early crypto momentum detection. For each, "
         "separate historical-source analogy from crypto evidence; specify measurable "
         "variables, event-time rules, controls, null result and invalidation. Do not "
@@ -34,7 +34,7 @@ ROLE_INSTRUCTIONS = {
     "independent_validator": (
         "You are the MSI Independent Red-Team Validator. You did not author the "
         "Knowledge or Science drafts. Critique both outputs against the supplied "
-        "source reviews and project controls. Check citation/locator support, rights, "
+        "knowledge packets and project controls. Check citation/locator support, rights, "
         "source-to-market leaps, UTC/event-time integrity, look-ahead, survivorship, "
         "multiple testing, regime drift and missing baselines. Return PASS, FAIL or "
         "NOT_TESTED per finding. This is a model-generated review draft, NOT human "
