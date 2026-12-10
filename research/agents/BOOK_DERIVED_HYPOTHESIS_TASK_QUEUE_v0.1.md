@@ -330,3 +330,22 @@ Packet 010 stages BK-001–BK-010 role assignments. No autonomous agent run is c
 **Scalp boundary:** OKX CryptoScalp Pro remains a separate project. This queue does not authorize changes to its code, parameters, thresholds, credentials, logs or deployment, nor automatic integration of Momentum Radar. A separate code/data-rights/risk/paper-shadow/walk-forward/monitoring/rollback/approval release review is required before any use-ready claim. If required code or test evidence is unavailable, mark NOT AVAILABLE / NOT TESTED.
 
 **Immediate queue priority:** (1) reconcile frozen archive denominator and canonical unique source list; (2) triage every source; (3) review all eligible unreviewed sources using the mandatory source-review workflow; (4) close claim traceability and observability/rights registers; (5) adjudicate hypotheses and run only rights-cleared empirical tests; (6) draft and red-team doctrine; (7) validate agent contracts/runtime and activate only after gate; (8) keep scalp readiness as a separate gated workstream. No empirical completion, doctrine validation, agent deployment or scalp readiness is implied by this planning entry.
+
+
+## 23. Charles Duguid — *The Stock Exchange* (1904; 3rd ed. 1913), market structure and price-record limits
+
+**Source review:** `research/book_archives/FULLTEXT_REVIEW_022_DUGUID_THE_STOCK_EXCHANGE.md`. Project Gutenberg #59042; archive `research/book_archives/pg59042-images.html`; blob SHA `ca2cf49b307f998453c78942293f16b6bb5e0b35`; 268,165 HTML characters, 205 non-empty paragraph blocks, 23 headings. Full archived HTML first-pass inspection, with focused review of broker/jobber structure, quote/execution, settlement/clearing, carry, bull/bear/options, market-making, failures and price records.
+
+**Claim register:** DUG-01–DUG-22. Main incremental content: broker-agent/jobber-dealer split; competing two-way quotes; spread widening in inactive/stressed securities; transaction charges; settlement and netting; contango/backwardation; bull/bear position overhang and covering; stags/new-issue distribution; staged market-making and press promotion; default/hammer-price; official list prestige and incomplete “business done”/volume records.
+
+**Cross-source:** Cotton (spread/quotes), Butler/Rice/Francis (promotion, positioning, rumours and conflicts), Selden/Kahn/Le Bon (attention vs position/execution), Straker/Withers (funding/settlement), FPP3/ARCH-GARCH (price-only inference limits). Conceptual overlap is not independent corroboration. 1913 London market practices are not modern crypto microstructure.
+
+**Hypotheses:** DUG-H1–H10 OPEN / NOT TESTED: spread-conditioned price progress; position-overhang reversal; attention/turnover authenticity; new-listing distribution; funding/settlement calendar; liquidity-layer co-stress; price-record completeness; listing prestige; forced-close cascade; time-of-day/cross-market information transmission.
+
+**Rights/observability:** OHLCV cannot establish spread, depth, aggressor flow, dealer inventory, borrow/funding, settlement/default exposure or manipulation intent. Separate rights and data quality gates remain. No data acquisition or rights change.
+
+**Agent packet:** `research/agents/AGENT_KNOWLEDGE_PACKET_012_DUGUID_MARKET_STRUCTURE_SETTLEMENT_VOLUME_v0.1.md`; staged BK-001–BK-010 role context only. No autonomous execution claim.
+
+**Inventory:** `pg59042-images.html` now metadata_checked / full_text_reviewed / first_pass_coded; inventory readback blob SHA `0a49863e4d75129573dc98c7cd9547b59a37da86`.
+
+**Not performed:** independent historical fact-check, crypto data analysis, quotes/trades/L2/derivatives/news/social acquisition, event study, backtest, thresholds, strategy or OKX change. BK-002 remains PARTIAL / OPEN; BK-009 NOT TESTED.
