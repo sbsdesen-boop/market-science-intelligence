@@ -813,3 +813,20 @@ Triage inspected the actual title page, rights header, preface and contents. The
 Inventory/manifest updated to metadata_checked / not_read / not_coded. This is only triage; no substantive source review or A/B/C outputs yet.
 
 Next: Review 035 with mandatory separate manual A/B passes, then C, then orchestration. No paid API, data acquisition, market test, doctrine acceptance or OKX change.
+
+
+## 39. Review 035 — Frédéric Bastiat, Sophisms of the Protectionists (1870 edition) and Packet 019
+
+Source: Project Gutenberg #20161; author Frédéric Bastiat; translator Horace White; New York, American Free Trade League, 1870; translated from Paris edition of 1863. Archive path research/book_archives/pg20161-images.html; blob SHA 9909d71a25f691d740f2b824e9c92bad583ce80d; manifest size 602503 bytes. HTML fetched and targeted content reviewed; fetched character count is not byte-equivalent and is not used as an integrity discrepancy.
+
+Scope: title/rights header, both prefaces, contents, all headings and targeted sections on effort/result, balance of trade, absolute prices, wages, post hoc reasoning, national independence, negative railroad, spoliation/law and capital/interest. Not line-by-line. 1870 preface explicitly says the American Free Trade League published the work to persuade U.S. opinion against protectionism; this advocacy context is material provenance. Historical statistics/claims not independently verified.
+
+Three functions: (1) direct domain evidence—historical arguments about protection, trade, prices, wages, law, capital and interest; (2) method—effort/result, nominal-vs-real, gross-vs-net, causality discipline, incentive incidence and dependency concentration; (3) exploratory—execution efficiency, executable liquidity capacity, event confounders, venue friction and counterparty concentration. All crypto applications OPEN / NOT TESTED.
+
+Manual roles: A PASS WITH SCOPE LIMIT; B CONCEPTUAL CONTRIBUTION FOUND / MARKET APPLICATION NOT TESTED; C MANUAL ADVERSARIAL PASS WITH LIMITATIONS. Same ChatGPT workflow, not independent human reviewers or autonomous agents. Packet 019 is staged context only.
+
+Artifacts: research/book_archives/FULLTEXT_REVIEW_035_BASTIAT_SOPHISMS_OF_THE_PROTECTIONISTS_1870.md; research/agents/AGENT_KNOWLEDGE_PACKET_019_BASTIAT_EFFORT_FRICTION_CAUSALITY.md; inventory and unique-object manifest updated; task queue section 26 added.
+
+No OHLCV/trade/order-book/derivatives/flow/macro/news/social analysis, data acquisition, model, event study, backtest, score, threshold, strategy, paid API, trade or OKX modification. No doctrine acceptance.
+
+Next: manual BK-001–BK-010 passes in order as the queue is reached; then continue frozen-corpus triage. Preserve source limitations and distinguish manual role simulation from actual independent agents.
