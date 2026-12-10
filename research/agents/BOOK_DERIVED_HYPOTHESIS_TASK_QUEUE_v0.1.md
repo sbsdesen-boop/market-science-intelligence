@@ -479,3 +479,11 @@ Manual role passes only; no persistent agent execution.
 - Author explicitly frames this as an introductory practical manual for high-school/normal-school students and encourages observation and experiments to verify claims. Treat historical claims as dated; do not import as modern clinical/scientific consensus.
 - **Review 036 next:** separate manual A/B/C passes. Focus on habit, attention, memory, learning, decision/action, individual differences and the book's own observation/experiment guidance. Red-team dated concepts, weak operational definitions, educational context, self-report/observer bias and lack of modern replication. No direct market signal presumed.
 - Status: metadata_checked / not_read / not_coded; no substantive review yet. Rights header and 1917 notice require provenance note; no legal conclusion.
+
+
+## 28. Project-wide operating protocol — mandatory for all subsequent work
+- Follow the six-step manual A/B/C → orchestrator → packet/task queue → GitHub read-back sequence in `research/agents/RESEARCH_OPERATING_PROTOCOL_MANUAL_AGENTS_AND_MARKET_READINESS.md`.
+- Every investigation must also advance empirical-readiness preparation: source/venue/asset observability and rights, UTC/time provenance, raw OHLCV quality, measurable feature definitions, pre/post windows, BTC/regime and matched controls, failed/near-miss controls, nulls/falsifiers, fees/slippage and leakage safeguards.
+- Record preparation progress and blockers without pretending it is market validation. Preserve distinction between >=20% UTC daily close event-study inclusion and lower-threshold exploratory movement detection.
+- Keep OKX CryptoScalp Pro strictly separate; no code/parameter/log changes or integration.
+- Manual sequential role execution only; no claim of autonomous background agents.
