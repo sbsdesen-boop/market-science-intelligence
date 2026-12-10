@@ -497,3 +497,12 @@ Live recursive GitHub tree and source reading inventory were compared. New audit
 **Archive inventory updated:** `research/book_archives/ARCHIVE_INVENTORY_2026-12-09.md`, section 11; commit `b6c1463fec17fe079ccb9a9f5ed067a3c90e20ff`; readback blob SHA `f0f2e957810b9b4db1d5e8832c8c68cad517759d`.
 
 **Next active work:** create canonical unique-object/duplicate manifest and complete type/scope/integrity triage. Review every eligible unique source; relevance sets order, not exclusion. Do not ask user for additional archive material. Rights matrix unchanged; no market data accessed; no agent runtime activated; no doctrine accepted; no scalp code touched.
+
+
+## 32. Canonical unique-object manifest and RAR triage (2026-12-10)
+
+Created `research/book_archives/SOURCE_UNIQUE_OBJECT_MANIFEST_2026-12-10.csv`: 383 unique-content rows, preserving all 429 source paths as aliases; each row carries SHA, size, extension, existing review labels and explicit PENDING_TRIAGE / HASH_GROUPED_NOT_CONTENT_VALIDATED states. Commit `6e55928f0db33d5ab3d59fbb99b6b569915cdbf7`; readback blob SHA `8eaab0c8f9e8bc95a3235b97b55e2fae4695a9ec`; 186,813 characters.
+
+RAR triage: `images1.rar` (20,169,001 bytes; SHA `71512f96884b4b204d44d14084d8fc867ddacb49`) and `images2.rar` (24,150,018 bytes; SHA `023653f4cda413e7eb82e3811497f24c163aaee8`) were retrieved as base64 from GitHub and their RAR signatures/encoded lengths checked. They were not extracted; current container has no `unrar`, `7z`, `bsdtar` or `rar` executable. Status remains CONTAINER_CONTENTS_NOT_INSPECTED. Do not infer contents or count them as reviewed. No further archive additions are requested; extraction is an environment/tooling blocker to resolve if the contents are in scope.
+
+**Next:** continue unique-object triage from the canonical manifest, beginning with already available metadata/audit artifacts and then source files in relevance order, while preserving a complete denominator. No empirical data access, agent runtime activation, doctrine acceptance or scalp modification.
