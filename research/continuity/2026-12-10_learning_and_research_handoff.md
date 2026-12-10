@@ -841,3 +841,12 @@ Actual title/preface/teacher/student guidance and contents inspected. Title: The
 Inventory/manifest set metadata_checked / not_read / not_coded. This is triage only, not Review 036. Treat its historical psychology as dated and not current clinical/scientific consensus. Rights notice recorded; no legal conclusion.
 
 Next: Review 036 with separate manual A/B/C passes. No market data, strategy, paid API or OKX changes.
+
+
+## 41. Project-wide protocol confirmation — manual agents and continuous empirical readiness
+
+User explicitly confirmed the six-step manual protocol for every source: A provenance/rights; B scientific concepts/measurement; C counterarguments/failure/false-positive audit; orchestrator reconciliation; knowledge packet and task handoff; GitHub writes plus read-back verification. Saved as research/agents/RESEARCH_OPERATING_PROTOCOL_MANUAL_AGENTS_AND_MARKET_READINESS.md and appended to task queue section 28.
+
+Standing instruction: in every investigation, concurrently prepare the eventual market-data research through observability and rights matrices, UTC and point-in-time provenance, raw OHLCV quality controls, operational feature definitions, pre/post windows, BTC/regime and matched controls, positive/failed/near-miss cases, nulls/falsifiers, cost and leakage safeguards. Record actual progress and blockers; do not present preparation as empirical validation. Keep the >=20% UTC daily close event-study criterion distinct from lower-threshold exploratory movement detection. OKX CryptoScalp Pro remains untouched and separate.
+
+All role passes are manual and sequential in this ChatGPT workflow unless actual independent execution evidence exists. No persistent background agent execution is implied.
