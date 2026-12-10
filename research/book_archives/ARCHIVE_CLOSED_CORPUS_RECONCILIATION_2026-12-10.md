@@ -1,0 +1,71 @@
+# Archive-Closed Corpus Reconciliation — 2026-12-10
+
+**Status:** Stage A initial reconciliation; not yet a final source-content audit  
+**Repository tree:** `main`, recursive tree SHA `014c9a01c4f666aced066a5cd5761805a47a0b8a`  
+**Canonical reading inventory:** `research/book_archives/SOURCE_READING_INVENTORY_2026-12-09.csv`  
+**Inventory blob SHA at audit:** `adfcedfc1faf4db1e1bbdadcbcb0bf289aaaf1b2`
+
+## 1. Reconciled counts
+
+| Measure | Count | Interpretation |
+|---|---:|---|
+| All live files under `research/book_archives/` | 446 | Includes source objects plus derived review documents and the inventory itself |
+| Source objects represented in reading inventory | 429 | Canonical path rows; this is the current frozen source-file denominator before scope triage |
+| Derived full-text review documents absent from source inventory | 16 | Review artifacts, not additional source books |
+| Inventory CSV absent from its own rows | 1 | Expected self-exclusion |
+| Inventory paths missing from live tree | 0 | All 429 inventory paths resolve in the repository tree |
+| Live archive paths not represented in source inventory | 17 | Exactly 16 derived reviews + the inventory CSV |
+| Unique Git blob SHAs among 429 source rows | 383 | Content-identity count, not necessarily 383 unique books |
+| Duplicate SHA groups | 42 | Alias/duplicate path groups |
+| Extra path aliases beyond unique blobs | 46 | 429 paths minus 383 unique blobs |
+
+### Source-object file types (429 inventory rows)
+
+- PDF: 322
+- HTML: 95
+- RAR: 2
+- Markdown auxiliary/source objects: 10
+
+The 16 additional Markdown files are review artifacts. The single additional CSV is the inventory file itself. This reconciles the older 430-entry snapshot convention (which counted the inventory CSV) with the current 429 source rows; do not describe 430 as the number of unique books.
+
+## 2. Current reading-status distribution
+
+| Status field | Status | Rows |
+|---|---|---:|
+| metadata_status | not_checked | 411 |
+| metadata_status | metadata_checked | 18 |
+| full_text_status | not_read | 411 |
+| full_text_status | full_text_reviewed | 10 |
+| full_text_status | partial_reviewed | 2 |
+| full_text_status | not_applicable | 6 |
+| claim_coding_status | not_coded | 411 |
+| claim_coding_status | first_pass_coded | 16 |
+| claim_coding_status | not_applicable | 2 |
+
+These are inventory labels, not a final judgment of relevance or review quality. A row marked not_applicable still requires an explicit object-type/scope disposition. The 18 metadata-checked rows are not automatically all complete or empirically verified.
+
+## 3. Reconciliation result and caveats
+
+- The live tree and source inventory reconcile at path level: no inventory row points to a missing live path.
+- The 17 live paths not in the source inventory are all expected derived review files or the inventory CSV itself.
+- 429 source paths collapse to 383 unique content blobs. Review each unique content object once, while preserving every path alias and its relation to the canonical object.
+- 42 duplicate groups represent 46 additional paths beyond the unique-content count. The duplicate map must be retained; do not delete or silently discard aliases.
+- A Git blob SHA establishes content identity within this repository history, not bibliographic identity, edition identity, source rights, or “book” status.
+- The 383 unique blobs are not yet a count of books. The corpus includes papers, chapters, reference materials, books, datasets/notes and archives; source-type and scope classification is still provisional.
+- The two RAR archives require explicit archive-integrity and contents triage. No assumption that their contents are already inventoried.
+- Markdown rows require inspection to distinguish source notes/material from auxiliary documents.
+- PDF/HTML metadata and full text remain unread for most rows. Filename patterns are not enough to classify or exclude a source.
+- This is an initial path/hash/status reconciliation, not proof that all 429 rows are valid, readable, in scope, or books.
+
+## 4. Next Stage A actions
+
+1. Produce a canonical unique-content manifest with every source path, SHA, duplicate group, size, extension and provisional type.
+2. Triage each unique object: bibliographic source/book, scientific paper, chapter extract, dataset, notes, archive/container, auxiliary, duplicate alias, corrupt/empty, inaccessible or out-of-scope.
+3. Inspect the 2 RAR containers and record tool availability, integrity, file listing, and any extraction failure without inventing contents.
+4. Reconcile the 18 existing metadata/review statuses against the actual review artifacts and source SHAs.
+5. Select a bounded but complete reading order across all eligible unique sources; direct MR relevance affects order, not whether a source disappears from the denominator.
+6. Update the inventory only after each object's disposition and review evidence are inspectable.
+
+## 5. Research integrity
+
+No source has been newly downloaded. No market data was acquired or tested. No rights status changed. This reconciliation does not close BK-002, change BK-003, establish independent validation, activate agents, validate the doctrine, or certify the scalp system.
