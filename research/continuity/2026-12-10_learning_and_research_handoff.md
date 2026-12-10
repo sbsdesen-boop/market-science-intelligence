@@ -770,3 +770,22 @@ Review 032 sonrasında unique manifestte sıradaki okunmamış HTML nesnesi `res
 İçindekiler on bölüm: management genel çerçevesi, individuality, functionalization, measurement, analysis and synthesis, standardization, records and programmes, teaching, incentives ve welfare. Bu kaynak; ölçüm, iş akışı, kayıt, süreç ritmi, öğretim, teşvik ve insan-iş sistemi etkileşimi açısından disiplinler arası bilimsel çerçeveye güçlü adaydır. Ancak modern bilimsel geçerlilik ve kriptoya aktarım peşinen kabul edilmeyecek.
 
 **Durum:** Yalnızca metadata, başlık sayfası, hak bildirimi ve bölüm başlıkları triage edildi. Tam içerik incelemesi, A/B/C raporları ve inventory güncellemesi henüz yapılmadı. Sıradaki görev: seçilmiş bölümleri kaynaktan incele; ölçüm/analiz/standardizasyon/kayıt/öğretim/teşvik kavramlarını üç işlev ve üç rol protokolüyle değerlendir; piyasa morfolojisi, order-book veri kalitesi ve davranış hipotezlerine aktarılabilecek noktaları yalnızca aday olarak kaydet.
+
+
+## 37. Review 034 — Roger W. Babson, Fundamentals of Prosperity (1920) and Packet 018
+
+Source: Project Gutenberg #21502; Roger Ward Babson; copyright 1920; path research/book_archives/pg21502-images.html; blob SHA 6e537e0f143174de8e37864e46c0983080b84d25. Manifest size 105352 bytes; fetched content 104834 bytes. The 518-byte discrepancy remains open.
+
+Scope: complete HTML fetched; title/copyright/license, contents, all eleven chapter headings, foreword, selected passages from Chapters I–IV and VI–IX, and Chapter IX composite-chart discussion inspected. Targeted first-pass, not line-by-line audit or independent verification.
+
+Three-function classification: (1) direct historical context—Babson composite of U.S. business conditions and named inputs; (2) method—heterogeneous aggregation, component/scale revisions, trend reference and time-intensity area; (3) exploratory—market-state vector, component lead/lag, signed cumulative area, cycles, turning points and institutional reliability. Modern applications remain OPEN / NOT TESTED.
+
+Challenge: area-balance and stock/bond turning-point alignment are source assertions; formula, weights, series, uncertainty and out-of-sample performance are not established. Spiritual/moral panic explanation is not accepted as causal evidence. Similarity with Gibson/FPP3/Gilbreth is not independent corroboration.
+
+Artifacts: research/book_archives/FULLTEXT_REVIEW_034_BABSON_FUNDAMENTALS_OF_PROSPERITY_1920.md; research/agents/AGENT_KNOWLEDGE_PACKET_018_BABSON_COMPOSITE_STATE_CYCLES.md; inventory and unique-object manifest updated; task queue section 24 added with BK-001–BK-010 assignments.
+
+Role outcomes: Knowledge & Provenance PASS WITH SCOPE LIMIT; Technical Science CONCEPTUAL CONTRIBUTION FOUND / MARKET APPLICATION NOT TESTED; Red-Team MANUAL ADVERSARIAL PASS WITH LIMITATIONS. Same ChatGPT workflow, not separate human/infrastructure independence. Packet 018 is staged context, not proof agents ran.
+
+No OHLCV/trade/L2/derivatives/news/social analysis, data acquisition, model, event study, backtest, score, threshold, strategy, rights expansion, paid API, trade or OKX CryptoScalp Pro modification.
+
+Next: continue frozen-corpus triage from canonical unique-object manifest; inspect actual contents and rights before selecting the next source. PDF/RAR/Markdown objects remain in denominator. Resolve byte discrepancies through provenance, not by changing hashes or overwriting source objects.
