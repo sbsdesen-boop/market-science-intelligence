@@ -627,3 +627,21 @@ Kullanıcı kararı: **MSI Paralel Ajan Pilotu v1'in üç rolü her anlamlı Mom
 
 
 Mandatory three-role workflow reaffirmed: For each next substantive source/task, Knowledge & Provenance and Technical Science run as separate parallel manual passes; Independent Red-Team begins only after both are complete. Preserve separate outputs and limitations. No paid API or persistent-agent claims.
+
+
+## 13. 10 Aralık 2026 — Bragdon ve disiplinler arası bilim süzgeci
+
+Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel süzgeç/kuramsal çerçeve için kavramsal ve yöntemsel katkı sağlayabilir. Bir kaynak yalnızca doğrudan piyasa anlatmadığı için kapsam dışına atılmayacak.
+
+**Kaynak rolleri:** (1) doğrudan alan kanıtı, (2) bilimsel/yöntemsel çerçeve, (3) keşifsel/kavramsal fikir üreticisi, (4) bağlamsal/tarihsel/etik kaynak. Bir eser birden çok rolde tutulabilir; her rolün kanıt sınırı ayrıca yazılır.
+
+**Review 027 düzeltmesi:** Claude Fayette Bragdon, *Four-Dimensional Vistas* OUT_OF_SCOPE değildir. KEEP — CONCEPTUAL / METHODOLOGICAL SOURCE olarak sınıflandırılır. Bilim, matematik, sezgi, algı ve uzay kavramlarının zihinsel temsili üzerine tartışmalar bilimsel süzgeç için yöntemsel soru üretmeye elverişlidir. Psişik, mistik ve spekülatif fizik iddiaları doğrulanmış bilimsel bulgu sayılmaz. Eser kripto piyasasına doğrudan kanıt değildir.
+
+**Manuel üç rol:**
+- Knowledge & Provenance: PASS WITH SCOPE LIMIT — kimlik/hash/ABD kamu malı bildirimi doğrulandı; hedefli bölümler incelendi, tam bölüm-bölüm inceleme iddiası yok.
+- Technical Science: kavramsal katkı bulundu; piyasa uygulaması NOT TESTED. Temsil/model sınırlılığı, gözlem-yorum ayrımı, çelişkileri araştırma sorusuna çevirme, matematiksel soyutlama ve sezgiyi yalnızca hipotez üretiminde kullanma ilkeleri çıkarıldı.
+- Independent Red-Team: kaynak rol sınıflaması PASS; dördüncü boyutun piyasa mekanizması olduğu iddiası FAIL/unsupported; zaman ölçeği ve çoklu temsil aday soruları NOT TESTED. Manuel aynı oturum rol ayrımı; insan/altyapı bağımsızlığı değildir.
+
+**Bilim süzgeci:** Sezgi/analojiler soru üretebilir ama cevabı doğrulayamaz. Her kavram tanım, ölçülebilir proxy, yanlışlanabilir öngörü, kontrol grubu, alternatif açıklama, önceden belirlenmiş zaman penceresi ve sızıntısız dış örneklem testi gerektirir. Veri uyuşmazlıkları önce timestamp, enstrüman, quote, birim, sampling ve veri kalitesiyle açıklanır; veri hatası varsayımsal bir mekanizmayla kapatılmaz.
+
+**Devam:** Disiplinler arası kaynaklar için source-to-hypothesis bilimsel süzgecini geliştir; frozen corpus içindeki sıradaki okunmamış unique nesneyi aynı üçlü protokolle incele. Yeni kaynak ekleme yok. Ücretli API yok; OKX CryptoScalp Pro'ya dokunma.
