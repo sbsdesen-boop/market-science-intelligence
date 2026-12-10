@@ -117,3 +117,33 @@ Açık soru sicili Q-001–Q-019'a genişletildi. Yeni Q-013–Q-019: hareket ü
 Ajan rolleri BK-002–BK-010'a bu soruların kaynak denetimi, kavramsal mekanizma, veri gözlenebilirliği, haber/sosyal ayrımı, mevcut vaka arşivi ve adversarial incelemesi için kademeli görevler eklendi. Bu GitHub görev kayıtları ajanların arka planda çalıştırıldığı veya çıktı ürettiği anlamına gelmez.
 
 **Sıradaki iş:** Selden–Straker–Withers kavramlarını daha derin karşılaştırmak; ardından Gibson–Henderson'ın spekülatif evre, marjinal koşul, döngü ve piyasa grubu ayrışması fikirlerini bu haritaya bağlamak. Yeni bilgi paketi ancak bu karşılaştırma somutlaştığında hazırlanacak. Testler arşiv ve doktrin olgunlaşana kadar öne çekilmeyecek.
+
+
+## 13. 10 Aralık 2026 — beş kaynak derin karşılaştırması ve Packet 003
+
+Bu oturumda Selden (1912), Straker (1904/1920), Withers (1916), Gibson (1907) ve Henderson (1922) inceleme kayıtları yeniden açılarak karşılaştırıldı. Kapsam farkları korunmuştur: Selden ve Straker kayıtları tüm bölüm metinlerinin incelendiğini bildirir; Gibson tam HTML ilk-geçiş kodlamasıdır; Withers ilk geçiş; Henderson yapılandırılmış kısmi/ilk geçiştir. Bu, beş eserin aynı derinlikte yeniden okunması değildir.
+
+Yeni derin dosya:
+`research/synthesis/SELDEN_STRAKER_WITHERS_GIBSON_HENDERSON_DEEP_COMPARISON_v0.1.md`
+
+Yeni ajan bilgi paketi:
+`research/agents/AGENT_KNOWLEDGE_PACKET_003_v0.1.md`
+
+Ajan görev kuyruğu güncellendi:
+`research/agents/BOOK_DERIVED_HYPOTHESIS_TASK_QUEUE_v0.1.md`
+
+**Karşılaştırmanın ana sonucu:** Beş yazar aynı olguyu farklı kelimelerle tekrarlamıyor. Selden beklenti/pozisyon/katılımcı psikolojisi; Straker fonlama ve likidite ağı; Withers aracılık, envanter ve talep kalitesi; Gibson rejim, çoklu zaman ölçeği ve piyasa genişliği; Henderson marjinal koşul ve ortalama/aggregate ölçülerin sınırını ele alıyor. Bu katmanlar birlikte incelenebilir ama birbirinin ölçüsü yerine kullanılamaz.
+
+**Yeni açık sorular:** Q-020–Q-027; marjinal fiyat etkisi, absorpsiyon/venue artefaktı, aracılık bağımlılığı, fonlama-likidite etkileşimi, piyasa breadth'i, evre etiketlerinin tekrarlanabilirliği, haber-kırılganlık etkileşimi ve rejime bağlı marjinal ilişkiler. Hepsi OPEN / NOT TESTED.
+
+**Ajan çalışma durumu:** BK-002/003/004/005/006/008/009/010 için dar kapsamlı görevler ve Packet 003 bağlamı GitHub'a işlendi. Bu görevler DESIGN_ONLY/NOT_STARTED statüsündedir. Bu oturumda kalıcı ajan runtime'ı başlatılmadı; arka plan ajanlarının çalıştığına dair kanıt yok. Görev dosyası ve bilgi paketi gerçek ajan yürütmesi değildir. Aynı modelin farklı rol taslakları bağımsız doğrulama sayılmaz.
+
+**Bu oturumda yapılmayanlar:** Ham OHLCV, trade, L2 veya türev verisi analizi; ampirik test; eşik/puan/strateji üretimi; veri edinimi. Kitap/arşiv önceliği korunuyor.
+
+**Sıradaki iş sırası:**
+1. BK-002/BK-005 kaynak ve kavram denetimi için Packet 003'ü kullan.
+2. BK-003 veri gözlenebilirliği/hak matrisini hazırlasın; veri toplamasın.
+3. BK-004 evre ve proxy operasyonel tanımlarını hazırlasın; eşik optimize etmesin.
+4. BK-009 adversarial eleştiri; gerçek bağımsız reviewer yoksa bağımsız PASS yok.
+5. BK-010 doktrin-readiness değerlendirmesi.
+6. FPP3 Ch.5 ve geniş kitap arşivi envanter/kimliklendirmesine devam.
