@@ -706,3 +706,19 @@ Kullanıcı yönlendirmesi: Finans dışı eserler, ileride kurulacak bilimsel s
 ## 17. Sonraki kaynak seçimi — triage only
 
 Unique manifestte Review 030 sonrasında sıradaki uygun okunmamış HTML nesnesi olarak `research/book_archives/pg15161-images.html` seçildi. Metadata başlığı James D. McCabe Jr., *Great Fortunes, and How They Were Made* (1871); Project Gutenberg #15161; Git blob SHA `8370df3ab15ba49fb1470f030f1958395f6f8d1a`; 1,294,821 bytes. İçindekiler tüccarlar, kapitalistler, mucitler, yayıncılar, editörler, hukukçular, sanatçılar, din adamları, yazarlar ve aktörler üzerine biyografik profiller içeriyor. Metadata/başlık/içindekiler triage edildi; içerik incelemesi ve üç rol raporu henüz yapılmadı. Sıradaki görev bu eserin seçilmiş biyografik iddialarını, anlatı/örneklem yanlılığını ve tarihsel bağlamını üç işlev ve üç rol üzerinden incelemektir. Hak beyanı incelemede teyit edilecek; metadata tek başına tam hak değerlendirmesi değildir.
+
+## 18. 10 Aralık 2026 — disiplinler arası kavram açıklığı ve piyasa morfolojisi düzeltmesi
+
+Kullanıcı düzeltmesi: Review 029 ve 030'daki ihtiyatlı ifadeler, elektriksel frekans/rezonans veya insan görünüşü analojilerinin piyasa araştırmasında kavramsal olarak kullanılmasını gereğinden fazla daraltmıştır. Bu bölüm önceki yorumları açıkça netleştirir.
+
+**Yeni bağlayıcı yorum:**
+- Elektriksel frekans/rezonansın piyasada aynı literal fiziksel mekanizmayla çalıştığı kanıtlanmış değildir. Ancak frekans, periyodiklik, faz, senkronizasyon, rezonans-benzeri büyütülmüş tepki, geri besleme ve entropi kavramları matematiksel/sistemsel araştırma çerçeveleri olarak AÇIK tutulur.
+- Fiyat/getiri/hacim/volatilite/trade flow/order-book state üzerinde spectral peaks, wavelets, ACF, phase alignment, entropy estimators ve multi-scale structure araştırılabilir. Rezonans olası hizalanma ve büyütülmüş tepki hipotezi olarak operasyonelleştirilebilir; fiziksel eşdeğerlik iddiası kurulmaz.
+- Entropi tek bir ölçü değildir. Shannon, spectral, permutation, sample entropy vb. için tanım, girdi, pencere, örneklem, estimator davranışı, null/surrogate ve alternatif açıklamalar kaydedilir.
+- Hawkins/Blackford'daki fizyonomi iddiaları kabul edilmiş bilim değildir. Fakat piyasa grafiğinin ve emir defterinin gözlenebilir morfolojisi üzerinden latent davranış/niyet hipotezleri kurulabilir. Mum yapısı, hacim, spread, depth shape, order additions/cancellations, replenishment, aggressor flow ve gerçekleşen işlemler; agresiflik, absorpsiyon, likidite çekilmesi/sağlanması, birikim/dağıtım benzeri davranışlar veya yanıltıcı emir olasılıkları için aday imzalardır. Bunlar kesin niyet/kimlik kanıtı değildir; aynı görünümün alternatif nedenleri vardır.
+- Hawkins'in dikkat→ilgi→karar→eylem ayrımı korunur. Piyasada dikkat/arama/sosyal erişim, devamlı etkileşim, emir gönderme/değiştirme ve gerçekleşen işlem ayrı proxy aileleridir; birbirine eşitlenmez.
+- 'Desteklenmeyen literal mekanizma' ifadesi 'kavramsal araştırma olarak kullanılamaz' biçiminde yorumlanamaz.
+
+**Uygulama:** agents/ROLE_PROMPTS.md ve research/doctrine/DOCTRINE_NOTEBOOK_v0.1.md içine bu kurallar eklendi. Önceki Review 029/030 ifadeleri bu ekle birlikte okunacaktır; kaynak metinlerin tarihsel içeriği değiştirilmemiştir.
+
+**Sıradaki iş:** Review 031 için pg15161-images.html (James D. McCabe Jr., Great Fortunes, and How They Were Made, 1871) seçimi korunur. Bu kaynağı üç işlev ve üç rol üzerinden incele; biyografik başarı anlatısındaki seçilim/sağkalım yanlılığını, gözlenebilir davranış ile yazarın karakter atfını ve piyasa dışı kavramların olası aktarımını ayrı değerlendir. Ardından yeni kavramları önceki kaynaklarla sentezle. Ham OHLCV/L2 testi, eşik optimizasyonu, ücretli API veya OKX değişikliği yapma.
