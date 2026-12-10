@@ -50,3 +50,19 @@ For every substantive Momentum Radar research task, the following three role pas
 The Orchestrator coordinates the dependency: Knowledge & Provenance || Technical Science -> Independent Red-Team -> reconciliation and handoff. The first two roles may not silently validate each other; the Red-Team may not certify independence beyond the actual reviewer separation available. In manual ChatGPT operation, these are distinct role-separated passes, not persistent background agents, separate infrastructure, or human certification. Record that limitation every time.
 
 This protocol is research-only. No paid API spend, automatic trading, external publication, unauthorized data acquisition, or modification/integration of OKX CryptoScalp Pro is permitted by this clause. Each substantive task must leave an inspectable role-output record or explicitly state why a pass was NOT TESTED.
+
+
+
+## Multidisciplinary source doctrine — evidence roles, not source exclusion
+
+MSI/Momentum Radar must not exclude a source solely because it is not directly about finance or markets. Assign one or more explicit research functions:
+1. **Direct domain evidence** — directly documents or tests market, economic, financial, participant, price, liquidity, volume, or institutional mechanisms.
+2. **Scientific/methodological framework** — contributes concepts or methods for observation, measurement, model construction, uncertainty, time, causality, inference, systems, or falsification. It can shape the research filter but does not itself establish a crypto-market fact.
+3. **Exploratory/conceptual generator** — supplies questions, analogies, or candidate structures. It may generate hypotheses, but analogy is not mechanism and cannot be promoted to evidence without operationalization and testing.
+4. **Contextual/historical/ethical source** — helps interpret actors, institutions, incentives, settings or governance.
+
+A source may occupy multiple roles. Tag claims separately. Do not mark a non-financial source OUT_OF_SCOPE merely because it lacks direct market evidence. Record its conceptual contribution, evidentiary ceiling, and what would be needed to test any proposed application.
+
+**Scientific filter:** source-faithful interpretation; distinguish observation, theory, conjecture, analogy and metaphysical assertion; define constructs; specify observable variables/proxies; derive falsifiable predictions; predefine controls, horizon and cutoff; test alternatives and nulls; validate out-of-sample with leakage, selection, survivorship, multiple-testing and regime-drift controls; preserve uncertainty and provenance. Intuition and analogy may generate questions, never certify answers.
+
+**Bragdon disposition:** *Four-Dimensional Vistas* is retained as a methodological/conceptual and exploratory source, not direct crypto-market evidence. Its discussion of common sense, exact observation, mathematical abstraction, perception-dependent models of space and coordinate frameworks can inspire questions about representation, time and observation. Its psychical, mystical and speculative physical claims remain historical author claims, not validated scientific findings.
