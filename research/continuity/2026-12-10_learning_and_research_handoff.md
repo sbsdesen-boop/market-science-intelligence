@@ -382,3 +382,27 @@ ARIMA-H1–H7 are OPEN / NOT TESTED. No crypto data, stationarity tests, model f
 **Bilimsel statü:** Kitap kaynak temelli hipotezler sağlar; modern kripto doğrulaması değildir. OHLCV, trade, L2, türev, haber veya sosyal veri analizi yapılmadı. Yeni veri edinim/saklama hakkı yoktur; rights matrix değişmedi. OKX'e dokunulmadı.
 
 **Sıradaki kaynak:** George Graham Rice, *My Adventures With Your Money* (pg44274) — promosyon, publicity, insider claims, mining finance ve kamu spekülasyonu anlatılarının Le Bon, Butler, Selden ve Kahn ile karşılaştırmalı incelenmesi.
+
+
+## 17. George Graham Rice — publicity, promotion, financing and market fragility (2026-12-10)
+
+New full-text first-pass review: research/book_archives/FULLTEXT_REVIEW_018_RICE_MY_ADVENTURES_WITH_YOUR_MONEY.md.
+New staged agent packet: research/agents/AGENT_KNOWLEDGE_PACKET_008_RICE_PROMOTION_PUBLICITY_FINANCING_v0.1.md.
+
+Source: George Graham Rice, My Adventures With Your Money (1913), Project Gutenberg #44274; archived object research/book_archives/pg44274-images.html; source blob SHA 525bd0dbc1418c3af8a53286dea3138f0fd0031f. Foreword and Chapters I–XII were inspected in a full-text first pass. The author is a participant/promoter/publicist with clear self-interest; autobiographical claims, numerical totals, accusations and quoted conversations remain unverified until independently corroborated.
+
+RICE-01–15 capture publicity, selective success reporting, prestige/technical language, mining promotion, press narratives, short/borrowed stock, credit/margin, sponsor support, conflicts of interest and the author's normative conclusion about productive capital formation.
+
+**Cross-source comparison:**
+- Le Bon: prestige/repetition/contagion overlap; psychological crowd and deliberate promotional campaign are different mechanisms.
+- Kahn/Selden: public opinion/attention versus effective position; publicity is not executed demand.
+- Butler: float, short interest, margin and stop conditions; distinguish issued supply, float, borrow, collateral and turnover.
+- Straker/Withers: credit, collateral, intermediation and inventory; displayed liquidity is not financing liquidity.
+- Gibson/Henderson: boom/bust, breadth and marginal conditions; retrospective episodes do not prove cycles or causal order.
+- FPP3/ARCH-GARCH: evaluation and conditional variance do not identify intent or positive direction.
+
+**Data comparison boundary:** no direct data-backed overlap or contradiction was established. The current repository handoff does not identify a verified reusable raw OHLCV cohort artifact; isolated PORTAL/ACE candle checks do not test publicity/financing mechanisms. No independent historical fact-check, crypto dataset analysis or empirical test was performed.
+
+RICE-H1–H8 are OPEN / NOT TESTED. The staged packet assigns work to BK-001–BK-010, including source locator/corroboration, observability/rights, lifecycle decomposition, cross-source critique, event timestamps, social measurement design, positive/negative/control cases, adversarial review and evidence-graded synthesis. Packet existence is not autonomous agent execution. BK-009 remains NOT TESTED absent a genuinely separate reviewer.
+
+No new data rights, thresholds, scores, strategy or OKX changes. The BK-003 rights matrix remains binding and unchanged.
