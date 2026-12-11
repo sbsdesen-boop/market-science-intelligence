@@ -39,7 +39,7 @@ Binance USDⓈ-M quote-volume and trade counts for 10 Dec:
 - UMAUSDT: 315,135,775.19820 USDT; 3,112,872 trades.
 - SYNUSDT: 46,905,637.36925 USDT; 881,161 trades.
 
-These are exchange-reported quote-volume/notional fields and are not pooled across Spot and derivatives. The three COIN-M symbol probes using constructed USD_PERP names returned invalid-symbol errors; no COIN-M claim is made for WOO, UMA or SYN.
+These are exchange-reported quote-volume/notional fields and are not pooled across Spot and derivatives. The constructed WOOUSD_PERP COIN-M symbol probe returned an invalid-symbol error. No COIN-M mapping was validated for WOO, UMA or SYN; no broader COIN-M absence claim is made.
 
 **Evidence level: E2.** Multiple provider/matching-market observations support the descriptive daily move label. No independent third venue, full event lineage, cost-adjusted executable replay, spread/depth or slippage analysis was completed. The sample does not establish prediction, causation or profitability.
 
