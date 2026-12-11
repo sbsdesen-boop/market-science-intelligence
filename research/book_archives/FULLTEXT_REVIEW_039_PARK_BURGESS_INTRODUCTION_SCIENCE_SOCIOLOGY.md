@@ -1,7 +1,7 @@
-# FULLTEXT REVIEW 039 — Park & Burgess, Introduction to the Science of Sociology (1921)
+# FULLTEXT REVIEW 039 — Robert E. Park & Ernest W. Burgess, Introduction to the Science of Sociology (1921)
 
 **Review date:** 2026-12-11  
-**Status:** Targeted substantive first-pass completed; sequential manual A/B/C review lenses and orchestrator reconciliation recorded. Not a line-by-line audit; no independent human or autonomous-agent execution.
+**Status:** Targeted substantive first-pass completed; sequential manual A/B/C review lenses and orchestrator reconciliation recorded. Not a line-by-line audit; no independent human or autonomous-agent execution. All role passes were performed manually in the same assistant session; reviewer independence is NOT claimed.
 
 ## Source Identity and Scope
 
@@ -21,13 +21,14 @@
 
 Source identity, SHA, Gutenberg metadata, and targeted chapter scope verified. This is a foundational Chicago School sociology textbook, not a financial-market work. Its value for Momentum Radar is **methodological and conceptual**, not empirical market evidence.
 
-## Role B — Technical Science
+## Role B — Scientific Concepts and Operationalization
 
 **CONCEPTUAL CONTRIBUTION FOUND; MARKET APPLICATION NOT TESTED**
 
 Park & Burgess provide a systematic vocabulary for collective behavior that is more differentiated than Le Bon's "the crowd":
 
 ### Key Distinctions:
+
 1. **Collective forms:** Crowd (co-present, emotional, suggestible) vs. Public (dispersed, deliberative, argument-responsive) vs. Mass (large, dispersed, stimulus-bound, low interaction)
 2. **Interaction forms:** Competition (impersonal, price-mediated) vs. Conflict (personal, direct engagement) vs. Accommodation (temporary adjustment) vs. Assimilation (durable fusion)
 3. **Group types:** Primary (small, high interaction, strong norms) vs. Secondary (large, low interaction, formal rules)
@@ -35,6 +36,7 @@ Park & Burgess provide a systematic vocabulary for collective behavior that is m
 5. **Innovation lifecycle:** Introduction → Diffusion → Resistance → Accommodation/Rejection
 
 ### Candidate Market Research Mappings:
+
 - **M07 — Collective-Form Classifier:** Distinguish crowd-like, public-like, and mass-like market episodes using communication-data features
 - **M08 — Interaction-Form Classifier:** Classify episodes as competition, conflict, accommodation, or assimilation
 - **M09 — Group-Type Indicator:** Identify primary-group-like vs. secondary-group-like community structures
@@ -100,4 +102,4 @@ All hypotheses require operational definitions, nulls, matched controls, out-of-
 
 Manual same-session A/B/C passes; no independent validation claimed; no GitHub write from this environment — artifacts staged for founder commit and read-back.
 
-**Status:** This review replaces the earlier Review 038 numbering conflict. Park & Burgess is now **Review 039**; Mill remains **Review 038**.
+**Status:** This review is **Review 039**, distinct from Review 038 (Mill's System of Logic).
