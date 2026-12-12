@@ -3,7 +3,7 @@
 **Archive Path:** `research/book_archives/pg27647-images.html`
 **Blob SHA:** `1a58cd66f9897bc586964f3f4f1a3f05cbbfb864`
 **Size:** 311,073 bytes
-**Review Reference:** To be created as `FULLTEXT_REVIEW_038_ECONOMIST_1843_PRIMARY_PERIODICAL.md`
+**Review Reference:** research/book_archives/FULLTEXT_REVIEW_040_ECONOMIST_1843_PRIMARY_PERIODICAL.md`
 **Status:** `OPEN / NOT TESTED` — Primary source analysis; hypothesis generation only.
 
 ---
