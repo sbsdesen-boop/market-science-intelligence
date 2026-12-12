@@ -3,7 +3,7 @@
 **Source:** Henri Poincaré, *The Foundations of Science* (1913 translation of 1902-1908 works). Project Gutenberg #39713.
 **Archive:** `research/book_archives/pg39713-images.html`
 **Blob SHA:** `41e5f0d009c7d91616ca09da6b89897f529fcc09`
-**Review:** `research/book_archives/FULLTEXT_REVIEW_042_POINCARE_FOUNDATIONS_OF_SCIENCE.md`
+**Review:** `research/book_archives/FULLTEXT_REVIEW_043_POINCARE_FOUNDATIONS_OF_SCIENCE.md`
 
 ## Provenance
 Foundational philosophy of science and mathematics. Focuses on epistemology, the limits of induction, conventionalism, and the mathematics of chance. Not a financial text. Serves as the methodological guardrail against overfitting, curve-fitting, and false certainty in quantitative modeling.
