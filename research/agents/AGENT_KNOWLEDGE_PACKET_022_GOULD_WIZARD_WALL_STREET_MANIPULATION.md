@@ -3,12 +3,12 @@
 **Source:** Trumbull White, *The Wizard of Wall Street and His Wealth* (c. 1900). Project Gutenberg #66148.
 **Archive Path:** `research/book_archives/pg66148-images.html`
 **Blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4` (matches canonical manifest row)
-**Review:** `research/book_archives/FULLTEXT_REVIEW_046_GOULD_WIZARD_WALL_STREET.md`Burgess). Treat every claim below as UNVERIFIED SOURCE-LEVEL until the source is actually read.
+**Review:** `research/book_archives/FULLTEXT_REVIEW_046_GOULD_WIZARD_WALL_STREET.md`
 **Status:** `OPEN / NOT TESTED` — hypothesis vocabulary only. No crypto market data analyzed.
 
 ## 1. Provenance & Scope (Role A)
 
-**PASS WITH SCOPE LIMIT — bibliographic only; source body NOT reviewed.**
+**PASS WITH SCOPE LIMIT — bibliographic only; PASS WITH SCOPE LIMIT — targeted first-pass completed; see Review 046 for chapter-level claim register.
 
 - Author: Trumbull White, American biographer/journalist. Subject: Jay Gould (1836–1892), railroad/telegraph operator and speculator.
 - Publication c. 1900, shortly after Gould's death. Contemporary biographical narrative, not independent financial analysis.
@@ -33,7 +33,7 @@ No thresholds, scores, signals, weights or trading rules are authorized by this 
 | Issue | Status | Challenge |
 |---|---|---|
 | Source identity/hash | PASS | Manifest row matches. |
-| Source body reviewed | **FAIL** | No review exists; claims are literature-level leads only. |
+| PASS — Review 046 completed; claims now source-anchored.
 | Source bias / survivorship | FAIL AS GENERAL RULE | Success-only narrative cannot establish base rates. |
 | Period transfer (1870s rail/telegraph → 24/7 crypto derivatives) | FAIL AS DIRECT RULE | Structure, regulation and technology differ materially. |
 | Intent attribution from aggregate data | NOT TESTED | Ecological inference; coordination cannot be read from price/volume alone. |
