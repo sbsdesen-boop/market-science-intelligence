@@ -3,7 +3,7 @@
 **Source:** Robert E. Park & Ernest W. Burgess, *Introduction to the Science of Sociology* (1921), University of Chicago Press. Project Gutenberg #28496.
 **Archive:** `research/book_archives/pg28496-images.html`
 **Blob SHA:** `f12c32c3e69c68fbb491d2597f27a09a12baa3c5`
-**Review:** `research/book_archives/FULLTEXT_REVIEW_038_PARK_BURGESS_INTRODUCTION_SCIENCE_SOCIOLOGY.md`
+**Review:** `research/book_archives/FULLTEXT_REVIEW_039_PARK_BURGESS_INTRODUCTION_SCIENCE_SOCIOLOGY.md`
 
 ---
 
