@@ -1,4 +1,15 @@
-## 2026-12-09 — 12:39 Momentum Radar report reconciliation
+## 2026-12-12 — K1 + K3 Audit Findings Closed
+
+**K1 (Queue policy bypass):**
+- `transition()` artık `completed` hedefini reddediyor
+- `complete_with_artifact()` lease sahibi + süresi kontrolü yapıyor
+- `enqueue()` idempotent (duplicate key mevcut görevi döndürür)
+- 10 test eklendi: `tests/test_k1_k3_hardening.py`
+
+**K3 (Empty sha256):**
+- `verify_review()` 64-karakter lowercase hex sha256 zorunlu kıldı
+- Beklenen hash eşleşmesi sıkılaştırıldı
+- ## 2026-12-09 — 12:39 Momentum Radar report reconciliation
 - Recovered the complete report text from the user after Gmail initially exposed only a truncated preview.
 - Fetched and verified the existing canonical artifacts: `reports/OKX_DAILY_SNAPSHOT_RESEARCH_2026-12-09.md` and `research/continuity/2026-12-09_agent_run_and_chat_handoff.md`.
 - Confirmed artifact existence and substantive alignment on the 09:36 UTC partial OKX ranking snapshot, Spot/Futures separation, regional discrepancies, absence of verified pre-breakout timestamp evidence, data gaps, MR-19 hypothesis status and next Binance 10-symbol multi-timeframe priority.
