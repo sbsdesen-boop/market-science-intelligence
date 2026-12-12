@@ -12,10 +12,11 @@ from runtime.task_queue import (claim_next, complete_with_artifact, connect, enq
 
 
 def _env(tid: str) -> dict:
-    return {"task_id": tid, "project_id": "msi", "agent_role": "knowledge",
-            "question": "q", "scope": "s", "expected_artifact": "md",
-            "acceptance_criteria": ["c"], "as_of_utc": "2026-12-12T00:00:00Z",
-            "status": "queued", "approval_gates": []}
+    return {"task_id": f"TASK-{tid.upper()}", "project_id": "MSI",
+            "agent_role": "knowledge", "question": "q", "scope": "s",
+            "expected_artifact": "md", "acceptance_criteria": ["c"],
+            "as_of_utc": "2026-12-12T00:00:00Z", "status": "queued",
+            "approval_gates": []}
 
 
 @pytest.fixture()
@@ -23,10 +24,10 @@ def db(tmp_path):
     return connect(tmp_path / "t.sqlite")
 
 
-def _claimed(db, tid="t1", worker="worker-A"):
+def _claimed(db, tid="k1a", worker="worker-A"):
     enqueue(db, _env(tid), idempotency_key=f"k-{tid}")
     claim_next(db, worker)
-    return tid
+    return f"TASK-{tid.upper()}"
 
 
 # ---- K1 ----
