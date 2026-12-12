@@ -28,7 +28,7 @@ These are vocabulary for research questions, not mechanisms proven to operate in
 
 No thresholds, scores, signals, weights or trading rules are authorized by this packet.
 
-## 3. Adversarial audit (Role C — same-session manual pass; NOT independent validation)
+## 3. Adversarial audit
 
 | Issue | Status | Challenge |
 |---|---|---|
