@@ -32,7 +32,7 @@ Fiyat hareketi, haber veya duyurunun *zaman damgasından* en az 2 saat önce ba�
 **H-23.03 (Pozisyon Yanlılığı Filtresi):** 
 Bir varlık hakkında aşırı pozitif sosyal duygu (sentiment) varken, aynı varlıkta Open Interest (OI) ve agresif satış akışı (aggressive sell flow) artıyorsa, Selden'in "pozisyonlu aktör beklentisi" hipotezi devreye girer: Kalabalık alırken, marjinal likidite satıyordur.
 
-## 4. Bağımsız Kırmızı Takım Denetimi (Role C)
+## 4. Kırmızı Takım Denetimi (Role C — aynı oturum manuel geçişi; bağımsız doğrulama DEĞİLDİR)
 - **Dönem Uyumsuzluğu (FAIL as direct rule):** Francis'in 1850'deki "promotör" tanımı, günümüzdeki DAO tokenomics veya market maker anlaşmalarıyla birebir örtüşmez. "Promosyon" proxy'si olarak sadece sosyal medya değil, on-chain kilit açılımları (unlocks) ve cüzdan dağılımı da incelenmelidir.
 - **Bot vs. Kalabalık (NOT TESTED):** Le Bon'un "kalabalık" tanımı, günümüzde algoritmik bot ağları (wash trading, coordinated shilling) tarafından taklit edilebilir. Sosyal hacim artışı, otomatik olarak "insani bulaşma" anlamına gelmez; bu, BK-007 (Social Intelligence) tarafından "bot koordinasyon bayrağı" ile filtrelenmelidir.
 - **İndirgeme Riski (PASS with limitation):** Üç yazarı tek bir "manipülasyon" hikayesinde birleştirmek, bazen piyasanın gerçekten organik, bilgi temelli bir yeniden fiyatlamasını (re-pricing) gözden kaçırmamıza neden olabilir. Hipotezler, "her zaman manipülasyondur" dememeli, "kanıt eksikse varsayılan olarak şüpheli kabul edilir" demelidir.
