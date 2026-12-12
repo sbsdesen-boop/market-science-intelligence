@@ -2,7 +2,7 @@
 **Source:** Trumbull White, *The Wizard of Wall Street and His Wealth* (c. 1900). Project Gutenberg #66148.  
 **Archive Path:** `research/book_archives/pg66148-images.html`  
 **Blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4` (pending verification before commit)  
-**Review Reference:** To be created as `FULLTEXT_REVIEW_039_GOULD_WIZARD_WALL_STREET.md`  
+**Review Reference:** research/book_archives/FULLTEXT_REVIEW_042_GOULD_WIZARD_WALL_STREET.md (staged; review not yet committed)`  
 **Status:** `OPEN / NOT TESTED` — Hypothesis generation only. No crypto market data analyzed.
 
 ---
