@@ -1,5 +1,6 @@
-# AGENT KNOWLEDGE PACKET 017 — Gilbreth: Measurement, Morphology and Market Systems
+# AGENT KNOWLEDGE PACKET 031 — Gilbreth: Measurement, Morphology and Market Systems
 
+**Numbering note:** formerly 017; renumbered to 031 to resolve collision with `AGENT_KNOWLEDGE_PACKET_017_GILBRETH_MEASUREMENT_RECORDS_STANDARDS.md`, which retains 017 because the task queue references it. Same source (Gilbreth, Psychology of Management, Review 033); two distinct packets, not duplicates.
 **Source:** Lillian M. Gilbreth, *The Psychology of Management* (1921 edition; 1914 publication/copyright references); Gutenberg #16256; archived object SHA 61760bf52e9a94aa404836c65b6065da7014f5bd.
 **Parent review:** `research/book_archives/FULLTEXT_REVIEW_033_GILBRETH_PSYCHOLOGY_OF_MANAGEMENT_1921.md`.
 **Status:** Source-derived framework loaded; all crypto applications remain hypotheses / NOT TESTED.
