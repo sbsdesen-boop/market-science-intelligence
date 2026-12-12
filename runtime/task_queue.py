@@ -1,11 +1,19 @@
 """Minimal SQLite queue for MSI supervised agent tasks.
-
 Uses only Python's standard library. The queue stores the existing MSI task
 envelope as JSON and keeps runtime state/audit events in separate tables.
 This is a prototype, not a deployed worker service.
+
+Hardened 2026-12-12 (audit K1):
+- 'completed' is reachable ONLY via complete_with_artifact(); transition()
+  refuses it and the ALLOWED state machine no longer lists it as a target.
+- complete_with_artifact() enforces lease ownership and lease expiry, and
+  reads task state INSIDE the BEGIN IMMEDIATE transaction (no TOCTOU).
+- enqueue() is idempotent: a duplicate idempotency_key returns the existing
+  task instead of raising IntegrityError.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -16,9 +24,9 @@ STATUSES = {"queued", "in_progress", "blocked", "review_required", "completed", 
 TERMINAL = {"completed", "rejected"}
 ALLOWED = {
     "queued": {"in_progress", "blocked", "review_required", "rejected"},
-    "in_progress": {"queued", "blocked", "review_required", "completed", "rejected"},
+    "in_progress": {"queued", "blocked", "review_required", "rejected"},
     "blocked": {"queued", "review_required", "rejected"},
-    "review_required": {"queued", "completed", "rejected", "blocked"},
+    "review_required": {"queued", "rejected", "blocked"},
     "completed": set(),
     "rejected": set(),
 }
@@ -40,46 +48,46 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     db.execute("PRAGMA foreign_keys = ON")
     db.execute("PRAGMA journal_mode = WAL")
     db.executescript("""
-    CREATE TABLE IF NOT EXISTS tasks (
-        task_id TEXT PRIMARY KEY,
-        idempotency_key TEXT NOT NULL UNIQUE,
-        project_id TEXT NOT NULL,
-        agent_role TEXT NOT NULL,
-        payload_json TEXT NOT NULL,
-        status TEXT NOT NULL CHECK(status IN
-          ('queued','in_progress','blocked','review_required','completed','rejected')),
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL,
-        lease_owner TEXT,
-        lease_expires_at TEXT,
-        attempt_count INTEGER NOT NULL DEFAULT 0 CHECK(attempt_count >= 0),
-        max_attempts INTEGER NOT NULL DEFAULT 2 CHECK(max_attempts >= 1),
-        last_error TEXT
-    );
-    CREATE TABLE IF NOT EXISTS artifacts (
-        artifact_id TEXT PRIMARY KEY,
-        task_id TEXT NOT NULL REFERENCES tasks(task_id),
-        created_at TEXT NOT NULL,
-        content TEXT NOT NULL,
-        content_sha256 TEXT NOT NULL,
-        provenance_json TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS task_events (
-        event_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        task_id TEXT NOT NULL REFERENCES tasks(task_id),
-        event_at TEXT NOT NULL,
-        actor TEXT NOT NULL,
-        from_status TEXT,
-        to_status TEXT NOT NULL,
-        detail TEXT NOT NULL DEFAULT '{}'
-    );
-    CREATE INDEX IF NOT EXISTS idx_tasks_queue ON tasks(status, created_at);
-    CREATE INDEX IF NOT EXISTS idx_events_task ON task_events(task_id, event_id);
-    CREATE TRIGGER IF NOT EXISTS task_events_no_update
-      BEFORE UPDATE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
-    CREATE TRIGGER IF NOT EXISTS task_events_no_delete
-      BEFORE DELETE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
-    """)
+CREATE TABLE IF NOT EXISTS tasks (
+    task_id TEXT PRIMARY KEY,
+    idempotency_key TEXT NOT NULL UNIQUE,
+    project_id TEXT NOT NULL,
+    agent_role TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN
+        ('queued','in_progress','blocked','review_required','completed','rejected')),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    lease_owner TEXT,
+    lease_expires_at TEXT,
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK(attempt_count >= 0),
+    max_attempts INTEGER NOT NULL DEFAULT 2 CHECK(max_attempts >= 1),
+    last_error TEXT
+);
+CREATE TABLE IF NOT EXISTS artifacts (
+    artifact_id TEXT PRIMARY KEY,
+    task_id TEXT NOT NULL REFERENCES tasks(task_id),
+    created_at TEXT NOT NULL,
+    content TEXT NOT NULL,
+    content_sha256 TEXT NOT NULL,
+    provenance_json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS task_events (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id TEXT NOT NULL REFERENCES tasks(task_id),
+    event_at TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    from_status TEXT,
+    to_status TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_tasks_queue ON tasks(status, created_at);
+CREATE INDEX IF NOT EXISTS idx_events_task ON task_events(task_id, event_id);
+CREATE TRIGGER IF NOT EXISTS task_events_no_update
+BEFORE UPDATE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS task_events_no_delete
+BEFORE DELETE ON task_events BEGIN SELECT RAISE(ABORT, 'task_events are append-only'); END;
+""")
     return db
 
 
@@ -103,16 +111,22 @@ def enqueue(db: sqlite3.Connection, task: dict[str, Any], idempotency_key: str,
     payload["status"] = "queued"
     db.execute("BEGIN IMMEDIATE")
     try:
+        existing = db.execute(
+            "SELECT task_id FROM tasks WHERE idempotency_key=?",
+            (idempotency_key,)).fetchone()
+        if existing is not None:
+            db.execute("COMMIT")
+            return get_task(db, existing["task_id"])
         db.execute("""INSERT INTO tasks
-          (task_id,idempotency_key,project_id,agent_role,payload_json,status,
-           created_at,updated_at,max_attempts)
-          VALUES (?,?,?,?,?,'queued',?,?,?)""",
-          (task["task_id"], idempotency_key, task["project_id"], task["agent_role"],
-           json.dumps(payload, sort_keys=True), now, now, max_attempts))
+            (task_id,idempotency_key,project_id,agent_role,payload_json,status,
+             created_at,updated_at,max_attempts)
+            VALUES (?,?,?,?,?,'queued',?,?,?)""",
+            (task["task_id"], idempotency_key, task["project_id"], task["agent_role"],
+             json.dumps(payload, sort_keys=True), now, now, max_attempts))
         db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,NULL,'queued',?)""",
-          (task["task_id"], now, actor, json.dumps({"event":"enqueued"})))
+            (task_id,event_at,actor,from_status,to_status,detail)
+            VALUES (?,?,?,NULL,'queued',?)""",
+            (task["task_id"], now, actor, json.dumps({"event": "enqueued"})))
         db.execute("COMMIT")
     except Exception:
         db.execute("ROLLBACK")
@@ -139,16 +153,18 @@ def _dependencies_ready(db: sqlite3.Connection, payload_json: str) -> bool:
     return True
 
 
-def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300) -> dict[str, Any] | None:
+def claim_next(db: sqlite3.Connection, worker_id: str,
+               lease_seconds: int = 300) -> dict[str, Any] | None:
     if lease_seconds < 1:
         raise ValueError("lease_seconds must be >= 1")
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
-    expiry = (now_dt + timedelta(seconds=lease_seconds)).isoformat(timespec="seconds").replace("+00:00", "Z")
+    expiry = (now_dt + timedelta(seconds=lease_seconds)).isoformat(
+        timespec="seconds").replace("+00:00", "Z")
     db.execute("BEGIN IMMEDIATE")
     try:
         rows = db.execute("""SELECT * FROM tasks WHERE status='queued'
-          AND attempt_count < max_attempts ORDER BY created_at, task_id""").fetchall()
+            AND attempt_count < max_attempts ORDER BY created_at, task_id""").fetchall()
         chosen = next((row for row in rows if _dependencies_ready(db, row["payload_json"])), None)
         if chosen is None:
             db.execute("COMMIT")
@@ -157,13 +173,14 @@ def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300)
         payload = json.loads(chosen["payload_json"])
         payload["status"] = "in_progress"
         db.execute("""UPDATE tasks SET status='in_progress',payload_json=?,updated_at=?,
-          lease_owner=?,lease_expires_at=?,attempt_count=attempt_count+1
-          WHERE task_id=?""", (json.dumps(payload, sort_keys=True), now, worker_id, expiry, chosen["task_id"]))
+            lease_owner=?,lease_expires_at=?,attempt_count=attempt_count+1
+            WHERE task_id=?""",
+            (json.dumps(payload, sort_keys=True), now, worker_id, expiry, chosen["task_id"]))
         db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,?,?,?)""",
-          (chosen["task_id"], now, worker_id, old, "in_progress",
-           json.dumps({"event":"claimed","lease_expires_at":expiry})))
+            (task_id,event_at,actor,from_status,to_status,detail)
+            VALUES (?,?,?,?,?,?)""",
+            (chosen["task_id"], now, worker_id, old, "in_progress",
+             json.dumps({"event": "claimed", "lease_expires_at": expiry})))
         db.execute("COMMIT")
     except Exception:
         db.execute("ROLLBACK")
@@ -172,9 +189,14 @@ def claim_next(db: sqlite3.Connection, worker_id: str, lease_seconds: int = 300)
 
 
 def transition(db: sqlite3.Connection, task_id: str, new_status: str, actor: str,
-               detail: dict[str, Any] | None = None, error: str | None = None) -> dict[str, Any]:
+               detail: dict[str, Any] | None = None,
+               error: str | None = None) -> dict[str, Any]:
     if new_status not in STATUSES:
         raise ValueError(f"unsupported status: {new_status}")
+    if new_status == "completed":
+        raise PermissionError(
+            "direct transition to 'completed' is forbidden; "
+            "use complete_with_artifact() so artifact+provenance are always bound")
     db.execute("BEGIN IMMEDIATE")
     try:
         row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
@@ -187,12 +209,12 @@ def transition(db: sqlite3.Connection, task_id: str, new_status: str, actor: str
         payload = json.loads(row["payload_json"])
         payload["status"] = new_status
         db.execute("""UPDATE tasks SET status=?,payload_json=?,updated_at=?,lease_owner=NULL,
-          lease_expires_at=NULL,last_error=? WHERE task_id=?""",
-          (new_status, json.dumps(payload, sort_keys=True), now, error, task_id))
+            lease_expires_at=NULL,last_error=? WHERE task_id=?""",
+            (new_status, json.dumps(payload, sort_keys=True), now, error, task_id))
         db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,?,?,?)""",
-          (task_id, now, actor, old, new_status, json.dumps(detail or {}, sort_keys=True)))
+            (task_id,event_at,actor,from_status,to_status,detail)
+            VALUES (?,?,?,?,?,?)""",
+            (task_id, now, actor, old, new_status, json.dumps(detail or {}, sort_keys=True)))
         db.execute("COMMIT")
     except Exception:
         db.execute("ROLLBACK")
@@ -204,13 +226,13 @@ def recover_expired_leases(db: sqlite3.Connection) -> int:
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
     rows = db.execute("""SELECT task_id,attempt_count,max_attempts FROM tasks
-      WHERE status='in_progress' AND lease_expires_at IS NOT NULL
-      AND lease_expires_at <= ?""", (now,)).fetchall()
+        WHERE status='in_progress' AND lease_expires_at IS NOT NULL
+        AND lease_expires_at <= ?""", (now,)).fetchall()
     recovered = 0
     for row in rows:
         target = "queued" if row["attempt_count"] < row["max_attempts"] else "blocked"
         transition(db, row["task_id"], target, "lease-reaper",
-                   {"event":"lease_expired","attempt_count":row["attempt_count"]},
+                   {"event": "lease_expired", "attempt_count": row["attempt_count"]},
                    error="worker lease expired")
         recovered += 1
     return recovered
@@ -221,40 +243,57 @@ def list_events(db: sqlite3.Connection, task_id: str) -> list[dict[str, Any]]:
         "SELECT * FROM task_events WHERE task_id=? ORDER BY event_id", (task_id,))]
 
 
-
 def complete_with_artifact(db: sqlite3.Connection, task_id: str, artifact_id: str,
-                           content: str, provenance: list[str], actor: str) -> dict[str, Any]:
-    """Persist immutable output+provenance before allowing completed status."""
-    import hashlib
+                           content: str, provenance: list[str],
+                           actor: str) -> dict[str, Any]:
+    """Persist immutable output+provenance before allowing completed status.
+
+    Hardened (K1): the status/lease read happens INSIDE the BEGIN IMMEDIATE
+    transaction (no TOCTOU), and completion is only permitted for the worker
+    that currently holds a non-expired lease.
+    """
     if not content.strip():
         raise ValueError("artifact content must be non-empty")
     if not provenance:
         raise ValueError("at least one provenance reference is required")
-    row = db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
-    if row is None:
-        raise KeyError(task_id)
-    if row["status"] != "in_progress":
-        raise ValueError("only an in_progress task can be completed")
-    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
-    now = utc_now()
     db.execute("BEGIN IMMEDIATE")
     try:
+        now = utc_now()
+        row = db.execute(
+            "SELECT status, lease_owner, lease_expires_at FROM tasks WHERE task_id=?",
+            (task_id,)).fetchone()
+        if row is None:
+            raise KeyError(task_id)
+        if row["status"] != "in_progress":
+            raise ValueError("only an in_progress task can be completed")
+        if row["lease_owner"] != actor:
+            raise PermissionError(
+                f"actor {actor!r} does not hold the lease on {task_id} "
+                f"(lease_owner={row['lease_owner']!r})")
+        if row["lease_expires_at"] is not None and row["lease_expires_at"] <= now:
+            raise PermissionError(
+                f"lease on {task_id} expired at {row['lease_expires_at']}; "
+                "re-claim the task before completing")
+        digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
         db.execute("""INSERT INTO artifacts
-          (artifact_id,task_id,created_at,content,content_sha256,provenance_json)
-          VALUES (?,?,?,?,?,?)""",
-          (artifact_id, task_id, now, content, digest, json.dumps(provenance, sort_keys=True)))
-        task_row = db.execute("SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+            (artifact_id,task_id,created_at,content,content_sha256,provenance_json)
+            VALUES (?,?,?,?,?,?)""",
+            (artifact_id, task_id, now, content, digest,
+             json.dumps(provenance, sort_keys=True)))
+        task_row = db.execute(
+            "SELECT payload_json FROM tasks WHERE task_id=?", (task_id,)).fetchone()
         payload = json.loads(task_row["payload_json"])
         payload.setdefault("output_artifact_ids", []).append(artifact_id)
         payload["status"] = "completed"
         db.execute("""UPDATE tasks SET status='completed',payload_json=?,updated_at=?,
-          lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
-          (json.dumps(payload, sort_keys=True), now, task_id))
+            lease_owner=NULL,lease_expires_at=NULL,last_error=NULL WHERE task_id=?""",
+            (json.dumps(payload, sort_keys=True), now, task_id))
         db.execute("""INSERT INTO task_events
-          (task_id,event_at,actor,from_status,to_status,detail)
-          VALUES (?,?,?,'in_progress','completed',?)""",
-          (task_id, now, actor, json.dumps({"artifact_id":artifact_id,"sha256":digest,
-                                           "provenance":provenance}, sort_keys=True)))
+            (task_id,event_at,actor,from_status,to_status,detail)
+            VALUES (?,?,?,'in_progress','completed',?)""",
+            (task_id, now, actor,
+             json.dumps({"artifact_id": artifact_id, "sha256": digest,
+                         "provenance": provenance}, sort_keys=True)))
         db.execute("COMMIT")
     except Exception:
         db.execute("ROLLBACK")
