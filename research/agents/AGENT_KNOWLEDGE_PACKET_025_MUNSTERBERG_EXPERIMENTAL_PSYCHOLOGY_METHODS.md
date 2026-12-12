@@ -3,7 +3,7 @@
 **Source:** Hugo Münsterberg (ed.), *Harvard Psychological Studies, Volume II* (1906), Project Gutenberg #67222.  
 **Archive:** `research/book_archives/pg67222-images.html`  
 **Blob SHA:** `1e67220f2e5c68260d0d1fd7cdff2c380749c536`  
-**Review:** `research/book_archives/FULLTEXT_REVIEW_040_MUNSTERBERG_HARVARD_PSYCHOLOGICAL_STUDIES_1906.md`
+**Review:** `research/book_archives/FULLTEXT_REVIEW_041_MUNSTERBERG_HARVARD_PSYCHOLOGICAL_STUDIES.md (staged; review not yet committed)`
 
 ## Provenance
 
