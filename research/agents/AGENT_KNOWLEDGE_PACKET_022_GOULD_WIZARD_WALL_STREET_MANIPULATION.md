@@ -1,120 +1,62 @@
-# Agent Knowledge Packet 022 — Gould: Manipulation, Information Asymmetry, and the Architecture of Market Power
-**Source:** Trumbull White, *The Wizard of Wall Street and His Wealth* (c. 1900). Project Gutenberg #66148.  
-**Archive Path:** `research/book_archives/pg66148-images.html`  
-**Blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4` (pending verification before commit)  
-**Review Reference:** research/book_archives/FULLTEXT_REVIEW_042_GOULD_WIZARD_WALL_STREET.md (staged; review not yet committed)`  
-**Status:** `OPEN / NOT TESTED` — Hypothesis generation only. No crypto market data analyzed.
+# Agent Knowledge Packet 022 — Gould: Manipulation Vocabulary, Information Asymmetry, Survivorship Caution
 
----
+**Source:** Trumbull White, *The Wizard of Wall Street and His Wealth* (c. 1900). Project Gutenberg #66148.
+**Archive Path:** `research/book_archives/pg66148-images.html`
+**Blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4` (matches canonical manifest row)
+**Review:** **NOT CREATED.** No FULLTEXT_REVIEW exists for pg66148. This packet was staged ahead of source review; earlier references to `FULLTEXT_REVIEW_039_GOULD_WIZARD_WALL_STREET.md` were invalid (039 = Park & Burgess). Treat every claim below as UNVERIFIED SOURCE-LEVEL until the source is actually read.
+**Status:** `OPEN / NOT TESTED` — hypothesis vocabulary only. No crypto market data analyzed.
 
-## 1. Provenance & Scope (Role A: Knowledge)
+## 1. Provenance & Scope (Role A)
 
-**PASS WITH SCOPE LIMIT.**
+**PASS WITH SCOPE LIMIT — bibliographic only; source body NOT reviewed.**
 
-- **Author:** Trumbull White (1861–1931), American biographer and journalist.
-- **Subject:** Jay Gould (1836–1892), railroad magnate, telegraph monopolist, and one of the most controversial speculators in U.S. financial history.
-- **Publication:** c. 1900, shortly after Gould's death. Contemporary hagiography/biography, not independent financial analysis.
-- **Key Episodes Covered:**
-  - 1869 "Black Friday" gold corner (with James Fisk)
-  - Erie Railroad War against Cornelius Vanderbilt
-  - Western Union telegraph monopoly consolidation
-  - Union Pacific Railroad manipulation
-  - Multiple short squeezes and pool operations
-- **Source Nature:** Biographical narrative with strong author bias. Gould is portrayed as a "wizard" — genius-level operator. This is survivorship bias in textual form: the book explains *how he won*, not *how many others failed trying the same tactics*.
-- **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
-- **Limitation:** This is not a peer-reviewed financial study. It is a popular biography that blends verified historical events with anecdote, author interpretation, and the "great man" narrative tradition. Every mechanism described must be treated as a **candidate hypothesis**, not established market law.
+- Author: Trumbull White, American biographer/journalist. Subject: Jay Gould (1836–1892), railroad/telegraph operator and speculator.
+- Publication c. 1900, shortly after Gould's death. Contemporary biographical narrative, not independent financial analysis.
+- Episodes commonly associated with the subject (1869 gold corner, Erie conflict, Western Union consolidation, pool operations) are recorded here as **literature-level leads**, not as verified events. No chapter-by-chapter inspection was performed.
+- Source nature: hagiographic biography. It narrates successes; it does not report the base rate of failure among imitators. This is survivorship bias in textual form.
+- Rights: Project Gutenberg USA public-domain notice recorded; local-law caveat retained. No legal opinion.
 
----
+## 2. Candidate constructs (Role B) — ALL OPEN / NOT TESTED
 
-## 2. Operational Hypotheses for Momentum Radar (Role B: Technical Science)
+These are vocabulary for research questions, not mechanisms proven to operate in crypto markets.
 
-### GOULD-H1: Information Asymmetry as Structural Edge
-*Claim:* Gould's telegraph network (Western Union) gave him faster access to market-moving information than competitors. He traded on information before it was public.
-*Crypto Proxy:* Latency arbitrage, news feed speed differentials, on-chain data access asymmetry (whale wallets seeing large transfers before public alerts).
-*Falsifier:* If faster information access does not produce statistically significant alpha after controlling for transaction costs and slippage, the hypothesis weakens.
-*Status:* `NOT TESTED`
+- **GOULD-H1 (information access asymmetry):** Differential speed of access to market-relevant information may be associated with differential outcomes. Requires news-latency and execution data; rights-gated. Falsifier: no incremental effect after cost/slippage controls.
+- **GOULD-H2 (coordinated positioning):** Apparent coordination may be distinguishable from independent actors responding to a common public signal. Requires wallet/account-level clustering; rights-gated. Falsifier: common-signal explanation suffices.
+- **GOULD-H3 (scarce-float squeeze):** Low float plus crowded short exposure may amplify upward moves. Requires float, borrow and positioning data; rights-gated. Falsifier: perpetual/derivative supply structure removes the analogy.
+- **GOULD-H4 (promotion precedes distribution):** Publicity intensity may precede large-holder distribution. Requires timestamped communication + holder-flow data; rights-gated. Falsifier: ordering not reproducible point-in-time.
+- **GOULD-H5 (survivorship in "genius operator" narratives):** Success narratives must be tested against failure base rates. Falsifier: not applicable as a market signal; this is a methodological guard, retained as such.
 
-### GOULD-H2: The "Pool" as Coordinated Positioning
-*Claim:* Gould formed "pools" — temporary alliances of large capital — to move prices in a desired direction, then distributed the position to uninformed buyers.
-*Crypto Proxy:* Coordinated whale wallets, token unlock schedules aligned with marketing campaigns, market maker inventory coordination.
-*Falsifier:* If apparent "pool" behavior can be explained by independent actors responding to the same public signal (no coordination), the hypothesis is rejected.
-*Status:* `NOT TESTED`
+No thresholds, scores, signals, weights or trading rules are authorized by this packet.
 
-### GOULD-H3: Short Squeeze as Liquidity Weapon
-*Claim:* Gould would accumulate a scarce asset (e.g., Harlem Railroad stock, gold certificates), then force shorts to cover at any price, creating a self-reinforcing upward spiral.
-*Crypto Proxy:* Low float tokens with high short interest, funding rate extremes, liquidation cascade mechanics.
-*Falsifier:* If short squeezes in crypto do not exhibit the same self-reinforcing structure (e.g., due to perpetual futures unlimited supply), the analogy fails.
-*Status:* `NOT TESTED`
-
-### GOULD-H4: "Buy the Rumor, Distribute the News"
-*Claim:* Gould would initiate a price move, then use the press (which he influenced via Western Union and newspaper ownership) to generate public buying, into which he sold his position.
-*Crypto Proxy:* Social media pump campaigns coinciding with large wallet distributions, influencer marketing preceding token unlocks.
-*Falsifier:* If media attention does not systematically precede large wallet distribution events, or if the correlation is spurious, the hypothesis is rejected.
-*Status:* `NOT TESTED`
-
-### GOULD-H5: The "Wizard" Illusion — Survivorship Bias in Market Narratives
-*Claim (meta-hypothesis):* Gould's success is attributed to genius, but may reflect a combination of (a) illegal manipulation (prosecuted but rarely convicted), (b) political connections, (c) luck in timing, and (d) the fact that losers with similar tactics are not written about.
-*Crypto Proxy:* Any "genius trader" narrative in crypto must be tested against base rates: how many actors attempted similar strategies and failed?
-*Falsifier:* If Gould-like strategies have a high failure rate in out-of-sample crypto data, the "wizard" narrative is a survivorship artifact.
-*Status:* `NOT TESTED`
-
----
-
-## 3. Adversarial Red-Team Audit (Role C: Independent Validation)
-
-**MANUAL ADVERSARIAL PASS WITH LIMITATIONS.**
+## 3. Adversarial audit (Role C — same-session manual pass; NOT independent validation)
 
 | Issue | Status | Challenge |
 |---|---|---|
-| Source bias | FAIL AS UNIVERSAL RULE | White's biography is hagiographic. It explains Gould's successes, not his failures or the many imitators who went bankrupt. |
-| Survivorship bias | FAIL AS DIRECT RULE | The book is the literary equivalent of "only study the winners." It cannot tell us the base rate of success for Gould-like strategies. |
-| Anachronism | FAIL AS DIRECT RULE | 1870s railroad/telegraph markets had different structure, regulation, and technology than 2026 crypto perpetual futures. Direct mechanism transfer is invalid. |
-| Legal/moral conflation | NOT TESTED | Gould was accused of manipulation, bribery, and fraud. The book downplays these. We must separate *observable market mechanics* from *moral judgment*. |
-| Data availability | NOT TESTED | Testing GOULD-H1 through H4 requires data classes (news latency, wallet coordination, short interest by venue) that are largely rights-gated or unavailable. |
-| Ecological inference | NOT TESTED | Aggregate price/volume data cannot identify individual actor intent or coordination. |
-| Methodological value | PASS WITH LIMITATION | Despite bias, the book provides a detailed *mechanism vocabulary* for how large actors can shape markets. This vocabulary is useful for hypothesis generation, not confirmation. |
+| Source identity/hash | PASS | Manifest row matches. |
+| Source body reviewed | **FAIL** | No review exists; claims are literature-level leads only. |
+| Source bias / survivorship | FAIL AS GENERAL RULE | Success-only narrative cannot establish base rates. |
+| Period transfer (1870s rail/telegraph → 24/7 crypto derivatives) | FAIL AS DIRECT RULE | Structure, regulation and technology differ materially. |
+| Intent attribution from aggregate data | NOT TESTED | Ecological inference; coordination cannot be read from price/volume alone. |
+| Data availability | BLOCKED | Required classes are rights-gated; none acquired. |
+| Vocabulary usefulness | PASS WITH LIMITATION | Useful for question generation, not confirmation. |
 
-**Decision:** `CONDITIONAL PASS` — Retain as a **mechanism vocabulary source** and **survivorship bias cautionary tale**. Do not treat any Gould tactic as a validated crypto strategy. All hypotheses require independent testing with modern data.
+## 4. Cross-source position
 
----
+- Selden (Review 002) explicitly warns against vague "They" attribution; this biography is the opposite pole. Keep both; adjudicate with observable flow evidence, not narrative preference.
+- Rice (018) and Francis (019) cover promotion/information asymmetry with different bias directions. Similarity is not corroboration.
+- Keynes (037) KEY-09 requires flow evidence before manipulation attribution — that discipline governs this packet.
 
-## 4. Cross-Source Convergence & Conflict
+## 5. Task handoff
 
-| Source | Convergence with Gould | Conflict / Tension |
-|---|---|---|
-| Rice (018) | Both describe publicity-driven manipulation | Rice is autobiographical/promotional; Gould is biographical/hagiographic. Different bias directions. |
-| Francis (019) | Both describe information asymmetry and false intelligence | Francis is more skeptical of "great man" narratives; White celebrates Gould. |
-| Butler (017) | Both describe short interest and positioning mechanics | Butler is a practitioner manual; White is a narrative biography. |
-| Selden (002) | Both warn against "They" narratives | Selden explicitly warns against attributing all moves to hidden actors; White attributes everything to Gould. |
-| Le Bon (016) | Both describe crowd manipulation | Le Bon focuses on psychological mechanisms; White focuses on individual agency. |
-| Straker (003) | Both describe liquidity as power | Straker is structural/analytical; White is personal/narrative. |
+- BK-001: register GOULD-H1–H5; deduplicate against RICE/FRA/BUT/SEL sets; mark packet as review-pending.
+- BK-002: **create the actual source review for pg66148 before any claim is promoted**; verify publication year and author against independent bibliography.
+- BK-003: observability/rights matrix for news latency, holder clustering, float/borrow; no acquisition.
+- BK-004/005: operational definitions, nulls, matched controls, falsifiers.
+- BK-006/007: point-in-time timestamps and rights gates.
+- BK-008: positive/failed/near-miss/matched cases only after gates.
+- BK-009: survivorship, ecological inference, intent attribution, leakage, multiple testing.
+- BK-010: doctrine remains `WAITING_FOR_EVIDENCE`.
 
-**Key Insight:** Gould's biography is the *extreme case* of what Selden warns against — the "They" narrative personified. We must use it to understand mechanisms, but filter it through Selden's skepticism and Le Bon's crowd psychology to avoid the "great manipulator" fallacy.
+## 6. Boundary
 
----
-
-## 5. Agent Task Handoff (Orchestrator Reconciliation)
-
-- **BK-001:** Add GOULD-H1–H5 to hypothesis task queue. Deduplicate against RICE-H1–H8, FRA-H1–H8, BUT-H1–H3.
-- **BK-002:** Verify publication date, author background, and Gould historical claims against independent sources (e.g., Maury Klein's *The Life and Legend of Jay Gould*, 1997).
-- **BK-003:** Map data requirements for each hypothesis. GOULD-H1 requires news latency data; GOULD-H2 requires wallet coordination data; GOULD-H3 requires short interest by venue. All are rights-gated.
-- **BK-004:** Define operational metrics for "information asymmetry," "pool coordination," and "short squeeze structure" in crypto context.
-- **BK-005:** Design matched-control tests: compare Gould-like episodes with non-Gould episodes (similar market conditions, no large actor).
-- **BK-006:** Build event timeline template: information release → price move → media coverage → large wallet distribution.
-- **BK-007:** Rights gate for social media and on-chain data. No acquisition until approved.
-- **BK-008:** Identify historical crypto cases that resemble Gould tactics (e.g., 2021 meme coin pumps, 2022 LUNA short squeeze).
-- **BK-009:** Red-team survivorship bias: for every Gould-like success, how many failures exist in the data?
-- **BK-010:** Doctrine status remains `WAITING_FOR_EVIDENCE`. Gould is a mechanism vocabulary source, not a strategy blueprint.
-
----
-
-## 6. Integrity & Next Step
-
-- No OHLCV, trade, L2/L3, derivatives, news, social, or on-chain data analysis performed.
-- No model fit, event study, backtest, score, threshold, strategy, paid API, trade, or OKX CryptoScalp Pro modification.
-- All hypotheses `OPEN / NOT TESTED`.
-- Next: Create `FULLTEXT_REVIEW_039_GOULD_WIZARD_WALL_STREET.md` with detailed chapter-by-chapter claim register. Then continue frozen-corpus triage.
-
----
-
-*Manual same-session A/B/C passes; no independent validation claimed; no GitHub write from this environment — artifacts staged for founder commit and read-back.*
+No OHLCV, trade, L2/L3, derivatives, news, social or on-chain data acquired or analyzed. No model, backtest, threshold, strategy, paid API or trade. No OKX CryptoScalp Pro change. Manual same-session role passes; no autonomous agent execution; no independent validation claimed.
