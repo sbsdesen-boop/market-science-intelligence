@@ -1,4 +1,6 @@
-# Agent Knowledge Packet 017 — Butler: Floating Supply, Positioning, and Market Fragility
+# Agent Knowledge Packet 029 — Butler: Floating Supply, Positioning, and Market Fragility
+
+**Numbering note:** formerly 017; renumbered to 029 to resolve collision with the two Gilbreth packets. Review reference unchanged (Review 017 belongs to the Butler source review, a separate numbering series).
 **Source:** J. J. Butler, *Successful Stock Speculation* (1922).  
 **Archive Path:** `research/book_archives/pg26841-images.html`  
 **Blob SHA:** `4a424d088d8b97414c7ff50f6d1ada6ae5070127`  
@@ -27,7 +29,7 @@ Butler's core insight is that price movement is not driven by total shares, but 
   *Crypto Proxy:* High limit order density at a round number, coupled with a high order cancellation-to-trade ratio (spoofing metric) when price approaches within 0.5%.  
   *Falsifier:* If limit orders at the support level are actually executed (high fill rate) rather than canceled, it represents genuine absorption, not an illusion.
 
-## 3. Adversarial Red-Team Audit (Role C: Independent Validation)
+## 3. Adversarial Red-Team Audit (Role C — same-session manual pass; NOT independent validation)
 - **Anachronism Risk (FAIL as direct rule):** Butler's concept of "borrowing stock to sell short" does not map 1:1 to crypto perpetual funding mechanisms. The *economic effect* (downward pressure from leveraged shorts) is similar, but the *mechanics* are entirely different. 
 - **Data Availability (NOT TESTED):** Testing BUT-H1 and BUT-H2 requires high-frequency L2/L3 order book data and liquidation feeds, which are currently marked as `BLOCKED_BY_RIGHTS_REVIEW` in the BK-003 matrix. We cannot test this with OHLCV alone.
 - **Narrative Bias (PASS with caution):** Butler occasionally attributes market moves to "manipulators" without proof. The agent must strictly separate *observable order flow anomalies* from *unprovable intent*. We measure the *effect* of the float, not the *motive* of the holder.
