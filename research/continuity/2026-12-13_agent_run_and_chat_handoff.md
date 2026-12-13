@@ -54,3 +54,5 @@ Create a versioned active instrument manifest for OKX SPOT, SWAP and FUTURES sep
 
 ## Safety / continuity boundary
 Research only. No trading signals or orders. No paid service. OKX CryptoScalp Pro code, parameters, thresholds and logs remain untouched. This scheduled run is a research coordinator, not a persistent local agent; no heartbeat or local runtime evidence was produced.
+
+Issue #34 continuation comment: https://github.com/sbsdesen-boop/market-science-intelligence/issues/34#issuecomment-7670377783 (comment ID 7670377783).
