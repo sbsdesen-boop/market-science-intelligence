@@ -92,3 +92,28 @@ Bu üç kayıt aynı varlığın farklı market türleridir; hacim ve fiyat seri
 OKX SPOT, SWAP ve FUTURES için aktif instrument manifestini ayrı ayrı ve pagination/coverage sayılarıyla oluştur; aynı UTC snapshot penceresinde tüm tickerları raw JSON olarak sakla, retrieval timestamp + SHA-256 üret ve ranking sayfası uyuşmazlıklarını bu senkronize veri setiyle yeniden denetle.
 
 Research only. No trading signal or automated order. No paid service. OKX CryptoScalp Pro remains untouched.
+
+## 14. Ranking-only gözlemler ve kaynak bağlantıları
+- Spot ranking sayfasında STRN +15.24%, CITY +14.05%, MON +13.41%, JOE +13.25%, WIN +11.49% göründü. Bunlar yalnızca ranking snapshot'ıdır; raw ticker/candle ile doğrulanmadı ve erken momentum kanıtı değildir.
+- Futures ranking sayfasında PONSUSD UM +24.17%, CASHCATUSD UM +14.83%, STRNUSD UM +14.01% göründü. PONS için exact FUTURES instId doğrulandı; diğer UM satırlarının subtype/instId eşlemesi bu turda yapılmadı.
+
+**Birincil piyasa/veri kaynakları**
+- OKX Spot ranking: https://www.okx.com/markets/rankings/spot
+- OKX Europe Futures ranking: https://www.okx.com/en-eu/markets/rankings/futures/gainers-losers
+- OKX API guide (1Dutc, confirm, volume semantics, independent market-data caches): https://www.okx.com/docs-v5/en/
+- PONS Spot ticker: https://www.okx.com/api/v5/market/ticker?instId=PONS-USDT
+- PONS Spot 1Dutc: https://www.okx.com/api/v5/market/candles?instId=PONS-USDT&bar=1Dutc&limit=3
+- PONS SWAP 1Dutc: https://www.okx.com/api/v5/market/candles?instId=PONS-USDT-SWAP&bar=1Dutc&limit=3
+- PONS FUTURES 1Dutc: https://www.okx.com/api/v5/market/candles?instId=PONS-USD_UM_XPERP-310919&bar=1Dutc&limit=3
+- TNSR Spot ticker/1Dutc: https://www.okx.com/api/v5/market/ticker?instId=TNSR-USDT | https://www.okx.com/api/v5/market/candles?instId=TNSR-USDT&bar=1Dutc&limit=3
+- BARD Spot ticker/1Dutc: https://www.okx.com/api/v5/market/ticker?instId=BARD-USDT | https://www.okx.com/api/v5/market/candles?instId=BARD-USDT&bar=1Dutc&limit=3
+- BTC context ticker: https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT
+
+**Katalizör/bağlam kaynakları — nedensellik kanıtı değildir**
+- Robinhood PONS varlık sayfası: https://robinhood.com/us/en/crypto/PONS/
+- TokenPost, 12 Dec 2026 PONS revenue/listing report: https://www.tokenpost.com/news/investing/73754
+- Pons project analytics: https://ponsfamily.com/analytics
+- Lombard official BARD tokenomics: https://docs.lombard.finance/learn/tokenomics
+- Lombard official network support migration notice: https://docs.lombard.finance/use/chain-support-update
+- TokenRadar TNSR unlock schedule (secondary source): https://tokenradar.ai/tokens/tensor/tokenomics
+- TokenRadar/Lombard BARD unlock context (secondary source): https://www.tradingview.com/news/coinmarketcal%3A8ec22def1094b%3A0-lombard-bard-unlock-releases-up-to-22-81-million-tokens-dec-2026/
