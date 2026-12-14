@@ -8,8 +8,8 @@
 - **Title:** *The Principles of Science: A Treatise on Logic and Scientific Method* (1874, 2 vols.)
 - **Project Gutenberg:** #74864
 - **Archive path:** `research/book_archives/pg74864-images.html`
-- **Git blob SHA:** `01626c6f152d59b37e4c9c5e5164efe244abc0a6`
-- **Size:** 2,372,481 bytes
+- **Git blob SHA:** `01626c6f152d59b37e4c9c5e5164efe244abc0a6` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 2372481 bytes
 - **Reading scope:** CLOSE READ — Chapter IV (Logical Alphabet and Logical Machine), Chapter XIX (Perfect Induction and the Abecedarium), Chapter XXI (Generalization, Identity, and Difference), Chapter XXVII (Theory of Probability), Chapter XXVIII (Results of the Inverse Calculus of Probabilities), Chapter XXIX (Induction and Inverse Problem). STRUCTURAL FIRST-PASS — remaining chapters (Preface, I–III, V–XVIII, XX, XXII–XXVI, XXX).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 

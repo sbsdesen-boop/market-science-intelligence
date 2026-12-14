@@ -2,7 +2,7 @@
 
 **Source:** Frederick Winslow Taylor, *The Principles of Scientific Management* (1911, Harper & Brothers). Project Gutenberg #6435.
 **Archive:** `research/book_archives/pg6435-images.html`
-**Blob SHA:** `placeholder_sha_verify_on_commit`
+**Blob SHA:** `52712626bd991911a58723eb8396795e852beec5` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_048_TAYLOR_PRINCIPLES_SCIENTIFIC_MANAGEMENT.md`
 
 ## Provenance

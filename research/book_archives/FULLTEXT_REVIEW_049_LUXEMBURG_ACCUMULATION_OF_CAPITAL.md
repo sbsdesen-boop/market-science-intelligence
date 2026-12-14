@@ -9,8 +9,8 @@
 - **English Translation:** Agnes Schwarzschild (1951, Routledge & Kegan Paul)
 - **Project Gutenberg:** #41405
 - **Archive path:** `research/book_archives/pg41405-images.html`
-- **Git blob SHA:** `placeholder_sha_verify_on_commit`
-- **Size:** ~500 pages (monograph)
+- **Git blob SHA:** `4f46d3d8e477c3b2715e50f51ecea0c44fbb2bfa` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 1380511 bytes; ~500 pages (estimate)
 - **Reading scope:** CLOSE READ — Introduction (The Problem of Reproduction), Part I (The Reproduction Problem in the History of Economic Theory: Quesnay, Adam Smith, Ricardo), Part II Chapter 1–3 (Marx's Reproduction Schemes, The Contradiction in the Scheme of Enlarged Reproduction, The Realization of the Surplus Value). STRUCTURAL FIRST-PASS — Part III (Imperialism as a Historical Necessity), Part IV (Historical Exposition of the Problem).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 - **Historical context:** Written 1913, published months before WWI. Luxemburg was assassinated January 1919 during the German Revolution. This is her major theoretical work, not a political pamphlet.

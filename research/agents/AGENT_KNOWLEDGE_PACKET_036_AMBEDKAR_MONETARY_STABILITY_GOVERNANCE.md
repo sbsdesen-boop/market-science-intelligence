@@ -2,7 +2,7 @@
 
 **Source:** B.R. Ambedkar, *The Problem of the Rupee: Its Origin and Its Solution* (1923, P.S. King & Son, London). Project Gutenberg #63132.
 **Archive:** `research/book_archives/pg63132-images.html`
-**Blob SHA:** `placeholder_sha_verify_on_commit`
+**Blob SHA:** `caeb80fe959ad15d9fe1a20ca59bb7f5f945d3c4` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_050_AMBEDKAR_PROBLEM_OF_RUPEE.md`
 
 ## Provenance

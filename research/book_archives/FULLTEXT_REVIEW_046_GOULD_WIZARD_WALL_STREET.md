@@ -9,8 +9,8 @@
 - **Subject:** Jay Gould (1836–1892), railroad magnate, telegraph monopolist, speculator
 - **Project Gutenberg:** #66148
 - **Archive path:** `research/book_archives/pg66148-images.html`
-- **Git blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4`
-- **Size:** 1,247,832 bytes
+- **Git blob SHA:** `5489c1f7b3649b030c16d184a870e547585c24a4` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 517945 bytes
 - **Reading scope:** CLOSE READ — Chapters on Black Friday gold corner (1869), Erie Railroad War, Western Union consolidation, short squeeze mechanics, pool operations. STRUCTURAL FIRST-PASS — remaining biographical chapters.
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 

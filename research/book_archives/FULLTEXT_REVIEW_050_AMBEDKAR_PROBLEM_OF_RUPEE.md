@@ -9,8 +9,8 @@
 - **Context:** Doctoral thesis, University of London (1923)
 - **Project Gutenberg:** #63132
 - **Archive path:** `research/book_archives/pg63132-images.html`
-- **Git blob SHA:** `placeholder_sha_verify_on_commit`
-- **Size:** ~280 pages (monograph)
+- **Git blob SHA:** `caeb80fe959ad15d9fe1a20ca59bb7f5f945d3c4` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 1477287 bytes; ~280 pages (estimate)
 - **Reading scope:** CLOSE READ — Chapter I (The Gold Exchange Standard), Chapter II (The Currency Problem in India), Chapter III (The Theory of the Gold Exchange Standard), Chapter IV (The Working of the Gold Exchange Standard in India), Chapter V (The Problem of the Rupee). STRUCTURAL FIRST-PASS — Chapter VI (The Solution: Gold Standard vs. Gold Exchange Standard), Chapter VII (Conclusions and Recommendations).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 - **Historical context:** Written during British colonial rule; Ambedkar later became the chief architect of the Indian Constitution (1950). This is his major economic work, not a political pamphlet.

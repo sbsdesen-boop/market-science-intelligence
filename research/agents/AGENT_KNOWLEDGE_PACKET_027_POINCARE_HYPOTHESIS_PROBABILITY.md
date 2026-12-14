@@ -2,7 +2,7 @@
 
 **Source:** Henri Poincaré, *The Foundations of Science* (1913 translation of 1902–1908 works). Project Gutenberg #39713.
 **Archive:** `research/book_archives/pg39713-images.html`
-**Blob SHA:** `41e5f0d009c7d91616ca09da6b89897f529fcc09`
+**Blob SHA:** `41e5f0d009c7d91616ca09da6b89897f529fcc09` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_043_POINCARE_FOUNDATIONS_OF_SCIENCE.md`
 
 ## Provenance

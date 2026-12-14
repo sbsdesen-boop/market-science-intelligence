@@ -8,8 +8,8 @@
 - **Title:** The Foundations of Science (English translation combining *Science and Hypothesis*, *The Value of Science*, and *Science and Method*).
 - **Project Gutenberg:** #39713
 - **Archive path:** `research/book_archives/pg39713-images.html`
-- **Git blob SHA:** `41e5f0d009c7d91616ca09da6b89897f529fcc09`
-- **Size:** 1,351,651 bytes
+- **Git blob SHA:** `41e5f0d009c7d91616ca09da6b89897f529fcc09` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 1351651 bytes
 - **Reading scope:** CLOSE READ — *Science and Hypothesis* (Chapters on Mathematical Reasoning, Space/Geometry, Mechanics) and *Science and Method* (Chapters on Mathematical Discovery, Chance, and Probability). STRUCTURAL FIRST-PASS — remaining epistemological essays.
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 

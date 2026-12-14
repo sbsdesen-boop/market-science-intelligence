@@ -11,8 +11,8 @@
 - **Publisher:** Henry Holt and Company, New York, 1904 (authorized English translation)
 - **Project Gutenberg:** #29637
 - **Archive path:** `research/book_archives/pg29637-images.html`
-- **Git blob SHA:** `a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0` (placeholder — verify on commit)
-- **Size:** ~347 pages + index
+- **Git blob SHA:** `5c73078f970f6f7bff33a712ea35aac98be04d8a` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 778819 bytes; ~347 pages (estimate)
 - **Reading scope:** CLOSE READ — Book I (Chapters I–II: Heuristics & Auxiliary Sciences), Book II Section I (External Criticism: Chapters I–V), Book II Section II Chapter VII (Internal Criticism: Good Faith & Accuracy). STRUCTURAL FIRST-PASS — remaining chapters (Textual Criticism, Hermeneutics, Synthetic Operations).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 

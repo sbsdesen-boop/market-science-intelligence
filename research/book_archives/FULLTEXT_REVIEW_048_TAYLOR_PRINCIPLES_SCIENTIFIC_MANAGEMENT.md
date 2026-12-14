@@ -8,8 +8,8 @@
 - **Title:** *The Principles of Scientific Management* (1911, Harper & Brothers; originally presented as paper to ASME 1906, published as monograph 1911)
 - **Project Gutenberg:** #6435
 - **Archive path:** `research/book_archives/pg6435-images.html`
-- **Git blob SHA:** `placeholder_sha_verify_on_commit`
-- **Size:** ~115 pages (monograph)
+- **Git blob SHA:** `52712626bd991911a58723eb8396795e852beec5` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
+- **Size:** 248128 bytes; ~115 pages (estimate)
 - **Reading scope:** CLOSE READ — Chapter I (Fundamentals: "soldiering", rule-of-thumb vs science), Chapter II (Principles: science of work, scientific selection/training of workers, cooperation, equal division of work/responsibility), Chapter III (Illustrations: pig-iron, bricklaying, bicycle-ball inspection, shoveling). STRUCTURAL FIRST-PASS — Chapter IV (old vs new management, mental revolution).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 - **Companion source:** Gilbreth, *Psychology of Management* (Review 033, Packets 017/031) — same movement, different emphasis (Taylor = time/efficiency; Gilbreth = motion/morphology).
