@@ -36,7 +36,7 @@ Page counts previously quoted in the reviews (~115, ~280, ~347, ~500 pages) rema
 ## Integrity boundary — read carefully
 - The values above are git blob SHA-1 (40 hex characters), i.e. Git object identity as reported by the hosting API.
 - They are NOT content SHA-256 digests (64 hex characters). They must never be written into the `sha256` field of a signed review envelope; `runtime/review_signatures.py` enforces 64-character lowercase hex and would correctly reject a 40-character value.
-- The source binaries were not downloaded and not re-hashed in this pass. This is identity-from-API, not independent cryptographic integrity verification.
+- Update 2026-12-15: the seven source files were checked out locally and re-hashed with `git hash-object --no-filters`. For all seven, the computed blob SHA-1 equals both the committed tree blob (`git rev-parse HEAD:<path>`) and the API-reported value — a three-way match. This verifies that the local bytes are the bytes committed in this repository. It does NOT verify upstream authenticity against gutenberg.org, and it is still a git blob SHA-1 (content plus git blob header), not a content SHA-256.
 - Inventory/manifest counts must be recomputed after the row edits. No new totals are asserted here.
 
 ## Scope disposition
