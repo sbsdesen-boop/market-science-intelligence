@@ -1,2 +1,3 @@
 jsonschema>=4.20,<5
 cryptography>=42,<51
+pytest>=8,<9
