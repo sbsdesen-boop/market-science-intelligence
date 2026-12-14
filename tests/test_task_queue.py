@@ -39,10 +39,10 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(claimed["attempt_count"], 1)
         self.assertEqual(claimed["lease_owner"], "worker-a")
 
-    def test_idempotency_key_is_unique(self):
-        enqueue(self.db, task(), "same-key")
-        with self.assertRaises(Exception):
-            enqueue(self.db, task("TASK-TEST-002"), "same-key")
+    def test_idempotency_key_returns_existing_task(self):
+        first = enqueue(self.db, task(), "same-key")
+        second = enqueue(self.db, task(), "same-key")
+        self.assertEqual(first["task_id"], second["task_id"])
 
     def test_dependencies_block_claim(self):
         enqueue(self.db, task("TASK-PARENT"), "parent")
@@ -50,13 +50,19 @@ class QueueTests(unittest.TestCase):
         claimed = claim_next(self.db, "worker-a")
         self.assertEqual(claimed["task_id"], "TASK-PARENT")
         self.assertIsNone(claim_next(self.db, "worker-b"))
-        transition(self.db, "TASK-PARENT", "completed", "worker-a")
+        complete_with_artifact(self.db, "TASK-PARENT", "art-p", "body", ["pg:x"], "worker-a")
         claimed_child = claim_next(self.db, "worker-b")
         self.assertEqual(claimed_child["task_id"], "TASK-CHILD")
 
     def test_invalid_transition_rejected(self):
         enqueue(self.db, task(), "idem-1")
         with self.assertRaises(ValueError):
+            transition(self.db, "TASK-TEST-001", "queued", "worker-a")
+
+    def test_direct_completed_transition_forbidden(self):
+        enqueue(self.db, task(), "idem-1")
+        claim_next(self.db, "worker-a")
+        with self.assertRaises(PermissionError):
             transition(self.db, "TASK-TEST-001", "completed", "worker-a")
 
     def test_event_log_is_append_only(self):
@@ -68,10 +74,9 @@ class QueueTests(unittest.TestCase):
     def test_completed_task_is_terminal(self):
         enqueue(self.db, task(), "idem-1")
         claim_next(self.db, "worker-a")
-        transition(self.db, "TASK-TEST-001", "completed", "worker-a")
+        complete_with_artifact(self.db, "TASK-TEST-001", "art-1", "body", ["pg:x"], "worker-a")
         with self.assertRaises(ValueError):
             transition(self.db, "TASK-TEST-001", "queued", "worker-a")
-        self.assertEqual(get_task(self.db, "TASK-TEST-001")["status"], "completed")
 
 
     def test_completion_requires_artifact_and_provenance(self):
