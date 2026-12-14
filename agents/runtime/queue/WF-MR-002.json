@@ -1,0 +1,131 @@
+{
+  "workflow_id": "WF-MR-002",
+  "title": "Doctrine-first research and Kraken candidate event segmentation",
+  "status": "queued_for_local_execution",
+  "created_utc": "2026-12-08",
+  "priority": "P0",
+  "mode": "read_only_research",
+  "budget_policy": "no_paid_api_calls_or_paid_automation_without_explicit_user_authorization",
+  "project": "Momentum Radar",
+  "doctrine_ref": "research/doctrine/MOMENTUM_RADAR_SCIENTIFIC_DOCTRINE_v0.2.md",
+  "source_inputs": [
+    {
+      "id": "kraken_archive",
+      "path": "E:\\Kripto_Projeleri\\Momentum_Radar\\KrakenPilot\\Kraken_OHLCVT_Full.zip",
+      "sha256": "bc273e9027470b07d790a7fa4df9bb43f0dfc52720c6ecae48402e123e7b1c7",
+      "use": "read_only_raw_ohlcv"
+    },
+    {
+      "id": "scanner_v0_2",
+      "path": "E:\\Kripto_Projeleri\\Momentum_Radar\\KrakenPilot\\Momentum_Scan_v0_2",
+      "files": ["daily_features.csv", "candidate_events_part01.csv", "candidate_events_part02.csv", "scan_manifest.json"],
+      "expected_candidate_rows": 1497246,
+      "use": "exploratory_candidates_only"
+    },
+    {
+      "id": "roadmap",
+      "path": "Momentum_Radar_Master_Research_Roadmap_v2.1.docx",
+      "use": "governing_architecture"
+    },
+    {
+      "id": "knowledge_center",
+      "path": "Momentum_Radar_Bilgi_Merkezi_v1.2.docx",
+      "use": "project_decision_and_provenance_index"
+    },
+    {
+      "id": "operating_pack",
+      "path": "Momentum_Radar_Ozel_Ajanlar_Operating_Pack_v0.2.docx",
+      "use": "role_and_handoff_contracts"
+    },
+    {
+      "id": "historical_archive",
+      "path": "2016-2026_Kripto_Piyasasi_Tarihsel_Olaylar_Arsivi.docx",
+      "use": "historical_learning_and_case_discovery_not_verified_truth"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "MR002-KNOW-001",
+      "role": "Knowledge & Data Provenance",
+      "objective": "Build a source registry for the supplied doctrine, book/archive materials, academic literature, Wikipedia discovery pages and Wikimedia Commons media candidates.",
+      "steps": [
+        "Record bibliographic metadata, URL/DOI, retrieval timestamp, source type and evidence tier.",
+        "Separate learning access from rights to reproduce, redistribute or bulk collect.",
+        "For Wikimedia Commons, verify each file page, author, license version, attribution and derivative/share-alike conditions.",
+        "Use Wikipedia for orientation and reference-chain discovery; trace material claims to primary or scholarly sources.",
+        "Do not reproduce long copyrighted passages, scans, tables or figures in project outputs."
+      ],
+      "deliverables": ["source_registry.csv", "source_learning_notes.md"],
+      "gate": "No external dataset/media is approved for reuse merely because it is accessible."
+    },
+    {
+      "task_id": "MR002-TECH-001",
+      "role": "Technical & Lifecycle Science",
+      "objective": "Audit scanner v0.2 formulas and define reproducible event segmentation before interpreting candidate rows.",
+      "steps": [
+        "Inspect exact scanner source and document each feature formula, warm-up, availability timestamp and missing-data behavior.",
+        "Test look-ahead/leakage, calendar-return exact timestamp joins, bar-count returns, rolling-window boundaries and flag definitions.",
+        "Group by source_member/symbol and UTC date; split episodes at missing daily slots and explicit discontinuities.",
+        "Do not merge across gaps or count candidate rows as unique events.",
+        "Produce flag intersections and distinct episode counts with inclusion/exclusion reasons."
+      ],
+      "deliverables": ["scanner_formula_audit.md", "event_segmentation_spec.md", "candidate_flag_intersections.csv", "event_clusters.csv"],
+      "gate": "No case-level claim until segmentation rules are frozen and tested."
+    },
+    {
+      "task_id": "MR002-MKT-001",
+      "role": "Market Universe & OHLCV",
+      "objective": "Select representative event clusters and independently recompute them from raw Kraken OHLCV.",
+      "steps": [
+        "Preserve exchange, market type, symbol, quote currency and volume semantics.",
+        "Verify selected candle timestamps, OHLCV, calendar returns and intraday windows directly from raw archive members.",
+        "Record archive member path, checksum, UTC range and data gaps.",
+        "Do not infer complete market coverage or fill missing candles."
+      ],
+      "deliverables": ["raw_ohlcv_recheck.csv", "data_discrepancy_log.md"],
+      "gate": "Only individually rechecked records can be marked raw-data-verified."
+    },
+    {
+      "task_id": "MR002-CASE-001",
+      "role": "Case Autopsy & Archive Curator",
+      "objective": "Build pre/post event case timelines for validated sample clusters.",
+      "steps": [
+        "Inspect pre-event and post-event behavior with available timeframes.",
+        "Measure MFE/MAE, drawdown, recovery duration and +24h/+48h/+72h/+7d outcomes where data supports.",
+        "Include failed moves, negative and neutral/control examples.",
+        "Keep unknown/missing windows explicit."
+      ],
+      "deliverables": ["case_autopsy_sample.csv", "case_notes.md"],
+      "gate": "Exploratory sample only until independent validation."
+    },
+    {
+      "task_id": "MR002-VAL-001",
+      "role": "Independent Validation",
+      "objective": "Independently review segmentation, formula audit and raw OHLCV rechecks.",
+      "steps": [
+        "Use a separate reviewer/process from the originating analysis.",
+        "Check leakage, selection, survivorship, multiple testing, overlap, regime drift and venue/quote distinctions.",
+        "Return PASS/FAIL/NOT TESTED with reproducible evidence.",
+        "If no independent reviewer/runtime exists, mark NOT TESTED and keep the gate blocked."
+      ],
+      "deliverables": ["independent_validation_report.md"],
+      "gate": "Self-review is not independent validation."
+    }
+  ],
+  "execution_constraints": [
+    "Read-only access to raw archive and existing outputs.",
+    "Do not modify Kraken archive or original CSV outputs.",
+    "Do not modify OKX CryptoScalp Pro code, settings, logs or tests.",
+    "Do not trigger paid APIs, OpenAI API calls, paid Massive plans or paid GitHub Actions.",
+    "Do not claim persistent agents are running; implement as local workers only when a real local runtime executes them.",
+    "Preserve UTC, source lineage, checksums and missingness."
+  ],
+  "acceptance_criteria": [
+    "Doctrine and source registry structure committed.",
+    "Scanner formula audit completed before event interpretation.",
+    "Event segmentation splits at data gaps.",
+    "Candidate row count is never represented as event count.",
+    "Representative events rechecked against raw OHLCV.",
+    "Independent validation status explicitly recorded."
+  ]
+}
