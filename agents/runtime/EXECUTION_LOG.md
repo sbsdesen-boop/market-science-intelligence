@@ -30,3 +30,10 @@ Append new entries; do not rewrite prior entries.
 - Evidence grade: E2 for official documentation structure only.
 - No bulk archive payloads downloaded.
 - Next action: obtain reproducible read-only object listing and bounded market-type samples; then request independent validation.
+
+
+## 2026-12-14 — WF-MR-002 queue defined (not executed)
+- Added supervised queue `agents/runtime/queue/WF-MR-002.json` for archive reconciliation, packet quality review, independent red-team validation, and historical-market-data hold checks.
+- Statuses remain `queued` or `blocked`; no worker was launched and no task is marked completed.
+- Independent validation remains blocked until a genuinely independent reviewer/process is available.
+- This repository maintenance did not retrieve or analyze historical crypto-market data and did not touch Kraken Pilot or OKX CryptoScalp Pro.

@@ -1,0 +1,157 @@
+{
+  "workflow_id": "WF-MR-002",
+  "workflow_title": "Archive reconciliation and knowledge packet quality review",
+  "project_id": "MSI",
+  "as_of_utc": "2026-12-14T00:00:00Z",
+  "purpose": "Bounded repository-only audit of archive bookkeeping and knowledge packets 037-039, followed by genuinely independent validation. No market-data retrieval or paid services.",
+  "tasks": [
+    {
+      "task_id": "TASK-MR002-ORCH",
+      "workflow_id": "WF-MR-002",
+      "parent_task_id": null,
+      "project_id": "MSI",
+      "agent_role": "research_orchestrator",
+      "title": "Reconcile archive review artifacts and inventory",
+      "question": "Do the archive inventory and unique-object manifest accurately reflect review artifacts 051-053 without overstating review depth or integrity checks?",
+      "scope": "Repository-only metadata reconciliation. Preserve duplicate aliases. Do not access or analyze historical crypto-market data.",
+      "depends_on": [],
+      "allowed_source_classes": [
+        "repository_records",
+        "review_artifacts"
+      ],
+      "acceptance_criteria": [
+        "All three source rows match their review artifacts",
+        "Review depth is accurately classified",
+        "Path and unique-object counts reconcile",
+        "No fresh hash claim without re-hashing"
+      ],
+      "expected_artifact": "research/book_archives/ARCHIVE_DELTA_2026-12-14.md",
+      "status": "queued",
+      "created_at_utc": "2026-12-14T00:00:00Z",
+      "updated_at_utc": null,
+      "approval_gates": [
+        "No historical market-data retrieval",
+        "No destructive archive changes"
+      ],
+      "evidence_grade": "NOT_ASSESSED",
+      "output_artifact_ids": [],
+      "limitations": [
+        "This queue entry is not evidence that a worker ran."
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "task_id": "TASK-MR002-KNOW",
+      "workflow_id": "WF-MR-002",
+      "parent_task_id": "TASK-MR002-ORCH",
+      "project_id": "MSI",
+      "agent_role": "knowledge",
+      "title": "Quality-audit knowledge packets 037-039",
+      "question": "Do packets 037-039 accurately represent their sources and distinguish source mathematics from market analogies?",
+      "scope": "Apply the four-part rubric: source accuracy, scientific contribution, market transferability, empirical observability. Repository/source-text review only; no market data.",
+      "depends_on": [
+        "TASK-MR002-ORCH"
+      ],
+      "allowed_source_classes": [
+        "repository_records",
+        "review_artifacts",
+        "primary_scientific_sources"
+      ],
+      "acceptance_criteria": [
+        "Each packet receives dimension-by-dimension PASS/PARTIAL/FAIL/NOT_TESTED",
+        "Source claims are passage-traceable",
+        "Each market mapping has explicit falsifiers",
+        "Unknowns and limitations remain visible"
+      ],
+      "expected_artifact": "research/agents/KNOWLEDGE_PACKET_037_039_QUALITY_AUDIT.md",
+      "status": "queued",
+      "created_at_utc": "2026-12-14T00:00:00Z",
+      "updated_at_utc": null,
+      "approval_gates": [
+        "No market-data acquisition",
+        "No hypothesis promotion"
+      ],
+      "evidence_grade": "NOT_ASSESSED",
+      "output_artifact_ids": [],
+      "limitations": [
+        "No independent audit has yet been performed."
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "task_id": "TASK-MR002-VAL",
+      "workflow_id": "WF-MR-002",
+      "parent_task_id": "TASK-MR002-ORCH",
+      "project_id": "MSI",
+      "agent_role": "validation",
+      "title": "Independent red-team review of packets 037-039",
+      "question": "Can a reviewer other than the packet author independently reproduce source claims and challenge the transfer logic?",
+      "scope": "Independent review by a different person/process. If unavailable, leave blocked or NOT_TESTED; do not simulate independence with another role label in the same session.",
+      "depends_on": [
+        "TASK-MR002-KNOW"
+      ],
+      "allowed_source_classes": [
+        "primary_scientific_sources",
+        "review_artifacts",
+        "quality_audit_artifact"
+      ],
+      "acceptance_criteria": [
+        "Reviewer identity/process is distinct from originating author",
+        "Source claims are independently checked",
+        "Market analogies are challenged with counterexamples and falsifiers",
+        "PASS/FAIL/INCONCLUSIVE is evidenced per dimension"
+      ],
+      "expected_artifact": "research/agents/INDEPENDENT_RED_TEAM_037_039.md",
+      "status": "blocked",
+      "created_at_utc": "2026-12-14T00:00:00Z",
+      "updated_at_utc": null,
+      "approval_gates": [
+        "Independent reviewer required",
+        "No same-session self-validation"
+      ],
+      "evidence_grade": "NOT_ASSESSED",
+      "output_artifact_ids": [],
+      "limitations": [
+        "No independent reviewer has been engaged or run."
+      ],
+      "unresolved_questions": [
+        "Which independent reviewer/process can perform this gate?"
+      ]
+    },
+    {
+      "task_id": "TASK-MR002-DOCTRINE",
+      "workflow_id": "WF-MR-002",
+      "parent_task_id": "TASK-MR002-VAL",
+      "project_id": "MSI",
+      "agent_role": "research_orchestrator",
+      "title": "Preserve evidence boundary and project hold",
+      "question": "Are repository plans and task scopes consistent with the owner directive to hold historical market-data retrieval?",
+      "scope": "Repository policy check only. Explicitly block historical OHLCV and all historical market data until owner changes instruction.",
+      "depends_on": [
+        "TASK-MR002-ORCH"
+      ],
+      "allowed_source_classes": [
+        "repository_records",
+        "owner_directives"
+      ],
+      "acceptance_criteria": [
+        "Historical market-data retrieval is marked HOLD",
+        "No backtest, pilot or market-data analysis is scheduled",
+        "OKX CryptoScalp Pro remains untouched"
+      ],
+      "expected_artifact": "research/continuity/2026-12-14_HISTORICAL_MARKET_DATA_HOLD.md",
+      "status": "queued",
+      "created_at_utc": "2026-12-14T00:00:00Z",
+      "updated_at_utc": null,
+      "approval_gates": [
+        "Owner directive controls scope"
+      ],
+      "evidence_grade": "NOT_ASSESSED",
+      "output_artifact_ids": [],
+      "limitations": [
+        "Task is a control record, not a worker execution."
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}
