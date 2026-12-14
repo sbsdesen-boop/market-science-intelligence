@@ -13,6 +13,10 @@
 - **Reading scope:** CLOSE READ — *Science and Hypothesis* (Chapters on Mathematical Reasoning, Space/Geometry, Mechanics) and *Science and Method* (Chapters on Mathematical Discovery, Chance, and Probability). STRUCTURAL FIRST-PASS — remaining epistemological essays.
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 
+## Provenance
+
+**2026-12-15 update**: Yerel dosya baytları, Git blob SHA-1 ve GitHub API yanıtı arasında üçlü eşleşme doğrulandı. Bu SHA-1 değeri, review_signatures.py imza doğrulaması için gerekli olan SHA-256 içeriği değildir; upstream Gutenberg kaynağıyla özdeşlik kanıtı da değildir.
+
 ## Role A — Knowledge & Provenance
 **PASS WITH SCOPE LIMIT.**
 Source identity, SHA, Gutenberg metadata, and target chapter scope verified. Poincaré's work is a foundational text in the philosophy of science, epistemology, and the mathematics of probability. It is not a financial text. Its value to Momentum Radar is strictly **methodological and epistemological**: it defines the limits of induction, the nature of hypotheses, and the mathematics of chance. 
