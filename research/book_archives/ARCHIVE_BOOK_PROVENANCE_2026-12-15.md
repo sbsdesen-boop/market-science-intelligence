@@ -34,15 +34,10 @@ Page counts previously quoted in the reviews (~115, ~280, ~347, ~500 pages) rema
 **estimates**; only byte sizes are verified.
 
 ## Integrity boundary — read carefully
-- The values above are **git blob SHA-1 (40 hex characters)**, i.e. Git object identity
-  as reported by the hosting API.
-- They are **NOT content SHA-256 digests (64 hex characters)**. They must never be
-  written into the `sha256` field of a signed review envelope; `runtime/review_signatures.py`
-  enforces 64-character lowercase hex and would correctly reject a 40-character value.
-- The source binaries were **not downloaded and not re-hashed** in this pass. This is
-  identity-from-API, not independent cryptographic integrity verification.
-- Inventory/manifest counts must be **recomputed after the row edits**. No new totals
-  are asserted here.
+- The values above are git blob SHA-1 (40 hex characters), i.e. Git object identity as reported by the hosting API.
+- They are NOT content SHA-256 digests (64 hex characters). They must never be written into the `sha256` field of a signed review envelope; `runtime/review_signatures.py` enforces 64-character lowercase hex and would correctly reject a 40-character value.
+- The source binaries were not downloaded and not re-hashed in this pass. This is identity-from-API, not independent cryptographic integrity verification.
+- Inventory/manifest counts must be recomputed after the row edits. No new totals are asserted here.
 
 ## Scope disposition
 All seven are theoretical or methodological sources. Their mappings to crypto market
