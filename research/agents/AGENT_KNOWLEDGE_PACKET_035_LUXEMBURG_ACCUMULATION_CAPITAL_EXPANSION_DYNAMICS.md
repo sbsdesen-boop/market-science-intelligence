@@ -2,7 +2,7 @@
 
 **Source:** Rosa Luxemburg, *The Accumulation of Capital: A Contribution to the Economic Theory of Imperialism* (1913, English translation 1951). Project Gutenberg #41405.
 **Archive:** `research/book_archives/pg41405-images.html`
-**Blob SHA:** `placeholder_sha_verify_on_commit`
+**Blob SHA:** `4f46d3d8e477c3b2715e50f51ecea0c44fbb2bfa` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_049_LUXEMBURG_ACCUMULATION_OF_CAPITAL.md`
 
 ## Provenance
