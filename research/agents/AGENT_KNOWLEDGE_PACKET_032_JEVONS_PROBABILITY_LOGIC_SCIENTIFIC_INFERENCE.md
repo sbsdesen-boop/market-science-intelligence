@@ -2,7 +2,7 @@
 
 **Source:** W. Stanley Jevons, *The Principles of Science: A Treatise on Logic and Scientific Method* (1874). Project Gutenberg #74864.
 **Archive:** `research/book_archives/pg74864-images.html`
-**Blob SHA:** `01626c6f152d59b37e4c9c5e5164efe244abc0a6`
+**Blob SHA:** `01626c6f152d59b37e4c9c5e5164efe244abc0a6` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_045_JEVONS_PRINCIPLES_OF_SCIENCE_1874.md`
 
 ## Provenance
