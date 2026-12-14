@@ -13,6 +13,10 @@
 - **Reading scope:** CLOSE READ — Chapter IV (Logical Alphabet and Logical Machine), Chapter XIX (Perfect Induction and the Abecedarium), Chapter XXI (Generalization, Identity, and Difference), Chapter XXVII (Theory of Probability), Chapter XXVIII (Results of the Inverse Calculus of Probabilities), Chapter XXIX (Induction and Inverse Problem). STRUCTURAL FIRST-PASS — remaining chapters (Preface, I–III, V–XVIII, XX, XXII–XXVI, XXX).
 - **Rights:** Project Gutenberg USA public-domain notice recorded; local-law caveat retained.
 
+## Provenance
+
+**2026-12-15 update**: Yerel dosya baytları, Git blob SHA-1 ve GitHub API yanıtı arasında üçlü eşleşme doğrulandı. Bu SHA-1 değeri, review_signatures.py imza doğrulaması için gerekli olan SHA-256 içeriği değildir; upstream Gutenberg kaynağıyla özdeşlik kanıtı da değildir.
+
 ## Role A — Knowledge & Provenance
 
 **PASS WITH SCOPE LIMIT.**
