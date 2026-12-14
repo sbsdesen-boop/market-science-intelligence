@@ -1,21 +1,28 @@
 """Ed25519 review-signature verification for MSI.
-
 The canonical JSON routine intentionally accepts a restricted JCS-compatible
 payload subset: strings, booleans, null, integers, arrays and string-keyed
 objects. Floating-point values are rejected to avoid cross-runtime number
 serialization ambiguity.
+
+Hardened 2026-12-12 (audit K3): artifact sha256 digests (and the expected
+digests they are compared against) must be 64-character lowercase hex strings,
+and every bound artifact_id must exist in the expected-hash map. A missing or
+malformed digest can no longer pass as a match (None != None is not a match).
 """
 from __future__ import annotations
 
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Mapping
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+_SHA256_HEX_RE = re.compile(r"[0-9a-f]{64}")
 
 
 class ReviewVerificationError(ValueError):
@@ -26,7 +33,8 @@ def _validate_jcs_subset(value: Any, path: str = "$") -> None:
     if value is None or isinstance(value, (str, bool, int)):
         return
     if isinstance(value, float):
-        raise ReviewVerificationError(f"floating-point values are not allowed in signed payloads: {path}")
+        raise ReviewVerificationError(
+            f"floating-point values are not allowed in signed payloads: {path}")
     if isinstance(value, list):
         for index, item in enumerate(value):
             _validate_jcs_subset(item, f"{path}[{index}]")
@@ -78,6 +86,13 @@ def load_trusted_registry(path: str | Path) -> dict:
     return data
 
 
+def _require_sha256_hex(value: Any, label: str, artifact_id: str) -> str:
+    if not isinstance(value, str) or not _SHA256_HEX_RE.fullmatch(value):
+        raise ReviewVerificationError(
+            f"{label} sha256 must be 64 lowercase hex chars for artifact {artifact_id}")
+    return value
+
+
 def verify_review(
     envelope: Mapping[str, Any],
     registry: Mapping[str, Any],
@@ -98,7 +113,6 @@ def verify_review(
     key_id = payload.get("key_id")
     if not key_id:
         raise ReviewVerificationError("payload is missing key_id")
-
     entries = [item for item in registry.get("keys", []) if item.get("key_id") == key_id]
     if len(entries) != 1:
         raise ReviewVerificationError("key_id is missing or duplicated in trusted registry")
@@ -107,12 +121,10 @@ def verify_review(
         raise ReviewVerificationError("registry key algorithm is not Ed25519")
     if require_active_key and entry.get("status") != "active":
         raise ReviewVerificationError("reviewer key is not active/trusted")
-
     public_key = load_public_key(entry.get("public_key_pem", ""))
     fingerprint = public_key_fingerprint(public_key)
     if fingerprint != entry.get("fingerprint") or payload.get("key_fingerprint") != fingerprint:
         raise ReviewVerificationError("public-key fingerprint mismatch")
-
     reviewer_identity = payload.get("reviewer_identity")
     if not reviewer_identity:
         raise ReviewVerificationError("payload is missing reviewer_identity")
@@ -120,7 +132,6 @@ def verify_review(
         raise ReviewVerificationError("reviewer identity does not match assigned identity")
     if author_identity and reviewer_identity == author_identity:
         raise ReviewVerificationError("self-review is prohibited")
-
     artifacts = payload.get("artifacts")
     if not isinstance(artifacts, list) or not artifacts:
         raise ReviewVerificationError("payload must bind at least one artifact hash")
@@ -132,9 +143,14 @@ def verify_review(
         if not artifact_id or artifact_id in seen:
             raise ReviewVerificationError("missing or duplicate artifact_id")
         seen.add(artifact_id)
-        if expected_artifact_hashes.get(artifact_id) != digest:
+        digest = _require_sha256_hex(digest, "artifact", artifact_id)
+        if artifact_id not in expected_artifact_hashes:
+            raise ReviewVerificationError(
+                f"artifact not present in expected hash map: {artifact_id}")
+        expected = _require_sha256_hex(
+            expected_artifact_hashes[artifact_id], "expected", artifact_id)
+        if expected != digest:
             raise ReviewVerificationError(f"artifact hash mismatch: {artifact_id}")
-
     signature_text = envelope.get("signature_base64")
     if not isinstance(signature_text, str):
         raise ReviewVerificationError("missing detached signature")
@@ -143,7 +159,6 @@ def verify_review(
         public_key.verify(signature, canonical_payload_bytes(payload))
     except (ValueError, InvalidSignature) as exc:
         raise ReviewVerificationError("Ed25519 signature verification failed") from exc
-
     return {
         "cryptographic_signature": "valid",
         "key_trust": entry.get("status"),

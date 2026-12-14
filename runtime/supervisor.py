@@ -21,7 +21,9 @@ def configure_logging(path):
         logger.removeHandler(old_handler)
         old_handler.close()
     handler = RotatingFileHandler(path, maxBytes=5_000_000, backupCount=5, encoding="utf-8")
-    handler.setFormatter(logging.Formatter("%(asctime)sZ %(levelname)s %(message)s"))
+    formatter = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
+    formatter.converter = time.gmtime
+    handler.setFormatter(formatter)
     logger.addHandler(handler)
     logger.addHandler(logging.StreamHandler())
     return logger
