@@ -2,7 +2,7 @@
 
 **Source:** Charles Victor Langlois & Charles Seignobos, *Introduction to the Study of History* (1898, English translation 1904). Project Gutenberg #29637.
 **Archive:** `research/book_archives/pg29637-images.html`
-**Blob SHA:** `a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0` (placeholder — verify on commit)
+**Blob SHA:** `5c73078f970f6f7bff33a712ea35aac98be04d8a` (verified main 2026-12-15 via GitHub contents API; git blob SHA-1, not content sha256; binary not re-hashed)
 **Review:** `research/book_archives/FULLTEXT_REVIEW_047_LANGLOIS_SEIGNOBOS_INTRODUCTION_STUDY_HISTORY.md`
 
 ## Provenance
