@@ -1,3 +1,5 @@
+> **STATUS UPDATE — 2026-12-16:** The project owner explicitly authorized historical OHLCV research and controlled backtesting on 2026-12-16. This original HOLD is **SUPERSEDED ONLY FOR THE SCOPE** defined in `research/continuity/2026-12-16_OWNER_AUTHORIZATION_HISTORICAL_OHLCV_BACKTEST.md`. It remains a historical record and must not be interpreted as a current prohibition on the authorized Momentum Radar research. All safeguards and project-separation limits in the authorization record apply. OKX CryptoScalp Pro remains out of scope; no trading or paid service is authorized.
+
 # Project continuity addendum — historical market-data HOLD
 **Date:** 2026-12-14  
 **Applies to:** Momentum Radar / MSI research planning
