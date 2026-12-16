@@ -1,0 +1,35 @@
+{
+  "audit": "Kraken R2 daily OHLCVT audit",
+  "run_date": "2026-12-08",
+  "evidence_status": "USER_EXECUTED_CONSOLE_OUTPUT",
+  "source_archive": "Kraken_OHLCVT_Full.zip",
+  "source_archive_sha256": "bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7",
+  "source_archive_modified": false,
+  "daily_members_found": 1758,
+  "daily_members_scanned": 1758,
+  "file_status_counts": {
+    "PASS": 1758
+  },
+  "totals": {
+    "row_count": 1686086,
+    "duplicate_timestamps": 0,
+    "non_monotonic_steps": 0,
+    "gap_steps_gt_1d": 17263,
+    "missing_daily_slots_estimate": 37395,
+    "non_utc_midnight_aligned_timestamps": 0,
+    "malformed_column_rows": 0,
+    "invalid_numeric_rows": 0,
+    "invalid_timestamp_rows": 0,
+    "ohlc_violations": 0,
+    "negative_volume_rows": 0,
+    "invalid_trade_count_rows": 0
+  },
+  "elapsed_seconds": 30.25,
+  "interpretation": {
+    "file_level_status": "All scanned files passed implemented row/value checks.",
+    "gaps": "17,263 adjacent-row gaps greater than one day; 37,395 estimated missing daily slots. These are coverage gaps, not automatically corruption. Must be investigated against listing lifecycle, no-trade omission semantics, and source history.",
+    "utc_alignment": "All observed timestamps aligned to UTC midnight.",
+    "scope": "Only archive members matching *_1440.csv were scanned. This does not establish complete Kraken market coverage, uninterrupted histories, nor correctness against an independent exchange/source.",
+    "limitations": "Summary was reconstructed from the user's pasted console output. The generated per-file CSV and JSON output files were not attached in this conversation, so per-symbol gap attribution and full raw report are not yet archived."
+  }
+}
