@@ -3,72 +3,52 @@
 **Date:** 2026-12-16  
 **Project:** Market Science Intelligence / Momentum Radar  
 **Source:** Gonçalves (2015), arXiv:1508.06586v1  
-**Task status:** ACTIVE — local operator and independent gate-composition checks passed; synthetic replication queued.
+**Task status:** M1 PASS; M2 PASS; M3 PRELIMINARY QUALITATIVE PASS / EXACT NUMERICAL REPRODUCTION PARTIAL; M4 BLOCKED.
 
 ## Objective
-
-Reproduce the source's local QNA operator and then test whether the paper's synthetic results are reproducible across independent initializations. Do not assume that reproducing a synthetic distribution implies predictive value in crypto markets.
+Reproduce the source's local QNA operator and test whether its synthetic results persist across independent initializations. Synthetic replication does not establish predictive value in crypto markets.
 
 ## M0 — source and implementation contract
-
 - Source identity/version: arXiv:1508.06586v1, 26 Aug 2015.
-- Exact source sections: local network construction, Eqs. (46)–(73), Tables 1–2; return construction Eqs. (76)–(82); simulations and reported results pp. 27–34.
-- Basis order fixed as lexicographic 000 through 111.
-- Table 1 matrix columns are input basis states, rows are output states.
+- Sections: local network construction, Eqs. (46)–(73), Tables 1–2; return construction Eqs. (76)–(82); simulations pp. 27–34.
+- Basis order: lexicographic 000 through 111.
+- Table 1 matrix columns are input states; rows are output states.
 - Table 2 maps each output amplitude to two weighted input amplitudes.
-- No market-data inputs or crypto interpretation in this milestone.
+- No market-data inputs or crypto interpretation.
 
 ## M1 — eight-state operator and invariants
-
-Acceptance criteria: all eight Table 1 transitions and all eight Table 2 equations represented; the two implementations agree; the 8×8 matrix satisfies U†U=I and UU†=I; normalized complex states preserve norm; tests are deterministic.
-
-**Result: PASS.** 17 tests in the initial milestone; 8/8 basis transitions; six phi values for unitarity; 2,000 normalized random-state applications (four angles × 500 states; seed 20261216).
+**PASS.** All eight Table 1 transitions and Table 2 equations represented; implementations agree; U†U=I and UU†=I; normalized complex states preserve norm. Initial milestone: 17 tests.
 
 ## M2 — independent gate derivation
-
-The gates are now separately implemented from Eqs. (52)–(53), (62)–(63), and (69)–(70). Their composition is L3 L2 L1, as in Eq. (71).
-
-**Acceptance criteria:** each gate is unitary; the composed 8×8 matrix agrees entry-by-entry with the Table 1 matrix for the tested phi values.
-
-**Result: PASS.** L3 L2 L1 matches Table 1 at six phi values; each gate separately passes its unitarity check. The full suite now reports 19 passing tests.
+**PASS.** L1/L2/L3 separately implemented from Eqs. (52)–(53), (62)–(63), (69)–(70). L3 L2 L1 agrees entry-by-entry with Table 1 for six phi values; each gate is unitary. Total local suite at that stage: 19 tests.
 
 ## M3 — synthetic simulation and paper replication
+**Implementation:** `src/qna_simulator.py`; tests in `tests/test_qna_simulator.py`; interim report in `M3_SYNTHETIC_REPLICATION_NOTE_v0.1.md`.
 
-Before running, record exact algorithmic choices for:
-- random U(2) initial gate sampling (paper says uniform over U(2)); clarify Haar-uniform sampling and seed handling;
-- N+1 component counts and the distinct volatility/polarization component;
-- return eigenvalues from Eqs. (78)–(80), with lambda, v0, v1 and unit conventions;
-- fixed phi versus stochastic phi_k(t) from Eqs. (90)–(95);
-- sample length, transient removal and exact plotted/statistical outputs;
-- Fisher excess kurtosis and Jarque–Bera implementation conventions.
+Source ambiguities explicitly recorded:
+1. The paper says random U(2) gates are applied to each neuron uniformly over U(2), but does not specify a sampling algorithm. Current convention: independent Haar U(2)|0> states using normalized iid complex Gaussian vectors.
+2. Eq. (82) defines an expected-return observable and Born probabilities, but the text does not clearly say whether plotted returns are expected values or sampled eigenvalue realizations. Both modes implemented. Sampled mode is primary for qualitative figure/table comparison; this remains an interpretation, not source-confirmed fact.
+3. Exact random seeds and statistical software conventions are not reported. Fisher excess kurtosis uses SciPy Fisher=True, bias=True; JB uses SciPy defaults.
 
-Replication matrix:
-- Figure 1 and Figure 2: 20 components, fixed sin²(phi)=0.6, v0=0.7 and 0.9, lambda=1000, 2,100 steps with first 100 removed for 2,000 plotted observations.
-- Table 3: 20 components, lambda=1000, 5,100 steps with first 100 removed; v0 in {0.4,...,0.9}, sin²(phi) in {0.4,0.5,0.6}.
-- Table 4: 20 components, sin²(phi)=0.6, lambda=1000, v0 in {0.85,...,0.90}, 5,100 steps, first 100 removed.
-- Table 5: 20 components, v0=0.87, lambda=1000, sin²(phi) in {0.1,...,0.9}, 5,100 steps, first 100 removed.
-- Table 6: 20 components, lambda=1000, beta in {0.01,2}, v0 in {0.86,...,0.90}, 5,100 steps, first 100 removed.
-- Table 7: v0=0.88, lambda=1000, beta in {0.01,2}, component count N+1 in {10,20,30,40,50}, 5,100 steps, first 100 removed.
-- Figure 3: 80 components, beta=2, v0=0.9, lambda=1000, 4,100 steps with first 100 removed for 4,000 observations.
+Replication settings preserved:
+- Figures 1/2: 20 components, sin²φ=.6, v0=.7/.9, λ=1000, 2100 steps, first 100 removed.
+- Table 3: 20 components, λ=1000, 5100 steps, first 100 removed; v0=.4… .9, sin²φ=.4/.5/.6.
+- Table 4: 20 components, sin²φ=.6, λ=1000, v0=.85… .90, 5100 steps, first 100 removed.
+- Table 5: 20 components, v0=.87, λ=1000, sin²φ=.1… .9, 5100 steps, first 100 removed.
+- Table 6: 20 components, λ=1000, β=.01/2, v0=.86… .90, 5100 steps, first 100 removed.
+- Table 7: v0=.88, λ=1000, β=.01/2, N+1=10/20/30/40/50, 5100 steps, first 100 removed.
+- Figure 3: 80 components, β=2, v0=.9, λ=1000, 4100 steps, first 100 removed.
 
-Use multiple preregistered independent seeds per configuration. Preserve each seed's output and report median, dispersion, quantiles and fraction of seeds reproducing qualitative patterns. Do not select the seed that best matches a published result. Missing implementation details must be logged rather than silently guessed.
+**Preliminary results:** 4 simulator tests pass. Figures 1–3 regenerated with seed 20261216. Multi-seed experiments reproduce broad qualitative patterns:
+- Table 3, five seeds/cell: median excess kurtosis is very high for v0=.4–.6, declines around .7–.8, and is near -0.9 at .9.
+- Table 4, v0=.87/sin²φ=.6, ten seeds: median excess kurtosis .339 (q10 .036, q90 .530; range -.157… .870); median JB p-value 2.40e-10 (q90 .0695). The paper's single-run .1746 / .0425 is within seed variability, not the median.
+- Table 5, five seeds/cell: median kurtosis across sin²φ=.1… .9: .126, .208, .226, .227, .134, .305, .328, .232, .322.
+- Table 6, five seeds/cell: median kurtosis declines with v0 for both β=.01 and β=2, broadly matching the reported transition.
+- Table 7, five seeds/cell: median kurtosis rises with component count for both β values; N+1=50 medians 6.675 (β=.01) and 7.540 (β=2), lower than the paper's single-run examples but qualitatively consistent.
 
-## M4 — real-market experiment preregistration (blocked until M3)
+**Status:** preliminary qualitative PASS; exact numerical reproduction PARTIAL. Do not claim exact reproduction. The source itself warns that Gaussian approximation is not robust across simulations.
 
-Do not begin real-market fitting until synthetic reproduction and the independent derivation gate pass.
+## M4 — real-market experiment preregistration (BLOCKED)
+Do not begin real-market fitting until M3's ambiguity audit and a separate red-team review are complete. Then freeze universe/survivorship, venue/market type, UTC timestamps, raw hashes, bar interval, targets/horizons, point-in-time features, chronological/OOS split, matched information sets, baselines (QNA/GARCH/Student-t/Markov plus naive references), proper scores, calibration, uncertainty and rejection criteria.
 
-The preregistration must freeze:
-- universe and survivorship policy; venue, spot/derivatives and quote pair;
-- raw source, rights status, UTC event-time and ingest-time semantics, retrieval logs and immutable raw hashes;
-- bar interval, forecast cutoffs, lookback windows, target definitions and horizons;
-- QNA observable features and market mapping, with latent n2-like state distinguished from directly observed inputs;
-- chronological train/validation/test periods and a final untouched out-of-sample period;
-- estimation windows and parameter-fitting protocol, including no-look-ahead constraints;
-- matched information sets and forecast origins for all models;
-- identical targets/horizons for QNA, GARCH-family volatility model, Student-t distributional baseline and Markov/regime-switching baseline;
-- naive/historical-volatility/quantile baselines as minimum references;
-- metrics: log score/CRPS where appropriate, volatility forecast loss, tail-event calibration, Brier score, reliability, false alarms, missed events, lead time and regime stability;
-- multiple-testing controls, uncertainty intervals, missing-data rules and rejection criteria;
-- explicit research-only boundary: no trading signal or live execution.
-
-No thresholds, market mappings or numeric probabilities are accepted yet. All remain to be preregistered after M3.
+No live trading, automatic orders, paid services/API spend, or OKX bot changes. No thresholds, market mappings or numeric probabilities accepted yet.
