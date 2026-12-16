@@ -211,3 +211,12 @@
 - Recorded the planned future source intake after the user's stated 21-hour period, without inferring an absolute deadline because the reference start time was not specified.
 - Future doctrine synthesis must inspect the supplied book archive and both Claude-origin doctrines directly, record actual reading coverage, distinguish source claims from hypotheses, and validate measurable claims before any financial deployment.
 - Agent parallelism and reliability are not yet established; no multi-position trading, live orders, profitability claim or OKX CryptoScalp Pro integration is authorized.
+
+
+
+## 2026-12-16 — QNA financial-market paper source review
+- Reviewed Carlos Pedro Gonçalves, *Financial Market Modeling with Quantum Neural Networks*, arXiv:1508.06586v1 (2015), including Eqs. 89/80/93 and Tables 2–7.
+- Corrected the Eq. 89 transcription: interference terms include square roots; normalization follows from the complete unitary amplitude update, not interference terms alone.
+- Classified the paper as a synthetic model/conceptual source, not empirical validation or a real-market forecast. Crypto application remains OPEN / HYPOTHESIS / NOT TESTED.
+- Recorded QNA-H1–H4 and staged mathematical reproduction, synthetic replication, data-contract, baseline, walk-forward/OOS and adversarial gates in `research/source_reviews/QUANTUM_NEURAL_NETWORKS_FINANCIAL_MARKET_MODELING_GONCALVES_2015_REVIEW_v0.1.md`.
+- Phase 1 task ledger inspected: no QNA-specific task or implementation was found. No QNA code, OHLCV run, market forecast, parameter optimization, paid access, trading action or OKX CryptoScalp Pro change occurred. Next step requires explicit bounded task registration after mathematical reproduction scope is approved.
