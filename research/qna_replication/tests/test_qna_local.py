@@ -46,3 +46,18 @@ def test_table_domains_are_complete():
     assert tuple(TABLE2) == BASIS
     assert all(len(TABLE1[s]) == 2 for s in BASIS)
     assert all(len(TABLE2[s]) == 2 for s in BASIS)
+
+
+def test_gate_composition_matches_table1_matrix():
+    from src.qna_local import composed_gate_matrix, gate_l1, gate_l2, gate_l3
+    for phi in [0.0, 0.13, 0.41, np.pi/4, 1.17, np.pi/2]:
+        derived = gate_l3() @ gate_l2() @ gate_l1(phi)
+        assert np.allclose(derived, table1_matrix(phi), atol=1e-13)
+        assert np.allclose(composed_gate_matrix(phi), table1_matrix(phi), atol=1e-13)
+
+
+def test_each_gate_is_unitary():
+    from src.qna_local import gate_l1, gate_l2, gate_l3
+    for phi in [0.13, 0.41, np.pi/4, 1.17]:
+        for gate in [gate_l1(phi), gate_l2(), gate_l3()]:
+            assert np.allclose(gate.conj().T @ gate, np.eye(8), atol=1e-12)
