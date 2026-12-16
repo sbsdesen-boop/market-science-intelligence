@@ -23,3 +23,8 @@ def test_noisy_and_expectation_modes():
     a = simulate(8, n_components=4, steps=30, discard=5, sin2_phi=None, beta=2.)
     b = simulate(8, n_components=4, steps=30, discard=5, sin2_phi=.6, output_mode="expectation")
     assert np.isfinite(a["returns"]).all() and np.isfinite(b["returns"]).all()
+
+def test_simulator_operator_matches_m1_transcription():
+    from src.qna_local import table1_matrix as m1
+    for phi in [0, .13, .41, np.pi/4, 1.17, np.pi/2]:
+        assert np.allclose(table1_matrix(phi), m1(phi), atol=1e-12)
