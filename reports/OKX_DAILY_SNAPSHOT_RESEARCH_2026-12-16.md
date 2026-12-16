@@ -129,3 +129,93 @@ PUMP ve TRX tahminlerini +4h ve +12h canlı snapshot ile sonuçlandır: gerçekl
 - No external news/social source was verified.
 
 Research only. No orders, no paid services, no historical market-data retrieval, no OKX CryptoScalp Pro changes or integration.
+
+
+---
+
+# 13:10 UTC live refresh addendum — 2026-12-16
+
+**Observation reference:** 2026-12-16 13:10 UTC; Binance ticker closeTime fields approximately 13:10:30 UTC. This addendum supplements, and does not overwrite, the earlier 01:39 UTC snapshot and forecasts above.
+
+## Scope and data
+- Binance Spot full 24h ticker: 543 non-zero USDT-quoted rows after excluding stale/zero closeTime records.
+- Binance USDⓈ-M Futures full 24h ticker: 774 USDT-quoted contracts.
+- Partial Spot 15m/1h candle feasibility sample: BTC, TRX, VTHO, BARD, ARK, DODO, CFX (100 bars each interval). Forecast-window 15m candles retrieved for BTC/PUMP/TRX.
+- Not a complete OKX or Binance active-market universe. No direct OKX Spot/SWAP/FUTURES payload could be parsed; Binance USDⓈ-M is not relabelled as OKX.
+- 24h quoteVolume is turnover, not RVOL. Spot bid/ask was available; futures bid/ask was not included in the ticker response. Full depth/order-flow/CVD/OI/funding/liquidations were not measured.
+- Raw responses were not durably saved; no raw hash. Data is therefore traceable to tool/source and time, but not byte-reproducible from a stored payload.
+
+## Regime
+- BTC Spot 43,953.85 USDT, rolling24h -2.313%; BTC USDⓈ-M 43,945.70, -2.230%.
+- BTC 15m candles show a downward/volatile day within the retrieved sample; no BTC dominance, breadth, beta or correlation calculation. Risk backdrop remains weak/defensive.
+
+## Directly observed candidates — Spot
+| Symbol | Rolling24h | Last | 24h range | Range position | Quote turnover | Approx spread |
+|---|---:|---:|---:|---:|---:|---:|
+| VTHO/USDT | +22.293% | 0.000384 | 0.000312–0.000455 | 50.3% | $6.05M | 26.0 bps |
+| BARD/USDT | +21.893% | 0.0824 | 0.0650–0.1009 | 48.5% | $4.99M | 24.2 bps |
+| ARK/USDT | +20.588% | 0.1312 | 0.1087–0.3651 | 8.8% | $17.10M | 22.8 bps |
+| DODO/USDT | +15.910% | 0.04058 | 0.03497–0.04344 | 66.2% | $3.82M | 12.3 bps |
+| CFX/USDT | +12.406% | 0.03144 | 0.02795–0.03208 | 84.5% | $3.53M | 12.7 bps |
+| RED/USDT | +13.650% | 0.0766 | 0.0667–0.0897 | 43.0% | $3.28M | 13.1 bps |
+| TRX/USDT | +1.514% | 0.2817 | 0.2774–0.2831 | 93.0% | $30.93M | 3.6 bps |
+| PUMP/USDT | +0.216% | 0.002317 | 0.002263–0.002415 | 35.5% | $9.64M | 4.3 bps |
+
+FRAX/USDT was +83.614% but excluded from ordinary momentum forecasting due stablecoin/peg/quote/market-quality anomaly risk. ARK's reported high 0.3651 is far from the current 0.1312; treat range and percentage as anomalous until contract/price history is independently reconciled.
+
+## Directly observed candidates — Binance USDⓈ-M Futures
+| Symbol | Rolling24h | Last | Quote turnover |
+|---|---:|---:|---:|
+| VTHOUSDT | +19.063% | 0.0003735 | $64.02M |
+| ARKUSDT | +17.864% | 0.1280 | $167.90M |
+| CFXUSDT | +12.748% | 0.03131 | $16.59M |
+| REDUSDT | +10.519% | 0.0746 | $18.48M |
+| BARDUSDT | +9.284% | 0.07345 | $38.29M |
+| TRXUSDT | +1.605% | 0.28169 | $48.23M |
+| PUMPUSDT | +0.043% | 0.002316 | $56.24M |
+
+Spot and USDⓈ-M are separate observations. BARD spot/futures last-price difference is material (0.0824 vs 0.07345); contract/quote/instrument mismatch or data anomaly must be resolved before cross-market interpretation. Futures turnover/spot turnover is not open interest or directional buying.
+
+## Classification
+- Rolling24h strong movement: Spot VTHO, BARD, ARK >= +20%; futures none among the listed examples >= +20%. These are not UTC daily close-to-close events.
+- Developing momentum / watch: DODO, CFX, RED; TRX is near its 24h high and has advanced to +1.5%.
+- Failure/exhaustion watch: ARK (large high-to-last retracement / wide range); BARD (spot-futures price discrepancy); FRAX quarantined anomaly.
+- UTC daily close-to-close +20%: NOT VERIFIED — no prior UTC daily close comparison made in this snapshot.
+- Intraday +20%: not classified from 15m bars for the whole universe; rolling ticker alone is insufficient to reconstruct event timing.
+
+## Forecast outcomes from 01:39 UTC
+At ~13:10 UTC, 34 post-forecast 15m bars were available for PUMP/TRX:
+- PUMP: reference 0.002329; max high 0.002366 (+1.59% MFE); min low 0.002278 (-2.19% MAE); latest closed bar 0.002318. +2% level not reached in observed bars; invalidation 0.002216 not touched. Remains OPEN until +12h cutoff 13:39 UTC.
+- TRX: reference 0.2801; max high 0.2831 (+1.07% MFE); min low 0.2794 (-0.25% MAE); latest closed bar 0.2818. Conditional 0.2806 acceptance occurred, but +2% level 0.285702 not reached. Remains OPEN until +12h cutoff.
+These are bar-high/low observations, not tick-level execution evidence.
+
+## New prospective scenario — CFX/USDT
+At 13:10 UTC, reference 0.03144; rolling24h +12.406%, current 24h high 0.03208; USDⓈ-M +12.748%. Conditional scenario recorded in prediction ledger: if price holds around 0.0310 and BTC does not accelerate lower, a 0.03208 retest / +2% region (0.0320688) is plausible within +4h to +12h. Rival scenario: rejection and loss of 0.0310, with -2% reference region 0.0308112. Low qualitative confidence; this is developed momentum, not pre-breakout detection. No calibration or trade signal.
+
+## Early-capture assessment
+The 15m/1h sample confirms elevated recent activity and price expansion in VTHO/BARD/ARK/CFX, but does not establish the full proposed precursor chain (compression → unusual volume while flat → absorption → weakening pullbacks/repeated resistance → momentum turn). No pre-breakout Radar timestamp/price was recorded before these moves.
+
+**Bugün Radar büyük yükselişten ÖNCE aday belirledi mi? HAYIR / kanıtlanmadı.** The current candidates are snapshot observations after material rolling24h moves, not timestamped pre-breakout detections.
+
+## News/social and failure/giveback
+No primary catalyst timestamp, X/Reddit/Telegram/Discord stream or sentiment data was verified. No causal claim. MFE/MAE/giveback only available for the two earlier forecasts over their observed bar window; no transaction-cost/slippage model applied.
+
+## Future hypotheses and next experiment
+Competing CFX scenarios are frozen in the prediction ledger. Next single step: wait for the +12h cutoff for PUMP/TRX and +4h observation for CFX; record outcomes against frozen levels, without retroactively altering forecasts.
+
+## Early Capture Infrastructure Progress
+- Current snapshot coverage: improved for Binance USDT tickers (543 Spot / 774 USDⓈ-M) but still partial vs full exchange universes; OKX live remains unavailable.
+- Candle timestamp coverage: small 15m/1h pilot for 7 spot symbols; post-forecast 15m outcome sample for PUMP/TRX.
+- Pre-breakout features: still unmeasured (no true pre-event Radar snapshots, no RVOL baseline, no absorption/order-flow).
+- Historical event/backtest/OOS: not run in this refresh; owner authorization exists but only bounded pilot scope used.
+- False-positive precision/missed winners: not measured.
+- MFE/MAE: interim sparse-bar measurements for PUMP/TRX only; continuation still open.
+- Kâr koruma/giveback and net cost capture: not measured.
+- Independent red-team: blocked; Role A/B/C were sequential manual passes in this same session, not independent agents.
+
+## Role-separated review
+- **Role A — provenance:** Binance Spot/USDⓈ-M ticker and kline sources, UTC candle opens, quote currency, separate markets and coverage limitations recorded. Raw payload not persisted/hash unavailable; OKX data not verified.
+- **Role B — scientific analysis:** negative BTC regime; several altcoin rolling24h leaders; CFX conditional continuation/rejection scenario; forecast outcomes updated from post-timestamp 15m bars.
+- **Role C — adversarial challenge:** no pre-breakout claim; FRAX quarantined; ARK anomalous high, BARD spot/futures discrepancy, missing costs and sparse-bar outcome limits explicitly flagged. Independent validation NOT TESTED.
+
+Research only. No orders, no paid services, no OKX CryptoScalp Pro changes or integration.
