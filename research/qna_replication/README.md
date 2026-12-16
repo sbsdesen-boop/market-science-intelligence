@@ -1,31 +1,32 @@
-# QNA mathematical reproduction prototype
+# QNA mathematical and synthetic replication prototype
 
-**Source:** Carlos Pedro Gonçalves, *Financial Market Modeling with Quantum Neural Networks*, arXiv:1508.06586v1 (2015), especially pp. 22–25, Tables 1–2 and Eqs. (52)–(73).  
-**Status:** local operator transcription, independent gate derivation and algebraic tests pass; full synthetic replication not yet run.
+**Source:** Carlos Pedro Gonçalves, *Financial Market Modeling with Quantum Neural Networks*, arXiv:1508.06586v1 (2015).
+**Status:** local operator and gate derivation PASS; synthetic replication reproduces broad qualitative effects, while exact numerical replication remains PARTIAL due to source ambiguities.
 
-## Current implementation
-
-- src/qna_local.py implements Table 1, Table 2, and the independently composed gates L1, L2 and L3.
-- Basis ordering is lexicographic: 000,001,...,111.
-- Tests cover all eight basis-state transitions, Table 1/Table 2 equivalence, L3 L2 L1/Table 1 matrix equivalence, individual and composite unitarity, and norm preservation for normalized random complex states.
+## Components
+- `src/qna_local.py`: Table 1, Table 2 and independent L1/L2/L3 gate composition.
+- `src/qna_simulator.py`: N+1 local-component synthetic QNA simulator, return observable, fixed and noisy gates, sampled and expected-return output modes.
+- `tests/test_qna_local.py`, `tests/test_qna_simulator.py`: algebraic and simulator checks.
+- `M3_SYNTHETIC_REPLICATION_NOTE_v0.1.md`: assumptions, multi-seed results and limits.
+- `REPRODUCTION_TASK_PLAN_v0.1.md`: full figure/table grid and next gates.
 
 ## Run
-
-~~~bash
-python -m pip install numpy pytest
+```bash
+python -m pip install numpy scipy pytest
 pytest -q
-~~~
+```
+The local suite currently contains 23 tests across the local operator and simulator. The M3 simulator test subset has 4 tests.
 
-## Current test result
+## Synthetic simulator contract
+- Local basis: 000…111; Table 2 update is applied at every trading round.
+- Volatility eigenvalues: v0 and v1=2-v0; polarization eigenvalues: -1/+1; aggregate return eigenvalue is the product divided by lambda.
+- Initial local state: independent Haar U(2)|0> pure state for each of the three neurons. The paper does not specify a Haar sampling algorithm; this is an explicit, documented convention.
+- Two return extraction modes are available: `sampled` (Born-sampled eigenvalue realizations) and `expectation` (Eq. 82 expectation). The paper does not clearly identify which was used for its plotted sample path. Sampled mode is the primary qualitative-replication interpretation because it reproduces the scale and jump/tail morphology more closely.
+- Fixed phi and stochastic phi_k(t) from Eqs. 92–95 are supported.
+- Fisher excess kurtosis and Jarque–Bera are computed with SciPy conventions; the paper does not identify exact software flags.
 
-19 tests passed. The composed L3 L2 L1 matrix agrees entry-by-entry with the Table 1 matrix for six tested phi values. Each of L1, L2 and L3 passes its own unitarity check. The complete operator satisfies U†U=I and UU†=I; 2,000 normalized random-state applications preserved norm to numerical tolerance 10^-12.
+## M3 preliminary result
+Broad qualitative patterns in Tables 3–7 are reproduced across multiple seeds: heavy tails at low v0, suppression near v0=.9 for 20 components, and increasing tail risk with component count in noisy-gate runs. Figures 1–3 regenerated. Exact numeric matching is not established; see the M3 note for seed distributions and limitations.
 
-## Important scope limits
-
-This is a local three-qubit component only. It is not yet the full N+1-component QNA market simulator. No random initial-state preparation, return-path simulation, Figures 1–3, Tables 3–7, crypto-market data, GARCH/Student-t/Markov comparison, forecast or trading signal is implemented here.
-
-## Next gates
-
-1. Reconstruct the paper's random U(2)-gate initialization and return observable exactly, including component count and transient handling.
-2. Reproduce Figures 1–3 and Tables 3–7 over multiple recorded random seeds; report distributions across seeds rather than tuning to a single published cell.
-3. Only after synthetic reproduction, freeze a point-in-time crypto data contract and pre-register an equal-information, equal-horizon comparison against GARCH, Student-t and Markov/regime-switching baselines.
+## Scope boundary
+No real-market data, crypto fitting, forecasts, GARCH/Student-t/Markov comparison, trading signal, or live execution has been performed. M4 real-market preregistration remains blocked pending the full reproduction audit and red-team review. No OKX bot files, thresholds, CSVs or state files were changed.
