@@ -220,3 +220,11 @@
 - Classified the paper as a synthetic model/conceptual source, not empirical validation or a real-market forecast. Crypto application remains OPEN / HYPOTHESIS / NOT TESTED.
 - Recorded QNA-H1–H4 and staged mathematical reproduction, synthetic replication, data-contract, baseline, walk-forward/OOS and adversarial gates in `research/source_reviews/QUANTUM_NEURAL_NETWORKS_FINANCIAL_MARKET_MODELING_GONCALVES_2015_REVIEW_v0.1.md`.
 - Phase 1 task ledger inspected: no QNA-specific task or implementation was found. No QNA code, OHLCV run, market forecast, parameter optimization, paid access, trading action or OKX CryptoScalp Pro change occurred. Next step requires explicit bounded task registration after mathematical reproduction scope is approved.
+
+
+## 2026-12-16 — QNA mathematical reproduction prototype M1
+- Registered a bounded QNA reproduction task and added research/qna_replication/ with the Table 1 local 8-state operator, Table 2 amplitude equations, pytest checks and a staged reproduction plan.
+- M1 passed locally: all eight basis transitions; independent Table 1 and Table 2 implementations agree; 8×8 operator passes U†U=I and UU†=I for six tested φ values; norm preserved for 2,000 normalized random complex-state applications (four angles × 500 states; deterministic seed 20261216).
+- Test command: pytest -q; result: 17 passed.
+- Synthetic Figures 1–3 / Tables 3–7 replication is not yet complete. The separate gate to derive L1/L2/L3 from Eqs. (46)–(71) remains open; no random-initialization or return-series algorithm has been accepted yet.
+- Real-market comparison preregistration remains blocked until synthetic replication and independent operator derivation pass. No OHLCV, crypto fit, GARCH/Student-t/Markov comparison, forecast, paid access, trade or OKX bot change was performed.
