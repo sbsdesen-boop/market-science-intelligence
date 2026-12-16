@@ -498,3 +498,25 @@ Manual role passes only; no persistent agent execution.
 - BK-004/005 operational definitions, nulls, controls, out-of-sample design and falsifiers.
 - BK-006/007 UTC/provenance and rights gates; BK-008 positive/failed/near-miss/control cases after gates; BK-009 ecological inference, mechanical execution, nonstationarity, leakage, multiple testing and costs; BK-010 doctrine remains WAITING_FOR_EVIDENCE.
 Empirical readiness advanced only at design level; no market dataset analyzed.
+
+
+## 30. Uploaded project-document intake — 2026-12-16
+The following user-supplied documents were inspected as project context. They are dated snapshots, not automatically newer authority than later GitHub records:
+- Master Research Roadmap v2.1 (28 Nov 2026): directional lifecycle scope, UTC event distinctions, MR-01–MR-18 architecture, evidence discipline and OKX separation.
+- Information Center v1.2 (06 Dec 2026): source inventory, governance, Binance universe snapshots and unresolved coverage/quality limitations. Its scope table is a dated partial snapshot, not a current market scan.
+- Special Agent Operating Pack v0.2: ten logical roles and task/handoff contracts; explicitly not evidence of deployed autonomous agents.
+- Phase 0.3 scope matrix v0.3: dated source-universe snapshot; Binance Spot, Margin, USDⓈ-M, COIN-M, Options and Massive scopes are distinct and marked partial/limited. Do not combine counts across market types.
+- 2016–2026 historical events archive: separate historical event chronology and BTC reaction reference; source and price-return claims remain unverified until event timestamps and OHLC series are independently checked.
+
+### Staged assignments
+- **BK-001 / Orchestrator:** reconcile these uploaded snapshots against the latest main-branch roadmap, continuity record, open-question register and existing book queue; preserve newer repo decisions and record conflicts rather than overwriting history.
+- **BK-002 / Provenance:** audit source editions, event URLs, publication/event/retrieval timestamps, rights status and exact support for each claim in the historical-events file.
+- **BK-004 / Technical science:** translate the event archive's suggested variables into definitions and testable, non-causal research questions; no thresholds or trade rules.
+- **BK-005 / Behavioral science:** compare the archive's narrative mechanisms with book-derived mechanisms; mark analogy vs observable proxy.
+- **BK-006 / News intelligence:** normalize event taxonomy and timestamp hierarchy; distinguish announcement, legal decision, implementation and realized flow.
+- **BK-008 / Case curator:** design positive, negative, near-miss and matched-control event records; preserve missing timestamps and unverified returns.
+- **BK-009 / Independent validation:** red-team chronology, source reliability, hindsight, selected-event bias, overlapping events and return-window conventions. Same-session review is not independent external approval.
+- **BK-010 / Advisor:** synthesize only after role outputs; no trading instruction or bot modification.
+
+### Guardrails
+No Kraken download, historical tracking job, new market-data acquisition or source-rights expansion is authorized by this intake. The historical events archive is a separate bot-context archive and must not be merged into Momentum Radar's scientific case database without explicit mapping and provenance review. OKX CryptoScalp Pro code, parameters, logs, tests and live runtime remain untouched.
