@@ -1,0 +1,86 @@
+name: MSI Parallel Research Agent Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: msi-parallel-research-agent-pilot
+  cancel-in-progress: false
+
+env:
+  MSI_OPENAI_MODEL: gpt-5.5
+  MSI_MAX_OUTPUT_TOKENS_PER_AGENT: "700"
+  MSI_MAX_INPUT_CHARS: "28000"
+
+jobs:
+  knowledge:
+    name: Knowledge and provenance agent
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "openai==2.24.0"
+      - name: Run knowledge agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python agents/runtime/parallel_agent.py --role knowledge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi-knowledge-draft
+          path: artifacts/parallel-agent-pilot/knowledge.json
+          if-no-files-found: error
+          retention-days: 14
+
+  science:
+    name: Technical science agent
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "openai==2.24.0"
+      - name: Run technical science agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python agents/runtime/parallel_agent.py --role science
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi-science-draft
+          path: artifacts/parallel-agent-pilot/science.json
+          if-no-files-found: error
+          retention-days: 14
+
+  independent_review:
+    name: Separate red-team validation agent
+    needs: [knowledge, science]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "openai==2.24.0"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: msi-*-draft
+          path: artifacts/parallel-agent-pilot
+          merge-multiple: true
+      - name: Run independent review draft
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python agents/runtime/parallel_agent.py --role independent_validator
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi-independent-review-draft
+          path: artifacts/parallel-agent-pilot/independent_validator.json
+          if-no-files-found: error
+          retention-days: 14
