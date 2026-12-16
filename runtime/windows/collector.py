@@ -8,7 +8,6 @@ import json
 import os
 import platform
 import sys
-import time
 import urllib.error
 import urllib.request
 import uuid
@@ -105,12 +104,12 @@ def prune_old_records():
                 record = json.loads(line)
                 stamp = datetime.fromisoformat(record["started_at_utc"].replace("Z", "+00:00"))
                 if stamp >= cutoff:
-                    kept.append(line.rstrip("\\n"))
+                    kept.append(line.rstrip("\n"))
             except (ValueError, KeyError, TypeError):
                 # Preserve malformed lines for later inspection; never silently erase them.
-                kept.append(line.rstrip("\\n"))
+                kept.append(line.rstrip("\n"))
     tmp = RUNS_FILE.with_suffix(".tmp")
-    tmp.write_text("".join(line + "\\n" for line in kept), encoding="utf-8")
+    tmp.write_text("".join(line + "\n" for line in kept), encoding="utf-8")
     os.replace(tmp, RUNS_FILE)
 
 
@@ -164,10 +163,10 @@ def main():
         record["finished_at_utc"] = iso(utc_now())
         record["elapsed_seconds"] = round((utc_now() - started).total_seconds(), 3)
 
-    with RUNS_FILE.open("a", encoding="utf-8", newline="\\n") as handle:
-        handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\\n")
+    with RUNS_FILE.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
     tmp = STATUS_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, STATUS_FILE)
     prune_old_records()
     print(json.dumps(record, ensure_ascii=False, indent=2))
