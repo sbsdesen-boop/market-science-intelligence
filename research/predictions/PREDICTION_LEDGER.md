@@ -31,3 +31,35 @@ Do not claim MFE/MAE from sparse snapshots; use only what the observations can s
 - Binance partial USDT universe, not OKX universe.
 - Historical Market Data HOLD remains active; no backtest or historical validation.
 - No calibrated probability is assigned. Confidence is qualitative only.
+
+
+## 2026-12-16 13:10 UTC — outcome observation and new conditional scenario
+
+### Outcome observations for 01:39:16 UTC forecasts
+Source: Binance Spot 15m klines queried with startTime 2026-12-16T01:39:16Z (first returned open 01:45 UTC); current ticker snapshot closeTime around 13:10 UTC. 34 bars per asset; last fully closed bar available in the response ends around 12:54 UTC. These are sparse interval OHLC observations, not tick-by-tick execution data.
+
+| ID | Asset | Reference | Observed max high | Observed min low | Latest close | MFE high | MAE low | Interim outcome |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| MR-PRED-20261216-001 | PUMP/USDT Spot | 0.002329 | 0.002366 | 0.002278 | 0.002318 | +1.59% | -2.19% | +2% target not touched in observed bars; invalidation 0.002216 not touched; OPEN until 12h cutoff |
+| MR-PRED-20261216-002 | TRX/USDT Spot | 0.2801 | 0.2831 | 0.2794 | 0.2818 | +1.07% | -0.25% | Conditional 0.2806 acceptance observed; +2% target 0.285702 not touched; OPEN until 12h cutoff |
+
+Do not infer the maximum path outside the queried bar interval or claim exact tick execution. Forecast horizon at +12h is 13:39:16 UTC; this observation is approximately 11h30 after forecast time.
+
+### MR-PRED-20261216-003 — CFX conditional continuation vs rejection
+- Forecast timestamp: 2026-12-16 13:10 UTC; source snapshot closeTime approximately 13:10:28 UTC.
+- Venue/market: Binance Spot CFX/USDT; USDⓈ-M CFXUSDT used only as a separate cross-market context.
+- Reference: Spot last 0.03144; USDⓈ-M last 0.03131.
+- Observed: Spot rolling24h +12.406%, range 0.02795–0.03208, quote turnover ~$3.53M, bid 0.03139 / ask 0.03143 (spread ~12.7 bps). USDⓈ-M rolling24h +12.748%, quote turnover ~$16.59M. Futures/spot turnover ratio ~4.7x is not OI or directional positioning.
+- Conditional upside scenario: if price maintains acceptance above the current 0.0310 area and BTC does not accelerate lower, retest of 0.03208 and a +2% level 0.0320688 within +4h to +12h.
+- Competing downside/failure scenario: rejection around the 24h high and loss of 0.0310 increases the chance of retracement; -2% reference level is 0.0308112.
+- Invalidation: a confirmed 1h close below 0.0308 invalidates the conditional continuation thesis. This is a research condition, not a trading stop.
+- Qualitative confidence: low. This is already-developed momentum (12.4% rolling24h), not a pre-breakout/quiet-accumulation call. No calibrated probability.
+- Evidence gaps: no 5m/15m/1h volume baseline, RVOL, EMA/RSI/MACD, order-book depth, OI/funding, news/social catalyst, or OKX cross-venue observation was used for this forecast.
+- Status: OPEN / prospective, not confirmed.
+
+## Source/coverage notes for 13:10 UTC refresh
+- Binance Spot full 24h ticker response: 543 non-zero USDT-quoted symbols after stale/zero closeTime filtering; not all spot pairs or a verified full active universe.
+- Binance USDⓈ-M Futures full 24h ticker response: 774 USDT-quoted contracts; separate market universe.
+- Spot 15m/1h OHLCV pilot: BTC, TRX, VTHO, BARD, ARK, DODO, CFX, 100 bars per symbol/interval; forecast-window 15m subset for BTC/PUMP/TRX. Raw API payloads were not persisted to the repository, so no raw-response hash is available.
+- OKX direct public ticker endpoint returned an unparsed/empty JSON view through the available browser; no OKX values are claimed.
+- Historical OHLCV is permitted only within the 2026-12-16 owner authorization scope; this is a bounded Binance feasibility pilot, not full-universe acquisition or validation.
