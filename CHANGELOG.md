@@ -228,3 +228,10 @@
 - Test command: pytest -q; result: 17 passed.
 - Synthetic Figures 1–3 / Tables 3–7 replication is not yet complete. The separate gate to derive L1/L2/L3 from Eqs. (46)–(71) remains open; no random-initialization or return-series algorithm has been accepted yet.
 - Real-market comparison preregistration remains blocked until synthetic replication and independent operator derivation pass. No OHLCV, crypto fit, GARCH/Student-t/Markov comparison, forecast, paid access, trade or OKX bot change was performed.
+
+
+## 2026-12-16 — QNA independent gate derivation M2
+- Implemented the three local gates from Eqs. (52)–(53), (62)–(63), and (69)–(70), then composed them in source order L3 L2 L1.
+- The independently derived matrix matches the Table 1 operator entry-by-entry at six tested phi values; each individual gate passes unitarity tests.
+- Expanded the local suite to 19 passing tests. The 2,000 normalized random-state norm checks remain in the suite.
+- Updated the QNA reproduction task plan and README. Synthetic Figures 1–3 / Tables 3–7 remain queued; no crypto market data or forecast comparison has begun.
