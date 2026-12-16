@@ -8,8 +8,6 @@ import numpy as np
 
 BASIS = tuple(f"{i:03b}" for i in range(8))
 
-# Each entry: (output basis index, coefficient type). 's' = sin(phi),
-# 'ic' = 1j*cos(phi). Literal transcription of Table 1.
 TABLE1 = {
     "000": (("000", "s"), ("111", "ic")),
     "001": (("010", "ic"), ("101", "s")),
@@ -21,7 +19,6 @@ TABLE1 = {
     "111": (("001", "s"), ("110", "ic")),
 }
 
-# Table 2: output amplitude -> two contributing input amplitudes.
 TABLE2 = {
     "000": (("000", "s"), ("100", "ic")),
     "001": (("011", "ic"), ("111", "s")),
@@ -43,7 +40,6 @@ def _coeff(kind: str, phi: float) -> complex:
 
 
 def table1_matrix(phi: float) -> np.ndarray:
-    """Return the 8x8 operator using Table 1 (columns are input states)."""
     u = np.zeros((8, 8), dtype=np.complex128)
     for input_state, transitions in TABLE1.items():
         col = BASIS.index(input_state)
@@ -53,7 +49,6 @@ def table1_matrix(phi: float) -> np.ndarray:
 
 
 def apply_table1(amplitudes: np.ndarray, phi: float) -> np.ndarray:
-    """Apply the local operator through Table 1 basis-state transitions."""
     a = np.asarray(amplitudes, dtype=np.complex128)
     if a.shape != (8,):
         raise ValueError("amplitudes must have shape (8,)")
@@ -66,7 +61,6 @@ def apply_table1(amplitudes: np.ndarray, phi: float) -> np.ndarray:
 
 
 def apply_table2(amplitudes: np.ndarray, phi: float) -> np.ndarray:
-    """Apply the local update through the eight explicit Table 2 equations."""
     a = np.asarray(amplitudes, dtype=np.complex128)
     if a.shape != (8,):
         raise ValueError("amplitudes must have shape (8,)")
@@ -80,3 +74,45 @@ def apply_table2(amplitudes: np.ndarray, phi: float) -> np.ndarray:
 def norm2(amplitudes: np.ndarray) -> float:
     a = np.asarray(amplitudes, dtype=np.complex128)
     return float(np.vdot(a, a).real)
+
+
+def gate_l1(phi: float) -> np.ndarray:
+    """First link L1 from Eqs. (52)-(53)."""
+    g = np.zeros((8, 8), dtype=np.complex128)
+    s, ic = np.sin(phi), 1j*np.cos(phi)
+    for state in BASIS:
+        i = BASIS.index(state)
+        n1, n2, n3 = map(int, state)
+        flipped = f"{1-n1}{n2}{n3}"
+        if n3 == 0:
+            g[i, i] = s
+            g[BASIS.index(flipped), i] = ic
+        else:
+            g[i, i] = ic
+            g[BASIS.index(flipped), i] = s
+    return g
+
+
+def gate_l2() -> np.ndarray:
+    """Second link L2 from Eqs. (62)-(63): flip n2 iff n1 != n3."""
+    g = np.zeros((8, 8), dtype=np.complex128)
+    for state in BASIS:
+        n1, n2, n3 = map(int, state)
+        output = f"{n1}{1-n2 if n1 != n3 else n2}{n3}"
+        g[BASIS.index(output), BASIS.index(state)] = 1.0
+    return g
+
+
+def gate_l3() -> np.ndarray:
+    """Third link L3 from Eqs. (69)-(70): flip n3 iff n2 == 1."""
+    g = np.zeros((8, 8), dtype=np.complex128)
+    for state in BASIS:
+        n1, n2, n3 = map(int, state)
+        output = f"{n1}{n2}{1-n3 if n2 == 1 else n3}"
+        g[BASIS.index(output), BASIS.index(state)] = 1.0
+    return g
+
+
+def composed_gate_matrix(phi: float) -> np.ndarray:
+    """Compose source order L3 L2 L1, independently of Tables 1-2."""
+    return gate_l3() @ gate_l2() @ gate_l1(phi)
