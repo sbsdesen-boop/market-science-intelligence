@@ -15,7 +15,7 @@
 python -m pip install numpy scipy pytest
 pytest -q
 ```
-The local suite currently contains 23 tests across the local operator and simulator. The M3 simulator test subset has 4 tests.
+The local suite currently contains 24 tests across the local operator and simulator. The M3 simulator test subset has 5 tests.
 
 ## Synthetic simulator contract
 - Local basis: 000…111; Table 2 update is applied at every trading round.
