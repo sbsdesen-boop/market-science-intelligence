@@ -14,7 +14,7 @@
 
 ## Validation
 
-- Simulator tests: 4 passed.
+- Simulator tests: 5 passed, including an entry-by-entry cross-check against the M1 Table 1 matrix for six phi values.
 - Each generated local initial state is normalized; the local operator is unitary over six tested phi values.
 - Fixed-phi and noisy-gate runs are deterministic for a fixed seed.
 - For v0=.87, sin²(phi)=.6, 20 components, 5,000 retained observations, 10 seeds (20261216–20261225): median Fisher excess kurtosis 0.339; q10 0.036; q90 0.530; range -0.157…0.870. Median JB p-value 2.40e-10 (q90 0.0695). The paper's single-run Table 4 cell (kurtosis 0.1746, p=.0425) lies within the observed seed variability; it is not the multi-seed median.
