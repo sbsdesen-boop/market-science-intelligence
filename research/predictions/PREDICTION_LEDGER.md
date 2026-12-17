@@ -63,3 +63,41 @@ Do not infer the maximum path outside the queried bar interval or claim exact ti
 - Spot 15m/1h OHLCV pilot: BTC, TRX, VTHO, BARD, ARK, DODO, CFX, 100 bars per symbol/interval; forecast-window 15m subset for BTC/PUMP/TRX. Raw API payloads were not persisted to the repository, so no raw-response hash is available.
 - OKX direct public ticker endpoint returned an unparsed/empty JSON view through the available browser; no OKX values are claimed.
 - Historical OHLCV is permitted only within the 2026-12-16 owner authorization scope; this is a bounded Binance feasibility pilot, not full-universe acquisition or validation.
+
+
+## 2026-12-17 09:56 UTC — prior forecast horizon closures
+
+Source: Binance Spot 15m klines, UTC. Windows are the frozen forecast intervals; first returned candle opens at the next 15m boundary. OHLC extremes are observed candle extrema, not executable tick prices.
+
+| ID | Asset | Ref | Window | Max high | Min low | Last close | MFE | MAE | Frozen-rule outcome |
+|---|---|---:|---|---:|---:|---:|---:|---:|---|
+| MR-PRED-20261216-001 | PUMP/USDT Spot | 0.002329 | 01:39–13:39 UTC | 0.002366 | 0.002278 | 0.002306 | +1.59% | -2.19% | FAILED: +2% target not touched; invalidation 0.002216 not touched |
+| MR-PRED-20261216-002 | TRX/USDT Spot | 0.2801 | 01:39–13:39 UTC | 0.2831 | 0.2794 | 0.2814 | +1.07% | -0.25% | FAILED: conditional 0.2806 acceptance occurred; +2% target 0.285702 not touched |
+| MR-PRED-20261216-003 | CFX/USDT Spot | 0.03144 | 13:10–2026-12-17 01:10 UTC | 0.03408 | 0.03167 | 0.03192 | +8.40% | +0.73% | HIT_2 / HIT_3: +2% and +3% levels touched; invalidation 0.0308 not observed |
+
+Interpretation: one of three small-sample forecasts reached its stated upside levels. This is not an edge estimate, calibration result, or independent validation. Costs, spread at hypothetical entry/exit, and executable slippage were not replayed. No forecast has been rewritten.
+
+## 2026-12-17 09:56:10 UTC — MR-PRED-20261217-004 (new prospective forecast)
+
+- Asset/market: NOT/USDT Spot, Binance Spot, USDT quote.
+- Forecast timestamp: 2026-12-17 09:56:10 UTC (provider ticker closeTime; runtime clock was 09:55:32 UTC, ~38 sec earlier).
+- Reference: 0.000335 USDT.
+- Context at freeze: rolling24h +50.901%; 24h high 0.000543, low 0.000215; quote turnover ~$19.50M. UTC 17 Dec open 0.000225; current snapshot +48.44% from that open. Price is 38.31% below the reported 24h high. Recent 15m candles show retreat from 0.000394 at 07:15 to 0.000335 at 09:45; the 09:30 candle traded down to 0.000328 with ~$262k quote turnover. Top-of-book bid 0.000334 / ask 0.000335 (~29.9 bps quoted spread); top-level quantities are not full depth.
+- Scenario A — distribution/continued retracement: if 0.000328 support fails on a 15m close, monitor 0.00031825 (-5% from reference). A 1h close above 0.000360 would weaken/invalidate this scenario.
+- Scenario B — rebound/reclaim: if price reclaims and holds 0.000350, monitor 0.00035175 (+5%) and the 0.000360–0.000378 resistance zone. A fresh move below 0.000328 before acceptance weakens this scenario.
+- Intermediate reference levels: +2% 0.00034170; +3% 0.00034505; +5% 0.00035175; -5% 0.00031825.
+- Horizon: +4h and +12h; outcome windows begin strictly after forecast timestamp. Record 15m/1h/4h/12h observations, first-touch times, MFE/MAE and invalidation.
+- Qualitative confidence: low. No calibrated probability.
+- Counter-evidence: very large prior expansion and substantial drawdown from high; current 15m structure remains weak. BTC Spot is +2.507% rolling24h at snapshot, a potentially supportive broad-market context, but NOT's recent weakness diverges from it.
+- Missing: NOT 5m/1h indicator set, RVOL baseline, EMA/RSI/MACD, order-book depth, OI/funding, liquidations, CVD, verified news/social catalyst, OKX cross-venue price.
+- Classification: late-stage momentum / exhaustion-watch, not pre-breakout.
+- Research only; not a trade signal.
+
+## 2026-12-17 market snapshot source note
+- Binance Spot 24h ticker endpoint returned 801 USDT-quoted rows; Binance USDⓈ-M 24h ticker returned 779 USDT-quoted contracts. Counts are endpoint-returned rows, not proof of full active exchange universe. Candidates shown in the report are filtered to recent ticker timestamps and meaningful quote turnover.
+- Top Spot rolling24h observations include NOT +50.901% ($19.50M quote turnover), INIT +28.409% ($15.73M), SENT +20.141% ($3.78M), EGLD +24.051% ($3.15M). Several returned tickers are tokenized/leveraged non-crypto instruments (e.g. SOXL, SNXXB) and excluded from the crypto candidate table.
+- USDⓈ-M top observations include CLO +63.655% ($360.81M), NOT +50.045% ($324.99M), INIT +28.351% ($174.25M), SENT +19.973% ($25.88M), EGLD +20.592% ($16.67M). This is a separate derivatives universe.
+- BTC Spot rolling24h +2.507%; last 44,958.92 USDT. BTC 17 Dec UTC open 44,038.32; current daily candle remains incomplete.
+- Official UTC daily close-to-close +20% classification is not yet possible for 17 Dec because the UTC daily candle is open. For completed 16 Dec candles, INIT +15.66%, SENT +18.77%, NOT +1.82% close-to-close; none reaches the official +20% threshold.
+- Current OKX public REST Spot and SWAP ticker URLs were opened, but the browser returned an unparsed JSON document with no usable rows. No OKX price claims are made. OKX FUTURES delivery-contract endpoint was not verified.
+- 15m OHLCV pilot retrieved for CFX, INIT, SENT, NOT and BTC; raw response payloads not persisted, so no raw payload hash is available.
