@@ -37,11 +37,11 @@ def fetch_universe():
             last = float(t["c"][0]); op = float(t["o"])
             bid = float(t["b"][0]); ask = float(t["a"][0])
             vol = float(t["v"][1]); vwap = float(t["p"][1])
-            if op <= 0 or last <= 0: continue
+            if last <= 0: continue
             mid = (bid + ask) / 2 if bid > 0 and ask > 0 else 0.0
             out[pair] = {
                 "last": last, "utc_day_open": op,
-                "change_pct": (last - op) / op * 100.0,
+                "change_pct": (last - op) / op * 100.0 if op > 0 else None,
                 "volume_base": vol, "vwap": vwap,
                 "notional_usd_approx": vol * vwap,
                 "trades": int(t["t"][1]),
@@ -55,7 +55,7 @@ def fetch_universe():
 
 def cohorts(f):
     tags = []
-    if abs(f["change_pct"]) >= 1.0:
+    if f["change_pct"] is not None and abs(f["change_pct"]) >= 1.0:
         tags.append("RAW")
         liq = (f["trades"] >= 500 and f["spread_pct"] is not None
                and f["spread_pct"] <= 2.0 and f["notional_usd_approx"] >= 50000

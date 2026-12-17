@@ -1,0 +1,18 @@
+{
+  "rule_version": "mr-forecast-v0.1",
+  "updated_at_utc": "2026-12-17T13:28:06Z",
+  "cohorts": {
+    "RAW": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    },
+    "LIQ": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    },
+    "LIQ_STRICT": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    }
+  }
+}
