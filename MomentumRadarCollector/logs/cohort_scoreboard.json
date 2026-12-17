@@ -1,16 +1,28 @@
 {
-  "rule_version": "mr-forecast-v0.1",
-  "updated_at_utc": "2026-12-17T13:28:06Z",
+  "rule_version": "mr-forecast-v0.2",
+  "updated_at_utc": "2026-12-17T13:40:22Z",
   "cohorts": {
-    "RAW": {
+    "RAW_UP": {
       "n": 0,
       "note": "no verified predictions yet"
     },
-    "LIQ": {
+    "RAW_DN": {
       "n": 0,
       "note": "no verified predictions yet"
     },
-    "LIQ_STRICT": {
+    "LIQ_UP": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    },
+    "LIQ_DN": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    },
+    "LIQ_STRICT_UP": {
+      "n": 0,
+      "note": "no verified predictions yet"
+    },
+    "LIQ_STRICT_DN": {
       "n": 0,
       "note": "no verified predictions yet"
     }
