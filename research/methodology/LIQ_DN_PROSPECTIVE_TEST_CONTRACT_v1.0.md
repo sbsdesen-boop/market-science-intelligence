@@ -2,7 +2,7 @@
 
 **Durum:** IMZALANDI
 **cutoff_commit:** 465859dee4509bf557a0012d37e0a3e3190a1b85
-**cutoff_utc:** 2026-12-19T02:02:39+03:00
+**cutoff_utc:** 2026-12-18T23:02:39Z
 **Tarih:** 2026-12-19
 **Kapsam:** Motor 1 LIQ_DN ve LIQ_STRICT_DN kohortlari
 **Kural surumu:** mr-forecast-v0.2 (forecast_loop v0.3)
