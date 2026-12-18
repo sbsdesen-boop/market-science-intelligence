@@ -10,7 +10,7 @@ print("review'siz:", len(un))
 for ext, c in Counter(Path(f).suffix.lower() for f in un).most_common():
     print(f"  {ext:8s} {c}")
 print("\n--- refsiz review'ler ---")
-for r in sorted(ARCH.glob("FULLTEXT_REVIEW_*.md")):
+for r in sorted(list(ARCH.glob("FULLTEXT_REVIEW_*.md")) + list(ARCH.glob("PARTIAL_REVIEW_*.md"))):
     txt = r.read_text(encoding="utf-8", errors="replace")
     if not re.search(r"research/book_archives/[A-Za-z0-9._\-]+", txt):
         print(" ", r.name)

@@ -12,10 +12,10 @@ files = sorted(p.name for p in ARCH.iterdir() if p.suffix.lower() in exts)
 
 rev_map = {}
 norefs = []
-reviews = sorted(ARCH.glob("FULLTEXT_REVIEW_*.md"))
+reviews = sorted(list(list(ARCH.glob("FULLTEXT_REVIEW_*.md")) + list(ARCH.glob("PARTIAL_REVIEW_*.md"))) + list(ARCH.glob("PARTIAL_REVIEW_*.md")))
 for r in reviews:
     txt = r.read_text(encoding="utf-8", errors="replace")
-    m = re.match(r"FULLTEXT_REVIEW_(\d+)", r.name)
+    m = re.match(r"(?:FULLTEXT|PARTIAL)_REVIEW_(\d+)", r.name)
     no = m.group(1) if m else "?"
     refs = set(re.findall(r"research/book_archives/([A-Za-z0-9._\-]+)", txt))
     if not refs:
@@ -29,7 +29,7 @@ for p in packets:
     txt = p.read_text(encoding="utf-8", errors="replace")
     m = re.match(r"AGENT_KNOWLEDGE_PACKET_(\d+)", p.name)
     no = m.group(1) if m else "?"
-    for rn in set(re.findall(r"FULLTEXT_REVIEW_(\d+)", txt)):
+    for rn in set(re.findall(r"(?:FULLTEXT|PARTIAL)_REVIEW_(\d+)", txt)):
         pkt_map.setdefault(rn, []).append(no)
 
 reviewed = [f for f in files if f in rev_map]
