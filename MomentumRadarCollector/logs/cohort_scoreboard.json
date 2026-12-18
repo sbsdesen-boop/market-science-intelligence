@@ -1,6 +1,6 @@
 {
   "rule_version": "mr-forecast-v0.2",
-  "updated_at_utc": "2026-12-18T13:19:43Z",
+  "updated_at_utc": "2026-12-18T17:52:32Z",
   "cohorts": {
     "RAW_UP": {
       "n": 5242,
@@ -9,7 +9,12 @@
       "avg_universe_base_rate": 0.377218,
       "lift_vs_base": -0.005986,
       "mean_realized_pct": -0.59779,
-      "verdict": "NO_EDGE_VS_BASE_RATE"
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 2
+      },
+      "verdict": "NO_MEANINGFUL_EDGE"
     },
     "RAW_DN": {
       "n": 959,
@@ -18,6 +23,11 @@
       "avg_universe_base_rate": 0.365669,
       "lift_vs_base": 0.10357,
       "mean_realized_pct": 0.473063,
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 6
+      },
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_UP": {
@@ -27,7 +37,12 @@
       "avg_universe_base_rate": 0.382569,
       "lift_vs_base": -0.003336,
       "mean_realized_pct": -0.652051,
-      "verdict": "NO_EDGE_VS_BASE_RATE"
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 3
+      },
+      "verdict": "NO_MEANINGFUL_EDGE"
     },
     "LIQ_DN": {
       "n": 133,
@@ -36,6 +51,11 @@
       "avg_universe_base_rate": 0.369597,
       "lift_vs_base": 0.216869,
       "mean_realized_pct": 1.740785,
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 7
+      },
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_STRICT_UP": {
@@ -45,7 +65,12 @@
       "avg_universe_base_rate": 0.381469,
       "lift_vs_base": -0.00518,
       "mean_realized_pct": -0.796488,
-      "verdict": "NO_EDGE_VS_BASE_RATE"
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 2
+      },
+      "verdict": "NO_MEANINGFUL_EDGE"
     },
     "LIQ_STRICT_DN": {
       "n": 62,
@@ -54,6 +79,11 @@
       "avg_universe_base_rate": 0.380579,
       "lift_vs_base": 0.232324,
       "mean_realized_pct": 1.520464,
+      "windows": {
+        "windows_total": 7,
+        "windows_independent": 3,
+        "windows_positive": 7
+      },
       "verdict": "LIFT_POSITIVE"
     }
   }

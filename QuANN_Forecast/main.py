@@ -39,7 +39,7 @@ def commit_to_github():
         msg = "QuANN ledger update " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         subprocess.run(["git", "-C", REPO, "add"] + targets, check=True, capture_output=True)
         subprocess.run(["git", "-C", REPO, "commit", "-m", msg], check=True, capture_output=True)
-        subprocess.run(["git", "-C", REPO, "push", "origin", "verify/final-2026-12-15"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", REPO, "push", "origin", "HEAD:main"], check=True, capture_output=True)
         print("  GitHub push basarili")
     except subprocess.CalledProcessError as e:
         print("  git uyarisi: " + str(e))
@@ -48,3 +48,4 @@ if __name__ == "__main__":
     init_db()
     run_cycle()
     print("Dongu tamamlandi. Sonraki calistirmayi Task Scheduler yapacak.")
+
