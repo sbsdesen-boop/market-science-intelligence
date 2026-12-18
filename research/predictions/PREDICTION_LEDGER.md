@@ -101,3 +101,15 @@ Interpretation: one of three small-sample forecasts reached its stated upside le
 - Official UTC daily close-to-close +20% classification is not yet possible for 17 Dec because the UTC daily candle is open. For completed 16 Dec candles, INIT +15.66%, SENT +18.77%, NOT +1.82% close-to-close; none reaches the official +20% threshold.
 - Current OKX public REST Spot and SWAP ticker URLs were opened, but the browser returned an unparsed JSON document with no usable rows. No OKX price claims are made. OKX FUTURES delivery-contract endpoint was not verified.
 - 15m OHLCV pilot retrieved for CFX, INIT, SENT, NOT and BTC; raw response payloads not persisted, so no raw payload hash is available.
+
+
+## 2026-12-18 10:27:34 UTC — MR-PRED-20261218-005 (MMT MR-001 follow-up)
+- Venue/market: Binance Spot MMT/USDT; USDⓈ-M MMTUSDT separate context. Reference 0.1417 USDT.
+- Snapshot: Spot rolling24h +21.945%, quote turnover $7.314M, 24h range 0.1162–0.1418. Futures rolling24h +21.945%, quote turnover $42.56M. Turnover is not OI or net buying.
+- Recent 32 Spot 15m bars: range low 0.1306, high 0.1421; latest close 0.1416. Late bars show increased volume, but this short sample is not a robust RVOL baseline.
+- Scenario A: 15m acceptance above 0.1421; monitor +2% 0.144534 within +4h/+12h.
+- Scenario B: 15m close below 0.1386; monitor -2% 0.138866.
+- Invalidation: A weakened by 1h close below 0.1386; B weakened by 1h close above 0.1421. Research conditions, not stops.
+- Low qualitative confidence; no calibrated probability. Existing MR-001 follow-up, not a duplicate case and not pre-breakout.
+- Counterevidence: BTC Spot rolling24h -2.025%; MMT already expanded materially. Missing: long-window RVOL, EMA/RSI/MACD, full depth, OI/funding/liquidations/CVD, catalysts/social, OKX cross-venue.
+- Freeze time 2026-12-18 10:27:34 UTC. Evaluate at +4h and +12h; append outcomes separately.
