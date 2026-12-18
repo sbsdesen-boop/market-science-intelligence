@@ -80,3 +80,17 @@ degismedi). Bozulma iddia etmeden once bayt ve codepoint olculur.
 - 2026-12-18: packet 066 Turkce metin icinde 5 CJK karakterle yazildi (S13 satiri ve
   test sozlesmesi). Codepoint taramasiyla yakalandi, ileri duzeltme commit'i ile
   onarildi (gecmis yeniden yazilmadi). Bayt 10957 -> 10975.
+## 9. Runtime log politikasi (2026-12-18)
+Takipli kalir: QuANN_Forecast/logs/quann_console.log, runtime_state/logs/supervisor.log,
+runtime_state/service-status.json. Gerekce: kucuk metin dosyalari ve uzaktan dogrulama
+yuzeyi - raw URL ile motor kosusu teyit edilebilir. Buyume ~3 KB/gun.
+Esik: 500 KB'i gecen dosya rotate edilir.
+Takipten cikarildi (ede6c77): __pycache__, *.pyc, *.bak, runtime_state/msi.sqlite,
+QuANN_Forecast/quann_ledger.db - binary veya uretilebilir yerel durum.
+
+## 10. Guvenlik taramasi sonucu (2026-12-18)
+markets/governance/trusted-reviewer-keys.json incelendi. BEGIN PRIVATE blogu: 0.
+private_key_storage alani 97 karakterlik politika metni: "Reviewer-controlled local
+machine only; never commit or transmit." Dosya public anahtar sicilidir
+(public_key_pem, fingerprint, proof_of_possession imzasi). Sir sizintisi yok.
+Ayni endise tekrar acilmasin diye kayda gecirildi.
