@@ -1,6 +1,6 @@
-﻿import json, collections
+import json, collections
 from pathlib import Path
-H = Path(".")
+H = Path(__file__).resolve().parent
 preds = [json.loads(l) for l in (H/"predictions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 outs  = [json.loads(l) for l in (H/"outcomes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 g = collections.defaultdict(list); bad = 0
@@ -10,7 +10,7 @@ for o in outs:
     if not p or p["pair"] != o["pair"]:
         bad += 1; key = ("ESLESMEYEN", o.get("verified_time","?")[:19])
     else:
-        key = (p["issue_time"][:19], o.get("verified_time","?")[:19])
+        key = (p["issue_time"][:16], o.get("verified_time","?")[:19])
     g[key].append(o)
 print("eslesmeyen kayit:", bad)
 for (iss, ver), rows in sorted(g.items()):

@@ -1,88 +1,88 @@
 {
   "rule_version": "mr-forecast-v0.2",
-  "updated_at_utc": "2026-12-18T17:54:41Z",
+  "updated_at_utc": "2026-12-18T21:00:07Z",
   "cohorts": {
     "RAW_UP": {
-      "n": 5242,
-      "hits": 1946,
-      "precision": 0.371232,
-      "avg_universe_base_rate": 0.377218,
-      "lift_vs_base": -0.005986,
-      "mean_realized_pct": -0.59779,
+      "n": 5766,
+      "hits": 2305,
+      "precision": 0.399757,
+      "avg_universe_base_rate": 0.408435,
+      "lift_vs_base": -0.008678,
+      "mean_realized_pct": -0.372363,
       "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
-        "windows_positive": 2
-      },
-      "verdict": "NO_MEANINGFUL_EDGE"
-    },
-    "RAW_DN": {
-      "n": 959,
-      "hits": 450,
-      "precision": 0.469239,
-      "avg_universe_base_rate": 0.365669,
-      "lift_vs_base": 0.10357,
-      "mean_realized_pct": 0.473063,
-      "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
-        "windows_positive": 6
-      },
-      "verdict": "LIFT_POSITIVE"
-    },
-    "LIQ_UP": {
-      "n": 1329,
-      "hits": 504,
-      "precision": 0.379233,
-      "avg_universe_base_rate": 0.382569,
-      "lift_vs_base": -0.003336,
-      "mean_realized_pct": -0.652051,
-      "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
+        "windows_total": 9,
+        "windows_independent": 4,
         "windows_positive": 3
       },
       "verdict": "NO_MEANINGFUL_EDGE"
     },
-    "LIQ_DN": {
-      "n": 133,
-      "hits": 78,
-      "precision": 0.586466,
-      "avg_universe_base_rate": 0.369597,
-      "lift_vs_base": 0.216869,
-      "mean_realized_pct": 1.740785,
+    "RAW_DN": {
+      "n": 1919,
+      "hits": 1230,
+      "precision": 0.640959,
+      "avg_universe_base_rate": 0.546344,
+      "lift_vs_base": 0.094615,
+      "mean_realized_pct": 1.29936,
       "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
-        "windows_positive": 7
+        "windows_total": 9,
+        "windows_independent": 4,
+        "windows_positive": 8
+      },
+      "verdict": "LIFT_POSITIVE"
+    },
+    "LIQ_UP": {
+      "n": 1482,
+      "hits": 629,
+      "precision": 0.424426,
+      "avg_universe_base_rate": 0.417305,
+      "lift_vs_base": 0.007121,
+      "mean_realized_pct": -0.368389,
+      "windows": {
+        "windows_total": 9,
+        "windows_independent": 4,
+        "windows_positive": 5
+      },
+      "verdict": "NO_MEANINGFUL_EDGE"
+    },
+    "LIQ_DN": {
+      "n": 308,
+      "hits": 236,
+      "precision": 0.766234,
+      "avg_universe_base_rate": 0.574312,
+      "lift_vs_base": 0.191921,
+      "mean_realized_pct": 2.168241,
+      "windows": {
+        "windows_total": 9,
+        "windows_independent": 4,
+        "windows_positive": 9
       },
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_STRICT_UP": {
-      "n": 582,
-      "hits": 219,
-      "precision": 0.376289,
-      "avg_universe_base_rate": 0.381469,
-      "lift_vs_base": -0.00518,
-      "mean_realized_pct": -0.796488,
+      "n": 638,
+      "hits": 267,
+      "precision": 0.418495,
+      "avg_universe_base_rate": 0.411254,
+      "lift_vs_base": 0.007241,
+      "mean_realized_pct": -0.462993,
       "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
-        "windows_positive": 2
+        "windows_total": 9,
+        "windows_independent": 4,
+        "windows_positive": 3
       },
       "verdict": "NO_MEANINGFUL_EDGE"
     },
     "LIQ_STRICT_DN": {
-      "n": 62,
-      "hits": 38,
-      "precision": 0.612903,
-      "avg_universe_base_rate": 0.380579,
-      "lift_vs_base": 0.232324,
-      "mean_realized_pct": 1.520464,
+      "n": 147,
+      "hits": 114,
+      "precision": 0.77551,
+      "avg_universe_base_rate": 0.581788,
+      "lift_vs_base": 0.193723,
+      "mean_realized_pct": 2.148947,
       "windows": {
-        "windows_total": 7,
-        "windows_independent": 3,
-        "windows_positive": 7
+        "windows_total": 9,
+        "windows_independent": 4,
+        "windows_positive": 9
       },
       "verdict": "LIFT_POSITIVE"
     }

@@ -94,3 +94,22 @@ private_key_storage alani 97 karakterlik politika metni: "Reviewer-controlled lo
 machine only; never commit or transmit." Dosya public anahtar sicilidir
 (public_key_pem, fingerprint, proof_of_possession imzasi). Sir sizintisi yok.
 Ayni endise tekrar acilmasin diye kayda gecirildi.
+## 11. Yol ve hata kurallari (2026-12-19)
+Iki kaza ayni siniftan cikti: sessiz veri kaybı.
+
+KURAL 1 - Yol: Dosya yollari absolute veya __file__-relative olmali.
+CWD'ye bagli yol yasak. Sebep: PowerShell'in cd'si .NET'in calisma dizinini
+degistirmez; Python'da Path(".") process CWD'sine baglidir.
+Uc kaza: ReadAllText(".\quann_lift.py") yanlis dizinde aradi; quann_lift.py
+icindeki Path(".") MSI kokunde predictions.jsonl aradi; Set-Content goreli yolu
+PS konumuna gore cozdurdu.
+
+KURAL 2 - Hata: Okuma basarisiz olursa yazma satirina gelinmez.
+Her yazma blogunda: (a) absolute yol, (b) okunan icerikte beklenen isaret
+ornegi var mi kontrolu, (c) yoksa throw.
+Kaza: ReadAllText patladi, $t eski degerini korudu (071 packet metni),
+sonraki WriteAllText onu quann_lift.py'nin ustune yazdi. Script bozuldu,
+git'ten geri yuklendi.
+
+KURAL 3 - Kapilar icerigi olcer, hatayi olcmez. Bayt/CJK/baslik kapilari
+gecmis olsa bile dosya bozulabilir. Icerik guard'i ayri ve zorunludur.
