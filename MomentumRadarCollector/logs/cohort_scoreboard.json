@@ -1,60 +1,60 @@
 {
   "rule_version": "mr-forecast-v0.2",
-  "updated_at_utc": "2026-12-18T00:50:42Z",
+  "updated_at_utc": "2026-12-18T03:00:07Z",
   "cohorts": {
     "RAW_UP": {
-      "n": 3572,
-      "hits": 1681,
-      "precision": 0.470605,
-      "avg_universe_base_rate": 0.457932,
-      "lift_vs_base": 0.012673,
-      "mean_realized_pct": -0.018439,
+      "n": 4522,
+      "hits": 1796,
+      "precision": 0.397169,
+      "avg_universe_base_rate": 0.395968,
+      "lift_vs_base": 0.001201,
+      "mean_realized_pct": -0.420632,
       "verdict": "LIFT_POSITIVE"
     },
     "RAW_DN": {
-      "n": 477,
-      "hits": 270,
-      "precision": 0.566038,
-      "avg_universe_base_rate": 0.483182,
-      "lift_vs_base": 0.082855,
-      "mean_realized_pct": 1.204006,
+      "n": 592,
+      "hits": 312,
+      "precision": 0.527027,
+      "avg_universe_base_rate": 0.420982,
+      "lift_vs_base": 0.106045,
+      "mean_realized_pct": 1.083235,
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_UP": {
-      "n": 923,
-      "hits": 456,
-      "precision": 0.494041,
-      "avg_universe_base_rate": 0.46249,
-      "lift_vs_base": 0.031552,
-      "mean_realized_pct": 0.12049,
+      "n": 1164,
+      "hits": 469,
+      "precision": 0.402921,
+      "avg_universe_base_rate": 0.400479,
+      "lift_vs_base": 0.002442,
+      "mean_realized_pct": -0.484749,
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_DN": {
-      "n": 56,
-      "hits": 43,
-      "precision": 0.767857,
-      "avg_universe_base_rate": 0.50945,
-      "lift_vs_base": 0.258407,
-      "mean_realized_pct": 4.019238,
+      "n": 65,
+      "hits": 46,
+      "precision": 0.707692,
+      "avg_universe_base_rate": 0.461478,
+      "lift_vs_base": 0.246214,
+      "mean_realized_pct": 3.397085,
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_STRICT_UP": {
-      "n": 399,
-      "hits": 204,
-      "precision": 0.511278,
-      "avg_universe_base_rate": 0.463378,
-      "lift_vs_base": 0.0479,
-      "mean_realized_pct": 0.176469,
+      "n": 504,
+      "hits": 206,
+      "precision": 0.40873,
+      "avg_universe_base_rate": 0.400796,
+      "lift_vs_base": 0.007934,
+      "mean_realized_pct": -0.518664,
       "verdict": "LIFT_POSITIVE"
     },
     "LIQ_STRICT_DN": {
-      "n": 26,
-      "hits": 21,
-      "precision": 0.807692,
-      "avg_universe_base_rate": 0.535287,
-      "lift_vs_base": 0.272405,
-      "mean_realized_pct": 4.382056,
-      "verdict": "NOT_YET_INTERPRETABLE_n_lt_30"
+      "n": 30,
+      "hits": 23,
+      "precision": 0.766667,
+      "avg_universe_base_rate": 0.485647,
+      "lift_vs_base": 0.28102,
+      "mean_realized_pct": 3.658567,
+      "verdict": "LIFT_POSITIVE"
     }
   }
 }
