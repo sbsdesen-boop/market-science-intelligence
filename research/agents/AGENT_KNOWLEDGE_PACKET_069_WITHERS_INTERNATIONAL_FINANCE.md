@@ -39,7 +39,7 @@ Review §3 iddia kaydı; etiketler kaynak gücünde, hiçbiri test edilmedi.
 - **WIT-07 (H):** Sermaye yüksek beklenen getiri ve algılanan fırsata hareket eder.
 - **WIT-08 (H):** Bağımlılık yarar ve ortak kırılganlık üretir; yoğunlaşma stresi büyütebilir.
 - **WIT-09 (H):** Uzmanlaşma verimliliği artırır, dayanıklılığı azaltabilir.
-- **WIT-10 (H):** Sıkı düzenleme sermayeyi başka merkeze itebilir, activiteyi yok etmeyebilir.
+- **WIT-10 (H):** Sıkı düzenleme sermayeyi başka merkeze itebilir, aktiviteyi yok etmeyebilir.
 - **WIT-11 (H):** Borç amacı ve koşullarının açıklaması risk değerlendirmesini sağlar.
 - **WIT-12 (H):** Üretken olmayan borçlanma yükümlülük bırakır, kapasite yaratmaz.
 - **WIT-13 (T/H):** Varlık fiyatı düşerken yükümlülük sabit kalır; zorunlu satış doğabilir.
