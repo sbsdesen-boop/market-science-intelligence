@@ -1,0 +1,9 @@
+2026-12-07 20:50:23,977Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=runtime_state/msi.sqlite
+2026-12-07 20:50:24,008Z INFO service_stopped tasks_processed=0
+2026-12-07 18:02:29,398Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=runtime_state/msi.sqlite
+2026-12-07 18:02:29,570Z INFO service_stopped tasks_processed=0
+2026-12-07 18:03:56,929Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=E:\Kripto_Projeleri\MSI\runtime_state\msi.sqlite
+2026-12-07 18:14:27,316Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=runtime_state/msi.sqlite
+2026-12-07 18:14:27,332Z INFO service_stopped tasks_processed=0
+2026-12-11 11:03:36,342Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=E:\Kripto_Projeleri\MSI\runtime_state\msi.sqlite
+2026-12-12 08:31:21,006Z INFO service_started workers=[('knowledge-worker', 'knowledge'), ('market-worker', 'market'), ('validation-worker', 'validation')] db=E:\Kripto_Projeleri\MSI\runtime_state\msi.sqlite

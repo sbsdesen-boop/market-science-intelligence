@@ -1,0 +1,706 @@
+{
+  "pairs": [
+    "XXBTZUSD",
+    "USDTZUSD",
+    "USDCUSD",
+    "USDCEUR",
+    "ZEURZUSD",
+    "XETHZUSD",
+    "XXBTZEUR",
+    "USDTEUR",
+    "XBTUSD:BTNL",
+    "XBTUSDT",
+    "USDCUSDT",
+    "XXRPZUSD",
+    "XBTUSDC",
+    "XETHZEUR",
+    "XZECZUSD",
+    "SOLUSD",
+    "USDTGBP",
+    "HYPEUSD",
+    "ETHUSD:BTNL",
+    "ZGBPZUSD",
+    "USDCGBP",
+    "EURCEUR",
+    "ETHUSDC",
+    "LINKUSD",
+    "XLTCZUSD",
+    "TAOUSD",
+    "NEARUSD",
+    "USDCHF",
+    "SUIUSD",
+    "SOLEUR",
+    "USDTAUD",
+    "ENAUSD",
+    "ALGOUSD",
+    "ADAUSD",
+    "ETHUSDT",
+    "XXMRZUSD",
+    "XXBTZGBP",
+    "PEPEUSD",
+    "USDCAUD",
+    "USDCCAD",
+    "XMRUSDT",
+    "XXLMZUSD",
+    "NIGHTUSD",
+    "ZECUSD:BTNL",
+    "FARTCOINUSD",
+    "EURCUSD",
+    "XXRPZEUR",
+    "AAVEUSD",
+    "ZUSDZCAD",
+    "XRPUSD:BTNL",
+    "CAPUSD",
+    "GENUSD",
+    "USDCCHF",
+    "USDTCHF",
+    "VVVUSD",
+    "XZECZEUR",
+    "XDGUSD",
+    "SOLUSD:BTNL",
+    "DGAIUSD",
+    "MONUSD",
+    "XBTCHF",
+    "EURGBP",
+    "PUMPUSD",
+    "XETHZGBP",
+    "WLDUSD",
+    "DOTUSD",
+    "UNIUSD",
+    "XLTCZEUR",
+    "HYPEEUR",
+    "EURCUSDC",
+    "XXBTZCAD",
+    "AVAXUSD",
+    "SOLUSDT",
+    "QNTUSD",
+    "SOLUSDC",
+    "ARBUSD",
+    "TRXUSD",
+    "AUDUSD",
+    "XRPUSDC",
+    "STRKUSD",
+    "LINKEUR",
+    "ENAEUR",
+    "CCUSD",
+    "EURCVEUR",
+    "CRVUSD",
+    "ICPUSD",
+    "LINKUSD:BTNL",
+    "EURCHF",
+    "USDAED",
+    "AVAXEUR",
+    "XRPUSDT",
+    "SOFIDUSD",
+    "SOFIDUSDT",
+    "BCHUSD",
+    "USDGUSD",
+    "USDGUSDT",
+    "SUIEUR",
+    "ETHEURC",
+    "LTCUSD:BTNL",
+    "ZROUSD"
+  ],
+  "metadata": [
+    {
+      "pair": "XXBTZUSD",
+      "volume_24h": 6516.59688861,
+      "last_price": 46400.1,
+      "notional_24h": 302370747.2911928
+    },
+    {
+      "pair": "USDTZUSD",
+      "volume_24h": 252901693.8481559,
+      "last_price": 0.99897,
+      "notional_24h": 252641205.1034923
+    },
+    {
+      "pair": "USDCUSD",
+      "volume_24h": 112102238.45338191,
+      "last_price": 0.9998,
+      "notional_24h": 112079818.00569123
+    },
+    {
+      "pair": "USDCEUR",
+      "volume_24h": 119819494.91099922,
+      "last_price": 0.9335,
+      "notional_24h": 111851498.49941778
+    },
+    {
+      "pair": "ZEURZUSD",
+      "volume_24h": 102154053.59852536,
+      "last_price": 1.07109,
+      "notional_24h": 109416185.26884454
+    },
+    {
+      "pair": "XETHZUSD",
+      "volume_24h": 50107.28453732,
+      "last_price": 1489.86,
+      "notional_24h": 74652838.94077158
+    },
+    {
+      "pair": "XXBTZEUR",
+      "volume_24h": 1482.50496251,
+      "last_price": 43320.1,
+      "notional_24h": 64222263.22642945
+    },
+    {
+      "pair": "USDTEUR",
+      "volume_24h": 67943350.92245515,
+      "last_price": 0.9326,
+      "notional_24h": 63363969.07028167
+    },
+    {
+      "pair": "XBTUSD:BTNL",
+      "volume_24h": 995.31321264,
+      "last_price": 46426.0,
+      "notional_24h": 46208411.21002464
+    },
+    {
+      "pair": "XBTUSDT",
+      "volume_24h": 649.46437649,
+      "last_price": 46450.0,
+      "notional_24h": 30167620.287960496
+    },
+    {
+      "pair": "USDCUSDT",
+      "volume_24h": 28938866.77294596,
+      "last_price": 1.0009,
+      "notional_24h": 28964911.753041606
+    },
+    {
+      "pair": "XXRPZUSD",
+      "volume_24h": 32929986.62409788,
+      "last_price": 0.77766,
+      "notional_24h": 25608333.398095958
+    },
+    {
+      "pair": "XBTUSDC",
+      "volume_24h": 504.39929678,
+      "last_price": 46413.03,
+      "notional_24h": 23410699.69342904
+    },
+    {
+      "pair": "XETHZEUR",
+      "volume_24h": 16028.40749262,
+      "last_price": 1390.8,
+      "notional_24h": 22292309.140735894
+    },
+    {
+      "pair": "XZECZUSD",
+      "volume_24h": 30662.53719305,
+      "last_price": 677.74,
+      "notional_24h": 20781227.95721771
+    },
+    {
+      "pair": "SOLUSD",
+      "volume_24h": 337233.51940752,
+      "last_price": 58.38,
+      "notional_24h": 19687692.863011017
+    },
+    {
+      "pair": "USDTGBP",
+      "volume_24h": 16948216.53595504,
+      "last_price": 0.7823,
+      "notional_24h": 13258589.79607763
+    },
+    {
+      "pair": "HYPEUSD",
+      "volume_24h": 194436.87952742,
+      "last_price": 66.11,
+      "notional_24h": 12854222.105557736
+    },
+    {
+      "pair": "ETHUSD:BTNL",
+      "volume_24h": 6815.98189036,
+      "last_price": 1489.5,
+      "notional_24h": 10152405.02569122
+    },
+    {
+      "pair": "ZGBPZUSD",
+      "volume_24h": 7479305.86073057,
+      "last_price": 1.27684,
+      "notional_24h": 9549876.89521522
+    },
+    {
+      "pair": "USDCGBP",
+      "volume_24h": 10705805.55123528,
+      "last_price": 0.7831,
+      "notional_24h": 8383716.327172348
+    },
+    {
+      "pair": "EURCEUR",
+      "volume_24h": 7682392.96632376,
+      "last_price": 1.0002,
+      "notional_24h": 7683929.444917025
+    },
+    {
+      "pair": "ETHUSDC",
+      "volume_24h": 5026.46835726,
+      "last_price": 1489.83,
+      "notional_24h": 7488583.352696665
+    },
+    {
+      "pair": "LINKUSD",
+      "volume_24h": 794125.43802966,
+      "last_price": 7.63627,
+      "notional_24h": 6064156.258662752
+    },
+    {
+      "pair": "XLTCZUSD",
+      "volume_24h": 144864.24378358,
+      "last_price": 41.28,
+      "notional_24h": 5979995.983386182
+    },
+    {
+      "pair": "TAOUSD",
+      "volume_24h": 32813.01232,
+      "last_price": 163.7704,
+      "notional_24h": 5373800.152851328
+    },
+    {
+      "pair": "NEARUSD",
+      "volume_24h": 2246263.21852836,
+      "last_price": 2.3553,
+      "notional_24h": 5290623.758599847
+    },
+    {
+      "pair": "USDCHF",
+      "volume_24h": 6057982.45090814,
+      "last_price": 0.86829,
+      "notional_24h": 5260085.582299029
+    },
+    {
+      "pair": "SUIUSD",
+      "volume_24h": 8559009.80844,
+      "last_price": 0.5772,
+      "notional_24h": 4940260.4614315685
+    },
+    {
+      "pair": "SOLEUR",
+      "volume_24h": 90667.89425407,
+      "last_price": 54.48,
+      "notional_24h": 4939586.878961733
+    },
+    {
+      "pair": "USDTAUD",
+      "volume_24h": 3094238.75358259,
+      "last_price": 1.5517,
+      "notional_24h": 4801330.2739341045
+    },
+    {
+      "pair": "ENAUSD",
+      "volume_24h": 40082516.25382,
+      "last_price": 0.1181,
+      "notional_24h": 4733745.169576142
+    },
+    {
+      "pair": "ALGOUSD",
+      "volume_24h": 43516539.96622782,
+      "last_price": 0.10336,
+      "notional_24h": 4497869.570909307
+    },
+    {
+      "pair": "ADAUSD",
+      "volume_24h": 34006543.19538122,
+      "last_price": 0.130048,
+      "notional_24h": 4422482.929472936
+    },
+    {
+      "pair": "ETHUSDT",
+      "volume_24h": 2952.02749402,
+      "last_price": 1490.33,
+      "notional_24h": 4399495.135162827
+    },
+    {
+      "pair": "XXMRZUSD",
+      "volume_24h": 11134.5393195,
+      "last_price": 364.5,
+      "notional_24h": 4058539.58195775
+    },
+    {
+      "pair": "XXBTZGBP",
+      "volume_24h": 102.66712363,
+      "last_price": 36300.0,
+      "notional_24h": 3726816.5877690003
+    },
+    {
+      "pair": "PEPEUSD",
+      "volume_24h": 947143055079.0399,
+      "last_price": 3.892e-06,
+      "notional_24h": 3686280.7703676233
+    },
+    {
+      "pair": "USDCAUD",
+      "volume_24h": 2285874.85594779,
+      "last_price": 1.5529,
+      "notional_24h": 3549735.063801323
+    },
+    {
+      "pair": "USDCCAD",
+      "volume_24h": 2357318.0955784,
+      "last_price": 1.4453,
+      "notional_24h": 3407031.8435394615
+    },
+    {
+      "pair": "XMRUSDT",
+      "volume_24h": 9195.44128115,
+      "last_price": 365.76,
+      "notional_24h": 3363324.602993424
+    },
+    {
+      "pair": "XXLMZUSD",
+      "volume_24h": 27554821.01429154,
+      "last_price": 0.121133,
+      "notional_24h": 3337798.1339241774
+    },
+    {
+      "pair": "NIGHTUSD",
+      "volume_24h": 92520733.79495,
+      "last_price": 0.03511,
+      "notional_24h": 3248402.9635406947
+    },
+    {
+      "pair": "ZECUSD:BTNL",
+      "volume_24h": 4478.96716098,
+      "last_price": 677.32,
+      "notional_24h": 3033694.0374749736
+    },
+    {
+      "pair": "FARTCOINUSD",
+      "volume_24h": 42341393.5289,
+      "last_price": 0.0687,
+      "notional_24h": 2908853.7354354295
+    },
+    {
+      "pair": "EURCUSD",
+      "volume_24h": 2687414.57476449,
+      "last_price": 1.07127,
+      "notional_24h": 2878946.611507955
+    },
+    {
+      "pair": "XXRPZEUR",
+      "volume_24h": 3915698.46043538,
+      "last_price": 0.72638,
+      "notional_24h": 2844285.0476910514
+    },
+    {
+      "pair": "AAVEUSD",
+      "volume_24h": 29784.94504444,
+      "last_price": 93.98,
+      "notional_24h": 2799189.1352764713
+    },
+    {
+      "pair": "ZUSDZCAD",
+      "volume_24h": 1905305.9644772,
+      "last_price": 1.44549,
+      "notional_24h": 2754100.718592148
+    },
+    {
+      "pair": "XRPUSD:BTNL",
+      "volume_24h": 3496111.83163896,
+      "last_price": 0.77777,
+      "notional_24h": 2719170.899293834
+    },
+    {
+      "pair": "CAPUSD",
+      "volume_24h": 30689066.29155,
+      "last_price": 0.087796,
+      "notional_24h": 2694377.264132924
+    },
+    {
+      "pair": "GENUSD",
+      "volume_24h": 87211952.53062,
+      "last_price": 0.03059,
+      "notional_24h": 2667813.6279116655
+    },
+    {
+      "pair": "USDCCHF",
+      "volume_24h": 2939280.8299076,
+      "last_price": 0.8681,
+      "notional_24h": 2551589.688442787
+    },
+    {
+      "pair": "USDTCHF",
+      "volume_24h": 2788144.01116672,
+      "last_price": 0.86739,
+      "notional_24h": 2418408.233845901
+    },
+    {
+      "pair": "VVVUSD",
+      "volume_24h": 91255.30476,
+      "last_price": 25.964,
+      "notional_24h": 2369352.73278864
+    },
+    {
+      "pair": "XZECZEUR",
+      "volume_24h": 3612.69070405,
+      "last_price": 630.214,
+      "notional_24h": 2276768.2593621667
+    },
+    {
+      "pair": "XDGUSD",
+      "volume_24h": 47633807.42154219,
+      "last_price": 0.0475643,
+      "notional_24h": 2265668.706340459
+    },
+    {
+      "pair": "SOLUSD:BTNL",
+      "volume_24h": 38728.21134288,
+      "last_price": 58.16,
+      "notional_24h": 2252432.7717019008
+    },
+    {
+      "pair": "DGAIUSD",
+      "volume_24h": 2722950.56158,
+      "last_price": 0.81777,
+      "notional_24h": 2226747.2807432767
+    },
+    {
+      "pair": "MONUSD",
+      "volume_24h": 269079895.07775,
+      "last_price": 0.00821,
+      "notional_24h": 2209145.9385883277
+    },
+    {
+      "pair": "XBTCHF",
+      "volume_24h": 53.68455246,
+      "last_price": 40243.0,
+      "notional_24h": 2160427.44464778
+    },
+    {
+      "pair": "EURGBP",
+      "volume_24h": 2492032.4261645,
+      "last_price": 0.83881,
+      "notional_24h": 2090341.719391044
+    },
+    {
+      "pair": "PUMPUSD",
+      "volume_24h": 797888725.87303,
+      "last_price": 0.002604,
+      "notional_24h": 2077702.24217337
+    },
+    {
+      "pair": "XETHZGBP",
+      "volume_24h": 1769.39680776,
+      "last_price": 1166.03,
+      "notional_24h": 2063169.7597523928
+    },
+    {
+      "pair": "WLDUSD",
+      "volume_24h": 8435974.99623,
+      "last_price": 0.2295,
+      "notional_24h": 1936056.2616347852
+    },
+    {
+      "pair": "DOTUSD",
+      "volume_24h": 3295374.76625401,
+      "last_price": 0.5822,
+      "notional_24h": 1918567.1889130848
+    },
+    {
+      "pair": "UNIUSD",
+      "volume_24h": 444124.27982104,
+      "last_price": 4.1531,
+      "notional_24h": 1844492.5465247612
+    },
+    {
+      "pair": "XLTCZEUR",
+      "volume_24h": 45682.45518251,
+      "last_price": 38.5,
+      "notional_24h": 1758774.524526635
+    },
+    {
+      "pair": "HYPEEUR",
+      "volume_24h": 28137.08628633,
+      "last_price": 61.71,
+      "notional_24h": 1736339.5947294242
+    },
+    {
+      "pair": "EURCUSDC",
+      "volume_24h": 1552781.61351533,
+      "last_price": 1.07149,
+      "notional_24h": 1663789.971065541
+    },
+    {
+      "pair": "XXBTZCAD",
+      "volume_24h": 24.2392292,
+      "last_price": 66941.3,
+      "notional_24h": 1622605.51364596
+    },
+    {
+      "pair": "AVAXUSD",
+      "volume_24h": 258353.23778412,
+      "last_price": 6.031,
+      "notional_24h": 1558128.3770760277
+    },
+    {
+      "pair": "SOLUSDT",
+      "volume_24h": 26589.69098104,
+      "last_price": 58.44,
+      "notional_24h": 1553901.5409319776
+    },
+    {
+      "pair": "QNTUSD",
+      "volume_24h": 12344.780448,
+      "last_price": 119.35,
+      "notional_24h": 1473349.5464688
+    },
+    {
+      "pair": "SOLUSDC",
+      "volume_24h": 25124.61223538,
+      "last_price": 58.24,
+      "notional_24h": 1463257.416588531
+    },
+    {
+      "pair": "ARBUSD",
+      "volume_24h": 13653150.31644,
+      "last_price": 0.1059,
+      "notional_24h": 1445868.6185109958
+    },
+    {
+      "pair": "TRXUSD",
+      "volume_24h": 4950036.47298924,
+      "last_price": 0.281391,
+      "notional_24h": 1392895.7131709151
+    },
+    {
+      "pair": "AUDUSD",
+      "volume_24h": 2124080.23714924,
+      "last_price": 0.64386,
+      "notional_24h": 1367610.3014909097
+    },
+    {
+      "pair": "XRPUSDC",
+      "volume_24h": 1696954.79932576,
+      "last_price": 0.77833,
+      "notional_24h": 1320790.8289592187
+    },
+    {
+      "pair": "STRKUSD",
+      "volume_24h": 29062909.98733,
+      "last_price": 0.04304,
+      "notional_24h": 1250867.6458546834
+    },
+    {
+      "pair": "LINKEUR",
+      "volume_24h": 174941.99600504,
+      "last_price": 7.13498,
+      "notional_24h": 1248207.6426560404
+    },
+    {
+      "pair": "ENAEUR",
+      "volume_24h": 11081685.68375,
+      "last_price": 0.11032,
+      "notional_24h": 1222531.5646313
+    },
+    {
+      "pair": "CCUSD",
+      "volume_24h": 16172972.87489,
+      "last_price": 0.07557,
+      "notional_24h": 1222191.5601554373
+    },
+    {
+      "pair": "EURCVEUR",
+      "volume_24h": 1115542.88417,
+      "last_price": 0.9998,
+      "notional_24h": 1115319.775593166
+    },
+    {
+      "pair": "CRVUSD",
+      "volume_24h": 8195634.85267807,
+      "last_price": 0.136,
+      "notional_24h": 1114606.3399642175
+    },
+    {
+      "pair": "ICPUSD",
+      "volume_24h": 742898.40315435,
+      "last_price": 1.498,
+      "notional_24h": 1112861.8079252164
+    },
+    {
+      "pair": "LINKUSD:BTNL",
+      "volume_24h": 144255.26792688,
+      "last_price": 7.6313,
+      "notional_24h": 1100855.2261303994
+    },
+    {
+      "pair": "EURCHF",
+      "volume_24h": 1168550.43936215,
+      "last_price": 0.93008,
+      "notional_24h": 1086845.3926419483
+    },
+    {
+      "pair": "USDAED",
+      "volume_24h": 292809.81605761,
+      "last_price": 3.677,
+      "notional_24h": 1076661.6936438319
+    },
+    {
+      "pair": "AVAXEUR",
+      "volume_24h": 190546.76169681,
+      "last_price": 5.63,
+      "notional_24h": 1072778.2683530403
+    },
+    {
+      "pair": "XRPUSDT",
+      "volume_24h": 1366428.06068459,
+      "last_price": 0.77873,
+      "notional_24h": 1064078.5236969108
+    },
+    {
+      "pair": "SOFIDUSD",
+      "volume_24h": 1051143.17201,
+      "last_price": 0.99981,
+      "notional_24h": 1050943.4548073183
+    },
+    {
+      "pair": "SOFIDUSDT",
+      "volume_24h": 1010645.18881,
+      "last_price": 1.0009,
+      "notional_24h": 1011554.7694799289
+    },
+    {
+      "pair": "BCHUSD",
+      "volume_24h": 5418.77765598,
+      "last_price": 184.91,
+      "notional_24h": 1001986.1763672619
+    },
+    {
+      "pair": "USDGUSD",
+      "volume_24h": 968683.76497,
+      "last_price": 0.9999,
+      "notional_24h": 968586.8965935031
+    },
+    {
+      "pair": "USDGUSDT",
+      "volume_24h": 962625.82343633,
+      "last_price": 1.0011,
+      "notional_24h": 963684.71184211
+    },
+    {
+      "pair": "SUIEUR",
+      "volume_24h": 1715801.54672,
+      "last_price": 0.5387,
+      "notional_24h": 924302.2932180639
+    },
+    {
+      "pair": "ETHEURC",
+      "volume_24h": 657.94588469,
+      "last_price": 1397.78,
+      "notional_24h": 919663.5987019881
+    },
+    {
+      "pair": "LTCUSD:BTNL",
+      "volume_24h": 22289.95151025,
+      "last_price": 41.2,
+      "notional_24h": 918346.0022223
+    },
+    {
+      "pair": "ZROUSD",
+      "volume_24h": 1336404.95437,
+      "last_price": 0.682,
+      "notional_24h": 911428.1788803401
+    }
+  ]
+}

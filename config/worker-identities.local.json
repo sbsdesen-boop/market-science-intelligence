@@ -1,0 +1,7 @@
+{
+  "workers": {
+    "knowledge-worker": "knowledge",
+    "market-worker": "market",
+    "validation-worker": "validation"
+  }
+}
