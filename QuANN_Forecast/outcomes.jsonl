@@ -200,3 +200,5 @@
 {"prediction_id": 204, "pair": "CRVUSD", "predicted": "DOWN", "actual": "DOWN", "is_correct": 1, "verified_time": "2026-12-18T13:24:31.007123+00:00"}
 {"prediction_id": 205, "pair": "ZECUSD:BTNL", "predicted": "UP", "actual": "DOWN", "is_correct": 0, "verified_time": "2026-12-18T13:24:31.007123+00:00"}
 {"prediction_id": 206, "pair": "USDAED", "predicted": "DOWN", "actual": "UP", "is_correct": 0, "verified_time": "2026-12-18T13:24:31.007123+00:00"}
+{"prediction_id": 48, "pair": "XXBTZCAD", "predicted": "UP", "actual": "DOWN", "is_correct": 0, "verified_time": "2026-12-18T15:02:45.653217+00:00"}
+{"prediction_id": 126, "pair": "XXBTZCAD", "predicted": "UP", "actual": "UP", "is_correct": 1, "verified_time": "2026-12-18T15:02:45.653217+00:00"}
