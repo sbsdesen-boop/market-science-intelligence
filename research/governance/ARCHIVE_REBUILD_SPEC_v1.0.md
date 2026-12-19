@@ -145,3 +145,67 @@ Sahip tek satir yapistirir:
     Ilk kaynak 1702.04289. Her dosyadan sonra tam metni sohbete bas.
 
 Geri kalan her sey bu dosyada. Sohbet hatirasina guvenilmez.
+## 11. KAPSAM GENISLEMESI — v1.1 (2026-12-19, sahip talimati)
+
+Sahip: "butun kitaplar elden gecsin." §5'in 10 kaynaklik siniri KALKTI.
+
+### 11.1 Yeni kapsam
+Arsivdeki TUM tekil kaynaklar. Envanter: 426 dosya, 378 ham okunmamis,
+41 kopya -> **337 tekil**. Kirilim: 244 arXiv + 68 Gutenberg kitap + 25 diger.
+Kopya " (1)" ekleri ayri kaynak sayilmaz, DUPLICATE olarak isaretlenir.
+
+### 11.2 Her dosya bir disposition alir — hicbiri sessiz gecilmez
+- **REVIEWED** — tam/kismi okundu, review + packet uretildi
+- **OFF_DOMAIN** — alan disi. Gerekce ZORUNLU (kategori + tek cumle).
+  Ornek: math.AG Hodge modules, sayilar teorisi Chowla, quant-ph self-adjoint.
+  Bunlara review/packet URETILMEZ. Uydurma ilgi alani yazilmaz.
+- **UNREADABLE** — metin katmani yok / erisilemiyor. Gerekce zorunlu.
+- **DUPLICATE** — kanonik kopya zaten REVIEWED. Hangi dosya oldugu yazilir.
+- **ALREADY_DONE** — mevcut packet var. Packet numarasi yazilir.
+
+OFF_DOMAIN bir KACIS degil, mesru sonuctur. Orneklemde 65 arXiv makalesinin
+13'u saf matematikti (~%20). 244'e yayilirsa ~50 dosya. Onlari okumak sifir
+deger uretir; ama kayit altina almak zorunludur.
+
+### 11.3 Sira
+1. §5'teki 10 kaynak (mevcut envanter, sirayla) — 2'si bitti
+2. Kalan YUKSEK ilgili arXiv (emir akisi, likidite, dikkat-bulasma, fonlama/ag)
+3. **68 Gutenberg kitap** — tarihsel finans/iktisat; ROLE_PROMPTS uc-fonksiyon
+   tablosu burada ozellikle onemli: tarihsel metin modern kripto kaniti DEGIL
+4. ORTA ilgili
+5. DUSUK ilgili
+6. OFF_DOMAIN adaylari — hizli triage, toplu disposition
+
+### 11.4 Triage hizi
+OFF_DOMAIN elemesi icin tam PDF okuma gerekmez. arXiv API kategori + ozet
+yeterli; CAGRI BASINA EN FAZLA 20 ID (50 kirpiliyor). Gutenberg icin pg<ID>
+sayfa basligi/konusu yeterli. Bir oturumda ~20-50 dosya triage edilebilir.
+Tam okuma gerektiren kaynaklarda tempo 2 kaynak/oturum'dur (olculmus).
+
+### 11.5 Ledger — her disposition kayda gecer
+Dosya: `research/governance/ARCHIVE_DISPOSITION_LEDGER.jsonl` (append-only)
+Her satir tek JSON:
+
+    {"file":"1401.5654.pdf","canonical":"1401.5654.pdf","disposition":"OFF_DOMAIN",
+     "reason":"math.AG - mixed Hodge modules, cebirsel geometri, finans ilgisi yok",
+     "category":"math.AG","review_file":null,"packet_file":null,
+     "review_bytes":null,"packet_bytes":null,"read_source":null,
+     "ts_utc":"...","session":"..."}
+
+REVIEWED satirlarinda review_file/packet_file/bytes/read_source DOLU olur.
+Bilinmeyen alana null yaz, uydurma. Bu dosya sahibin denetim yuzeyidir.
+
+### 11.6 Dur kosullari (degismedi)
+DUR: mekanik kapi FAIL; korunan yol degismesi gerekiyor; kapsam disi karar.
+DURMA: kaynak okunamiyor (UNREADABLE yaz, atla); alan disi (OFF_DOMAIN yaz,
+atla); zaten yapilmis (ALREADY_DONE yaz, atla). Onay bekleme, devam et.
+
+### 11.7 Kalicilik kurali §1 GECERLI
+Her REVIEWED dosyadan sonra tam metin sohbete basilir. OFF_DOMAIN/DUPLICATE/
+UNREADABLE satirlari ledger'a yazilir ve sohbette ozet tablo olarak verilir
+(tam metin gerekmez, ortada metin yok).
+
+### 11.8 Throughput gercegi
+Tam okuma + tam metin basimi ile ~2 kaynak/oturum. 287 ilgili kaynak ->
+~144 oturum. Push kimligi olsaydi basim gerekmez, tempo ~3 kat artardi.
+Bu bir tahmin degil, bu oturumda olculmus orandir. Sahip bilgilendirildi.
