@@ -12,7 +12,7 @@ files = sorted(p.name for p in ARCH.iterdir() if p.suffix.lower() in exts)
 
 rev_map = {}
 norefs = []
-reviews = sorted(list(list(ARCH.glob("FULLTEXT_REVIEW_*.md")) + list(ARCH.glob("PARTIAL_REVIEW_*.md"))) + list(ARCH.glob("PARTIAL_REVIEW_*.md")))
+reviews = sorted(list(ARCH.glob("FULLTEXT_REVIEW_*.md")) + list(ARCH.glob("PARTIAL_REVIEW_*.md")))
 for r in reviews:
     txt = r.read_text(encoding="utf-8", errors="replace")
     m = re.match(r"(?:FULLTEXT|PARTIAL)_REVIEW_(\d+)", r.name)
@@ -45,7 +45,7 @@ L.append("|---|---|")
 L.append("| archive files (pdf/html/epub/txt) | " + str(len(files)) + " |")
 L.append("| referenced by >=1 review | " + str(len(reviewed)) + " |")
 L.append("| NOT referenced by any review | " + str(len(unreviewed)) + " |")
-L.append("| FULLTEXT_REVIEW files | " + str(len(reviews)) + " |")
+L.append("| REVIEW files (FULLTEXT+PARTIAL) | " + str(len(reviews)) + " |")
 L.append("| reviews with no archive reference | " + str(len(norefs)) + " |")
 L.append("| AGENT_KNOWLEDGE_PACKET files | " + str(len(packets)) + " |")
 L.append("")

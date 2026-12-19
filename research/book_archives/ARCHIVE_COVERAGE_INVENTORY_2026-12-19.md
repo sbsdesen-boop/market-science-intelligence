@@ -1,6 +1,6 @@
 # Archive Coverage Inventory — 2026-12-19
 
-Generated: 2026-12-18T21:59:20Z
+Generated: 2026-12-19T21:54:33Z
 
 Method: review headers' `research/book_archives/<file>` references joined to the actual archive listing. No fuzzy name matching.
 
@@ -9,11 +9,11 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 | metric | count |
 |---|---|
 | archive files (pdf/html/epub/txt) | 426 |
-| referenced by >=1 review | 48 |
-| NOT referenced by any review | 378 |
-| FULLTEXT_REVIEW files | 66 |
+| referenced by >=1 review | 58 |
+| NOT referenced by any review | 368 |
+| REVIEW files (FULLTEXT+PARTIAL) | 77 |
 | reviews with no archive reference | 10 |
-| AGENT_KNOWLEDGE_PACKET files | 70 |
+| AGENT_KNOWLEDGE_PACKET files | 81 |
 
 ## Reviewed sources
 
@@ -23,12 +23,19 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 | 1401.8065.pdf | 058 | 045 |
 | 1402.0216.pdf | 053 | 039 |
 | 1403.0310.pdf | 055 | 041 |
+| 1403.1715.pdf | 065 | 073 |
+| 1408.1494.pdf | 069 | 077 |
+| 1504.04354.pdf | 067 | 075 |
+| 1506.01513.pdf | 064 | 072 |
+| 1506.02802.pdf | 068 | 076 |
 | 1511.05404.pdf | 060 | 047 |
 | 1512.08261.pdf | 051 | 037 |
 | 1602.01013.pdf | 057 | 044 |
 | 1602.03338.pdf | 054 | 040 |
 | 1602.04295.pdf | 052 | 038 |
 | 1602.08270.pdf | 056 | 042 |
+| 1612.00981.pdf | 070 | 078 |
+| 1702.04289.pdf | 066 | 074 |
 | pg10612-images.html | 006 | 002,070 |
 | pg11262-images.html | 023 | 013 |
 | pg11774-images.html | 005 | 002,069 |
@@ -38,9 +45,12 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 | pg13476-images.html | 029 | 061 |
 | pg14589-images.html | 030 | 062 |
 | pg1558-images.html | 032 | 064 |
+| pg16449-images.html | 072 | 080 |
 | pg1903-images.html | 021 | 011 |
 | pg20161-images.html | 035 | - |
+| pg20417-images.html | 073 | 081 |
 | pg21502-images.html | 034 | - |
+| pg23100-images.html | 074 | 082 |
 | pg26841-images.html | 017 | 029 |
 | pg27647-images.html | 040 | 030 |
 | pg28496-images.html | 024,038,039 | 014,024 |
@@ -81,7 +91,7 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - FULLTEXT_REVIEW_015_CONDITIONAL_VOLATILITY_ARCH_GARCH.md
 - FULLTEXT_REVIEW_044_ADDENDUM_SECTION_III.md
 
-## Unreviewed archive files (378)
+## Unreviewed archive files (368)
 
 - 1401.1236 (1).pdf
 - 1401.1236.pdf
@@ -96,7 +106,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1402.6010.pdf
 - 1403.0648 (1).pdf
 - 1403.0648.pdf
-- 1403.1715.pdf
 - 1403.4521.pdf
 - 1403.4608.pdf
 - 1403.6508.pdf
@@ -127,7 +136,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1407.3345.pdf
 - 1407.6297.pdf
 - 1408.0512.pdf
-- 1408.1494.pdf
 - 1409.0061.pdf
 - 1409.2944.pdf
 - 1409.2967.pdf
@@ -174,7 +182,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1504.02988.pdf
 - 1504.03079.pdf
 - 1504.04102.pdf
-- 1504.04354.pdf
 - 1504.04682.pdf
 - 1504.06236.pdf
 - 1504.06773.pdf
@@ -184,8 +191,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1505.04648 (1).pdf
 - 1505.04648.pdf
 - 1506.01513 (1).pdf
-- 1506.01513.pdf
-- 1506.02802.pdf
 - 1506.03708.pdf
 - 1506.06072.pdf
 - 1506.06580.pdf
@@ -329,7 +334,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1611.08039.pdf
 - 1611.08393.pdf
 - 1611.09893.pdf
-- 1612.00981.pdf
 - 1612.01659 (1).pdf
 - 1612.01659.pdf
 - 1612.04512.pdf
@@ -350,7 +354,6 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - 1701.07336.pdf
 - 1701.08229.pdf
 - 1702.03226.pdf
-- 1702.04289.pdf
 - 1702.05536.pdf
 - 1702.05809.pdf
 - 1702.05912.pdf
@@ -395,10 +398,7 @@ Method: review headers' `research/book_archives/<file>` references joined to the
 - gönerildi githuba.pdf
 - pg15161-images.html
 - pg16256-images.html
-- pg16449-images.html
 - pg18477-images.html
-- pg20417-images.html
-- pg23100-images.html
 - pg23319-images.html
 - pg24038-images.html
 - pg24527-images.html
