@@ -113,3 +113,23 @@ Interpretation: one of three small-sample forecasts reached its stated upside le
 - Low qualitative confidence; no calibrated probability. Existing MR-001 follow-up, not a duplicate case and not pre-breakout.
 - Counterevidence: BTC Spot rolling24h -2.025%; MMT already expanded materially. Missing: long-window RVOL, EMA/RSI/MACD, full depth, OI/funding/liquidations/CVD, catalysts/social, OKX cross-venue.
 - Freeze time 2026-12-18 10:27:34 UTC. Evaluate at +4h and +12h; append outcomes separately.
+
+
+## 2026-12-19 10:23:25 UTC — MR-PRED-20261218-005 outcome observation
+Source: Binance Spot MMTUSDT 15m klines; forecast frozen 2026-12-18 10:27:34 UTC, reference 0.1417. Candle extrema are not executable fills.
+
+| Window | Bars | High | Low | Last close | MFE | MAE | Frozen +2% target 0.144534 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| +4h | 16 | 0.1497 | 0.1389 | 0.1413 | +5.65% | -1.98% | HIT_2 |
+| +12h | 48 | 0.1988 | 0.1389 | 0.1546 | +40.30% | -1.98% | HIT_2 |
+
+Both windows touched +2%. The -2% level 0.138866 was not reached; minimum 0.1389 was narrowly above it. +4h close was -0.28% despite the upside excursion; +12h close +9.10%. Path-dependent/high-volatility, not a clean directional win. Exact +24h cutoff (2026-12-19 10:27:34 UTC) was not complete at retrieval. Later bars through 10:14 UTC show high 0.1988, low 0.1389, last close 0.1774; keep 24h status pending.
+
+## 2026-12-19 10:23:25 UTC — MR-PRED-20261219-006 (BTC conditional range expansion)
+- Venue/market: Binance Spot BTC/USDT; reference 46,911.76 USDT; ticker closeTime 2026-12-19 10:23:25 UTC.
+- Context: rolling24h +5.954%; range 43,817.80–47,478.00; quote turnover ~$1.251B.
+- Scenario A: only after acceptance above 47,478, monitor +2% from reference (47,849.995) within +4h/+12h.
+- Scenario B: loss of 46,350 on confirmed 15m close, monitor -2% from reference (45,973.525) within +4h/+12h.
+- Invalidation: A weakened by 1h close back below 46,350; B weakened by 1h close back above 47,478.
+- Counterevidence: Binance market overview Fear & Greed index 8 (Extreme Fear), despite positive BTC rolling window. Current UTC day incomplete. Low qualitative confidence; no calibrated probability. Market-regime forecast, not early-altcoin capture.
+- Outcome windows start after 10:23:25 UTC; record 15m/1h/4h/12h MFE/MAE and first touches. No future bars used as freeze evidence.
