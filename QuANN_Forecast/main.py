@@ -39,6 +39,8 @@ def commit_to_github():
         msg = "QuANN ledger update " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         subprocess.run(["git", "-C", REPO, "add"] + targets, check=True, capture_output=True)
         subprocess.run(["git", "-C", REPO, "commit", "-m", msg], check=True, capture_output=True)
+        subprocess.run(["git", "-C", REPO, "rebase", "--abort"], check=False, capture_output=True)
+        subprocess.run(["git", "-C", REPO, "-c", "rebase.autostash=true", "pull", "origin", "main", "--rebase"], check=True)
         subprocess.run(["git", "-C", REPO, "push", "origin", "HEAD:main"], check=True, capture_output=True)
         print("  GitHub push basarili")
     except subprocess.CalledProcessError as e:
